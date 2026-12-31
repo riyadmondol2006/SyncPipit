@@ -21,6 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -119,9 +120,11 @@ private fun Paragraphs(text: String) {
     }
 }
 
+/** [reveal] unfolds it from outside, for example to show what needs attention; the user can still fold it again. */
 @Composable
-fun Expandable(title: String, initiallyOpen: Boolean = false, summary: String? = null, content: @Composable () -> Unit) {
+fun Expandable(title: String, initiallyOpen: Boolean = false, summary: String? = null, reveal: Boolean = false, content: @Composable () -> Unit) {
     var open by rememberSaveable { mutableStateOf(initiallyOpen) }
+    LaunchedEffect(reveal) { if (reveal) open = true }
     val state = stringResource(if (open) R.string.expanded else R.string.collapsed)
     Column(Modifier.fillMaxWidth()) {
         Row(

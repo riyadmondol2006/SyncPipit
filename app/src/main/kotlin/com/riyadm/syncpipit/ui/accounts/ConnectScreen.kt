@@ -176,9 +176,9 @@ private fun LazyListScope.form(model: ConnectModel, onConnect: () -> Unit) {
     if (advanced.isNotEmpty()) {
         item {
             Section(null, Modifier.pipitItem()) {
-                // A mistake in a folded field would otherwise block without saying why.
-                val open = advanced.any { it.key in problems }
-                Expandable(stringResource(R.string.connect_advanced), initiallyOpen = open) {
+                // Unfolds for a mistake in one of its fields, and for the switch that allows plain http.
+                val needed = advanced.any { it.key in problems } || FieldProblem.UNENCRYPTED in problems.values
+                Expandable(stringResource(R.string.connect_advanced), reveal = needed) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { advanced.forEach { Field(it, model, problems[it.key]) } }
                 }
             }
