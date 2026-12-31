@@ -113,7 +113,7 @@ interface SecretStore {
     }
 }
 
-enum class BackupProblem { NOT_A_BACKUP, DAMAGED, NEWER_VERSION, PASSWORD_REQUIRED, WRONG_PASSWORD }
+enum class BackupProblem { NOT_A_BACKUP, DAMAGED, NEWER_VERSION, WRONG_PASSWORD }
 
 /** Thrown by [BackupManager] when a file cannot be read; nothing has been changed then. */
 class BackupException(val problem: BackupProblem, message: String, cause: Throwable? = null) : Exception(message, cause)
