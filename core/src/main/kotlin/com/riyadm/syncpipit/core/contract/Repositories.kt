@@ -31,6 +31,14 @@ interface PairRepository {
     /** Clears the baseline, the hold and [FolderPair.reviewed] when [baselineKey] changed. */
     suspend fun save(pair: FolderPair)
     suspend fun update(id: String, change: (FolderPair) -> FolderPair)
+
+    /** Forgets what was synced, as if the pair were new. For an account that now leads to another place. */
+    suspend fun startOver(id: String) {
+        // Any change of [baselineKey] clears the state; the folder itself ends up as it was.
+        var root = ""
+        update(id) { pair -> root = pair.remoteRoot; pair.copy(remoteRoot = "$root/.") }
+        update(id) { it.copy(remoteRoot = root) }
+    }
     suspend fun delete(id: String)
     suspend fun reorder(ids: List<String>)
 }
