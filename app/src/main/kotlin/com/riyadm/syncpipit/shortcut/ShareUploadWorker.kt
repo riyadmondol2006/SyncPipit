@@ -25,7 +25,6 @@ import com.riyadm.syncpipit.appContainer
 import com.riyadm.syncpipit.core.contract.RemoteRoot
 import com.riyadm.syncpipit.core.contract.remote
 import com.riyadm.syncpipit.core.model.ErrorKind
-import com.riyadm.syncpipit.core.model.FolderPair
 import com.riyadm.syncpipit.core.model.SyncError
 import com.riyadm.syncpipit.core.model.SyncException
 import com.riyadm.syncpipit.core.plan.SyncFilter
