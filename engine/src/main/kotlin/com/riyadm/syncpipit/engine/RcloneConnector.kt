@@ -419,7 +419,7 @@ class RcloneConnector(
      * All sign-ins as JSON. rclone's obscured passwords are no protection, so the caller must encrypt the result
      * (the backup does, with the user's password) and must never log it.
      */
-    override suspend fun exportConfig(): String = JsonObject(sections().filterKeys(::isOurs)).toString()
+    override suspend fun exportConfig(): String = JsonObject(sections().filterKeys(RestoredConfig::isOurs)).toString()
 
     override suspend fun importConfig(json: String) {
         val sections = try {
@@ -427,28 +427,16 @@ class RcloneConnector(
         } catch (e: IllegalArgumentException) {
             throw SyncException(ErrorKind.UNKNOWN, "The backup holds no readable sign-ins", e)
         }
-        val backends = ProviderCatalog.all.map { it.backend }.toSet() + "crypt"
-        for ((name, values) in sections) {
-            // The file could come from anywhere, and some options of rclone start programs.
-            if (!isOurs(name) || values["type"] !in backends || values.keys.any(::isUnsafe)) {
-                throw SyncException(ErrorKind.UNKNOWN, "The backup holds settings this app never writes")
-            }
+        if (!sections.all { (name, values) -> RestoredConfig.accepts(name, values) }) {
+            throw SyncException(ErrorKind.UNKNOWN, "The backup holds settings this app never writes")
         }
         for ((name, values) in sections) putSection(name, values, replace = true)
         sections.keys.filter { it.startsWith("acc_") }.forEach { storage.forget(it.removePrefix("acc_")) }
     }
 
-    private fun isOurs(name: String) = SECTION_NAME.matches(name)
-
-    /** Options that run a program or read a file on this device, or change more than their own account. */
-    private fun isUnsafe(key: String) =
-        key == "ssh" || key == "bearer_token_command" || key.endsWith("_file") || key.startsWith("global.") ||
-            (key.startsWith("override.") && key != "override.use_server_modtime")
-
     private companion object {
         const val TEMPORARY = "tmp_"
         const val MAX_KEY_FILE = 64 * 1024
-        val SECTION_NAME = Regex("(acc|pair)_[A-Za-z0-9_-]+")
 
         /** Not carried over when an account signs in again. */
         val RENEWED = setOf("token", "client_id", "client_secret")

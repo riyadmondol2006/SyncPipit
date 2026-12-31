@@ -4,6 +4,7 @@ import com.riyadm.syncpipit.core.model.SyncException
 import com.riyadm.syncpipit.core.plan.Entry
 import com.riyadm.syncpipit.core.util.ReservedNames
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -24,6 +25,27 @@ class RemotesTest {
     @Test
     fun foreignIdsAreRefused() {
         for (id in listOf("", "a,b=c", "a:b", "../x", "a b")) assertThrows(SyncException::class.java) { Remotes.account(id) }
+    }
+
+    @Test
+    fun restoredSectionsCannotRunProgramsOrReadFiles() {
+        val sftp = mapOf("type" to "sftp", "host" to "h", "md5sum_command" to "md5sum", "configVersion" to "1", "2fa" to "")
+        val crypt = mapOf("type" to "crypt", "password" to "x", "remote" to "acc_a1:/srv/a, b")
+        assertTrue(RestoredConfig.accepts("acc_a1", sftp))
+        assertTrue(RestoredConfig.accepts("pair_0f-1", crypt))
+
+        for (name in listOf("other", "tmp_a1", "acc_", "acc_a,ssh=sh", "acc_a]\n[acc_b")) assertFalse(name, RestoredConfig.accepts(name, sftp))
+        for (type in listOf("local", "alias", "")) assertFalse(type, RestoredConfig.accepts("acc_a1", sftp + ("type" to type)))
+        // The config file loses spaces and quotes around a key, so these would be "ssh" after the next start.
+        for (key in listOf("ssh", " ssh", "ssh ", "`ssh`", "\"ssh\"", "ssh=", "[a", "#", "", "key_file", "bearer_token_command", "kerberos_ccache", "unix_socket", "global.config", "override.x")) {
+            assertFalse(key, RestoredConfig.accepts("acc_a1", sftp + (key to "x")))
+        }
+        // An encrypted folder opens whatever "remote" says, options included.
+        for (remote in listOf(":sftp,ssh=\"sh x\":", "acc_a1,ssh=\"sh x\":", "/data", "pair_0f-1:", "")) {
+            assertFalse(remote, RestoredConfig.accepts("pair_0f-1", crypt + ("remote" to remote)))
+        }
+        assertFalse("an account that is an encrypted folder", RestoredConfig.accepts("acc_a1", crypt))
+        assertFalse("a pair that is not", RestoredConfig.accepts("pair_0f-1", sftp))
     }
 
     @Test

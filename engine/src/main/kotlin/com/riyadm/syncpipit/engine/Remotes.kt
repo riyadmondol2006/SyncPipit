@@ -46,3 +46,27 @@ internal object Remotes {
     private fun checked(id: String): String =
         if (validId.matches(id)) id else throw SyncException(ErrorKind.UNKNOWN, "Invalid id")
 }
+
+/** What a restored backup may write into the engine's config. The file could come from anywhere, and some options of rclone start programs. */
+internal object RestoredConfig {
+    private val sectionName = Regex("(acc|pair)_[A-Za-z0-9_-]+")
+
+    /** Folder of an account, without options: rclone would take those from here too. */
+    private val accountFolder = Regex("acc_[A-Za-z0-9_-]+:")
+
+    /** Spaces and quotes around a key are lost in the config file, so " ssh" would come back as "ssh". */
+    private val plainKey = Regex("[A-Za-z0-9_.]+")
+
+    fun isOurs(name: String) = sectionName.matches(name)
+
+    fun accepts(name: String, values: Map<String, String>): Boolean {
+        if (!isOurs(name) || !values.keys.all { plainKey.matches(it) && !isUnsafe(it) }) return false
+        if (name.startsWith("pair_")) return values["type"] == "crypt" && accountFolder.matchesAt(values["remote"].orEmpty(), 0)
+        return ProviderCatalog.all.any { it.backend == values["type"] }
+    }
+
+    /** Options that run a program or read a file on this device, or change more than their own account. */
+    private fun isUnsafe(key: String) =
+        key in setOf("ssh", "bearer_token_command", "kerberos_ccache", "unix_socket") || key.endsWith("_file") || key.startsWith("global.") ||
+            (key.startsWith("override.") && key != "override.use_server_modtime")
+}
