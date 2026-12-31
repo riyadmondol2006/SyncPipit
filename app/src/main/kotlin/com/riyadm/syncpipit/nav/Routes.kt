@@ -2,6 +2,7 @@ package com.riyadm.syncpipit.nav
 
 import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 /** Every destination. Screens receive ids, never objects, so they survive process death. */
 @Serializable
@@ -43,6 +44,13 @@ sealed interface Route : NavKey {
     @Serializable data object Support : Route
     @Serializable data object About : Route
     @Serializable data object Licenses : Route
+}
+
+/** The main activity is exported, so [extra] can hold anything. What is not one of our routes, or names none of the [services], is ignored. */
+internal fun requestedRoute(extra: String?, services: Collection<String>): Route? = try {
+    extra?.let { Json.decodeFromString(Route.serializer(), it) }?.takeIf { it !is Route.Connect || it.providerId in services }
+} catch (_: IllegalArgumentException) { // includes SerializationException
+    null
 }
 
 /** The back stack. [open] ignores a second tap on the destination already on top. */

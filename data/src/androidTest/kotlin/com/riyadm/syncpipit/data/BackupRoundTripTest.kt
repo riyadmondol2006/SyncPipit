@@ -41,7 +41,7 @@ class BackupRoundTripTest {
             override suspend fun current() = settings.value
             override suspend fun update(change: (AppSettings) -> AppSettings) { settings.value = change(settings.value) }
         }
-        val backup = JsonBackupManager(db, accounts, pairs, settings, secrets, connector) { 42 }
+        val backup = JsonBackupManager(db, accounts, pairs, settings, secrets, connector, context.dataDir) { 42 }
     }
 
     private val open = mutableListOf<SyncDatabase>()
@@ -137,15 +137,29 @@ class BackupRoundTripTest {
         assertEquals(AppSettings(), new.settings.current())
     }
 
+    @Test fun signInsTheEngineRefusesChangeNothing() = runBlocking {
+        val bytes = export(Phone().also { fill(it) }, "pw")
+        val new = Phone().also { it.connector.refuses = true }
+        try {
+            new.backup.restore(bytes.inputStream(), "pw")
+            fail("Accepted")
+        } catch (e: BackupException) {
+            assertEquals(BackupProblem.DAMAGED, e.problem)
+        }
+        assertTrue(new.pairs.all().isEmpty())
+        assertNull(new.secrets.get(SecretStore.pairPassword("p")))
+    }
+
     private class FakeConnector : AccountConnector {
         var config: String? = null
-        override val providers = emptyList<ProviderSpec>()
+        var refuses = false
+        override val providers = listOf(ProviderSpec("smb", "SMB", ProviderGroup.NETWORK, AuthKind.FORM, "smb"))
         override fun provider(id: String) = error("not used")
         override fun connect(spec: ProviderSpec, values: Map<String, String>, existing: Account?) = emptyFlow<Nothing>()
         override suspend fun answer(value: String) = Unit
         override suspend fun disconnect(account: Account) = Unit
         override suspend fun setPairPassword(pairId: String, account: Account, remoteRoot: String, password: String?, encryptNames: Boolean) = Unit
         override suspend fun exportConfig() = config.orEmpty()
-        override suspend fun importConfig(json: String) { config = json }
+        override suspend fun importConfig(json: String) { if (refuses) throw SyncException(ErrorKind.UNKNOWN) else config = json }
     }
 }

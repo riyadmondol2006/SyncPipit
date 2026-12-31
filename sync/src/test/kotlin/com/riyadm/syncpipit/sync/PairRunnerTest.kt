@@ -428,6 +428,19 @@ class PairRunnerTest {
         assertEquals(30, remote.names().size)
     }
 
+    @Test fun `copying back never leaves the folder`() {
+        device = File(temp.newFolder("phone"), "device").apply { mkdirs() }
+        method(SyncMethod.UPLOAD_MIRROR) { it.copy(excludeHidden = false) }
+        write(temp.root, "planted.txt", "hostile")
+        write(remote.dir, "missing.txt", "fine")
+        remote.claims = listOf("../planted.txt")
+        assertEquals(HoldReason.SOURCE_EMPTY, sync().newHold!!.reason)
+        val report = sync(mode = RunMode.RestoreMissing)
+        assertEquals(sortedSetOf("missing.txt"), onDevice())
+        assertFalse(File(device.parentFile, "planted.txt").exists())
+        assertEquals(1, report.run.skipped)
+    }
+
     @Test fun `an unreviewed mirror only adds`() {
         method(SyncMethod.UPLOAD_MIRROR) { it.copy(reviewed = false) }
         write(device, "a.txt", "mine")

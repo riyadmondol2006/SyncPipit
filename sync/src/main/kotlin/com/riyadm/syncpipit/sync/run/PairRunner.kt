@@ -391,7 +391,11 @@ private class PairRun(
     /** Turns every removal around: the file is copied from the side that still has it. Works for mirrors too. */
     private suspend fun copyBack(plan: SyncPlan): SyncPlan {
         val withheld = plan.withheld.toHashSet()
-        val turned = (plan.actions + plan.withheld).mapNotNull { action ->
+        // The planner checks the names of downloads only, and these were removals until now.
+        val (possible, refused) = (plan.actions + plan.withheld).partition {
+            it !is Action.DeleteRemote && it !is Action.RemoveRemoteDir || it.path.split('/').all(RelPath::isValidOnDevice)
+        }
+        val turned = possible.mapNotNull { action ->
             when (action) {
                 is Action.DeleteRemote -> if (action.afterMove) action else Action.Download(action.path, action.entry)
                 is Action.DeleteLocal -> if (action.afterMove) action else Action.Upload(action.path, action.path, action.entry)
@@ -401,12 +405,12 @@ private class PairRun(
             }
         }
         // Without their rows the files count as new, so the intention survives if this run is interrupted.
-        val missing = (plan.actions + plan.withheld).filter {
+        val missing = possible.filter {
             it is Action.DeleteRemote && !it.afterMove || it is Action.DeleteLocal && !it.afterMove || it is Action.RemoveRemoteDir || it is Action.RemoveLocalDir
         }.map { it.path }
         deps.baseline.remove(pair, missing)
         missing.forEach(known::remove)
-        return plan.copy(actions = turned, hold = null, withheld = emptyList())
+        return plan.copy(actions = turned, skipped = plan.skipped + refused.map { Skipped(it.path, SkipReason.INVALID_NAME) }, hold = null, withheld = emptyList())
     }
 
     /** Looks only at [paths]. Same rules as a full run, but nothing that would need the whole picture: no deletes, no folders. */

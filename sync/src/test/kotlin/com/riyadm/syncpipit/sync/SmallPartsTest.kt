@@ -115,13 +115,30 @@ class RedactorTest {
         }
         assertTrue(r.text("ERROR : a b.txt: Failed to copy: permission denied").endsWith("Failed to copy: permission denied"))
     }
+
+    /** As they come out of the engine, with its time and ours in front. */
+    @Test fun `names in the lines of the engine are hidden`() {
+        val r = Redactor(true, pairs, accounts)
+        val time = "2026-12-31 10:00:00.123 INFO+2 2026/12/31 10:00:00"
+        for ((line, message) in listOf(
+            "NOTICE: Divorce papers.pdf: Duplicate object found" to "Duplicate object found",
+            "ERROR : My old diary: Failed to copy: permission denied" to "Failed to copy: permission denied",
+            "ERROR : My big divorce/the letter.pdf: Failed to copy: open /storage/emulated/0/My big divorce/the letter.pdf: permission denied" to "permission denied",
+            "ERROR : Encrypted drive 'acc_a:My old diary': error reading source" to "error reading source",
+        )) {
+            val text = r.text("$time $line")
+            for (name in listOf("ivorce", "papers", "letter", "diary", "old", "big")) assertFalse("$name in $text", text.contains(name))
+            assertTrue(text, text.endsWith(message))
+        }
+        assertEquals("[path]: Permission denied", r.text("My big divorce letter.pdf: Permission denied", about = "My big divorce letter.pdf"))
+    }
 }
 
 class LogExporterTest {
     @get:Rule val temp = TemporaryFolder()
 
     @Test fun `the exported file has no secrets and no names`() = runBlocking {
-        val settings = AppSettings(automation = AutomationSettings(true, "automation-secret"), oauthClientIds = mapOf("gdrive" to "client-id-1"), syncOptions = SyncOptions(allowedSsids = listOf("My Home")))
+        val settings = AppSettings(automation = AutomationSettings(true, "automation-secret"), oauthClientIds = mapOf("gdrive" to "client-id-1"), syncOptions = SyncOptions(allowedSsids = listOf("My Home")), excludePatterns = AppSettings.DEFAULT_EXCLUDES + "Lover*")
         val pair = FolderPair("p", "Taxes", localRoot = "/storage/emulated/0/Taxes", accountId = "a", remoteRoot = "Private")
         val activity = FakeActivity()
         activity.startRun(SyncRun(0, "p", "Taxes", Trigger.MANUAL, 1, 2, RunResult.FAILED, error = SyncError(ErrorKind.UNKNOWN, "open Private/plan.doc: token=abcdef")))
@@ -129,7 +146,7 @@ class LogExporterTest {
         val exporter = LogExporter(temp.newFolder(), temp.newFolder(), { "header" }) { 1_800_000_000_000L }
         val file = exporter.export(true, settings, listOf(pair), listOf(Account("a", "smb", "NAS", "maria", "nas.example.org")), DeviceConditions(ssid = "My Home"), activity, FakeRemote(temp.newFolder()))
         val text = file.readText()
-        for (secret in listOf("automation-secret", "client-id-1", "My Home", "Taxes", "Private", "plan", "maria", "nas.example", "abcdef")) assertFalse(secret, text.contains(secret))
+        for (secret in listOf("automation-secret", "client-id-1", "My Home", "Taxes", "Private", "plan", "maria", "nas.example", "abcdef", "Lover")) assertFalse(secret, text.contains(secret))
         assertTrue(text.contains("header") && text.contains("UPLOAD") && text.contains(".doc"))
     }
 }
@@ -193,6 +210,18 @@ class PathFsTest {
         assertEquals(setOf("a.txt", "Sub", "Sub/b.txt"), scan(root).keys)
         assertEquals(setOf("a.txt", "Sub"), scan(root, recursive = false).keys)
         assertTrue(scan(root, recursive = false).getValue("Sub").isDir)
+    }
+
+    @Test fun `paths cannot lead out of the folder`() {
+        val root = temp.newFolder("root")
+        val outside = File(root.parentFile, "outside.txt").apply { writeText("x") }
+        val fs = PathFs(root)
+        for (path in listOf("../outside.txt", "a/../../outside.txt", "..")) {
+            for (step in listOf({ fs.delete(path) }, { fs.makeDir(path) }, { fs.stat(path); Unit }, { fs.commit(fs.stage("x").apply { writeText("y") }, path, 0); Unit })) {
+                assertEquals(ErrorKind.INVALID_NAME, assertThrows(SyncException::class.java) { step() }.error.kind)
+            }
+        }
+        assertEquals("x", outside.readText())
     }
 
     @Test fun `nothing is ever overwritten by a move`() {

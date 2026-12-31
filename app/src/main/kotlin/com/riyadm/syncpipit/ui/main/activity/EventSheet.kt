@@ -62,6 +62,7 @@ import com.riyadm.syncpipit.ui.components.PipitRow
 import com.riyadm.syncpipit.ui.components.advice
 import com.riyadm.syncpipit.ui.components.fileText
 import com.riyadm.syncpipit.ui.components.sentence
+import com.riyadm.syncpipit.ui.lock.rememberProtected
 import com.riyadm.syncpipit.ui.main.common.Fact
 import com.riyadm.syncpipit.ui.main.common.displayName
 import com.riyadm.syncpipit.ui.main.common.fixFor
@@ -134,6 +135,7 @@ private fun FileActions(event: SyncEvent, pair: FolderPair?, nav: Navigator, onD
     val messages = LocalMessages.current
     val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
+    val protect = rememberProtected()
     val files = remember(app, context) { EventFiles(context.applicationContext, app) }
     val trash by app.trash.items.collectAsStateWithLifecycle(emptyList())
     val conflicts by app.conflicts.conflicts.collectAsStateWithLifecycle(emptyList())
@@ -189,13 +191,15 @@ private fun FileActions(event: SyncEvent, pair: FolderPair?, nav: Navigator, onD
         event.previousCopy(trash)?.let { item ->
             val restored = stringResource(R.string.trash_restored_one, fileText(RelPath.name(item.originalPath)))
             ActionRow(R.string.event_restore, R.drawable.ic_restore, busy) {
-                onDismiss()
-                messages?.launch(restored) { app.sync.restoreFromTrash(listOf(item)) }
+                protect {
+                    onDismiss()
+                    messages?.launch(restored) { app.sync.restoreFromTrash(listOf(item)) }
+                }
             }
         }
         ActionRow(R.string.event_copy_path, R.drawable.ic_copy, busy) { copy(event.path) }
         if (pair != null && event.mayHaveLink(pair, rememberProviderGroup(pair))) {
-            ActionRow(R.string.event_link, R.drawable.ic_link, busy) { linking = true }
+            ActionRow(R.string.event_link, R.drawable.ic_link, busy) { protect { linking = true } }
         }
     }
 

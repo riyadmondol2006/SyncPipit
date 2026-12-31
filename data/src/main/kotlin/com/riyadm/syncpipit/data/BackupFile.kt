@@ -2,6 +2,7 @@ package com.riyadm.syncpipit.data
 
 import com.riyadm.syncpipit.core.contract.BackupException
 import com.riyadm.syncpipit.core.contract.BackupProblem
+import com.riyadm.syncpipit.core.contract.SecretStore
 import com.riyadm.syncpipit.core.model.Account
 import com.riyadm.syncpipit.core.model.AppSettings
 import com.riyadm.syncpipit.core.model.FolderPair
@@ -13,6 +14,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
+import java.io.File
 import java.io.InputStream
 import java.security.GeneralSecurityException
 import java.security.MessageDigest
@@ -65,6 +67,18 @@ internal data class BackupFile(
         }
     }
 
+    /** Whether a pair would sync [folder], or something in it, however its path is written. The app's own folder holds its settings and sign-ins. */
+    fun syncs(folder: File): Boolean = pairs.filterNot { it.localRoot.startsWith("content://") }.any {
+        val root = File(it.localRoot).canonicalFile
+        root.startsWith(folder.canonicalFile) || folder.canonicalFile.startsWith(root)
+    }
+
+    /** The passwords and client secrets that belong to this file's pairs and services. Any other name, such as the engine's own password, is ignored. */
+    fun secretsToRestore(from: BackupSecrets): Map<String, String> {
+        val names = settings.oauthClientIds.keys.map(SecretStore::oauthSecret) + pairs.map { SecretStore.pairPassword(it.id) }
+        return from.secrets.filterKeys { it in names }
+    }
+
     /** The readable part is authenticated together with the secrets: nobody can point a pair elsewhere and keep the sign-ins. */
     private fun cipher(mode: Int, password: String, salt: ByteArray, iv: ByteArray, iterations: Int): Cipher {
         val key = SecretKeySpec(Pbkdf2.derive(password.toCharArray(), salt, iterations), "AES")
@@ -80,8 +94,10 @@ internal data class BackupFile(
         const val ITERATIONS = 600_000
         private const val MAX_ITERATIONS = 10_000_000
         private const val MAX_BYTES = 32 * 1024 * 1024
+        private val validId = Regex("[A-Za-z0-9_-]+")
 
-        fun read(input: InputStream): BackupFile {
+        /** [services] are the ids of the providers this version knows; no screen can show an account of another one. */
+        fun read(input: InputStream, services: Collection<String>): BackupFile {
             val bytes = input.readAtMost(MAX_BYTES) ?: throw notABackup()
             val root = try {
                 AppJson.parseToJsonElement(bytes.decodeToString()) as? JsonObject
@@ -100,7 +116,9 @@ internal data class BackupFile(
             }
             val ids = file.accounts.mapTo(HashSet()) { it.id }
             file.openPart = openPart(root)
-            if (file.pairs.any { it.accountId !in ids || it.id.isBlank() } || file.accounts.any { it.id.isBlank() }) throw damaged()
+            // Ids become names of config sections and of cache folders, so nothing but our own form gets in.
+            if (file.pairs.any { it.accountId !in ids || !validId.matches(it.id) } || !ids.all(validId::matches)) throw damaged()
+            if (file.accounts.any { it.providerId !in services }) throw damaged()
             return file
         }
 
