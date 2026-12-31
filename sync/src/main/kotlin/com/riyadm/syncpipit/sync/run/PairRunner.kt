@@ -89,7 +89,7 @@ internal class PairRunner(private val deps: RunnerDeps) {
         }
     }
 
-    /** Everything a run would do if the user accepted it. Changes nothing on either side. */
+    /** What a run would do now, and in [SyncPlan.withheld] what it would only do once the user accepts it. Changes nothing. */
     suspend fun preview(pair: FolderPair, account: Account, settings: AppSettings, onMobile: Boolean): SyncPlan = withContext(Dispatchers.IO) {
         val known = deps.pairs.get(pair.id)
         val base = if (known != null && known.baselineKey == pair.baselineKey) deps.baseline.load(pair.id) else emptyMap()
@@ -100,10 +100,7 @@ internal class PairRunner(private val deps: RunnerDeps) {
             val service = async { scan.service(base, create = false) }
             device.await() to service.await()
         }
-        val decision = scan.decision(local, remote, base, traits)
-        val cautious = decision.plan(attended = false)
-        // Listing the removals among the actions, not as "withheld", is what makes this a preview of accepting them.
-        if (cautious.hold == null) cautious else decision.plan(attended = true).copy(hold = cautious.hold)
+        scan.decision(local, remote, base, traits).plan(attended = false)
     }
 
     /** Device files that are new or changed since the last sync, without asking the service. Empty before the first full run. */

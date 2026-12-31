@@ -45,6 +45,7 @@ class SyncEngineTest {
         val announced = CopyOnWriteArrayList<SyncRun>()
         val told = CopyOnWriteArrayList<String>()
         override fun refreshConditions() = Unit
+        override suspend fun awaitNetworkAccess() = Unit
         override fun keepAlive() = Unit
         override fun armAlarm(at: Long?) { alarm = at }
         override fun waitFor(blockers: Set<Blocker>) { waiting = blockers.toSet() }

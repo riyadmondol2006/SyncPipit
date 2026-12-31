@@ -333,6 +333,7 @@ internal class SyncEngine(
             }
             planner.started(pair.id, task.run, full = task.paths == null)
             _state.update { SyncState(SyncPhase.SCANNING_DEVICE, pair.id, task.run.trigger, it.queued, startedAt = now()) }
+            platform.awaitNetworkAccess()
             applyBandwidth()
             val request = RunRequest(pair, account, settings.current(), task.run.trigger, !conditions.value.wifi, task.mode, task.paths)
             val job = scope.launch {
@@ -467,7 +468,7 @@ internal class SyncEngine(
         val account = accountOf(pair)
         platform.refreshConditions()
         val plan = lockOf(pair.id).withLock { runner.preview(pair, account, settings.current(), !conditions.value.wifi) }
-        shownDeletes[pair.id] = plan.actions.count { it.isDelete }
+        shownDeletes[pair.id] = plan.withheld.count { it.isDelete }
         return plan
     }
 

@@ -22,7 +22,9 @@ import com.riyadm.syncpipit.sync.fs.StorageAccess
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** Keeps [conditions] current for as long as the process lives. Listening costs nothing while nothing changes. */
 internal class ConditionMonitor(private val context: Context) {
@@ -37,10 +39,30 @@ internal class ConditionMonitor(private val context: Context) {
     @Volatile
     private var wifiName: String? = null
 
+    /** The device's default network as the system reported it, whether or not this app may use it right now. */
+    @Volatile
+    private var defaultNetwork: NetworkCapabilities? = null
+
+    /**
+     * True while the device is online but the system keeps this app off the network, as Android 15 does with a process that
+     * was only just woken in the background. It ends as soon as the service is in the foreground.
+     */
+    private val blocked = MutableStateFlow(false)
+
     fun start() {
         val onDefault = object : ConnectivityManager.NetworkCallback() {
-            override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) = readNetwork(capabilities)
-            override fun onLost(network: Network) = readNetwork(null)
+            override fun onCapabilitiesChanged(network: Network, capabilities: NetworkCapabilities) {
+                defaultNetwork = capabilities
+                readNetwork(capabilities)
+            }
+            override fun onBlockedStatusChanged(network: Network, isBlocked: Boolean) {
+                blocked.value = isBlocked
+            }
+            override fun onLost(network: Network) {
+                defaultNetwork = null
+                blocked.value = false
+                readNetwork(null)
+            }
         }
         try {
             connectivity.registerDefaultNetworkCallback(onDefault)
@@ -64,9 +86,15 @@ internal class ConditionMonitor(private val context: Context) {
 
     /** Reads everything again. Permissions and battery optimisation change without any broadcast. */
     fun refresh() {
-        readNetwork(connectivity.activeNetwork?.let(connectivity::getNetworkCapabilities))
+        // While the app is blocked the system claims that there is no active network. That is not the same as being offline.
+        readNetwork(connectivity.activeNetwork?.let(connectivity::getNetworkCapabilities) ?: defaultNetwork)
         readPower(null)
         _conditions.update { it.copy(storageAccess = StorageAccess.granted(context), batteryOptimised = !power.isIgnoringBatteryOptimizations(context.packageName)) }
+    }
+
+    /** Returns once the app may use the network, or after a few seconds at the latest; the run then reports what is wrong. */
+    suspend fun awaitNetworkAccess() {
+        withTimeoutOrNull(UNBLOCK_WAIT_MS) { blocked.first { !it } }
     }
 
     private fun wifiCallback(): ConnectivityManager.NetworkCallback {
@@ -142,6 +170,7 @@ internal class ConditionMonitor(private val context: Context) {
     companion object {
         private const val TAG = "ConditionMonitor"
         private const val SLOW_KBPS = 240
+        private const val UNBLOCK_WAIT_MS = 10_000L
 
         @Suppress("DEPRECATION")
         private val SLOW_TYPES = setOf(

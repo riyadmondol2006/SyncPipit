@@ -46,6 +46,7 @@ internal class AndroidPlatform(
 
     override val conditions get() = monitor.conditions
     override fun refreshConditions() = monitor.refresh()
+    override suspend fun awaitNetworkAccess() = monitor.awaitNetworkAccess()
 
     fun start() {
         notifier.createChannels()

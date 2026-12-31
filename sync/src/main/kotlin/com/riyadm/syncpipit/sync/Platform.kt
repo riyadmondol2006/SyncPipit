@@ -15,6 +15,9 @@ internal interface Platform {
     val conditions: StateFlow<DeviceConditions>
     fun refreshConditions()
 
+    /** Waits until the system lets this process use the network. Right after waking in the background it may not. */
+    suspend fun awaitNetworkAccess()
+
     /** Makes the system keep the process while the engine is busy or watching: a service, or a job where a service may not start. */
     fun keepAlive()
 
