@@ -54,6 +54,7 @@ import com.riyadm.syncpipit.ui.components.MessageHost
 import com.riyadm.syncpipit.ui.components.PipitRow
 import com.riyadm.syncpipit.ui.components.TextDialog
 import com.riyadm.syncpipit.ui.components.advice
+import com.riyadm.syncpipit.ui.components.besideBars
 import com.riyadm.syncpipit.ui.components.pipitItem
 import com.riyadm.syncpipit.ui.components.sentence
 
@@ -116,7 +117,7 @@ fun FolderBrowser(
         snackbarHost = { MessageHost() },
         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
     ) { insets ->
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = insets.plusBottom(), horizontalAlignment = Alignment.CenterHorizontally) {
+        LazyColumn(Modifier.fillMaxSize().besideBars(insets), contentPadding = insets.plusBottom(), horizontalAlignment = Alignment.CenterHorizontally) {
             if (entrance != null) {
                 entrance()
                 return@LazyColumn

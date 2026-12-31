@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -45,6 +47,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -102,7 +105,7 @@ fun PipitScreen(
         val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize().padding(bottom = if (typing) bottom else 0.dp),
+            modifier = Modifier.fillMaxSize().besideBars(insets).padding(bottom = if (typing) bottom else 0.dp),
             contentPadding = PaddingValues(top = insets.calculateTopPadding() + 4.dp, bottom = (if (typing) 0.dp else bottom) + 24.dp),
             verticalArrangement = Arrangement.spacedBy(spacing),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -110,6 +113,11 @@ fun PipitScreen(
         )
     }
 }
+
+/** Keeps a list clear of the navigation bar or a camera at the side of a phone that lies on its side. */
+@Composable
+fun Modifier.besideBars(insets: PaddingValues): Modifier =
+    LocalLayoutDirection.current.let { padding(start = insets.calculateStartPadding(it), end = insets.calculateEndPadding(it)) }
 
 /** Use for every item in [PipitScreen] so widths and side gutters match. */
 fun Modifier.pipitItem(): Modifier = this.padding(horizontal = ScreenPadding).widthIn(max = ContentMaxWidth).fillMaxWidth()
