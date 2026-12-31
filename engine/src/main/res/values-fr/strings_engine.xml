@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the connection steps and of the page the browser shows after a sign-in. -->
+<resources>
+    <string name="engine_code_needed">Saisissez le code de validation en deux étapes de votre compte.</string>
+    <string name="engine_code_apple">Saisissez le code affiché sur vos appareils Apple, ou tapez sms pour recevoir un SMS.</string>
+    <string name="engine_code_sms">Saisissez le code reçu par SMS.</string>
+    <string name="engine_choose_library">Choisissez une bibliothèque</string>
+    <string name="engine_choose_site">Choisissez un site</string>
+    <string name="engine_choose_shared_drive">Choisissez un Drive partagé</string>
+    <string name="engine_choose_team">Choisissez une équipe</string>
+    <string name="engine_choose_workspace">Choisissez un espace de travail</string>
+    <string name="engine_choose_phone">Envoyer le code à</string>
+    <string name="engine_choose_other">Choisissez une option</string>
+    <string name="engine_no_browser_login">Ce serveur ne propose pas de connexion par navigateur. Connectez-vous avec un nom d’utilisateur et un mot de passe d’application.</string>
+    <string name="engine_page_done_title">Vous êtes connecté</string>
+    <string name="engine_page_done_text">Vous pouvez revenir à SyncPipit. Cet onglet peut être fermé.</string>
+    <string name="engine_page_done_button">Revenir à SyncPipit</string>
+    <string name="engine_page_failed_title">La connexion n’a pas fonctionné</string>
+    <string name="engine_page_failed_text">Revenez à SyncPipit et réessayez.</string>
+</resources>

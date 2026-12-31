@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Labels of the connection forms in ProviderCatalog.kt. They are looked up by name at run time. -->
+<resources>
+    <!-- Fields -->
+    <string name="field_access_key">ID da chave de acesso</string>
+    <string name="field_app_password">Senha de app</string>
+    <string name="field_apple_id">E-mail da Conta Apple</string>
+    <string name="field_application_key">Chave de aplicativo</string>
+    <string name="field_bucket">Bucket</string>
+    <string name="field_data_region">Região dos dados</string>
+    <string name="field_domain">Domínio ou grupo de trabalho</string>
+    <string name="field_drive_id">ID do Drive</string>
+    <string name="field_email">E-mail</string>
+    <string name="field_endpoint">Endpoint</string>
+    <string name="field_folder_path">Caminho da pasta</string>
+    <string name="field_ftp_security">Criptografia</string>
+    <string name="field_insecure">Permitir http sem criptografia</string>
+    <string name="field_key_id">ID da chave</string>
+    <string name="field_key_passphrase">Frase secreta da chave</string>
+    <string name="field_login_token">Token de login pessoal</string>
+    <string name="field_mailbox_password">Senha da caixa de e-mail</string>
+    <string name="field_microsoft_cloud">Nuvem da Microsoft</string>
+    <string name="field_one_time_code">Código de duas etapas</string>
+    <string name="field_password">Senha</string>
+    <string name="field_port">Porta</string>
+    <string name="field_private_key">Chave privada</string>
+    <string name="field_private_key_file">Arquivo de chave privada</string>
+    <string name="field_region">Região</string>
+    <string name="field_secret_key">Chave de acesso secreta</string>
+    <string name="field_server">Nome ou endereço IP do servidor</string>
+    <string name="field_server_url">Endereço do servidor</string>
+    <string name="field_service">Serviço</string>
+    <string name="field_share">Compartilhamento e pasta</string>
+    <string name="field_shared_drive">Usar um drive compartilhado</string>
+    <string name="field_sign_in_as">Entrar como</string>
+    <string name="field_sign_in_with">Entrar com</string>
+    <string name="field_site">Endereço ou nome do site</string>
+    <string name="field_smb_encrypt">Exigir criptografia</string>
+    <string name="field_start_folder">Pasta inicial</string>
+    <string name="field_user">Nome de usuário</string>
+
+    <!-- Help below a field -->
+    <string name="help_app_password">Crie uma nas configurações de segurança da sua conta. Sua senha normal pode não funcionar aqui.</string>
+    <string name="help_app_password_mailru">O Mail.ru exige uma senha de app com acesso a Mail, Cloud e Calendar. Crie-a nas configurações de segurança da sua conta.</string>
+    <string name="help_browser_login">O login pelo navegador cria uma senha de app para o SyncPipit, então a sua própria senha nunca chega ao app.</string>
+    <string name="help_bucket">Deixe vazio para ver todos os buckets. Chaves limitadas a um bucket precisam do nome dele.</string>
+    <string name="help_cloud_server_url">Por exemplo, cloud.example.org</string>
+    <string name="help_domain">Deixe vazio, a menos que o servidor faça parte de um domínio do Windows.</string>
+    <string name="help_drive_id_kdrive">O número depois de /drive/ na barra de endereços ao abrir o kDrive no navegador.</string>
+    <string name="help_endpoint">Por exemplo, s3.example.com, sem o nome do bucket.</string>
+    <string name="help_ftp_port">Deixe vazio para a porta habitual: 21, ou 990 com TLS implícito.</string>
+    <string name="help_ftp_security">Sem TLS, sua senha e seus arquivos trafegam pela rede sem criptografia. Qualquer um no caminho pode lê-los. Use FTP simples só em uma rede em que você confia.</string>
+    <string name="help_ftp_user">Deixe vazio para entrar anonimamente.</string>
+    <string name="help_insecure">Sua senha e seus arquivos trafegam pela rede sem criptografia. Use isto só para um servidor em uma rede em que você confia.</string>
+    <string name="help_key_id_b2">Use o ID de uma chave de aplicativo. A chave mestra também funciona, mas dá acesso a tudo.</string>
+    <string name="help_key_passphrase">Deixe vazio se a chave não tiver.</string>
+    <string name="help_login_token_jottacloud">Crie um em jottacloud.com em Settings, Security. Ele funciona apenas uma vez.</string>
+    <string name="help_mailbox_password">Só para contas no modo de duas senhas.</string>
+    <string name="help_one_time_code">Só se a verificação em duas etapas estiver ativada. Digite um código novo.</string>
+    <string name="help_password_icloud">Sua senha normal da Apple, não uma senha específica de app. A Apple então envia um código aos seus dispositivos. É preciso fazer login de novo cerca de uma vez por mês.</string>
+    <string name="help_pcloud_region">Detectada no login. Altere apenas se o login falhar.</string>
+    <string name="help_private_key">Formato OpenSSH ou PEM. A chave é guardada criptografada neste dispositivo.</string>
+    <string name="help_region">Por exemplo, eu-central-1. Deixe vazio se o serviço não tiver.</string>
+    <string name="help_share">Por exemplo, photos ou media/photos. Deixe vazio para ver todos os compartilhamentos.</string>
+    <string name="help_shared_drive">Conecta um drive compartilhado da sua organização em vez do Meu Drive.</string>
+    <string name="help_site">Por exemplo, https://example.sharepoint.com/sites/team, ou parte do nome do site. Deixe vazio para o site principal.</string>
+    <string name="help_smb_encrypt">Recusa sincronizar quando o servidor não criptografa a conexão. Requer SMB 3 com criptografia ativada no servidor.</string>
+    <string name="help_smb_server">Por exemplo, 192.168.1.20 ou nas.local. É necessário SMB 2 ou mais recente.</string>
+    <string name="help_start_folder">Deixe vazio para a pasta pessoal. Comece com / para um caminho a partir da raiz.</string>
+    <string name="help_webdav_url">O endereço WebDAV completo, por exemplo https://example.org/dav</string>
+    <string name="help_zoho_region">A terminação do endereço que você usa para o Zoho no navegador.</string>
+
+    <!-- Choices -->
+    <string name="choice_automatic">Automático</string>
+    <string name="choice_browser">Navegador</string>
+    <string name="choice_ftp_plain">Nenhuma (FTP simples)</string>
+    <string name="choice_ftps_explicit">TLS explícito</string>
+    <string name="choice_ftps_implicit">TLS implícito</string>
+    <string name="choice_guest">Convidado</string>
+    <string name="choice_home_folder">Pasta pessoal</string>
+    <string name="choice_key_file">Arquivo de chave privada</string>
+    <string name="choice_key_text">Texto da chave privada</string>
+    <string name="choice_microsoft_us_government">Governo dos EUA</string>
+    <string name="choice_other">Outro</string>
+    <string name="choice_password">Senha</string>
+    <string name="choice_region_australia">Austrália</string>
+    <string name="choice_region_china">China</string>
+    <string name="choice_region_eu">Europa</string>
+    <string name="choice_region_global">Global</string>
+    <string name="choice_region_india">Índia</string>
+    <string name="choice_region_japan">Japão</string>
+    <string name="choice_region_us">Estados Unidos</string>
+    <string name="choice_registered_user">Usuário registrado</string>
+    <string name="choice_root_folder">Raiz do servidor</string>
+    <string name="choice_user_and_app_password">Nome de usuário e senha de app</string>
+</resources>

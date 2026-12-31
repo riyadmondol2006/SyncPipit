@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_channel_syncing">Synchronisation</string>
+    <string name="sync_channel_syncing_about">Progression pendant la copie des fichiers</string>
+    <string name="sync_channel_watching">Surveillance</string>
+    <string name="sync_channel_watching_about">Affichée pendant la surveillance des dossiers, ou quand la synchro attend le Wi-Fi ou un chargeur. Vous pouvez la désactiver.</string>
+    <string name="sync_channel_results">Résultats</string>
+    <string name="sync_channel_results_about">Ce qu’une synchro terminée a changé</string>
+    <string name="sync_channel_problems">Problèmes</string>
+    <string name="sync_channel_problems_about">Échecs, conflits et suppressions en attente de votre décision</string>
+    <string name="sync_channel_updates">Mises à jour</string>
+    <string name="sync_channel_updates_about">Nouvelles versions de SyncPipit</string>
+
+    <string name="sync_syncing">Synchronisation</string>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_syncing_pair">Synchro de %1$s</string>
+    <string name="sync_phase_starting">Préparation</string>
+    <string name="sync_phase_waking">Réveil du serveur</string>
+    <string name="sync_phase_looking">Recherche des changements</string>
+    <string name="sync_phase_stopping">Arrêt en cours</string>
+    <!-- The quantity is the total. -->
+    <plurals name="sync_progress">
+        <item quantity="one">%1$d fichier sur %2$d</item>
+        <item quantity="many">%1$d fichiers sur %2$d</item>
+        <item quantity="other">%1$d fichiers sur %2$d</item>
+    </plurals>
+    <!-- %3$s: amount of data, e.g. 3.4 MB -->
+    <plurals name="sync_progress_speed">
+        <item quantity="one">%1$d fichier sur %2$d, %3$s par seconde</item>
+        <item quantity="many">%1$d fichiers sur %2$d, %3$s par seconde</item>
+        <item quantity="other">%1$d fichiers sur %2$d, %3$s par seconde</item>
+    </plurals>
+    <string name="sync_action_stop">Arrêter</string>
+    <plurals name="sync_waiting_pairs">
+        <item quantity="one">%1$d autre en attente</item>
+        <item quantity="many">%1$d autres en attente</item>
+        <item quantity="other">%1$d autres en attente</item>
+    </plurals>
+
+    <plurals name="sync_watching_folders">
+        <item quantity="one">Surveillance de %1$d dossier</item>
+        <item quantity="many">Surveillance de %1$d de dossiers</item>
+        <item quantity="other">Surveillance de %1$d dossiers</item>
+    </plurals>
+    <string name="sync_watching_text">Les nouveaux fichiers sont envoyés dès leur enregistrement</string>
+    <string name="sync_waiting_title">Synchronisation en attente</string>
+    <string name="sync_waiting_text">Elle démarrera quand vos conditions de réseau et de batterie seront réunies</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_held_title">%1$s attend votre décision</string>
+    <plurals name="sync_held_deletes">
+        <item quantity="one">La synchro supprimerait %1$d fichier. Rien n’a été supprimé. Vérifiez la liste avant qu’elle continue.</item>
+        <item quantity="many">La synchro supprimerait %1$d de fichiers. Rien n’a été supprimé. Vérifiez la liste avant qu’elle continue.</item>
+        <item quantity="other">La synchro supprimerait %1$d fichiers. Rien n’a été supprimé. Vérifiez la liste avant qu’elle continue.</item>
+    </plurals>
+    <string name="sync_held_empty">Un côté est soudain vide. Rien n’a été supprimé. Vérifiez les deux dossiers avant que la synchro continue.</string>
+    <string name="sync_held_review">La première synchro supprimerait ou remplacerait des fichiers déjà présents. Vérifiez la liste avant qu’elle continue.</string>
+    <plurals name="sync_conflicts_title">
+        <item quantity="one">%1$d fichier modifié des deux côtés</item>
+        <item quantity="many">%1$d de fichiers modifiés des deux côtés</item>
+        <item quantity="other">%1$d fichiers modifiés des deux côtés</item>
+    </plurals>
+    <string name="sync_conflicts_text">Dans %1$s. Aucune version n’a été perdue. Ouvrez l’appli pour les voir.</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_done_title">%1$s synchronisé</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">%1$d fichier envoyé</item>
+        <item quantity="many">%1$d de fichiers envoyés</item>
+        <item quantity="other">%1$d fichiers envoyés</item>
+    </plurals>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%1$d fichier téléchargé</item>
+        <item quantity="many">%1$d de fichiers téléchargés</item>
+        <item quantity="other">%1$d fichiers téléchargés</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%1$d fichier supprimé</item>
+        <item quantity="many">%1$d de fichiers supprimés</item>
+        <item quantity="other">%1$d fichiers supprimés</item>
+    </plurals>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_failed_title">%1$s n’a pas pu être synchronisé</string>
+    <!-- %2$s: name of a folder pair -->
+    <plurals name="sync_partial_title">
+        <item quantity="one">%1$d fichier de %2$s n’a pas été synchronisé</item>
+        <item quantity="many">%1$d de fichiers de %2$s n’ont pas été synchronisés</item>
+        <item quantity="other">%1$d fichiers de %2$s n’ont pas été synchronisés</item>
+    </plurals>
+    <string name="sync_stale_title">%1$s n’a pas été synchronisé récemment</string>
+    <plurals name="sync_stale_text">
+        <item quantity="one">Dernière synchro complète il y a %1$d jour. Ouvrez l’appli pour voir ce qui bloque.</item>
+        <item quantity="many">Dernière synchro complète il y a %1$d de jours. Ouvrez l’appli pour voir ce qui bloque.</item>
+        <item quantity="other">Dernière synchro complète il y a %1$d jours. Ouvrez l’appli pour voir ce qui bloque.</item>
+    </plurals>
+
+    <string name="sync_error_no_network">Pas de connexion réseau. La prochaine synchro réessaiera.</string>
+    <string name="sync_error_unreachable">Le serveur n’a pas répondu. Vérifiez qu’il est allumé et joignable depuis ce réseau.</string>
+    <string name="sync_error_sign_in">La connexion a expiré. Reconnectez le compte pour continuer à synchroniser.</string>
+    <string name="sync_error_denied">Accès refusé. Vérifiez les autorisations du dossier et du compte.</string>
+    <string name="sync_error_quota">Le compte est plein. Libérez-y de l’espace ou changez de forfait, puis relancez la synchro.</string>
+    <string name="sync_error_device_full">Cet appareil est presque plein. Libérez de l’espace, puis relancez la synchro.</string>
+    <string name="sync_error_rate">Le service a demandé une pause. La prochaine synchro réessaiera.</string>
+    <string name="sync_error_local_missing">Le dossier de cet appareil est introuvable. S’il est sur une carte SD ou une clé USB, rebranchez-la. Rien n’a été supprimé.</string>
+    <string name="sync_error_remote_missing">Le dossier distant est introuvable. Recréez-le ou choisissez-en un autre. Rien n’a été supprimé.</string>
+    <string name="sync_error_not_writable">Impossible d’écrire dans le dossier de cet appareil.</string>
+    <string name="sync_error_permission">SyncPipit n’est pas autorisé à lire vos fichiers. Autorisez l’accès à tous les fichiers dans les paramètres.</string>
+    <string name="sync_error_identity">L’identité du serveur n’a pas pu être confirmée ou a changé. Reconnectez le compte pour la vérifier.</string>
+    <string name="sync_error_server">Le serveur a signalé une erreur. La prochaine synchro réessaiera.</string>
+    <string name="sync_error_other">Ouvrez l’appli pour voir ce qui s’est passé.</string>
+</resources>
