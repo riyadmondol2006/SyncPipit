@@ -141,7 +141,7 @@ internal class PairRunner(private val deps: RunnerDeps) {
     private suspend fun eachTrashItem(pair: FolderPair, account: Account, settings: AppSettings, items: List<TrashItem>, block: suspend Trash.(TrashItem) -> Unit) =
         withContext(Dispatchers.IO) {
             val fs = deps.openFs(pair)
-            val trash = Trash(pair.id, fs, deps.remote, pair.remote(account), deps.trash, settings.safety, deps.provider(account.providerId), deps.now, deps.zone())
+            val trash = Trash(pair, fs, deps.remote, pair.remote(account), deps.trash, settings.safety, deps.provider(account.providerId), deps.now, deps.zone())
             var problem: SyncException? = null
             for (item in items) {
                 try {
@@ -240,7 +240,7 @@ private class PairRun(
     private val fs = deps.openFs(pair)
     private val scan = PairScan(deps, pair, account, settings, request.onMobile, fs)
     private val root = scan.root
-    private val trash = Trash(pair.id, fs, remote, root, deps.trash, settings.safety, deps.provider(account.providerId), deps.now, deps.zone())
+    private val trash = Trash(pair, fs, remote, root, deps.trash, settings.safety, deps.provider(account.providerId), deps.now, deps.zone())
     private val attended = request.trigger == Trigger.MANUAL || request.trigger == Trigger.AUTOMATION
 
     private lateinit var known: ConcurrentHashMap<String, BaseEntry>
@@ -251,6 +251,7 @@ private class PairRun(
     private val retry = AtomicBoolean()
     private val troubleInARow = AtomicInteger()
     private val firstFailure = AtomicReference<SyncError?>()
+    private val remoteFull = AtomicBoolean()
     private var newHold: PairHold? = null
     private var onHold = false
     private var newConflicts = 0
@@ -302,7 +303,9 @@ private class PairRun(
         }
     }
 
-    suspend fun finish(problem: SyncError?): RunReport {
+    suspend fun finish(stoppedBy: SyncError?): RunReport {
+        // The downloads went on, but the pair is not in sync until there is room again, and the user has to hear why.
+        val problem = stoppedBy ?: SyncError(ErrorKind.QUOTA_FULL).takeIf { remoteFull.get() }
         if (problem == null && !fs.keepsTimes && recorder.run.downloaded > 0 && attended) {
             recorder.note(EventType.WARNING, error = SyncError(ErrorKind.UNKNOWN, "This storage does not keep modification times, so downloaded files show the time of the download"))
         }
@@ -560,6 +563,11 @@ private class PairRun(
         } catch (e: SyncException) {
             e.error
         }
+        if (error.kind == ErrorKind.QUOTA_FULL && action is Action.Upload) {
+            // Downloads still make sense, and so do deletes, which even make room.
+            othersToo = false
+            remoteFull.set(true)
+        }
         if (error.kind.stopsRun && othersToo) throw SyncException(error)
         if (error.kind == ErrorKind.FILE_CHANGED) {
             retry.set(true)
@@ -598,6 +606,8 @@ private class PairRun(
         attemptMove {
             requireSource(a.path, a.local)
             if (!(ignoresCase && a.onlyCase)) requireRemote(a.path, null)
+            // Size and time can agree by chance. Where the service tells more, a wrong guess becomes an ordinary upload.
+            if (fs.reading(a.path) { remote.sameContent(root, a.from, it) } == false) throw SkipFile(SkipReason.CHANGING)
             remote.move(root, a.from, a.path)
             moved = true
         }
@@ -616,6 +626,7 @@ private class PairRun(
         attemptMove {
             val current = fs.stat(a.from)
             if (current == null || current.size != old.localSize || abs(current.time - old.localTime) > SyncPlanner.LOCAL_TIME_TOLERANCE_MS) throw SkipFile(SkipReason.CHANGING)
+            if (fs.reading(a.from) { remote.sameContent(root, a.path, it) } == false) throw SkipFile(SkipReason.CHANGING)
             fs.move(a.from, a.path)
             moved = true
         }
@@ -677,6 +688,7 @@ private class PairRun(
     // --- Transfers ------------------------------------------------------------------------------------------------
 
     private suspend fun upload(a: Action.Upload) {
+        if (remoteFull.get()) return
         val size = a.source.size
         progress.transferStarted(a.path, true, size)
         val ok = try {

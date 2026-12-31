@@ -100,4 +100,8 @@ data class TrashItem(
     val size: Long,
     val removedAt: Long,
     val replaced: Boolean,
+    /** Where the pair pointed at that time. It may lead elsewhere by now, or be gone. */
+    val localRoot: String = "",
+    val accountId: String = "",
+    val remoteRoot: String = "",
 )

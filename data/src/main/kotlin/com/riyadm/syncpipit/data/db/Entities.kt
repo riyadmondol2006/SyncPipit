@@ -128,8 +128,12 @@ data class TrashRow(
     val size: Long,
     val removedAt: Long,
     val replaced: Boolean,
+    val localRoot: String,
+    val accountId: String,
+    val remoteRoot: String,
 ) {
-    constructor(t: TrashItem) : this(t.id, t.pairId, t.onDevice, t.originalPath, t.trashPath, t.size, t.removedAt, t.replaced)
+    constructor(t: TrashItem) :
+        this(t.id, t.pairId, t.onDevice, t.originalPath, t.trashPath, t.size, t.removedAt, t.replaced, t.localRoot, t.accountId, t.remoteRoot)
 
-    fun toModel() = TrashItem(id, pairId, onDevice, originalPath, trashPath, size, removedAt, replaced)
+    fun toModel() = TrashItem(id, pairId, onDevice, originalPath, trashPath, size, removedAt, replaced, localRoot, accountId, remoteRoot)
 }

@@ -61,8 +61,10 @@ internal class NativeTransport(private val context: Context, private val secrets
         } catch (e: UnsatisfiedLinkError) {
             throw SyncException(ErrorKind.UNKNOWN, "The engine does not support this device: ${e.message}", e)
         }
+        val config = File(files, "rclone.conf")
+        rescueConfig(config)
         val options = buildJsonObject {
-            put("configPath", File(files, "rclone.conf").path)
+            put("configPath", config.path)
             put("configPassword", password)
             put("memoryLimitMb", memoryLimitMb())
         }
@@ -92,6 +94,12 @@ internal class NativeTransport(private val context: Context, private val secrets
             val password = ByteArray(32).also(SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
             secrets.put(SecretStore.ENGINE_CONFIG_PASSWORD, password)
             return password
+        }
+
+        /** rclone saves by renaming the old file away and the new one into place. A process that dies in between leaves only the old one. */
+        internal fun rescueConfig(config: File) {
+            if (config.exists()) return
+            config.parentFile?.listFiles { file -> file.name.startsWith("${config.name}.old") && file.length() > 0 }?.maxByOrNull { it.lastModified() }?.renameTo(config)
         }
 
         /**

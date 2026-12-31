@@ -40,6 +40,9 @@ object SyncPlanner {
     /** FAT cards store times in 2-second steps. */
     const val LOCAL_TIME_TOLERANCE_MS = 2_000L
 
+    /** How long a file must have been left alone before a "then delete" method removes it. */
+    const val QUIET_BEFORE_DELETE_MS = 5 * 60_000L
+
     fun plan(request: PlanRequest): SyncPlan = Planner(request).plan()
 
     fun supportsDateFolders(method: SyncMethod) = method == SyncMethod.UPLOAD_ONLY || method == SyncMethod.UPLOAD_THEN_DELETE
@@ -301,14 +304,14 @@ private class Planner(private val r: PlanRequest) {
                     Match.DIFFERENT -> report(path, l, e)
                     Match.ASK -> Unit
                 }
-                else -> deleteSourceWhenDue(path, b.syncedAt) { Action.DeleteLocal(path, l, afterMove = true) }
+                else -> deleteSourceWhenDue(path, b.syncedAt, l) { Action.DeleteLocal(path, l, afterMove = true) }
             }
             return
         }
         when (if (e == null) Match.DIFFERENT else match(path, l, e, strict = moves || b != null)) {
             Match.SAME -> {
                 actions += Action.Adopt(path, l, e!!)
-                if (moves) deleteSourceWhenDue(path, r.now) { Action.DeleteLocal(path, l, afterMove = true) }
+                if (moves) deleteSourceWhenDue(path, r.now, l) { Action.DeleteLocal(path, l, afterMove = true) }
             }
             Match.DIFFERENT -> sendAndMaybeDelete(path, remotePath, l, e, moves)
             Match.ASK -> Unit
@@ -317,7 +320,7 @@ private class Planner(private val r: PlanRequest) {
 
     private fun sendAndMaybeDelete(path: String, remotePath: String, l: Entry, e: Entry?, moves: Boolean) {
         if (upload(path, remotePath, l, e) && moves) {
-            deleteSourceWhenDue(path, r.now) { Action.DeleteLocal(path, l, afterMove = true) }
+            deleteSourceWhenDue(path, r.now, l) { Action.DeleteLocal(path, l, afterMove = true) }
         }
     }
 
@@ -328,7 +331,7 @@ private class Planner(private val r: PlanRequest) {
     private fun reusedName(path: String, l: Entry, e: Entry, moves: Boolean, delete: () -> Action) = when (match(path, l, e, strict = true)) {
         Match.SAME -> {
             actions += Action.Adopt(path, l, e)
-            if (moves) deleteSourceWhenDue(path, r.now, delete)
+            if (moves) deleteSourceWhenDue(path, r.now, if (method == SyncMethod.UPLOAD_THEN_DELETE) l else e, delete)
             Unit
         }
         Match.DIFFERENT -> actions += Action.KeepBoth(path, conflictName(path), l, e)
@@ -368,14 +371,14 @@ private class Planner(private val r: PlanRequest) {
                     Match.DIFFERENT -> report(path, l, e)
                     Match.ASK -> Unit
                 }
-                else -> deleteSourceWhenDue(path, b.syncedAt) { Action.DeleteRemote(path, e, afterMove = true) }
+                else -> deleteSourceWhenDue(path, b.syncedAt, e) { Action.DeleteRemote(path, e, afterMove = true) }
             }
             return
         }
         when (if (l == null) Match.DIFFERENT else match(path, l, e, strict = moves || b != null)) {
             Match.SAME -> {
                 actions += Action.Adopt(path, l!!, e)
-                if (moves) deleteSourceWhenDue(path, r.now) { Action.DeleteRemote(path, e, afterMove = true) }
+                if (moves) deleteSourceWhenDue(path, r.now, e) { Action.DeleteRemote(path, e, afterMove = true) }
             }
             Match.DIFFERENT -> fetchAndMaybeDelete(path, e, l, moves)
             Match.ASK -> Unit
@@ -384,7 +387,7 @@ private class Planner(private val r: PlanRequest) {
 
     private fun fetchAndMaybeDelete(path: String, e: Entry, l: Entry?, moves: Boolean) {
         if (download(path, e, l) && moves) {
-            deleteSourceWhenDue(path, r.now) { Action.DeleteRemote(path, e, afterMove = true) }
+            deleteSourceWhenDue(path, r.now, e) { Action.DeleteRemote(path, e, afterMove = true) }
         }
     }
 
@@ -404,9 +407,11 @@ private class Planner(private val r: PlanRequest) {
         }
     }
 
-    private inline fun deleteSourceWhenDue(path: String, copiedAt: Long, delete: () -> Action) {
-        val due = copiedAt + pair.deleteDelayDays * 86_400_000L
-        if (due <= r.now) actions += delete() else skipped[path] = Skipped(path, SkipReason.WAITING_TO_DELETE)
+    /** [source] is what gets deleted. A recording that is paused looks finished, so nothing goes that changed minutes ago. */
+    private inline fun deleteSourceWhenDue(path: String, copiedAt: Long, source: Entry, delete: () -> Action) {
+        val copied = copiedAt + pair.deleteDelayDays * 86_400_000L
+        val quiet = if (source.time in (r.now - SyncPlanner.QUIET_BEFORE_DELETE_MS + 1)..r.now) source.time + SyncPlanner.QUIET_BEFORE_DELETE_MS else 0
+        if (maxOf(copied, quiet) <= r.now) actions += delete() else skipped[path] = Skipped(path, SkipReason.WAITING_TO_DELETE)
     }
 
     private fun upload(path: String, remotePath: String, l: Entry, replaces: Entry?): Boolean {

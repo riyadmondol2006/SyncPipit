@@ -4,6 +4,7 @@ import com.riyadm.syncpipit.core.contract.RemoteRoot
 import com.riyadm.syncpipit.core.contract.RemoteStorage
 import com.riyadm.syncpipit.core.contract.TrashRepository
 import com.riyadm.syncpipit.core.model.ErrorKind
+import com.riyadm.syncpipit.core.model.FolderPair
 import com.riyadm.syncpipit.core.model.ProviderSpec
 import com.riyadm.syncpipit.core.model.SafetySettings
 import com.riyadm.syncpipit.core.model.SyncException
@@ -26,7 +27,7 @@ import java.util.concurrent.ConcurrentHashMap
  * Services with a recycle bin or version history of their own do this better, so they are left to it.
  */
 internal class Trash(
-    private val pairId: String,
+    private val pair: FolderPair,
     private val fs: LocalFs,
     private val remote: RemoteStorage,
     private val root: RemoteRoot,
@@ -57,8 +58,9 @@ internal class Trash(
     private suspend fun keep(path: String, entry: Entry, onDevice: Boolean, replaced: Boolean, move: suspend (String) -> Unit): TrashItem {
         val place = generateSequence(1) { it + 1 }.map { if (it == 1) folder else "$folder-$it" }.first { used.add("$it/$path".lowercase(Locale.ROOT)) }
         val item = TrashItem(
-            pairId = pairId, onDevice = onDevice, originalPath = path, trashPath = "$place/$path",
+            pairId = pair.id, onDevice = onDevice, originalPath = path, trashPath = "$place/$path",
             size = entry.size.coerceAtLeast(0), removedAt = now(), replaced = replaced,
+            localRoot = pair.localRoot, accountId = pair.accountId, remoteRoot = pair.remoteRoot,
         )
         // Listed first. Should the process end in between, a file missing from the list could never be found again.
         withContext(NonCancellable) { index.add(item) }
@@ -83,7 +85,7 @@ internal class Trash(
     }
 
     private suspend fun unlist(item: TrashItem) =
-        index.remove(index.items.first().filter { it.pairId == pairId && it.onDevice == item.onDevice && it.trashPath == item.trashPath }.map { it.id })
+        index.remove(index.items.first().filter { it.pairId == pair.id && it.onDevice == item.onDevice && it.trashPath == item.trashPath }.map { it.id })
 
     /** Brings [item] back; call [tidy] after the last one. A file that has taken its place meanwhile goes to the trash instead. */
     suspend fun restore(item: TrashItem) {

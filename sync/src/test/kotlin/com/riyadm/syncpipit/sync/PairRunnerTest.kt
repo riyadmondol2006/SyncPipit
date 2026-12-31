@@ -85,6 +85,44 @@ class PairRunnerTest {
         remote.before = { o, p -> if (o == op && (path == null || p == path)) throw SyncException(kind, "$o $p") }
     }
 
+    // --- When a guess would be wrong, and when one side is full ----------------------------------------------------
+
+    @Test fun `files that only look like a rename are not mixed up`() {
+        write(device, "burst1.jpg", "AAAA", time = 1_700_000_000_000L)
+        sync()
+        File(device, "burst1.jpg").delete()
+        write(device, "burst2.jpg", "BBBB", time = 1_700_000_000_000L)
+        sync()
+        assertEquals("BBBB", File(remote.dir, "burst2.jpg").readText())
+        File(remote.dir, "burst2.jpg").delete()
+        write(remote.dir, "burst3.jpg", "CCCC", time = 1_700_000_000_000L)
+        sync()
+        assertEquals("CCCC", File(device, "burst3.jpg").readText())
+    }
+
+    @Test fun `a full account stops uploads but not downloads`() {
+        settings = settings.copy(parallelUploads = false)
+        repeat(5) { write(device, "up$it.txt", "content $it") }
+        repeat(5) { write(remote.dir, "down$it.txt", "other content $it") }
+        failOn("upload", kind = ErrorKind.QUOTA_FULL)
+        val report = sync()
+        assertEquals(RunResult.FAILED, report.run.result)
+        assertEquals(ErrorKind.QUOTA_FULL, report.problem!!.kind)
+        assertEquals(5, report.run.downloaded)
+        assertEquals("one attempt is enough to know", 1, remote.calls.count { it.startsWith("upload") })
+        remote.before = { _, _ -> }
+        assertEquals(5, sync().run.uploaded)
+    }
+
+    @Test fun `trash remembers the folder it came from`() {
+        write(remote.dir, "a.txt", "old")
+        sync()
+        write(remote.dir, "a.txt", "newer text")
+        sync()
+        val item = trash.items.value.single { it.onDevice }
+        assertEquals(listOf(device.path, "a", "r"), listOf(item.localRoot, item.accountId, item.remoteRoot))
+    }
+
     // --- The basics -----------------------------------------------------------------------------------------------
 
     @Test fun `both sides end up the same and the second run is quiet`() {
@@ -369,7 +407,7 @@ class PairRunnerTest {
         assertEquals("f2.txt", activity.events.single { it.type == EventType.ERROR }.path)
     }
 
-    @Test fun `a full account stops the run`() {
+    @Test fun `a full account stops the uploads and is named as the reason`() {
         settings = settings.copy(parallelUploads = false)
         repeat(5) { write(device, "f$it.txt", "content $it") }
         failOn("upload", "f1.txt", ErrorKind.QUOTA_FULL)

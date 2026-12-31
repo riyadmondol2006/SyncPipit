@@ -160,6 +160,17 @@ class SyncPlannerTest {
         assertTrue(p.localDeletes.single().afterMove)
     }
 
+    @Test fun `then delete leaves a file alone that changed minutes ago`() {
+        val up = method(SyncMethod.UPLOAD_THEN_DELETE)
+        val recording = f("a", time = now - 60_000)
+        expect(plan(up, listOf(recording)), "up a")
+        assertEquals(SkipReason.WAITING_TO_DELETE, plan(up, listOf(recording)).skipped.single().reason)
+        expect(plan(up, listOf(f("a", time = now - SyncPlanner.QUIET_BEFORE_DELETE_MS))), "up a", "del-local a")
+        expect(plan(method(SyncMethod.DOWNLOAD_THEN_DELETE), emptyList(), listOf(recording)), "down a")
+        // A wrong clock must not keep a file for ever.
+        expect(plan(up, listOf(f("a", time = now + 90 * 86_400_000L))), "up a", "del-local a")
+    }
+
     @Test fun `then delete waits the chosen days`() {
         val m = method(SyncMethod.UPLOAD_THEN_DELETE).copy(deleteDelayDays = 7)
         val fresh = plan(m, listOf(f("a")))

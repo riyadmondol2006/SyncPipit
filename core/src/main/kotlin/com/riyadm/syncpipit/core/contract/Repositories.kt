@@ -44,7 +44,9 @@ interface PairRepository {
 
 /** Identifies what a baseline describes. Rows recorded under another key say nothing about the pair as it is now. */
 val FolderPair.baselineKey: String
-    get() = (listOf(localRoot, accountId, remoteRoot, encryption?.encryptNames, dateFolderTemplate, method.uploads, method.downloads) + listOfNotNull(generation.takeIf { it > 0 }))
+    get() = (listOf(localRoot, accountId, remoteRoot, encryption?.encryptNames, dateFolderTemplate, method.uploads, method.downloads) +
+        // Before a source may be deleted, its copy has to be proven more strictly than for the other methods.
+        listOfNotNull("moves".takeIf { method.movesSource }, generation.takeIf { it > 0 }))
         .joinToString("\n")
 
 /**
