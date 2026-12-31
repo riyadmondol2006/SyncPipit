@@ -1,7 +1,7 @@
 package com.riyadm.syncpipit.engine
 
 import android.content.Context
-import android.text.TextUtils
+import androidx.core.text.htmlEncode
 
 /** The page the browser shows when the service sends it back: a Go template, on one line, without outside resources. */
 internal object OAuthPage {
@@ -9,7 +9,7 @@ internal object OAuthPage {
     const val RETURN_LINK = "syncpipit://connected"
 
     fun template(context: Context): String {
-        fun text(id: Int) = TextUtils.htmlEncode(context.getString(id))
+        fun text(id: Int) = context.getString(id).htmlEncode()
         return """
             <!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SyncPipit</title><style>
             body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#fff;color:#14212b;font:17px/1.5 system-ui,sans-serif}

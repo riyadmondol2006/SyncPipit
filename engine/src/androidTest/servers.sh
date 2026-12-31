@@ -42,7 +42,8 @@ start() {
   serve webdav webdav 18080 "${login[@]}"
   serve webdavs webdav 18443 "${login[@]}" --cert "$work/tls_a.pem" --key "$work/tls_a.key"
   serve webdavs_b webdav 18444 "${login[@]}" --cert "$work/tls_b.pem" --key "$work/tls_b.key"
-  mkdir -p "$work/data/s3/bucket"
+  mkdir -p "$work/data/s3/bucket" "$work/data/sftp/huge"
+  (cd "$work/data/sftp/huge" && for i in $(seq 100); do mkdir "$i" && (cd "$i" && seq -f 'IMG_20260101_%06g.jpg' 1000 | xargs touch); done)
   serve s3 s3 18900 --auth-key accesskey,secretkey
 
   # rclone's FTP server lacks usable TLS and cannot set times.
@@ -116,7 +117,12 @@ start_nextcloud() {
     -e NEXTCLOUD_ADMIN_USER=admin -e NEXTCLOUD_ADMIN_PASSWORD=Admin-Horse-1 docker.io/library/nextcloud:stable-apache >/dev/null
   occ() { podman exec -u www-data -e OC_PASS=Correct-Horse-1 "$nextcloud" php occ "$@"; }
   for _ in $(seq 120); do occ status 2>/dev/null | grep -q "installed: true" && break; sleep 1; done
-  occ user:add --password-from-env me
+  # The installer may still hold the database for a moment.
+  for _ in $(seq 10); do
+    occ user:info me >/dev/null 2>&1 && return
+    occ user:add --password-from-env me || sleep 2
+  done
+  return 1
 }
 
 case "${1:-}" in

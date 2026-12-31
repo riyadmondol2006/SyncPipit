@@ -6,7 +6,9 @@ import (
 	"context"
 	"crypto/tls"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -265,6 +267,40 @@ func TestUploadDetectsTruncatingServer(t *testing.T) {
 	file := write(t, filepath.Join(t.TempDir(), "f"), "0123456789")
 	if _, err := call(t, "syncpipit/upload", rc.Params{"local": file, "fs": "acc_v:", "remote": "f"}); err == nil || !strings.Contains(err.Error(), "sizes differ") {
 		t.Fatalf("got %v", err)
+	}
+}
+
+func TestUploadDetectsChangingFile(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "log")
+	appendTo := func() {
+		f, err := os.OpenFile(file, os.O_APPEND|os.O_WRONLY, 0)
+		if err != nil {
+			t.Error(err)
+			return
+		}
+		_, _ = f.WriteString("more")
+		_ = f.Close()
+	}
+	store := &webdav.Handler{FileSystem: webdav.NewMemFS(), LockSystem: webdav.NewMemLS()}
+	early := true
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == "PUT" && early {
+			_, _ = io.CopyN(io.Discard, r.Body, 1000)
+			appendTo()
+		}
+		store.ServeHTTP(w, r)
+		if r.Method == "PUT" && !early {
+			appendTo()
+		}
+	}))
+	defer server.Close()
+	putRemote(t, "acc_g", map[string]string{"type": "webdav", "url": server.URL, "vendor": "other"})
+	for _, early = range []bool{true, false} {
+		write(t, file, strings.Repeat("x", 40<<20))
+		_, err := call(t, "syncpipit/upload", rc.Params{"local": file, "fs": "acc_g:", "remote": "log"})
+		if !errors.Is(err, errChanged) {
+			t.Fatalf("early %v: %v", early, err)
+		}
 	}
 }
 

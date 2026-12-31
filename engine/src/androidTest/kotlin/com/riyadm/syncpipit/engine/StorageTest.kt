@@ -258,6 +258,12 @@ class StorageTest {
     }
 
     @Test
+    fun aHundredThousandFiles() = runBlocking {
+        val entries = storage.list(RemoteRoot(sftp(), "huge"), recursive = true)
+        assertEquals(100_000, entries.count { !it.isDir })
+    }
+
+    @Test
     fun timesOnSharedStorage() = runBlocking {
         val root = RemoteRoot(sftp(), run)
         val source = TestEngine.file("a.jpg", ByteArray(10)).apply { setLastModified(1_600_000_001_000) }

@@ -1,7 +1,7 @@
 package com.riyadm.syncpipit.engine
 
 import android.content.Context
-import android.net.Uri
+import androidx.core.net.toUri
 import com.riyadm.syncpipit.core.contract.AccountConnector
 import com.riyadm.syncpipit.core.contract.ConnectStep
 import com.riyadm.syncpipit.core.model.Account
@@ -355,7 +355,7 @@ class RcloneConnector(
     }
 
     private fun readKeyFile(address: String): String = try {
-        val stream = if (address.startsWith("content://")) context.contentResolver.openInputStream(Uri.parse(address)) else File(address).inputStream()
+        val stream = if (address.startsWith("content://")) context.contentResolver.openInputStream(address.toUri()) else File(address).inputStream()
         val text = CharArray(MAX_KEY_FILE) // the user may have picked any file, so never read all of it
         var length = 0
         (stream ?: throw IOException("no data")).reader().use {

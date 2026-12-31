@@ -6,6 +6,7 @@ import com.riyadm.syncpipit.core.contract.ConnectStep
 import com.riyadm.syncpipit.core.contract.RemoteRoot
 import com.riyadm.syncpipit.core.model.Account
 import com.riyadm.syncpipit.core.model.ErrorKind
+import com.riyadm.syncpipit.core.model.SyncException
 import com.riyadm.syncpipit.engine.TestEngine.connect
 import com.riyadm.syncpipit.engine.TestEngine.connector
 import com.riyadm.syncpipit.engine.TestEngine.failure
@@ -29,6 +30,7 @@ import mockwebserver3.RecordedRequest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Assume.assumeTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.net.HttpURLConnection
@@ -112,6 +114,19 @@ class ConnectorTest {
         assertTrue(moved.all<ConnectStep.ConfirmIdentity>().single().changed)
         storage.list(RemoteRoot(moved.account, ""), recursive = false)
         connector.disconnect(account)
+    }
+
+    /** Go does not use Android's own certificate check or name resolution, so both are tried for real. */
+    @Test
+    fun publicCertificatesAreTrusted() = runBlocking {
+        val probe = try {
+            rc.run("syncpipit/probe-tls", objectOf("address" to "example.org:443"))
+        } catch (e: SyncException) {
+            assumeTrue("no internet: ${e.error}", e.error.kind !in setOf(ErrorKind.HOST_NOT_FOUND, ErrorKind.NO_NETWORK, ErrorKind.TIMEOUT))
+            throw e
+        }
+        assertEquals("$probe", "true", probe.text("trusted"))
+        for (dir in NativeTransport.certificateDirs().split(":").dropLast(1)) assertTrue(dir, java.io.File(dir).list()!!.size > 50)
     }
 
     @Test

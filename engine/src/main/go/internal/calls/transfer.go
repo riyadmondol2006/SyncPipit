@@ -122,12 +122,16 @@ func rcUpload(ctx context.Context, in rc.Params) (rc.Params, error) {
 
 	// Copy never skips "equal" files, unlike operations/copyfile, and checks size and hash itself.
 	size, modTime := src.Size(), src.ModTime(ctx)
+	changed := func() bool {
+		now, err := os.Stat(file)
+		return err != nil || now.Size() != size || !now.ModTime().Equal(modTime)
+	}
 	_, err = operations.Copy(ctx, f, dst, remote, src)
 	if err != nil {
 		if ctx.Err() != nil {
 			removePartial(f, remote, src)
-		}
-		if strings.Contains(err.Error(), "source file is being updated") {
+		} else if changed() {
+			// Backends report this in many ways, most often as a broken connection.
 			return nil, fmt.Errorf("%w: %v", errChanged, err)
 		}
 		return nil, err
@@ -145,8 +149,7 @@ func rcUpload(ctx context.Context, in rc.Params) (rc.Params, error) {
 			return nil, err
 		}
 	}
-	now, err := os.Stat(file)
-	if err != nil || now.Size() != size || !now.ModTime().Equal(modTime) {
+	if changed() {
 		return nil, errChanged
 	}
 	return rc.Params{"item": toEntry(ctx, stored, path.Base(remote), freeHashes(f))}, nil
