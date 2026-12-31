@@ -1,0 +1,579 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Words used on many screens -->
+    <string name="action_allow">Allow</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_continue">Continue</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_done">Done</string>
+    <string name="action_later">Later</string>
+    <string name="action_save">Save</string>
+    <string name="action_try_again">Try again</string>
+    <string name="copied">Copied</string>
+    <string name="no_browser">No browser found. The address was copied.</string>
+    <string name="expanded">Expanded</string>
+    <string name="collapsed">Collapsed</string>
+    <string name="settings_other_value">Other value</string>
+    <string name="password_show">Show password</string>
+    <string name="password_hide">Hide password</string>
+    <string name="password_mismatch">The two do not match.</string>
+    <plurals name="password_min">
+        <item quantity="one">At least %1$d character</item>
+        <item quantity="other">At least %1$d characters</item>
+    </plurals>
+    <string name="list_separator" translatable="false">\u0020\u00b7\u0020</string>
+    <string name="limit_none">No limit</string>
+    <string name="limit_unlimited">Unlimited</string>
+    <string name="size_mb">%1$d MB</string>
+    <string name="size_gb">%1$d GB</string>
+    <string name="speed_kb">%1$d KB/s</string>
+    <string name="speed_mb">%1$d MB/s</string>
+    <string name="today_at">Today, %1$s</string>
+    <string name="tomorrow_at">Tomorrow, %1$s</string>
+    <string name="yesterday_at">Yesterday, %1$s</string>
+    <string name="version_number">Version %1$s</string>
+    <plurals name="seconds">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%1$d minute</item>
+        <item quantity="other">%1$d minutes</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%1$d day</item>
+        <item quantity="other">%1$d days</item>
+    </plurals>
+    <plurals name="tries">
+        <item quantity="one">%1$d time</item>
+        <item quantity="other">%1$d times</item>
+    </plurals>
+    <plurals name="accounts">
+        <item quantity="one">%1$d account</item>
+        <item quantity="other">%1$d accounts</item>
+    </plurals>
+    <plurals name="pairs">
+        <item quantity="one">%1$d folder pair</item>
+        <item quantity="other">%1$d folder pairs</item>
+    </plurals>
+
+    <!-- More -->
+    <string name="more_title">More</string>
+    <string name="more_storage">Storage</string>
+    <string name="more_accounts_none">Connect your first storage</string>
+    <plurals name="accounts_connected">
+        <item quantity="one">%1$d connected</item>
+        <item quantity="other">%1$d connected</item>
+    </plurals>
+    <plurals name="accounts_need_sign_in">
+        <item quantity="one">%1$d needs sign-in</item>
+        <item quantity="other">%1$d need sign-in</item>
+    </plurals>
+    <string name="more_permissions_ok">Everything allowed</string>
+    <string name="more_permissions_summary">Files, notifications, background</string>
+    <string name="more_sync">Syncing</string>
+    <string name="more_while_charging">While charging</string>
+    <string name="more_battery_above">Battery above %1$d%%</string>
+    <string name="more_safety_trash">Keeps removed files for %1$s</string>
+    <string name="more_safety_guard">Mass-delete guard on</string>
+    <string name="more_safety_off">No protection</string>
+    <string name="more_app">App</string>
+    <string name="more_notify_changes">Changes</string>
+    <string name="more_notify_errors">Problems</string>
+    <string name="more_notify_stale">Overdue syncs</string>
+    <string name="more_notify_none">None</string>
+    <string name="more_lock_off">No app lock</string>
+    <string name="more_lock_on">App lock on</string>
+    <string name="more_lock_settings">Settings locked</string>
+    <string name="more_automation_on">Widgets, other apps allowed</string>
+    <string name="more_automation_off">Widgets, shortcuts, other apps</string>
+    <string name="more_care">Care and help</string>
+    <string name="more_backup">Save or restore your setup</string>
+    <string name="more_support">Guide, questions, report a problem</string>
+    <string name="more_about">Privacy, source code, licences</string>
+
+    <!-- Sync settings -->
+    <string name="sync_title">Sync conditions</string>
+    <string name="autosync">Sync automatically</string>
+    <string name="autosync_summary">Runs by schedule and when files change, as soon as the conditions below are met. \u201cSync now\u201d works at any time.</string>
+    <string name="autosync_off">Automatic sync is off</string>
+    <string name="internet_title">Internet</string>
+    <string name="network_wifi_only">Wi-Fi only</string>
+    <string name="network_any">Wi-Fi and mobile data</string>
+    <string name="metered_wifi">Wi-Fi with limited data</string>
+    <string name="metered_wifi_summary">Hotspots and networks you marked as metered in Android</string>
+    <string name="slow_mobile">Slow mobile networks</string>
+    <string name="slow_mobile_summary">2G and 3G connections</string>
+    <string name="roaming">While roaming</string>
+    <string name="roaming_summary">Can be expensive abroad</string>
+    <string name="wifi_allowed">Only on these Wi-Fi networks</string>
+    <string name="wifi_allowed_any">Every network</string>
+    <string name="wifi_blocked">Never on these Wi-Fi networks</string>
+    <string name="wifi_blocked_none">None</string>
+    <string name="power_title">Power</string>
+    <string name="charging_only">Only while charging</string>
+    <string name="min_battery">Battery level</string>
+    <string name="min_battery_any">Any level</string>
+    <string name="min_battery_above">Above %1$d%%</string>
+    <string name="battery_saver">Pause while Battery Saver is on</string>
+    <string name="battery_saver_summary">Android\u2019s own power saving mode</string>
+    <string name="size_title">Largest file</string>
+    <string name="size_unit">Size in MB</string>
+    <string name="size_upload_wifi">Upload on Wi-Fi</string>
+    <string name="size_download_wifi">Download on Wi-Fi</string>
+    <string name="size_same">Same limits on mobile data</string>
+    <string name="size_upload_mobile">Upload on mobile data</string>
+    <string name="size_download_mobile">Download on mobile data</string>
+    <string name="size_note">Larger files are left out and listed in Activity. They are never deleted for that.</string>
+    <string name="transfers">Transfers</string>
+    <string name="parallel_uploads">Several uploads at once</string>
+    <string name="parallel_uploads_summary">Faster for many small files. Switch off for slow connections.</string>
+    <string name="parallel_downloads">Several downloads at once</string>
+    <string name="bandwidth_wifi">Speed limit on Wi-Fi</string>
+    <string name="bandwidth_mobile">Speed limit on mobile data</string>
+    <string name="speed_unit">Speed in KB/s</string>
+    <string name="retry_title">After a failed sync</string>
+    <string name="retry_mode">Try again</string>
+    <string name="retry_always">Always</string>
+    <string name="retry_autosync">Only automatic syncs</string>
+    <string name="retry_never">Never</string>
+    <string name="retry_wait">Wait before trying</string>
+    <string name="retry_max">Try again at most</string>
+    <string name="retry_note">Only for passing problems, such as a lost connection. A wrong password is reported right away.</string>
+    <string name="manual_sync">\u201cSync now\u201d</string>
+    <string name="warn_mobile">Ask before using mobile data</string>
+    <string name="warn_mobile_summary">When you start a sync yourself without Wi-Fi</string>
+
+    <!-- Wi-Fi picker -->
+    <string name="wifi_name">Network name</string>
+    <string name="wifi_name_help">Exactly as shown in Android\u2019s Wi-Fi settings</string>
+    <string name="wifi_add">Add network</string>
+    <string name="wifi_connected">Connected now</string>
+    <string name="wifi_location_title">Show networks nearby</string>
+    <string name="wifi_location_text">Android counts the name of a Wi-Fi network as location data. With location access, SyncPipit can list networks here and tell which one you are on. It does not read or store where you are. You can also type the name in, but the app needs the access to recognise the network.</string>
+    <string name="wifi_location_allow">Allow location</string>
+    <string name="wifi_location_off">Location is switched off on this device, so Android hides the names of Wi-Fi networks.</string>
+    <string name="wifi_location_switch_on">Switch on</string>
+    <string name="wifi_background_title">One more permission</string>
+    <string name="wifi_background_text">Syncs run while the app is closed. To recognise the network then, choose \u201cAllow all the time\u201d on the next page. Until then, syncs limited to certain networks wait.</string>
+
+    <!-- Schedule -->
+    <string name="schedule_title">Schedule</string>
+    <string name="schedule_when">When to sync</string>
+    <string name="schedule_interval">At regular intervals</string>
+    <string name="schedule_weekly">On certain days and times</string>
+    <string name="schedule_manual">Only when I start it</string>
+    <string name="schedule_manual_summary">Pairs that upload new files right away still do</string>
+    <string name="schedule_how_often">How often</string>
+    <string name="schedule_days">Days</string>
+    <string name="schedule_times">Times</string>
+    <string name="schedule_add_time">Add time</string>
+    <string name="schedule_remove_time">Remove %1$s</string>
+    <string name="schedule_days_at">%1$s at %2$s</string>
+    <string name="schedule_every_day">Every day</string>
+    <string name="schedule_no_time">No time chosen</string>
+    <string name="schedule_next">Next automatic sync</string>
+    <string name="schedule_next_never">None planned</string>
+    <string name="schedule_next_soon">As soon as the conditions are met</string>
+    <string name="schedule_autosync_off">Automatic sync is switched off, so this schedule does nothing.</string>
+    <string name="schedule_open_sync">Sync conditions</string>
+    <string name="schedule_note">Android may move a sync by a few minutes to save power. If Wi-Fi or power is missing at that time, it runs as soon as they are back.</string>
+    <string name="schedule_note_short">Short intervals use more battery and need the \u201crun in the background\u201d permission. For photos, uploading new files right away is faster and lighter. You find it in the folder pair.</string>
+    <string name="schedule_exact">Android may start syncs some minutes late. For exact times, allow alarms and reminders.</string>
+    <plurals name="schedule_own">
+        <item quantity="one">%1$d folder pair has its own schedule and ignores this one.</item>
+        <item quantity="other">%1$d folder pairs have their own schedule and ignore this one.</item>
+    </plurals>
+    <plurals name="every_minutes">
+        <item quantity="one">Every minute</item>
+        <item quantity="other">Every %1$d minutes</item>
+    </plurals>
+    <plurals name="every_hours">
+        <item quantity="one">Every hour</item>
+        <item quantity="other">Every %1$d hours</item>
+    </plurals>
+
+    <!-- Safety -->
+    <string name="safety_title">Safety net</string>
+    <string name="guard_title">Mass-delete guard</string>
+    <string name="guard_switch">Hold syncs that delete a lot</string>
+    <string name="guard_switch_summary">Protects against an emptied folder, a swapped memory card or a slip of the finger</string>
+    <string name="guard_min">Number of files</string>
+    <string name="guard_percent">Share of the folder pair</string>
+    <string name="at_least_percent">At least %1$d%%</string>
+    <plurals name="at_least_files">
+        <item quantity="one">At least %1$d file</item>
+        <item quantity="other">At least %1$d files</item>
+    </plurals>
+    <plurals name="guard_note">
+        <item quantity="one">A sync that would delete at least %1$d file and %2$d%% of a folder pair waits for your decision. Everything else still syncs.</item>
+        <item quantity="other">A sync that would delete at least %1$d files and %2$d%% of a folder pair waits for your decision. Everything else still syncs.</item>
+    </plurals>
+    <string name="guard_note_off">Without the guard, a folder that was emptied by mistake is emptied on the other side, too.</string>
+    <string name="safety_trash_title">Previous copies</string>
+    <string name="trash_device">Keep files removed on this device</string>
+    <string name="trash_device_summary">Files that a sync deletes or replaces here</string>
+    <string name="trash_remote">Keep files removed on the remote</string>
+    <string name="trash_remote_summary">Where the service has no recycle bin of its own</string>
+    <string name="trash_days">Keep for</string>
+    <string name="trash_open">Show previous copies</string>
+    <string name="trash_open_summary">See and restore removed files</string>
+    <string name="trash_note">Previous copies wait in a folder named .syncpipit-trash next to your files and use space there. It is never synced.</string>
+    <string name="history_title">Activity</string>
+    <string name="history_days">Keep the history for</string>
+
+    <!-- Name patterns -->
+    <string name="patterns_title">Name patterns</string>
+    <plurals name="patterns_count">
+        <item quantity="one">Leaves out %1$d pattern</item>
+        <item quantity="other">Leaves out %1$d patterns</item>
+    </plurals>
+    <string name="patterns_intro">Files and folders that match one of these patterns are left out of every folder pair, on both sides. They are never deleted for that. A folder pair can have more patterns of its own.</string>
+    <string name="patterns_list">Left out</string>
+    <string name="patterns_empty">Nothing is left out.</string>
+    <string name="patterns_add">Add pattern</string>
+    <string name="patterns_edit">Edit pattern</string>
+    <string name="patterns_edit_named">Edit %1$s</string>
+    <string name="patterns_remove_named">Remove %1$s</string>
+    <string name="patterns_reset">Restore defaults</string>
+    <string name="patterns_reset_title">Restore the default list?</string>
+    <string name="patterns_reset_text">Your own patterns are removed from the list.</string>
+    <string name="patterns_field">Pattern</string>
+    <string name="patterns_field_help">For example *.tmp or Cache</string>
+    <string name="patterns_test">Try it out</string>
+    <string name="patterns_test_path">File or folder in the pair</string>
+    <string name="patterns_skipped_by">Left out by %1$s</string>
+    <string name="patterns_synced">Would be synced</string>
+    <string name="patterns_syntax">How patterns work</string>
+    <string name="syntax_star">Any name that ends in .tmp, in every folder. * stands for any characters except /.</string>
+    <string name="syntax_question">\? stands for exactly one character.</string>
+    <string name="syntax_braces">One of several endings.</string>
+    <string name="syntax_range">A whole number between 1 and 80.</string>
+    <string name="syntax_class">Starts with a, b or c.</string>
+    <string name="syntax_not_class">Does not start with a digit.</string>
+    <string name="syntax_folder">Every file or folder with this name, and everything inside.</string>
+    <string name="syntax_anchor">Only at the top of the folder pair, because of the / in front.</string>
+    <string name="syntax_deep">** also crosses folders: any draft at any depth inside Work.</string>
+    <string name="syntax_escape">\\ takes the next character literally: names that start with [old].</string>
+    <string name="syntax_case">Upper and lower case make no difference.</string>
+
+    <!-- Appearance -->
+    <string name="appearance_title">Appearance</string>
+    <string name="theme_title">Theme</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_black">Black</string>
+    <string name="dynamic_color">Colours from your wallpaper</string>
+    <string name="dynamic_color_summary">Android\u2019s own colours instead of ink and apricot</string>
+    <string name="language_title">Language</string>
+    <string name="language_app">App language</string>
+    <string name="language_system">Same as the device</string>
+    <string name="language_more">Help translate SyncPipit on GitHub to see more languages here.</string>
+    <string name="behaviour_title">Behaviour</string>
+    <string name="swipe_tabs">Swipe between tabs</string>
+    <string name="swipe_tabs_summary">Change tabs by swiping sideways</string>
+    <string name="hide_skipped">Hide skipped files in Activity</string>
+    <string name="hide_skipped_summary">Files left out by a pattern or size limit</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Notifications</string>
+    <string name="notify_blocked">Android does not allow notifications from SyncPipit.</string>
+    <string name="notify_when">Tell me about</string>
+    <string name="notify_changes">Synced files</string>
+    <string name="notify_changes_summary">After an automatic sync that copied or deleted something</string>
+    <string name="notify_errors">Problems</string>
+    <string name="notify_errors_summary">Failed syncs, conflicts, expired sign-ins</string>
+    <string name="notify_stale">Overdue syncs</string>
+    <string name="notify_stale_off">Off</string>
+    <string name="notify_stale_after">After %1$s without success</string>
+    <string name="notify_stale_text">Warns you when a folder pair has not been synced successfully for this long.</string>
+    <string name="notify_always">Syncs that wait for your decision always notify you.</string>
+    <string name="notify_system">Android settings</string>
+    <string name="notify_system_all">All notifications</string>
+    <string name="notify_system_all_summary">Sound, badges and lock screen</string>
+    <string name="notify_channel_off">Switched off in Android</string>
+
+    <!-- Security -->
+    <string name="security_title">App lock</string>
+    <string name="lock_switch">Lock with a PIN</string>
+    <string name="lock_switch_summary">Asks for the PIN when you open the app</string>
+    <string name="lock_change_pin">Change PIN</string>
+    <string name="lock_biometrics">Fingerprint or face</string>
+    <string name="lock_biometrics_summary">The PIN keeps working</string>
+    <string name="lock_biometrics_none">Set up a fingerprint or face in Android first</string>
+    <string name="lock_biometric_confirm">Confirm it is you</string>
+    <string name="lock_behaviour">When to lock</string>
+    <string name="lock_timeout">Lock after leaving the app</string>
+    <plurals name="lock_after_seconds">
+        <item quantity="one">After %1$d second</item>
+        <item quantity="other">After %1$d seconds</item>
+    </plurals>
+    <plurals name="lock_after_minutes">
+        <item quantity="one">After %1$d minute</item>
+        <item quantity="other">After %1$d minutes</item>
+    </plurals>
+    <string name="lock_settings_only">Protect settings only</string>
+    <string name="lock_settings_only_summary">Status and \u201cSync now\u201d stay usable without the PIN</string>
+    <string name="lock_forgotten">There is no way to recover a forgotten PIN. You would have to clear the app\u2019s data in Android and set everything up again. Your files are not affected. Syncing goes on while the app is locked.</string>
+    <string name="lock_title">SyncPipit is locked</string>
+    <string name="lock_title_settings">Settings are locked</string>
+    <string name="lock_enter_pin">Enter your PIN</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="lock_use_pin">Use PIN</string>
+    <string name="lock_use_biometrics">Use fingerprint or face</string>
+    <string name="lock_delete_digit">Delete last digit</string>
+    <string name="lock_wrong_pin">That PIN is not right.</string>
+    <string name="lock_wait">Too many tries. Wait %1$s.</string>
+    <plurals name="lock_digits_entered">
+        <item quantity="one">%1$d digit entered</item>
+        <item quantity="other">%1$d digits entered</item>
+    </plurals>
+    <string name="lock_enter_current">Enter your current PIN</string>
+    <string name="lock_enter_current_text">To make sure it is you</string>
+    <string name="lock_choose_pin">Choose a PIN</string>
+    <string name="lock_choose_text">4 to 12 digits</string>
+    <string name="lock_repeat_pin">Enter it again</string>
+    <string name="lock_save_pin">Save PIN</string>
+    <string name="lock_turn_off">Turn off app lock</string>
+    <string name="lock_mismatch">The two PINs were different. Choose one again.</string>
+
+    <!-- Widgets, shortcuts and automation -->
+    <string name="automation_title">Automation</string>
+    <string name="quick_title">Quick access</string>
+    <string name="quick_status_widget">Status widget</string>
+    <string name="quick_pairs_widget">Folder pairs widget</string>
+    <string name="quick_tile">Quick Settings tile</string>
+    <string name="quick_tile_summary">Start or stop a sync from the notification shade</string>
+    <string name="quick_tile_manual">Swipe down twice, edit the tiles and drag \u201cSync now\u201d into place</string>
+    <string name="quick_shortcut">Shortcut for a folder pair</string>
+    <string name="quick_shortcut_summary">An icon on the home screen that syncs only this pair</string>
+    <string name="quick_shortcut_choose">Which folder pair should it sync?</string>
+    <string name="automation_apps">Control from other apps</string>
+    <string name="automation_switch">Allow automation apps</string>
+    <string name="automation_switch_summary">Tasker, MacroDroid, Home Assistant or adb can start and stop syncs</string>
+    <string name="automation_secret">Secret</string>
+    <string name="automation_secret_text">Every command must contain this secret. Give it only to apps you trust.</string>
+    <string name="automation_copy_secret">Copy secret</string>
+    <string name="automation_renew">New secret</string>
+    <string name="automation_renew_title">Create a new secret?</string>
+    <string name="automation_renew_text">Commands with the old secret stop working until you change them.</string>
+    <string name="automation_tasker">In Tasker and similar apps</string>
+    <string name="automation_tasker_text">Add the action \u201cSend Intent\u201d. Fill in one of the actions below, the package, the class and the extra, and choose Broadcast Receiver as the target.</string>
+    <string name="automation_package">Package</string>
+    <string name="automation_class">Class</string>
+    <string name="automation_extras">Extra</string>
+    <string name="automation_names">Choosing folder pairs</string>
+    <string name="automation_names_text">Add a second extra with the names of the folder pairs, separated by commas. * stands for any characters.</string>
+    <string name="automation_actions">Actions</string>
+    <string name="automation_sync">Sync now</string>
+    <string name="automation_sync_text">Without names, all folder pairs that are switched on. With names, exactly those, even if they are switched off.</string>
+    <string name="automation_stop">Stop the running sync</string>
+    <string name="automation_stop_text">Files that are already copied stay.</string>
+    <string name="automation_on">Switch automatic sync on</string>
+    <string name="automation_on_text">Without names for the whole app, with names only for these pairs.</string>
+    <string name="automation_off">Switch automatic sync off</string>
+    <string name="automation_off_text">Without names for the whole app, with names only for these pairs.</string>
+    <string name="automation_pair_on">Switch folder pairs on</string>
+    <string name="automation_pair_on_text">Needs at least one name.</string>
+    <string name="automation_pair_off">Switch folder pairs off</string>
+    <string name="automation_pair_off_text">Needs at least one name.</string>
+    <string name="automation_optional">The part with folderPairs is optional.</string>
+    <string name="automation_answer">Answers</string>
+    <string name="automation_answer_text">adb prints the result: ok, refused (automation off or wrong secret), no folder pair with this name, folderPairs is required, or unknown action.</string>
+    <string name="automation_finished">When a sync is done</string>
+    <string name="automation_finished_text">While automation is allowed, SyncPipit announces every finished sync with this broadcast. Its extras are folderPair, result, uploaded, downloaded, deleted and failed.</string>
+    <string name="automation_example_pair">Camera</string>
+    <string name="automation_copy_action">Copy action</string>
+    <string name="automation_copy_command">Copy command</string>
+
+    <!-- Status in widgets, tile and shortcuts -->
+    <string name="overview_ok">Up to date</string>
+    <string name="overview_syncing">Syncing</string>
+    <string name="overview_syncing_pair">Syncing %1$s</string>
+    <string name="overview_stopping">Stopping\u2026</string>
+    <string name="overview_held">Needs your decision</string>
+    <string name="overview_sign_in">Sign-in needed</string>
+    <string name="overview_failed">Last sync had problems</string>
+    <string name="overview_paused">Paused</string>
+    <string name="overview_never">Not synced yet</string>
+    <string name="overview_no_pairs">No folder pairs</string>
+    <string name="tile_sync">Sync now</string>
+    <string name="tile_stop">Stop sync</string>
+    <string name="tile_description">%1$s. %2$s</string>
+    <string name="widget_status_name">Sync status</string>
+    <string name="widget_status_description">Status and a button to sync everything</string>
+    <string name="widget_pairs_name">Folder pairs</string>
+    <string name="widget_pairs_description">Every folder pair with its own button</string>
+    <string name="widget_last_sync">Last sync %1$s</string>
+    <string name="widget_synced_at">Synced %1$s</string>
+    <string name="widget_empty">Create a folder pair in the app to see it here.</string>
+    <string name="widget_preview_pair_1">Camera</string>
+    <string name="widget_preview_pair_2">Documents</string>
+    <string name="shortcut_sync_all">Sync now</string>
+    <string name="shortcut_sync_all_long">Sync all folder pairs now</string>
+    <string name="shortcut_sync_pair">Sync %1$s</string>
+    <string name="shortcut_syncing_pair">Syncing %1$s</string>
+    <string name="shortcut_syncing_all">Syncing</string>
+    <string name="shortcut_pair_gone">This folder pair no longer exists.</string>
+    <string name="shortcut_nothing_to_sync">There is no folder pair to sync.</string>
+
+    <!-- Sharing files to the app -->
+    <string name="share_target">Upload to a synced folder</string>
+    <plurals name="share_title">
+        <item quantity="one">Upload %1$d file</item>
+        <item quantity="other">Upload %1$d files</item>
+    </plurals>
+    <string name="share_pairs">Folder pairs</string>
+    <string name="share_pairs_note">Goes into the pair\u2019s folder, and from there to the other side.</string>
+    <string name="share_accounts">Another folder</string>
+    <string name="share_here">Upload here</string>
+    <string name="share_no_folders">No folders in here.</string>
+    <string name="share_list_failed">The folders could not be loaded.</string>
+    <string name="share_no_account">Open SyncPipit and connect a storage first.</string>
+    <string name="share_copying">Reading files, %1$d of %2$d</string>
+    <string name="share_read_failed">One of the files could not be read. Nothing was uploaded.</string>
+    <string name="share_nothing">There is no file to upload.</string>
+    <string name="share_text_name">Shared text</string>
+    <string name="share_started">Uploading to %1$s</string>
+    <string name="share_channel">Shared files</string>
+    <string name="share_channel_description">Progress of files you upload from the share sheet</string>
+    <plurals name="share_uploading">
+        <item quantity="one">Uploading %1$d file to %2$s</item>
+        <item quantity="other">Uploading %1$d files to %2$s</item>
+    </plurals>
+    <plurals name="share_done">
+        <item quantity="one">%1$d file is in %2$s</item>
+        <item quantity="other">%1$d files are in %2$s</item>
+    </plurals>
+    <plurals name="share_failed">
+        <item quantity="one">%1$d file could not be uploaded to %2$s</item>
+        <item quantity="other">%1$d files could not be uploaded to %2$s</item>
+    </plurals>
+
+    <!-- Backup -->
+    <string name="backup_title">Backup and restore</string>
+    <string name="backup_create">Create a backup</string>
+    <string name="backup_create_summary">Saves your setup to a file. Your synced files are not in it.</string>
+    <string name="backup_restore">Restore a backup</string>
+    <string name="backup_restore_summary">Shows what is inside before anything changes</string>
+    <string name="backup_contents">What a backup contains</string>
+    <string name="backup_in_always">Always</string>
+    <string name="backup_in_always_summary">Accounts, folder pairs and settings</string>
+    <string name="backup_in_password">Only with a password</string>
+    <string name="backup_in_password_summary">Sign-ins, encryption passwords and your own client secrets. This part of the file is encrypted.</string>
+    <string name="backup_in_never">Never</string>
+    <string name="backup_in_never_summary">Your files, the app lock PIN, and what was synced so far. A restored pair compares both sides anew.</string>
+    <string name="backup_with">With sign-ins</string>
+    <string name="backup_with_summary">Protected by a password. After restoring, everything is connected again.</string>
+    <string name="backup_without">Without sign-ins</string>
+    <string name="backup_without_summary">No password. After restoring, you sign in to every account again.</string>
+    <string name="backup_password">Backup password</string>
+    <string name="backup_password_repeat">Repeat password</string>
+    <string name="backup_choose_place">Choose place</string>
+    <string name="backup_working">One moment\u2026</string>
+    <string name="backup_saved">Backup saved</string>
+    <string name="backup_saved_with">Remember the password: without it the sign-ins cannot be restored.</string>
+    <string name="backup_saved_without">It contains no sign-ins. Folder names and server addresses are readable in it.</string>
+    <string name="backup_restore_question">Restore this backup?</string>
+    <string name="backup_found">Created: %1$s\nContains %2$s and %3$s.</string>
+    <string name="backup_restore_effect">Settings are replaced. Accounts and folder pairs from the backup are added, or replace those they were saved from. Other pairs stay.\n\nAutomatic sync stays off for the restored pairs until you have checked each one.</string>
+    <string name="backup_restore_action">Restore</string>
+    <string name="backup_skip_password">Restore without sign-ins</string>
+    <string name="backup_use_password">Restore with sign-ins</string>
+    <string name="backup_restored">Backup restored</string>
+    <string name="backup_restored_with">Open each folder pair, look at the preview and switch automatic sync on.</string>
+    <string name="backup_restored_without">Sign in to your accounts first. Then open each folder pair, look at the preview and switch automatic sync on.</string>
+    <string name="backup_open_accounts">Accounts</string>
+    <string name="backup_open_pairs">Folder pairs</string>
+    <string name="backup_error_file">The file could not be read or written. Choose another place and try again.</string>
+    <string name="backup_error_other">This file is not a SyncPipit backup.</string>
+    <string name="backup_error_damaged">The backup is damaged or incomplete. Nothing was changed.</string>
+    <string name="backup_error_newer">The backup comes from a newer version of SyncPipit. Update the app first.</string>
+    <string name="backup_error_password">This password is not right.</string>
+
+    <!-- Help -->
+    <string name="support_title">Help</string>
+    <string name="guide_title">Guide</string>
+    <string name="guide_pairs">Folder pairs</string>
+    <string name="guide_pairs_text">A folder pair connects one folder on this device with one folder on a remote, the storage you connected. Everything inside is synced, including subfolders.\nYou can have as many pairs as you like, also with different remotes. Two pairs should not contain the same folder.</string>
+    <string name="guide_methods">Sync methods</string>
+    <string name="guide_methods_text">Two-way: both sides become the same. New, changed and deleted files go across in both directions.\nUpload: new and changed files go to the remote. Nothing is deleted on either side.\nUpload, then delete here: files are removed from the device after they have safely arrived, at once or after some days.\nMirror to remote: the remote becomes an exact copy of the device folder. Whatever is only on the remote is deleted there.\nThe three download methods do the same in the other direction.</string>
+    <string name="guide_first">The first sync</string>
+    <string name="guide_first_text">The first automatic sync only adds files and deletes none. Identical files on both sides are recognised and not copied again.\nMethods that can delete start only after you have seen the preview and agreed.</string>
+    <string name="guide_conflicts">Conflicts</string>
+    <string name="guide_conflicts_text">A conflict arises when a file was changed on both sides since the last sync. Normally both versions are kept: the one from this device gets a new name.\nIn a folder pair you can choose instead that the newer one, the device or the remote wins, or that you are asked every time.</string>
+    <string name="guide_trash">Deleted and replaced files</string>
+    <string name="guide_trash_text">Files that a sync deletes or replaces are kept as previous copies for a while. You find them under More, Safety net, and can bring them back from there.\nIf the service has a recycle bin of its own, files deleted on the remote go there.</string>
+    <string name="guide_when">When syncs run</string>
+    <string name="guide_when_text">By schedule, whenever you tap Sync now, and right after a file changes if the pair uploads new files right away.\nAutomatic syncs wait for your conditions, such as Wi-Fi or enough battery. The folder pair says what it is waiting for.</string>
+    <string name="guide_encryption">Encrypted folders</string>
+    <string name="guide_encryption_text">A folder pair can encrypt files before they leave the device. The remote then only sees unreadable data, and unreadable names if you like.\nNobody can recover the files without the password. On a computer, rclone can open them with the same password.</string>
+    <string name="guide_new_phone">Moving to a new phone</string>
+    <string name="guide_new_phone_text">Create a backup with sign-ins on the old phone and restore it on the new one. Then check the preview of every folder pair before you switch automatic sync on.\nSwitch automatic sync off on the old phone, or both will work on the same folders.</string>
+    <string name="faq_title">Frequent questions</string>
+    <string name="faq_not_syncing">Why does a pair not sync by itself?</string>
+    <string name="faq_not_syncing_text">Open the pair: it names what is missing, for example Wi-Fi, power or a sign-in.\nIf nothing is missing and syncs still come late, allow SyncPipit to run in the background, and look below for hints for your phone.</string>
+    <string name="faq_held">Why does a sync wait for my decision?</string>
+    <string name="faq_held_text">It would have deleted unusually many files. Everything else was synced. Open the pair to see the list, then either delete the files or have them copied back.</string>
+    <string name="faq_skipped">Why is a file missing on the other side?</string>
+    <string name="faq_skipped_text">Look for it in Activity and show skipped files. The reason is next to it: too large, left out by a pattern, hidden, or a name that is not allowed there.</string>
+    <string name="faq_battery">Does it use much battery?</string>
+    <string name="faq_battery_text">Between syncs, hardly any. Most power goes into transfers. Longer intervals, Wi-Fi only and syncing while charging help most. Uploading new files right away is lighter than a short interval.</string>
+    <string name="faq_slow">Why is a sync slow?</string>
+    <string name="faq_slow_text">Many small files take longer than a few large ones, because the service handles each on its own. Some services also slow down apps that ask too often. Check the speed limits under Sync conditions.</string>
+    <string name="faq_drive">Google Drive says there are too many requests</string>
+    <string name="faq_drive_text">Google counts the requests of all users of the same client ID. Set up your own: open the account, choose Sign in again, and follow the steps under \u201cUse your own client ID\u201d.</string>
+    <string name="faq_sd">Can I sync a memory card or USB drive?</string>
+    <string name="faq_sd_text">Yes. While it is removed, its pairs pause. A missing card never counts as deleted files.</string>
+    <string name="faq_android_data">Why can I not choose Android/data?</string>
+    <string name="faq_android_data_text">Android keeps the folders of other apps closed to every app. Many apps can store or export their files somewhere else, for example in Documents.</string>
+    <string name="faq_photos">Can I delete photos from the phone and keep them in the cloud?</string>
+    <string name="faq_photos_text">Yes, with Upload or Upload, then delete here. With Two-way or a mirror, a photo that is deleted on one side is deleted on the other, too.</string>
+    <string name="faq_uninstall">What happens when I uninstall the app?</string>
+    <string name="faq_uninstall_text">Your files stay on both sides. Accounts, folder pairs and settings are gone, so create a backup before.</string>
+    <string name="problem_title">Something is not working</string>
+    <string name="logging">Detailed log</string>
+    <string name="logging_summary">Switch it on, repeat what goes wrong, then share the log. Stays on this device.</string>
+    <string name="share_log">Share log</string>
+    <string name="share_log_summary">By e-mail, messenger or in a report</string>
+    <string name="share_log_text">Passwords, tokens and secrets are never in the log.</string>
+    <string name="share_log_redact">Hide file and folder names</string>
+    <string name="share_log_redact_summary">Replaces them with short codes</string>
+    <string name="share_log_action">Share</string>
+    <string name="share_log_failed">The log could not be written. Is the storage full?</string>
+    <string name="report">Report a problem</string>
+    <string name="report_summary">Opens GitHub with app version, Android version and phone model filled in. You see it before it is sent.</string>
+    <string name="maker_title">Background hints for your phone</string>
+    <string name="maker_intro">Some makers stop apps in the background, whatever Android allows. Menu names can differ a little between versions.</string>
+    <string name="maker_intro_known">Phones from %1$s stop apps in the background, whatever Android allows. Menu names can differ a little between versions.</string>
+    <string name="maker_app_settings">App settings</string>
+    <string name="maker_samsung">Open Settings, Apps, SyncPipit, Battery and choose Unrestricted.\nOpen Settings, Battery, Background usage limits.\nAdd SyncPipit to \u201cNever auto sleeping apps\u201d.</string>
+    <string name="maker_xiaomi">Open Settings, Apps, Manage apps, SyncPipit.\nSwitch on Background autostart.\nUnder Battery saver, choose No restrictions.\nOpen the recent apps, press and hold SyncPipit and tap the lock.</string>
+    <string name="maker_oneplus">Open Settings, Apps, App management, SyncPipit, Battery usage.\nSwitch on Allow background activity and Allow auto launch.\nOpen the recent apps, tap the menu on SyncPipit and choose Lock.</string>
+    <string name="maker_oppo">Open Settings, Apps, App management, SyncPipit, Battery usage.\nSwitch on Allow background activity and Allow auto launch.\nOpen the recent apps, tap the menu on SyncPipit and choose Lock.</string>
+    <string name="maker_huawei">Open Settings, Battery, App launch.\nFind SyncPipit and switch off Manage automatically.\nIn the window that opens, allow Auto-launch, Secondary launch and Run in background.</string>
+    <string name="maker_vivo">Open Settings, Battery, Background power consumption management.\nChoose SyncPipit and allow high background power use.\nOpen Settings, Apps, Autostart and switch SyncPipit on.</string>
+
+    <!-- About -->
+    <string name="about_title">About</string>
+    <string name="about_text">Keeps folders on this device in step with the storage you choose. Free, without ads, and open source.</string>
+    <string name="about_source">Source code</string>
+    <string name="about_licenses_summary">The software this app is built on</string>
+    <string name="about_trademarks">Names of services belong to their owners. SyncPipit is not connected to any of them.</string>
+    <string name="privacy_title">Privacy, in plain words</string>
+    <string name="privacy_files">Your files go only where you send them: from this device straight to the storage you connected, and back.</string>
+    <string name="privacy_no_tracking">The app has no analytics, no advertising and no user accounts. The developer receives nothing about you or your files.</string>
+    <string name="privacy_contacts">It contacts the storage services you set up and, to look for updates, GitHub. GitHub then sees your IP address, like any website you visit. You can switch the update check off.</string>
+    <string name="privacy_secrets">Sign-ins are stored encrypted on this device, with a key in Android\u2019s Keystore. They leave it only in a backup that you protect with a password.</string>
+    <string name="privacy_location">If you allow location access, it is used only to read the name of the current Wi-Fi network.</string>
+    <string name="privacy_delete">To delete everything the app knows, remove your accounts or uninstall it.</string>
+    <string name="licenses_title">Licences</string>
+    <string name="licenses_intro">SyncPipit uses these projects. Tap one to read its licence.</string>
+    <string name="licenses_app">App</string>
+    <string name="licenses_engine">Transfer engine</string>
+    <plurals name="licenses_count">
+        <item quantity="one">%1$d project</item>
+        <item quantity="other">%1$d projects</item>
+    </plurals>
+</resources>

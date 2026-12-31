@@ -16,7 +16,7 @@ open class SyncPipitApp : Application(), SyncHost {
     override fun onCreate() {
         super.onCreate()
         // The sync runtime arms its alarms and folder watches as soon as it exists, also when no screen is opened.
-        real
+        AppFeatures.start(this, real)
     }
 
     /** Called with the intent that opens the main screen, before [container] is read. Debug builds use it to pick sample data. */

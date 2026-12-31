@@ -51,6 +51,7 @@ import com.riyadm.syncpipit.ui.components.PipitScreen
 import com.riyadm.syncpipit.ui.components.pipitItem
 import com.riyadm.syncpipit.ui.components.rememberFormats
 import com.riyadm.syncpipit.ui.components.rememberNow
+import com.riyadm.syncpipit.ui.lock.rememberProtected
 import com.riyadm.syncpipit.ui.main.common.PairFacts
 import com.riyadm.syncpipit.ui.main.common.pairFacts
 import com.riyadm.syncpipit.ui.main.common.status
@@ -87,7 +88,8 @@ fun FoldersScreen(nav: Navigator) {
         haptics.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
     }
     LaunchedEffect(loaded, reorder.isAnyItemDragging) { if (!reorder.isAnyItemDragging) loaded?.let { order = it } }
-    val store = { ids: List<String> -> messages?.launch { app.pairs.reorder(ids) } }
+    val protect = rememberProtected()
+    val store = { ids: List<String> -> protect { messages?.launch { app.pairs.reorder(ids) } } }
 
     val expanded by remember { derivedStateOf { list.firstVisibleItemIndex == 0 } }
     val pairs = loaded
@@ -125,7 +127,7 @@ fun FoldersScreen(nav: Navigator) {
                                 val detail = Route.PairDetail(pair.id)
                                 if (beside && nav.current is Route.PairDetail) nav.replaceTop(detail) else nav.open(detail)
                             },
-                            onEnable = { on -> messages?.launch { app.setPairEnabled(pair.id, on) } },
+                            onEnable = { on -> protect { messages?.launch { app.setPairEnabled(pair.id, on) } } },
                             modifier = Modifier.pipitItem().semantics {
                                 // Dragging is not possible with TalkBack or a keyboard.
                                 val ids = order.map { it.pair.id }
@@ -168,10 +170,13 @@ private fun NoPairs(nav: Navigator) {
     val accounts by app.accounts.accounts.collectAsStateWithLifecycle(emptyList())
     var choosing by rememberSaveable { mutableStateOf(false) }
     val made = stringResource(R.string.folders_test_made)
+    val protect = rememberProtected()
     val create = { accountId: String ->
-        messages?.launch(made) {
-            val pair = app.sync.createTestPair(accountId)
-            nav.open(Route.PairDetail(pair.id))
+        protect {
+            messages?.launch(made) {
+                val pair = app.sync.createTestPair(accountId)
+                nav.open(Route.PairDetail(pair.id))
+            }
         }
     }
 

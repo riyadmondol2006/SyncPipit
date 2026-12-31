@@ -17,6 +17,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.syncpipit.core.model.ThemeMode
 import com.riyadm.syncpipit.nav.AppNav
 import com.riyadm.syncpipit.nav.Route
+import com.riyadm.syncpipit.ui.lock.LockGate
 import com.riyadm.syncpipit.ui.theme.SyncPipitTheme
 import com.riyadm.syncpipit.ui.theme.isDark
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -50,9 +51,15 @@ class MainActivity : AppCompatActivity() {
             }
             LaunchedEffect(settings.theme) { applyNightMode(settings.theme) }
             SyncPipitTheme(settings.theme, settings.dynamicColor) {
-                AppNav(container, settings, requested)
+                LockGate(container) { AppNav(container, settings, requested) }
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // Permissions may have changed while the user was in the system settings; Android does not announce that.
+        (application as SyncPipitApp).container.sync.reschedule()
     }
 
     override fun onNewIntent(intent: Intent) {

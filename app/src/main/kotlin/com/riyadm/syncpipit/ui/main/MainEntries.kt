@@ -14,6 +14,7 @@ import com.riyadm.syncpipit.ui.main.review.ConflictsScreen
 import com.riyadm.syncpipit.ui.main.review.PreviewScreen
 import com.riyadm.syncpipit.ui.main.review.TrashScreen
 import com.riyadm.syncpipit.ui.main.shell.TwoPaneStrategy
+import com.riyadm.syncpipit.ui.settings.Guarded
 
 /** Home, activity, folder pairs and everything about syncing them. */
 fun EntryProviderScope<NavKey>.mainEntries(nav: Navigator) {
@@ -21,9 +22,9 @@ fun EntryProviderScope<NavKey>.mainEntries(nav: Navigator) {
     entry<Route.Activity> { ActivityScreen(nav) }
     entry<Route.Folders> { FoldersScreen(nav) }
     entry<Route.PairDetail>(metadata = TwoPaneStrategy.detail) { PairDetailScreen(it.pairId, nav) }
-    entry<Route.PairEditor> { PairEditorScreen(it.pairId, it.accountId, nav) }
-    entry<Route.Preview> { PreviewScreen(it.pairId, nav) }
+    entry<Route.PairEditor> { Guarded(it) { PairEditorScreen(it.pairId, it.accountId, nav) } }
+    entry<Route.Preview> { Guarded(it) { PreviewScreen(it.pairId, nav) } }
     entry<Route.RunDetail> { RunDetailScreen(it.runId, nav) }
-    entry<Route.Conflicts> { ConflictsScreen(nav) }
-    entry<Route.Trash> { TrashScreen(nav) }
+    entry<Route.Conflicts> { Guarded(it) { ConflictsScreen(nav) } }
+    entry<Route.Trash> { Guarded(it) { TrashScreen(nav) } }
 }

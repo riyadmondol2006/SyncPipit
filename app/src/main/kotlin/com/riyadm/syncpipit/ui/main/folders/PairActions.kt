@@ -28,6 +28,7 @@ import com.riyadm.syncpipit.nav.Navigator
 import com.riyadm.syncpipit.nav.Route
 import com.riyadm.syncpipit.ui.components.ConfirmDialog
 import com.riyadm.syncpipit.ui.components.LocalMessages
+import com.riyadm.syncpipit.ui.lock.rememberProtected
 import com.riyadm.syncpipit.ui.main.common.displayName
 import com.riyadm.syncpipit.ui.main.home.rememberSyncNow
 import java.util.UUID
@@ -77,6 +78,7 @@ fun PairMenu(pair: FolderPair, nav: Navigator, modifier: Modifier = Modifier, on
     val messages = LocalMessages.current
     val resources = LocalResources.current
     val syncNow = rememberSyncNow()
+    val protect = rememberProtected()
     var open by remember { mutableStateOf(false) }
     var deleting by rememberSaveable { mutableStateOf(false) }
 
@@ -88,16 +90,18 @@ fun PairMenu(pair: FolderPair, nav: Navigator, modifier: Modifier = Modifier, on
             Item(R.string.pair_edit, R.drawable.ic_edit) { open = false; nav.open(Route.PairEditor(pair.id)) }
             Item(R.string.pair_duplicate, R.drawable.ic_folder_copy) {
                 open = false
-                messages?.launch {
-                    val copy = app.duplicatePair(pair, resources.getString(R.string.pair_copy_name, pair.displayName()))
-                    nav.open(Route.PairEditor(copy.id))
-                    messages.show(resources.getString(R.string.pair_duplicated))
+                protect {
+                    messages?.launch {
+                        val copy = app.duplicatePair(pair, resources.getString(R.string.pair_copy_name, pair.displayName()))
+                        nav.open(Route.PairEditor(copy.id))
+                        messages.show(resources.getString(R.string.pair_duplicated))
+                    }
                 }
             }
             HorizontalDivider()
             DropdownMenuItem(
                 text = { Text(stringResource(R.string.pair_delete)) },
-                onClick = { open = false; deleting = true },
+                onClick = { open = false; protect { deleting = true } },
                 leadingIcon = { Icon(painterResource(R.drawable.ic_delete), null) },
                 colors = MenuDefaults.itemColors(textColor = MaterialTheme.colorScheme.error, leadingIconColor = MaterialTheme.colorScheme.error),
             )
