@@ -355,11 +355,16 @@ class PairRunnerTest {
         assertEquals("no conflict copy", 1, remote.names().size)
     }
 
-    @Test fun `a truncated download never reaches the synced folder`() {
+    @Test fun `a failed download never reaches the synced folder`() {
         write(device, "a.txt", "version one")
         sync()
         write(remote.dir, "a.txt", "version two, longer")
-        remote.after = { op, _ -> if (op == "download") File(device, ".syncpipit-trash/incoming").listFiles()!!.single().writeText("ver") }
+        remote.after = { op, _ ->
+            if (op == "download") {
+                File(device, ".syncpipit-trash/incoming").listFiles()!!.single().writeText("ver")
+                throw SyncException(ErrorKind.VERIFY_FAILED, "short")
+            }
+        }
         assertEquals(ErrorKind.VERIFY_FAILED, sync().problem!!.kind)
         assertEquals("version one", File(device, "a.txt").readText())
         assertFalse(File(device, ".syncpipit-trash").exists())
@@ -702,6 +707,31 @@ class PairRunnerTest {
         write(device, "Sub/a.txt", "xx")
         assertEquals(1, sync().run.uploaded)
         assertEquals("xx", remote.file("Sub/a.txt").readText())
+    }
+
+    @Test fun `a service that rewrites files on arrival causes neither failures nor repeats`() {
+        method(SyncMethod.UPLOAD_THEN_DELETE) { it.copy(deleteDelayDays = 1) }
+        remote.rewrites = { it.endsWith(".docx") }
+        write(device, "a.docx", "text")
+        assertEquals(1, sync().run.uploaded)
+        assertEquals(0, sync().run.uploaded)
+        now += DAY
+        sync()
+        assertTrue(onDevice().isEmpty())
+        assertEquals("text+", remote.file("a.docx").readText())
+    }
+
+    @Test fun `a deleted folder with ignored files in it does not come back`() {
+        settings = settings.copy(excludePatterns = listOf("*.bak"))
+        write(device, "Sub/a.txt", "x")
+        write(device, "b.txt", "x")
+        sync(); sync()
+        write(remote.dir, "Sub/ignored.bak", "x")
+        File(device, "Sub").deleteRecursively()
+        sync()
+        sync()
+        assertFalse(File(device, "Sub").exists())
+        assertTrue(remote.file("Sub/ignored.bak").exists())
     }
 
     @Test fun `a file that cannot be compared is neither duplicated nor replaced`() {

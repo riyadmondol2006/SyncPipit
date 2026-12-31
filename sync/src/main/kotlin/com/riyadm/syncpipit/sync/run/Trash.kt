@@ -69,10 +69,10 @@ internal class Trash(
             return@withContext
         }
         index.remove(index.items.first().filter { it.pairId == pairId && it.onDevice == item.onDevice && it.trashPath == item.trashPath }.map { it.id })
-        removeEmptyParents(item)
+        tidy(listOf(item))
     }
 
-    /** Brings [item] back. A file that has taken its place meanwhile goes to the trash instead. */
+    /** Brings [item] back; call [tidy] after the last one. A file that has taken its place meanwhile goes to the trash instead. */
     suspend fun restore(item: TrashItem) {
         if (item.onDevice) {
             if (fs.stat(item.trashPath) == null) throw gone(item)
@@ -98,10 +98,9 @@ internal class Trash(
             }
         }
         withContext(NonCancellable) { index.remove(listOf(item.id)) }
-        removeEmptyParents(item)
     }
 
-    /** Deletes [item] for good. One that is already gone only leaves the list. */
+    /** Deletes [item] for good; call [tidy] after the last one. One that is already gone only leaves the list. */
     suspend fun purge(item: TrashItem) {
         if (!item.trashPath.startsWith("${ReservedNames.TRASH_DIR}/")) throw SyncException(ErrorKind.UNKNOWN, "Not a trash path: ${item.trashPath}")
         if (item.onDevice) {
@@ -110,15 +109,18 @@ internal class Trash(
             remote.delete(root, item.trashPath)
         }
         withContext(NonCancellable) { index.remove(listOf(item.id)) }
-        removeEmptyParents(item)
     }
 
-    private suspend fun removeEmptyParents(item: TrashItem) {
-        for (dir in RelPath.ancestors(item.trashPath).toList().reversed()) {
-            try {
-                if (item.onDevice) { if (!fs.removeEmptyDir(dir)) return } else remote.removeDir(root, dir)
-            } catch (_: SyncException) {
-                return // still in use by other files, or tidied up another time
+    /** Removes the folders that held [items], as far as they are empty now. */
+    suspend fun tidy(items: List<TrashItem>) {
+        for ((onDevice, group) in items.groupBy { it.onDevice }) {
+            val folders = group.flatMapTo(HashSet()) { RelPath.ancestors(it.trashPath) }.sortedByDescending { path -> path.count { it == '/' } }
+            for (folder in folders) {
+                try {
+                    if (onDevice) fs.removeEmptyDir(folder) else remote.removeDir(root, folder)
+                } catch (_: SyncException) {
+                    return // tidied up another time
+                }
             }
         }
     }

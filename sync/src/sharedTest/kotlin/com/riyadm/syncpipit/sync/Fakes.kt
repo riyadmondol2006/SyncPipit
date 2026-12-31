@@ -23,6 +23,9 @@ class FakeRemote(val dir: File) : RemoteStorage {
     var after: suspend (String, String) -> Unit = { _, _ -> }
     var cursor: String? = null
 
+    /** Files the service changes on arrival, as SharePoint does. */
+    var rewrites: (String) -> Boolean = { false }
+
     fun file(path: String) = File(dir, path)
     fun names() = dir.walkTopDown().filter { it.isFile }.map { it.relativeTo(dir).path }.filterNot { it.startsWith(".syncpipit-trash") }.toSortedSet()
     fun trash() = File(dir, ".syncpipit-trash").walkTopDown().filter { it.isFile }.map { it.name }.toSortedSet()
@@ -56,7 +59,12 @@ class FakeRemote(val dir: File) : RemoteStorage {
         local.copyTo(target, overwrite = true)
         if (traits.timePrecisionMs != null) target.setLastModified(local.lastModified())
         onProgress(TransferProgress(target.length(), target.length(), 1))
+        val sent = local.length()
         after("upload", path)
+        if (rewrites(path)) target.appendText("+") else if (target.length() != sent) {
+            target.delete()
+            throw SyncException(ErrorKind.VERIFY_FAILED, path)
+        }
         return entry(target)
     }
     override suspend fun download(root: RemoteRoot, path: String, target: File, onProgress: (TransferProgress) -> Unit): Entry {
@@ -66,7 +74,7 @@ class FakeRemote(val dir: File) : RemoteStorage {
         source.copyTo(target, overwrite = true)
         target.setLastModified(source.lastModified())
         after("download", path)
-        return entry(source)
+        return Entry(path, false, target.length(), target.lastModified())
     }
     override suspend fun move(root: RemoteRoot, from: String, to: String) {
         call("move", from)
@@ -78,7 +86,7 @@ class FakeRemote(val dir: File) : RemoteStorage {
     override suspend fun makeDir(root: RemoteRoot, path: String) { call("makeDir", path); file(path).mkdirs() }
     override suspend fun removeDir(root: RemoteRoot, path: String) {
         call("removeDir", path)
-        if (!file(path).delete()) throw SyncException(ErrorKind.UNKNOWN, "not empty")
+        file(path).delete() // a folder with something in it stays, without an error
     }
     override suspend fun quota(account: Account): Quota? = null
     override suspend fun publicLink(root: RemoteRoot, path: String): String? = null

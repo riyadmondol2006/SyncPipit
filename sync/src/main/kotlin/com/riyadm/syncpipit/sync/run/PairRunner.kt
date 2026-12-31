@@ -136,6 +136,7 @@ internal class PairRunner(private val deps: RunnerDeps) {
                     if (e.error.kind.stopsRun) break
                 }
             }
+            trash.tidy(items)
             problem?.let { throw it }
         }
 
@@ -510,7 +511,10 @@ private class PairRun(
             is Action.DeleteLocal -> if (!action.afterMove || action.path !in copying || action.path in copied) deleteLocal(action).also { progress.step() }
             is Action.DeleteRemote -> if (!action.afterMove || action.path !in copying || action.path in copied) deleteRemote(action).also { progress.step() }
             is Action.RemoveLocalDir -> removeDir(action, EventType.DELETE_LOCAL) { fs.removeEmptyDir(action.path) }
-            is Action.RemoveRemoteDir -> removeDir(action, EventType.DELETE_REMOTE) { remote.removeDir(root, action.path); true }
+            is Action.RemoveRemoteDir -> removeDir(action, EventType.DELETE_REMOTE) {
+                remote.removeDir(root, action.path)
+                remote.stat(root, action.path) == null // a folder that is not empty is left alone without an error
+            }
             else -> Unit
         }
     }
@@ -651,13 +655,8 @@ private class PairRun(
                 val current = requireRemote(a.remotePath, a.replaces)
                 val kept = current?.let { trash.keepRemote(a.remotePath, it, replaced = true) }
                 val sent = try {
-                    val sent = fs.reading(a.path) { file -> remote.upload(root, file, a.remotePath) { progress.transferring(a.path, true, it) } }
-                    if (sent.size >= 0 && sent.size != size) {
-                        // If the source grew meanwhile this is a mix of two versions; otherwise it was cut short.
-                        remote.delete(root, a.remotePath)
-                        throw if (fs.stat(a.path)?.size != size) SkipFile(SkipReason.CHANGING) else SyncException(ErrorKind.VERIFY_FAILED, "${a.path}: $size bytes sent, ${sent.size} arrived")
-                    }
-                    sent
+                    // The engine verifies what arrived. A different size is not a failure in itself: SharePoint adds properties to Office files.
+                    fs.reading(a.path) { file -> remote.upload(root, file, a.remotePath) { progress.transferring(a.path, true, it) } }
                 } catch (e: Exception) {
                     kept?.let { trash.putBack(it) }
                     throw e
@@ -687,12 +686,13 @@ private class PairRun(
                     val current = requireTarget(a.path, a.replaces)
                     val kept = current?.let { trash.keepLocal(a.path, it, replaced = true) }
                     val placed = try {
-                        fs.commit(staged, a.path, got.time)
+                        fs.commit(staged, a.path, a.source.time)
                     } catch (e: SyncException) {
                         kept?.let { trash.putBack(it) }
                         throw e
                     }
-                    recorder.done(EventType.DOWNLOAD, a.path, placed.size, kept?.trashPath, row(a.path, placed, got.copy(path = a.source.path))) { copy(downloaded = downloaded + 1, bytesDown = bytesDown + placed.size) }
+                    // The row names the version that was listed. Should the service have a newer one by now, the next run fetches it.
+                    recorder.done(EventType.DOWNLOAD, a.path, placed.size, kept?.trashPath, row(a.path, placed, a.source)) { copy(downloaded = downloaded + 1, bytesDown = bytesDown + placed.size) }
                     copied += a.path
                     touched(a.path)
                 } finally {
@@ -745,8 +745,9 @@ private class PairRun(
                 if (current.isDir || current.size != a.entry.size || current.time != a.entry.time) throw SkipFile(SkipReason.CHANGING)
                 // "Then delete" is meant to free space, so nothing goes to the trash. The copy on the service must be there right now.
                 if (a.afterMove && a.path !in uploaded) {
-                    val copy = remote.stat(root, known[a.path]?.remotePath ?: a.path)
-                    if (copy == null || copy.size >= 0 && copy.size != current.size) throw SkipFile(SkipReason.CHANGING)
+                    val sent = known[a.path] ?: throw SkipFile(SkipReason.CHANGING)
+                    val copy = remote.stat(root, sent.remotePath ?: a.path)
+                    if (copy == null || differs(copy, Entry(copy.path, false, sent.remoteSize, sent.remoteTime ?: 0))) throw SkipFile(SkipReason.CHANGING)
                 }
                 if (!a.afterMove) kept = trash.keepLocal(a.path, current, replaced = false)
                 if (kept == null) fs.delete(a.path)
