@@ -15,6 +15,12 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    // Migration tests read the exported schemas.
+    sourceSets["androidTest"].assets.srcDir("schemas")
+}
+ksp {
+    arg("room.schemaLocation", "$projectDir/schemas")
+    arg("room.generateKotlin", "true")
 }
 dependencies {
     api(project(":core"))
