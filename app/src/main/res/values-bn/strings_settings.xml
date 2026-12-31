@@ -74,7 +74,7 @@
     <string name="more_while_charging">চার্জ হওয়ার সময়</string>
     <string name="more_battery_above">ব্যাটারি %1$d%%-এর বেশি</string>
     <string name="more_safety_trash">সরানো ফাইল %1$s রাখে</string>
-    <string name="more_safety_guard">গণ-মোছা প্রতিরোধ চালু</string>
+    <string name="more_safety_guard">একসাথে অনেক ফাইল মোছা ঠেকানো চালু</string>
     <string name="more_safety_off">কোনো সুরক্ষা নেই</string>
     <string name="more_app">অ্যাপ</string>
     <string name="more_notify_changes">পরিবর্তন</string>
@@ -194,7 +194,7 @@
 
     <!-- Safety -->
     <string name="safety_title">সুরক্ষা ব্যবস্থা</string>
-    <string name="guard_title">গণ-মোছা প্রতিরোধ</string>
+    <string name="guard_title">একসাথে অনেক ফাইল মোছা ঠেকানো</string>
     <string name="guard_switch">অনেক কিছু মুছবে এমন সিঙ্ক আটকে রাখুন</string>
     <string name="guard_switch_summary">খালি হয়ে যাওয়া ফোল্ডার, বদলে ফেলা মেমরি কার্ড বা ভুল চাপ থেকে রক্ষা করে</string>
     <string name="guard_min">ফাইলের সংখ্যা</string>
