@@ -207,7 +207,7 @@ internal class PairScan(
         val zone = deps.zone()
         return buildMap {
             for (e in local) {
-                if (e.isDir || e.blocked != null || base[e.path]?.remotePath != null || RelPath.name(e.path).substringAfterLast('.').lowercase() !in PHOTO_TYPES) continue
+                if (e.isDir || e.blocked != null || base[e.path]?.moved == false || RelPath.name(e.path).substringAfterLast('.').lowercase() !in PHOTO_TYPES) continue
                 val time = try {
                     fs.open(e.path).use { deps.captureTime(it, zone) }
                 } catch (_: SyncException) {
@@ -245,6 +245,7 @@ private class PairRun(
 
     private lateinit var known: ConcurrentHashMap<String, BaseEntry>
     private var tolerance = SyncPlanner.LOCAL_TIME_TOLERANCE_MS
+    private var ignoresCase = false
     private var scannedAt = 0L
 
     private val retry = AtomicBoolean()
@@ -271,6 +272,7 @@ private class PairRun(
         val base = deps.baseline.load(pair.id)
         known = ConcurrentHashMap(base)
         val traits = remote.traits(root)
+        ignoresCase = traits.caseInsensitive
         tolerance = maxOf(tolerance, traits.timePrecisionMs ?: UNKNOWN_PRECISION_MS)
         scannedAt = deps.now()
         if (request.paths != null) {
@@ -292,7 +294,8 @@ private class PairRun(
         if (request.mode != RunMode.RestoreMissing) updateHold(plan)
         carryOut(plan)
         dropSettledConflicts(plan)
-        if (request.mode == RunMode.RestoreMissing && recorder.run.failed == 0) deps.pairs.update(pair.id) { it.copy(hold = null) }
+        // Until everything is back, what is missing would count as deleted again.
+        if (request.mode == RunMode.RestoreMissing && recorder.run.failed == 0 && !retry.get()) deps.pairs.update(pair.id) { it.copy(hold = null) }
         if (cursor != null && recorder.run.failed == 0 && !retry.get() && !onHold) {
             recorder.save()
             deps.baseline.setCursor(pair, CursorRecord(deps.now(), fingerprint(), cursor).encode())
@@ -512,7 +515,8 @@ private class PairRun(
                 remote.makeDir(root, action.path)
                 recorder.done(EventType.MKDIR_REMOTE, action.path, row = remember(BaseEntry(action.path, true, syncedAt = deps.now())))
             }.also { progress.step() }
-            is Action.MoveRemote -> if (!moveRemote(action)) transfers += Action.Upload(action.path, action.path, action.local) else progress.step()
+            // Under another case the file is there already, so an upload would gain nothing.
+            is Action.MoveRemote -> if (!moveRemote(action) && !(ignoresCase && action.onlyCase)) transfers += Action.Upload(action.path, action.path, action.local) else progress.step()
             is Action.MoveLocal -> if (!moveLocal(action)) transfers += Action.Download(action.path, action.remote) else progress.step()
             is Action.KeepBoth -> transfers += keepBoth(action)
             is Action.ReportConflict -> reportConflict(action)
@@ -541,6 +545,7 @@ private class PairRun(
 
     /** Runs one step. A problem with one file is recorded and the run goes on; one that every file would have ends it. */
     private suspend fun attempt(action: Action, size: Long = 0, block: suspend () -> Unit): Boolean {
+        var othersToo = true
         val error = try {
             block()
             troubleInARow.set(0)
@@ -549,10 +554,13 @@ private class PairRun(
             retry.set(true)
             recorder.skipped(action.path, e.reason, size)
             return false
+        } catch (e: NoRoom) {
+            othersToo = false
+            SyncError(ErrorKind.DEVICE_FULL, e.detail)
         } catch (e: SyncException) {
             e.error
         }
-        if (error.kind.stopsRun) throw SyncException(error)
+        if (error.kind.stopsRun && othersToo) throw SyncException(error)
         if (error.kind == ErrorKind.FILE_CHANGED) {
             retry.set(true)
             recorder.skipped(action.path, SkipReason.CHANGING, size)
@@ -582,12 +590,14 @@ private class PairRun(
         copied += a.path
     }
 
+    private val Action.MoveRemote.onlyCase get() = path.equals(from, ignoreCase = true)
+
     private suspend fun moveRemote(a: Action.MoveRemote): Boolean {
         val old = known[a.from] ?: return false
         var moved = false
         attemptMove {
             requireSource(a.path, a.local)
-            requireRemote(a.path, null)
+            if (!(ignoresCase && a.onlyCase)) requireRemote(a.path, null)
             remote.move(root, a.from, a.path)
             moved = true
         }
@@ -676,7 +686,7 @@ private class PairRun(
                 val kept = current?.let { trash.keepRemote(a.remotePath, it, replaced = true) }
                 val sent = try {
                     // The engine verifies what arrived. A different size is not a failure in itself: SharePoint adds properties to Office files.
-                    fs.reading(a.path) { file -> remote.upload(root, file, a.remotePath) { progress.transferring(a.path, true, it) } }
+                    fs.reading(a.path) { file -> remote.upload(root, file, a.remotePath, isNew = current == null) { progress.transferring(a.path, true, it) } }
                 } catch (e: Exception) {
                     kept?.let { trash.putBack(it) }
                     throw e
@@ -727,7 +737,9 @@ private class PairRun(
 
     private fun requireSpace(size: Long) {
         val free = fs.freeBytes() ?: return
-        if (size > 0 && free < size + SPACE_RESERVE) throw SyncException(ErrorKind.DEVICE_FULL, "$free bytes free, $size needed")
+        if (size <= 0 || free >= size + SPACE_RESERVE) return
+        val detail = "$free bytes free, $size needed"
+        throw if (free < SPACE_RESERVE) SyncException(ErrorKind.DEVICE_FULL, detail) else NoRoom(detail)
     }
 
     /** The device file about to be read or renamed must be the one the plan was made for. */
@@ -743,7 +755,7 @@ private class PairRun(
         return current
     }
 
-    /** [requireTarget] for the service. Costs a request, so a new file is only checked when the listing is no longer fresh. */
+    /** [requireTarget] for the service. Costs a request, so for a new file it waits until the listing is no longer fresh; the upload checks once more. */
     private suspend fun requireRemote(path: String, expected: Entry?): Entry? {
         if (expected == null && deps.now() - scannedAt < FRESH_MS) return null
         val current = remote.stat(root, path) ?: return null

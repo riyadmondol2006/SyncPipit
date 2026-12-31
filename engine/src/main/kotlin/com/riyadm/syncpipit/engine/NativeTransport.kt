@@ -31,7 +31,7 @@ internal class NativeTransport(private val context: Context, private val secrets
         if (started) return
         startLock.withLock {
             if (started) return
-            load(configPassword())
+            load(configPassword(secrets))
             started = true
         }
     }
@@ -40,13 +40,6 @@ internal class NativeTransport(private val context: Context, private val secrets
         val status = IntArray(1)
         val reply = NativeEngine.rpc(method.toByteArray(), input.toByteArray(), status)
         return RcReply(status[0], String(reply))
-    }
-
-    private suspend fun configPassword(): String {
-        secrets.get(SecretStore.ENGINE_CONFIG_PASSWORD)?.let { return it }
-        val password = ByteArray(32).also(SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
-        secrets.put(SecretStore.ENGINE_CONFIG_PASSWORD, password)
-        return password
     }
 
     private fun load(password: String) {
@@ -90,6 +83,16 @@ internal class NativeTransport(private val context: Context, private val secrets
 
         @Volatile
         private var started = false
+
+        /** Made on first use. */
+        suspend fun configPassword(secrets: SecretStore): String {
+            secrets.get(SecretStore.ENGINE_CONFIG_PASSWORD)?.let { return it }
+            // A new password in place of one that is only out of reach would sign out every account for good.
+            if (secrets.has(SecretStore.ENGINE_CONFIG_PASSWORD)) throw SyncException(ErrorKind.UNKNOWN, "The Android Keystore does not answer")
+            val password = ByteArray(32).also(SecureRandom()::nextBytes).joinToString("") { "%02x".format(it) }
+            secrets.put(SecretStore.ENGINE_CONFIG_PASSWORD, password)
+            return password
+        }
 
         /**
          * Go reads certificates from files. Since Android 14 the current ones are in a system module, and the

@@ -245,6 +245,24 @@ class SyncEngineTest {
         assertEquals(RunResult.SUCCESS, activity.runs.value.last().result)
     }
 
+    @Test fun `a disk that is full when the app starts does not end the app`() {
+        write("a.txt")
+        val crashes = CopyOnWriteArrayList<Throwable>()
+        scope = CoroutineScope(SupervisorJob() + Dispatchers.Default + kotlinx.coroutines.CoroutineExceptionHandler { _, e -> crashes += e })
+        activity.broken = true
+        startEngine()
+        until("tried") { crashes.isNotEmpty() || platform.alarm == now + 5 * MINUTE }
+        assertTrue(crashes.toString(), crashes.isEmpty())
+        // Alarms and jobs call in directly.
+        platform.conditions.update { it.copy(wifi = false, metered = true) }
+        now = platform.alarm!!
+        runBlocking { engine.tick(); engine.reconcile() }
+        activity.broken = false
+        platform.conditions.update { it.copy(wifi = true, metered = false) }
+        until("uploaded") { remote.file("a.txt").exists() && engine.busy.value == 0 }
+        assertTrue(crashes.isEmpty())
+    }
+
     // --- Stopping -------------------------------------------------------------------------------------------------
 
     private fun block(op: String): CompletableDeferred<Unit> {

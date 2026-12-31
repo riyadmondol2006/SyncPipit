@@ -136,7 +136,7 @@ internal class SyncEngine(
 
     fun start() {
         scope.launch {
-            activity.closeAbandonedRuns()
+            guarded("Old runs not closed") { activity.closeAbandonedRuns() }
             planner.recover(settings.current())
             combine(settings.settings, pairs.pairs, accounts.accounts) { s, p, a -> Config(s, p, a.associateBy { it.id }) }.collect { new ->
                 val old = config
@@ -147,7 +147,7 @@ internal class SyncEngine(
                 ticks.trySend(Unit)
             }
         }
-        scope.launch { for (tick in ticks) guarded("Planning failed") { tick() } }
+        scope.launch { for (tick in ticks) tick() }
         scope.launch {
             platform.conditions.collectLatest {
                 delay(conditionSettleMs)
@@ -187,10 +187,10 @@ internal class SyncEngine(
     }
 
     /** Starts everything that is due and arranges to be woken for the rest. */
-    suspend fun tick() {
+    suspend fun tick() = guarded("Planning failed") {
         ready.await()
         tickLock.withLock {
-            val config = config ?: return
+            val config = config ?: return@guarded
             planner.drop(config.pairs.mapTo(HashSet()) { it.id })
             val next = HashMap<String, Long>()
             val waitingFor = HashSet<Blocker>()
@@ -251,9 +251,9 @@ internal class SyncEngine(
     }
 
     /** Finds files that no watcher reported: written while the app was not running, or by a program that bypasses it. */
-    suspend fun reconcile() {
+    suspend fun reconcile() = guarded("Comparing failed") {
         ready.await()
-        val config = config ?: return
+        val config = config ?: return@guarded
         for (pair in config.pairs.filter { it.instantUpload && it.method.uploads }) {
             if (isTaken(pair.id) || blockers(pair, requested = false).any { it !in Blockers.passing }) continue
             val changed = try {

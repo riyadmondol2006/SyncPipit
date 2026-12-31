@@ -230,6 +230,37 @@ class PathFsTest {
         val error = assertThrows(SyncException::class.java) { PathFs(root).move("a", "b") }
         assertEquals(ErrorKind.FILE_CHANGED, error.error.kind)
         assertEquals("b", File(root, "b").readText())
+        File(root, "A").writeText("other case")
+        assertEquals(ErrorKind.FILE_CHANGED, assertThrows(SyncException::class.java) { PathFs(root).move("a", "A") }.error.kind)
+        PathFs(root).move("b", "B")
+        assertEquals(setOf("a", "A", "B"), root.list()!!.toSet())
+        assertEquals("a" to "other case", File(root, "a").readText() to File(root, "A").readText())
+    }
+
+    @Test fun `two pairs on one folder do not touch each other's downloads`() {
+        val root = temp.newFolder("root")
+        val one = PathFs(root, staging = "incoming-1")
+        val other = PathFs(root, staging = "incoming-2")
+        val staged = one.stage("a.txt").also { it.writeText("for one") }
+        // Every run cleans up first, also the short one that settles a conflict.
+        other.cleanUp()
+        other.commit(other.stage("b.txt").also { it.writeText("for the other") }, "b.txt", 5_000)
+        one.commit(staged, "a.txt", 5_000)
+        assertEquals("for one" to "for the other", File(root, "a.txt").readText() to File(root, "b.txt").readText())
+        one.cleanUp(); other.cleanUp()
+        assertEquals(setOf("a.txt", "b.txt"), root.list()!!.toSet())
+    }
+
+    @Test fun `a folder renamed during a run is not created again`() {
+        val root = temp.newFolder("root").also { File(it, "a.txt").writeText("x") }
+        val fs = PathFs(root)
+        val staged = fs.stage("Sub/b.txt").also { it.writeText("new") }
+        root.renameTo(File(temp.root, "renamed"))
+        // It would hold next to nothing, and the next run would take everything else for deleted.
+        for (step in listOf({ fs.commit(staged, "Sub/b.txt", 5_000); Unit }, { fs.move("a.txt", ".syncpipit-trash/a.txt") })) {
+            assertEquals(ErrorKind.LOCAL_FOLDER_MISSING, assertThrows(SyncException::class.java) { step() }.error.kind)
+            assertFalse(root.exists())
+        }
     }
 
     @Test fun `a volume that goes away during the scan is an error`() {

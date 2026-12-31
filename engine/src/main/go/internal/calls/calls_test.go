@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"crypto/md5"
 	"crypto/tls"
 	"encoding/json"
 	"errors"
@@ -297,11 +298,70 @@ func TestUploadDetectsChangingFile(t *testing.T) {
 	putRemote(t, "acc_g", map[string]string{"type": "webdav", "url": server.URL, "vendor": "other"})
 	for _, early = range []bool{true, false} {
 		write(t, file, strings.Repeat("x", 40<<20))
-		_, err := call(t, "syncpipit/upload", rc.Params{"local": file, "fs": "acc_g:", "remote": "log"})
-		if !errors.Is(err, errChanged) {
-			t.Fatalf("early %v: %v", early, err)
+		out, err := call(t, "syncpipit/upload", rc.Params{"local": file, "fs": "acc_g:", "remote": "log"})
+		if early {
+			if !errors.Is(err, errChanged) {
+				t.Fatal(err)
+			}
+			continue
+		}
+		// What was read before the change arrived whole. An error now would leave a file on the server that nobody knows about.
+		if err != nil {
+			t.Fatal(err)
+		}
+		if size := out["item"].(map[string]any)["s"]; size != float64(40<<20) {
+			t.Fatalf("stored %v bytes", size)
 		}
 	}
+}
+
+// A service with hashes: the file changes after rclone's own check, while the stored one is read back.
+func TestUploadComparesHashOfWhatWasSent(t *testing.T) {
+	file := write(t, filepath.Join(t.TempDir(), "note"), "first version")
+	var stored []byte
+	looks := 0
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case "PUT":
+			stored, _ = io.ReadAll(r.Body)
+			w.WriteHeader(http.StatusCreated)
+		case "PROPFIND":
+			if stored == nil {
+				w.WriteHeader(http.StatusNotFound)
+				return
+			}
+			if looks++; looks == 2 {
+				write(t, file, "second version")
+			}
+			w.WriteHeader(http.StatusMultiStatus)
+			_, _ = fmt.Fprintf(w, `<?xml version="1.0"?><d:multistatus xmlns:d="DAV:" xmlns:oc="http://owncloud.org/ns"><d:response><d:href>/note</d:href><d:propstat><d:status>HTTP/1.1 200 OK</d:status><d:prop><d:getcontentlength>%d</d:getcontentlength><oc:checksums><oc:checksum>MD5:%x</oc:checksum></oc:checksums></d:prop></d:propstat></d:response></d:multistatus>`, len(stored), md5.Sum(stored))
+		}
+	}))
+	defer server.Close()
+	putRemote(t, "acc_h", map[string]string{"type": "webdav", "url": server.URL, "vendor": "owncloud"})
+	out := must(t, "syncpipit/upload", rc.Params{"local": file, "fs": "acc_h:", "remote": "note"})
+	if looks < 2 || string(stored) != "first version" || out["item"].(map[string]any)["s"] != float64(len(stored)) {
+		t.Fatalf("%d looks, stored %q, reported %v", looks, stored, out)
+	}
+}
+
+func TestUploadOfNewFileReplacesNothing(t *testing.T) {
+	server := davServer(t, false)
+	putRemote(t, "acc_n", map[string]string{"type": "webdav", "url": server.URL, "vendor": "other"})
+	file := write(t, filepath.Join(t.TempDir(), "f"), "from another phone")
+	in := rc.Params{"local": file, "fs": "acc_n:", "remote": "notes.txt", "new": true}
+	must(t, "syncpipit/upload", in)
+	write(t, file, "from this phone")
+	if _, err := call(t, "syncpipit/upload", in); !errors.Is(err, errExists) {
+		t.Fatal(err)
+	}
+	back := filepath.Join(t.TempDir(), "back")
+	must(t, "syncpipit/download", rc.Params{"local": back, "fs": "acc_n:", "remote": "notes.txt"})
+	if text, _ := os.ReadFile(back); string(text) != "from another phone" {
+		t.Fatalf("replaced by %q", text)
+	}
+	in["new"] = false
+	must(t, "syncpipit/upload", in)
 }
 
 func TestSame(t *testing.T) {
