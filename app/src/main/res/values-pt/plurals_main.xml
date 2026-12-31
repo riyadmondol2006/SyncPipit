@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="fmt_minutes_ago">
+        <item quantity="one">há %1$d min</item>
+        <item quantity="many">há %1$d min</item>
+        <item quantity="other">há %1$d min</item>
+    </plurals>
+    <plurals name="fmt_hours_ago">
+        <item quantity="one">há %1$d hora</item>
+        <item quantity="many">há %1$d de horas</item>
+        <item quantity="other">há %1$d horas</item>
+    </plurals>
+    <plurals name="fmt_days_ago">
+        <item quantity="one">há %1$d dia</item>
+        <item quantity="many">há %1$d de dias</item>
+        <item quantity="other">há %1$d dias</item>
+    </plurals>
+    <plurals name="fmt_in_minutes">
+        <item quantity="one">em %1$d min</item>
+        <item quantity="many">em %1$d min</item>
+        <item quantity="other">em %1$d min</item>
+    </plurals>
+    <plurals name="fmt_in_hours">
+        <item quantity="one">em %1$d hora</item>
+        <item quantity="many">em %1$d de horas</item>
+        <item quantity="other">em %1$d horas</item>
+    </plurals>
+    <plurals name="fmt_in_days">
+        <item quantity="one">em %1$d dia</item>
+        <item quantity="many">em %1$d de dias</item>
+        <item quantity="other">em %1$d dias</item>
+    </plurals>
+    <plurals name="home_attention_text">
+        <item quantity="one">%1$d item precisa da sua resposta.</item>
+        <item quantity="many">%1$d de itens precisam da sua resposta.</item>
+        <item quantity="other">%1$d itens precisam da sua resposta.</item>
+    </plurals>
+    <!-- %2$s is the reason, for example "Waiting for Wi-Fi" -->
+    <plurals name="home_partly_waiting">
+        <item quantity="one">%1$d par de pastas pausado: %2$s</item>
+        <item quantity="many">%1$d de pares de pastas pausados: %2$s</item>
+        <item quantity="other">%1$d pares de pastas pausados: %2$s</item>
+    </plurals>
+    <plurals name="home_show_more">
+        <item quantity="one">Mostrar mais %1$d</item>
+        <item quantity="many">Mostrar mais %1$d</item>
+        <item quantity="other">Mostrar mais %1$d</item>
+    </plurals>
+    <!-- %1$s is a folder pair, %2$d how many come after it -->
+    <plurals name="home_then_more">
+        <item quantity="one">Depois: %1$s e mais %2$d</item>
+        <item quantity="many">Depois: %1$s e mais %2$d</item>
+        <item quantity="other">Depois: %1$s e mais %2$d</item>
+    </plurals>
+    <plurals name="card_conflicts_title">
+        <item quantity="one">%1$d arquivo tem duas versões</item>
+        <item quantity="many">%1$d de arquivos têm duas versões</item>
+        <item quantity="other">%1$d arquivos têm duas versões</item>
+    </plurals>
+    <plurals name="card_failed_files">
+        <item quantity="one">Não foi possível sincronizar %1$d arquivo.</item>
+        <item quantity="many">Não foi possível sincronizar %1$d de arquivos.</item>
+        <item quantity="other">Não foi possível sincronizar %1$d arquivos.</item>
+    </plurals>
+    <plurals name="held_mass_delete">
+        <item quantity="one">A próxima sincronização excluiria %1$d arquivo, mais que o normal. Nada é excluído até você decidir.</item>
+        <item quantity="many">A próxima sincronização excluiria %1$d de arquivos, mais que o normal. Nada é excluído até você decidir.</item>
+        <item quantity="other">A próxima sincronização excluiria %1$d arquivos, mais que o normal. Nada é excluído até você decidir.</item>
+    </plurals>
+    <plurals name="held_source_empty">
+        <item quantity="one">Um lado de repente parece vazio. Sincronizar excluiria %1$d arquivo no outro. Nada é excluído até você decidir.</item>
+        <item quantity="many">Um lado de repente parece vazio. Sincronizar excluiria %1$d de arquivos no outro. Nada é excluído até você decidir.</item>
+        <item quantity="other">Um lado de repente parece vazio. Sincronizar excluiria %1$d arquivos no outro. Nada é excluído até você decidir.</item>
+    </plurals>
+    <plurals name="status_conflicts">
+        <item quantity="one">%1$d conflito</item>
+        <item quantity="many">%1$d de conflitos</item>
+        <item quantity="other">%1$d conflitos</item>
+    </plurals>
+    <plurals name="status_files_failed">
+        <item quantity="one">%1$d arquivo com falha</item>
+        <item quantity="many">%1$d de arquivos com falha</item>
+        <item quantity="other">%1$d arquivos com falha</item>
+    </plurals>
+    <plurals name="sum_uploaded">
+        <item quantity="one">%1$d enviado</item>
+        <item quantity="many">%1$d enviados</item>
+        <item quantity="other">%1$d enviados</item>
+    </plurals>
+    <plurals name="sum_downloaded">
+        <item quantity="one">%1$d baixado</item>
+        <item quantity="many">%1$d baixados</item>
+        <item quantity="other">%1$d baixados</item>
+    </plurals>
+    <plurals name="sum_deleted">
+        <item quantity="one">%1$d excluído</item>
+        <item quantity="many">%1$d excluídos</item>
+        <item quantity="other">%1$d excluídos</item>
+    </plurals>
+    <plurals name="editor_delay_days">
+        <item quantity="one">Esperar %1$d dia</item>
+        <item quantity="many">Esperar %1$d de dias</item>
+        <item quantity="other">Esperar %1$d dias</item>
+    </plurals>
+    <plurals name="files_patterns">
+        <item quantity="one">%1$d padrão</item>
+        <item quantity="many">%1$d de padrões</item>
+        <item quantity="other">%1$d padrões</item>
+    </plurals>
+    <plurals name="find_password_short">
+        <item quantity="one">Use pelo menos %1$d caractere na senha.</item>
+        <item quantity="many">Use pelo menos %1$d de caracteres na senha.</item>
+        <item quantity="other">Use pelo menos %1$d caracteres na senha.</item>
+    </plurals>
+    <plurals name="sched_every_minutes">
+        <item quantity="one">A cada %1$d minuto</item>
+        <item quantity="many">A cada %1$d de minutos</item>
+        <item quantity="other">A cada %1$d minutos</item>
+    </plurals>
+    <plurals name="sched_every_hours">
+        <item quantity="one">A cada hora</item>
+        <item quantity="many">A cada %1$d de horas</item>
+        <item quantity="other">A cada %1$d horas</item>
+    </plurals>
+    <plurals name="sched_every_days">
+        <item quantity="one">Todos os dias</item>
+        <item quantity="many">A cada %1$d de dias</item>
+        <item quantity="other">A cada %1$d dias</item>
+    </plurals>
+    <plurals name="preview_same">
+        <item quantity="one">%1$d arquivo já igual</item>
+        <item quantity="many">%1$d de arquivos já iguais</item>
+        <item quantity="other">%1$d arquivos já iguais</item>
+    </plurals>
+    <plurals name="preview_delete_device">
+        <item quantity="one">%1$d arquivo será excluído neste dispositivo.</item>
+        <item quantity="many">%1$d de arquivos serão excluídos neste dispositivo.</item>
+        <item quantity="other">%1$d arquivos serão excluídos neste dispositivo.</item>
+    </plurals>
+    <plurals name="preview_delete_remote">
+        <item quantity="one">%1$d arquivo será excluído no remoto.</item>
+        <item quantity="many">%1$d de arquivos serão excluídos no remoto.</item>
+        <item quantity="other">%1$d arquivos serão excluídos no remoto.</item>
+    </plurals>
+    <plurals name="conflicts_bulk_title">
+        <item quantity="one">Resolver %1$d conflito?</item>
+        <item quantity="many">Resolver %1$d de conflitos?</item>
+        <item quantity="other">Resolver %1$d conflitos?</item>
+    </plurals>
+    <plurals name="trash_count">
+        <item quantity="one">%1$d arquivo</item>
+        <item quantity="many">%1$d de arquivos</item>
+        <item quantity="other">%1$d arquivos</item>
+    </plurals>
+    <plurals name="trash_text">
+        <item quantity="one">Arquivos que a sincronização excluiu ou substituiu. Eles são mantidos por %1$d dia.</item>
+        <item quantity="many">Arquivos que a sincronização excluiu ou substituiu. Eles são mantidos por %1$d de dias.</item>
+        <item quantity="other">Arquivos que a sincronização excluiu ou substituiu. Eles são mantidos por %1$d dias.</item>
+    </plurals>
+    <plurals name="trash_delete_title">
+        <item quantity="one">Excluir %1$d cópia?</item>
+        <item quantity="many">Excluir %1$d de cópias?</item>
+        <item quantity="other">Excluir %1$d cópias?</item>
+    </plurals>
+</resources>
