@@ -17,6 +17,7 @@ concurrency:
 
 env:
   NDK_VERSION: 28.2.13676358
+  GO_VERSION: 1.27.5
 
 jobs:
   engine:
@@ -30,11 +31,11 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: engine/src/main/jniLibs/${{ matrix.abi }}
-          key: engine-${{ matrix.abi }}-${{ env.NDK_VERSION }}-${{ hashFiles('engine/src/main/go/**', 'engine/build-native.sh') }}
+          key: engine-${{ matrix.abi }}-${{ env.NDK_VERSION }}-go${{ env.GO_VERSION }}-${{ hashFiles('engine/src/main/go/**', 'engine/build-native.sh') }}
       - if: steps.built.outputs.cache-hit != 'true'
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: 1.27.5
+          go-version: ${{ env.GO_VERSION }}
           cache-dependency-path: engine/src/main/go/go.sum
       - if: steps.built.outputs.cache-hit != 'true'
         name: Build the transfer engine
