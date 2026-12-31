@@ -29,4 +29,5 @@ func Setup(ctx context.Context) {
 	// The app can be frozen between two polls; results must still be there when it wakes up.
 	rc.Opt.JobExpireDuration = fs.Duration(time.Hour)
 	installIdentityChecks(ctx)
+	installPKCE()
 }

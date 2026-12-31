@@ -60,9 +60,13 @@ engine/build-native.sh          # the transfer engine, once
 
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains how the parts fit together and the rules that protect user data.
 
-Every push to `main` is tested, signed and published as a release. A fork needs the repository secrets `KEYSTORE_BASE64`,
-`KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`, and its own certificate hash in `scripts/publish-release.sh`. Optional:
+Every push to `main` is tested, signed and published as a release. A fork needs an environment named `release`
+with the secrets `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`, and its own certificate hash in `scripts/publish-release.sh`. Optional:
 `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+
+## Licence
+
+SyncPipit is free software under the [GNU General Public License, version 3](LICENSE).
 
 ## Thanks
 

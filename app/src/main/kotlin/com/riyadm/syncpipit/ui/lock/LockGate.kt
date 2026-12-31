@@ -43,6 +43,7 @@ import com.riyadm.syncpipit.core.model.LockSettings
 import com.riyadm.syncpipit.nav.Route
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import java.util.WeakHashMap
 
 /** Screens that "protect settings only" locks: everything that changes the setup or can remove files. */
 fun isSettingsRoute(route: NavKey?): Boolean = when (route) {
@@ -183,17 +184,28 @@ private fun LockScreen(app: AppContainer, lock: LockSettings) {
 @Composable
 fun SecureWindow(activity: Activity?) {
     DisposableEffect(activity) {
-        activity?.window?.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        onDispose { activity?.window?.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
+        activity?.let { secure(it, 1) }
+        onDispose { activity?.let { secure(it, -1) } }
     }
+}
+
+/** How many parts of the screen want [activity] kept secret; one leaving must not expose the others. */
+private val secrecy = WeakHashMap<Activity, Int>()
+
+private fun secure(activity: Activity, change: Int) {
+    val wanted = (secrecy[activity] ?: 0) + change
+    secrecy[activity] = wanted
+    if (wanted > 0) activity.window.addFlags(WindowManager.LayoutParams.FLAG_SECURE) else activity.window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
 }
 
 /** The recents screen would otherwise keep a picture of the unlocked app. */
 @Composable
 private fun RecentsPreview(hidden: Boolean) {
     val activity = LocalActivity.current ?: return
-    DisposableEffect(activity, hidden) {
-        if (Build.VERSION.SDK_INT >= 33) activity.setRecentsScreenshotEnabled(!hidden)
-        onDispose {}
+    if (Build.VERSION.SDK_INT >= 33) {
+        LaunchedEffect(activity, hidden) { activity.setRecentsScreenshotEnabled(!hidden) }
+    } else if (hidden) {
+        // Older versions can only do this together with blocking screenshots.
+        SecureWindow(activity)
     }
 }
