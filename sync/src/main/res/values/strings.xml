@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_channel_syncing">Syncing</string>
+    <string name="sync_channel_syncing_about">Progress while files are copied</string>
+    <string name="sync_channel_watching">Watching</string>
+    <string name="sync_channel_watching_about">Shown while folders are watched for new files, or while sync waits for Wi-Fi or a charger. You can turn this one off.</string>
+    <string name="sync_channel_results">Results</string>
+    <string name="sync_channel_results_about">What a finished sync changed</string>
+    <string name="sync_channel_problems">Problems</string>
+    <string name="sync_channel_problems_about">Failed syncs, conflicts, and deletes that wait for your decision</string>
+    <string name="sync_channel_updates">Updates</string>
+    <string name="sync_channel_updates_about">New versions of SyncPipit</string>
+
+    <string name="sync_syncing">Syncing</string>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_syncing_pair">Syncing %1$s</string>
+    <string name="sync_phase_starting">Getting ready</string>
+    <string name="sync_phase_waking">Waking up the server</string>
+    <string name="sync_phase_looking">Looking for changes</string>
+    <string name="sync_phase_stopping">Stopping</string>
+    <!-- The quantity is the total. -->
+    <plurals name="sync_progress">
+        <item quantity="one">%1$d of %2$d file</item>
+        <item quantity="other">%1$d of %2$d files</item>
+    </plurals>
+    <!-- %3$s: amount of data, e.g. 3.4 MB -->
+    <plurals name="sync_progress_speed">
+        <item quantity="one">%1$d of %2$d file, %3$s per second</item>
+        <item quantity="other">%1$d of %2$d files, %3$s per second</item>
+    </plurals>
+    <string name="sync_action_stop">Stop</string>
+    <plurals name="sync_waiting_pairs">
+        <item quantity="one">%1$d more waiting</item>
+        <item quantity="other">%1$d more waiting</item>
+    </plurals>
+
+    <plurals name="sync_watching_folders">
+        <item quantity="one">Watching %1$d folder</item>
+        <item quantity="other">Watching %1$d folders</item>
+    </plurals>
+    <string name="sync_watching_text">New files are uploaded as soon as they are saved</string>
+    <string name="sync_waiting_title">Sync is waiting</string>
+    <string name="sync_waiting_text">It starts when your network and battery conditions are met</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_held_title">%1$s needs your decision</string>
+    <plurals name="sync_held_deletes">
+        <item quantity="one">Sync would delete %1$d file. Nothing has been deleted. Check the list before it goes on.</item>
+        <item quantity="other">Sync would delete %1$d files. Nothing has been deleted. Check the list before it goes on.</item>
+    </plurals>
+    <string name="sync_held_empty">One side is suddenly empty. Nothing has been deleted. Check both folders before sync goes on.</string>
+    <string name="sync_held_review">The first sync would delete or replace files that are there now. Check the list before it goes on.</string>
+    <plurals name="sync_conflicts_title">
+        <item quantity="one">%1$d file was changed on both sides</item>
+        <item quantity="other">%1$d files were changed on both sides</item>
+    </plurals>
+    <string name="sync_conflicts_text">In %1$s. No version has been lost. Open the app to see them.</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_done_title">%1$s synced</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">%1$d file uploaded</item>
+        <item quantity="other">%1$d files uploaded</item>
+    </plurals>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%1$d file downloaded</item>
+        <item quantity="other">%1$d files downloaded</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%1$d file deleted</item>
+        <item quantity="other">%1$d files deleted</item>
+    </plurals>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_failed_title">%1$s could not sync</string>
+    <!-- %2$s: name of a folder pair -->
+    <plurals name="sync_partial_title">
+        <item quantity="one">%1$d file in %2$s could not sync</item>
+        <item quantity="other">%1$d files in %2$s could not sync</item>
+    </plurals>
+    <string name="sync_stale_title">%1$s has not synced lately</string>
+    <plurals name="sync_stale_text">
+        <item quantity="one">The last complete sync was %1$d day ago. Open the app to see what is stopping it.</item>
+        <item quantity="other">The last complete sync was %1$d days ago. Open the app to see what is stopping it.</item>
+    </plurals>
+
+    <string name="sync_error_no_network">There was no network connection. The next sync tries again.</string>
+    <string name="sync_error_unreachable">The server did not answer. Check that it is on and that you can reach it from this network.</string>
+    <string name="sync_error_sign_in">The sign-in has expired. Reconnect the account to keep syncing.</string>
+    <string name="sync_error_denied">Access was refused. Check the permissions of the folder and the account.</string>
+    <string name="sync_error_quota">The account is full. Free up space there or change the plan, then sync again.</string>
+    <string name="sync_error_device_full">This device is almost full. Free up space, then sync again.</string>
+    <string name="sync_error_rate">The service asked for a pause. The next sync tries again.</string>
+    <string name="sync_error_local_missing">The folder on this device is missing. If it is on an SD card or USB drive, connect it again. Nothing has been deleted.</string>
+    <string name="sync_error_remote_missing">The remote folder is missing. Create it again or choose another one. Nothing has been deleted.</string>
+    <string name="sync_error_not_writable">The folder on this device cannot be written to.</string>
+    <string name="sync_error_permission">SyncPipit may not read your files. Allow access to all files in the settings.</string>
+    <string name="sync_error_identity">The server\'s identity could not be confirmed or has changed. Reconnect the account to check it.</string>
+    <string name="sync_error_server">The server reported an error. The next sync tries again.</string>
+    <string name="sync_error_other">Open the app to see what happened.</string>
+</resources>

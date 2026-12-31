@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- Lets the tests start the real service, receivers and jobs with fakes behind them. -->
+    <application android:name="com.riyadm.syncpipit.sync.TestApp">
+        <activity
+            android:name="com.riyadm.syncpipit.sync.PickerActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.DeviceDefault" />
+    </application>
+</manifest>

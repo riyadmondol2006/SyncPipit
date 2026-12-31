@@ -14,6 +14,9 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
+    // Fakes for the runner and the engine, used on the computer and on the device.
+    sourceSets["test"].kotlin.directories += "src/sharedTest/kotlin"
+    sourceSets["androidTest"].kotlin.directories += "src/sharedTest/kotlin"
 }
 dependencies {
     api(project(":core"))
