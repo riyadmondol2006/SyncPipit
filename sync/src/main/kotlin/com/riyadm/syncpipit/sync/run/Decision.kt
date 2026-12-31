@@ -4,6 +4,7 @@ import com.riyadm.syncpipit.core.contract.RemoteRoot
 import com.riyadm.syncpipit.core.contract.RemoteStorage
 import com.riyadm.syncpipit.core.contract.RemoteTraits
 import com.riyadm.syncpipit.core.model.AppSettings
+import com.riyadm.syncpipit.core.model.ErrorKind
 import com.riyadm.syncpipit.core.model.FolderPair
 import com.riyadm.syncpipit.core.model.SkipReason
 import com.riyadm.syncpipit.core.model.SyncException
@@ -51,7 +52,8 @@ internal class Decision(
             try {
                 compared[question.path] = same(question)
             } catch (e: SyncException) {
-                if (e.error.kind.stopsRun || e.error.kind.transient) throw e
+                val onlyThis = e.error.kind == ErrorKind.FILE_CHANGED
+                if (e.error.kind.stopsRun || e.error.kind.transient && !onlyThis) throw e
                 // Neither "same" nor "different" would be true, and "different" could create a second copy.
                 unreadable += question.path
             }

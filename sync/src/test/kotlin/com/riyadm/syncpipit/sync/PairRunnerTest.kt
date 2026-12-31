@@ -885,6 +885,15 @@ class PairRunnerTest {
         assertNotNull(activity.events.find { it.skip == SkipReason.UNREADABLE })
     }
 
+    @Test fun `a file that goes away while it is compared does not end the run`() {
+        write(device, "a.txt", "abc")
+        write(remote.dir, "a.txt", "xyz")
+        write(device, "b.txt", "new")
+        failOn("compare", "a.txt", ErrorKind.FILE_CHANGED)
+        assertEquals(RunResult.SUCCESS, sync().run.result)
+        assertEquals("new", remote.file("b.txt").readText())
+    }
+
     private fun FakePairs.get() = pairs.value.single()
 
     private companion object {
