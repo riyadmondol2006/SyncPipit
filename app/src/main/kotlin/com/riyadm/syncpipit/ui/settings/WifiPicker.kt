@@ -71,6 +71,7 @@ fun WifiPickerSheet(title: String, selected: List<String>, onSave: (List<String>
     val context = LocalContext.current
     val current by LocalApp.current.sync.conditions.collectAsStateWithLifecycle()
     var chosen by rememberSaveable { mutableStateOf(selected) }
+    var typed by rememberSaveable { mutableStateOf("") }
     var location by remember { mutableStateOf(readLocation(context)) }
     var nearby by remember { mutableStateOf(emptyList<String>()) }
     LifecycleResumeEffect(Unit) {
@@ -98,7 +99,7 @@ fun WifiPickerSheet(title: String, selected: List<String>, onSave: (List<String>
         LazyColumn(Modifier.weight(1f, fill = false).padding(horizontal = 24.dp)) {
             item {
                 val add = { name: String -> if (name.isNotBlank() && name.trim() !in chosen) chosen = chosen + name.trim() }
-                NameField(add)
+                NameField(typed, { typed = it }) { add(typed); typed = "" }
             }
             items(chosen, { "chosen-$it" }) { name -> NetworkRow(name, true, if (name == current.ssid) stringResource(R.string.wifi_connected) else null) { chosen = chosen - name } }
             items(names, { "near-$it" }) { name -> NetworkRow(name, false, if (name == current.ssid) stringResource(R.string.wifi_connected) else null) { chosen = chosen + name } }
@@ -115,17 +116,15 @@ fun WifiPickerSheet(title: String, selected: List<String>, onSave: (List<String>
         }
         Row(Modifier.fillMaxWidth().windowInsetsPadding(bars).padding(horizontal = 24.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
             TextButton({ close() }) { Text(stringResource(R.string.action_cancel)) }
-            Button({ onSave(chosen); close() }) { Text(stringResource(R.string.action_save)) }
+            Button({ onSave((chosen + typed.trim()).filter { it.isNotEmpty() }.distinct()); close() }) { Text(stringResource(R.string.action_save)) }
         }
     }
 }
 
 @Composable
-private fun NameField(onAdd: (String) -> Unit) {
-    var name by rememberSaveable { mutableStateOf("") }
-    val add = { onAdd(name); name = "" }
+private fun NameField(name: String, onChange: (String) -> Unit, add: () -> Unit) {
     OutlinedTextField(
-        name, { name = it }, Modifier.fillMaxWidth().padding(vertical = 12.dp),
+        name, onChange, Modifier.fillMaxWidth().padding(vertical = 12.dp),
         label = { Text(stringResource(R.string.wifi_name)) },
         supportingText = { Text(stringResource(R.string.wifi_name_help)) },
         singleLine = true,

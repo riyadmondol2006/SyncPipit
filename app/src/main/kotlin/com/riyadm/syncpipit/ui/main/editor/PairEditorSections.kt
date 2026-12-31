@@ -78,18 +78,21 @@ fun FileRules(pair: FolderPair, settings: AppSettings, edit: Edit) {
 
 @Composable
 private fun Patterns(title: String, help: String, patterns: List<String>, onChange: (List<String>) -> Unit) {
+    // What is still in the field counts, too: whoever presses Save without the plus sign means it.
     var typing by rememberSaveable { mutableStateOf("") }
-    val add = {
-        val line = typing.trim()
-        if (line.isNotEmpty()) onChange((patterns + line).distinct())
-        typing = ""
+    var added by rememberSaveable { mutableStateOf(patterns) }
+    val update = { list: List<String>, text: String ->
+        added = list
+        typing = text
+        onChange((list + text.trim()).filter { it.isNotEmpty() }.distinct())
     }
+    val add = { update((added + typing.trim()).filter { it.isNotEmpty() }.distinct(), "") }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(title, style = MaterialTheme.typography.bodyLarge)
-        if (patterns.isNotEmpty()) {
+        if (added.isNotEmpty()) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                patterns.forEach { pattern ->
-                    InputChip(false, { onChange(patterns - pattern) }, { Text(pattern) }, trailingIcon = {
+                added.forEach { pattern ->
+                    InputChip(false, { update(added - pattern, typing) }, { Text(pattern) }, trailingIcon = {
                         Icon(painterResource(R.drawable.ic_close), stringResource(R.string.files_remove, pattern), Modifier.size(18.dp))
                     })
                 }
@@ -97,7 +100,7 @@ private fun Patterns(title: String, help: String, patterns: List<String>, onChan
         }
         OutlinedTextField(
             value = typing,
-            onValueChange = { typing = it },
+            onValueChange = { update(added, it) },
             modifier = Modifier.fillMaxWidth(),
             label = { Text(stringResource(R.string.files_pattern)) },
             supportingText = { Text(help) },
