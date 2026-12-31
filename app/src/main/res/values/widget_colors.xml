@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- For the widget picker, which shows a plain layout. The widgets themselves use the app's colour schemes. -->
+<resources>
+    <color name="widget_preview_surface">#FFFFFF</color>
+    <color name="widget_preview_row">#E4EAEF</color>
+    <color name="widget_preview_text">#14212B</color>
+    <color name="widget_preview_hint">#50606C</color>
+    <color name="widget_preview_button">#14212B</color>
+    <color name="widget_preview_on_button">#FFFFFF</color>
+    <color name="widget_preview_accent">#B4481A</color>
+</resources>
