@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the connection steps and of the page the browser shows after a sign-in. -->
+<resources>
+    <string name="engine_code_needed">अपने खाते का दो-चरणों वाला कोड डालें।</string>
+    <string name="engine_code_apple">अपने Apple डिवाइस पर दिखा कोड डालें, या मैसेज पाने के लिए sms लिखें।</string>
+    <string name="engine_code_sms">मैसेज में आया कोड डालें।</string>
+    <string name="engine_choose_library">लाइब्रेरी चुनें</string>
+    <string name="engine_choose_site">साइट चुनें</string>
+    <string name="engine_choose_shared_drive">शेयर की गई ड्राइव चुनें</string>
+    <string name="engine_choose_team">टीम चुनें</string>
+    <string name="engine_choose_workspace">वर्कस्पेस चुनें</string>
+    <string name="engine_choose_phone">कोड यहां भेजें</string>
+    <string name="engine_choose_other">कोई विकल्प चुनें</string>
+    <string name="engine_no_browser_login">इस सर्वर पर ब्राउज़र से साइन-इन नहीं है। इसके बजाय उपयोगकर्ता नाम और ऐप पासवर्ड से साइन इन करें।</string>
+    <string name="engine_page_done_title">आप साइन इन हो गए हैं</string>
+    <string name="engine_page_done_text">अब आप SyncPipit पर लौट सकते हैं। यह टैब बंद किया जा सकता है।</string>
+    <string name="engine_page_done_button">SyncPipit पर लौटें</string>
+    <string name="engine_page_failed_title">साइन-इन नहीं हो पाया</string>
+    <string name="engine_page_failed_text">SyncPipit पर लौटकर फिर कोशिश करें।</string>
+</resources>

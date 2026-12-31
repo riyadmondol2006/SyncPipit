@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Updates -->
+    <string name="update_title">अपडेट</string>
+    <string name="update_badge">%1$s उपलब्ध</string>
+    <string name="update_channel">ऐप अपडेट</string>
+    <string name="update_channel_description">SyncPipit का नया वर्शन आने पर बताता है</string>
+    <string name="update_notification_title">SyncPipit %1$s उपलब्ध है</string>
+    <string name="update_notification_text">देखें कि नया क्या है और इंस्टॉल करें</string>
+    <string name="update_ready_title">अपडेट तैयार है</string>
+    <string name="update_ready_text">इंस्टॉल की पुष्टि के लिए टैप करें</string>
+    <string name="update_installed">इंस्टॉल किया गया वर्शन</string>
+    <string name="update_check">अपडेट देखें</string>
+    <string name="update_checking">जांच हो रही है…</string>
+    <string name="update_checked">पिछली जांच: %1$s</string>
+    <string name="update_never_checked">अभी जांच नहीं हुई</string>
+    <string name="update_current">यह सबसे नया वर्शन है।</string>
+    <string name="update_newer">वर्शन %1$s आ गया है।</string>
+    <string name="update_no_release">अभी कोई वर्शन प्रकाशित नहीं हुआ है।</string>
+    <string name="update_rate_limited">GitHub एक कनेक्शन से हर घंटे कुछ ही जांच की अनुमति देता है। %1$s के बाद फिर कोशिश करें।</string>
+    <string name="update_offline">GitHub तक पहुंच नहीं हो सकी। इंटरनेट कनेक्शन जांचें।</string>
+    <string name="update_unusable">GitHub के जवाब में इस डिवाइस के लिए कोई वर्शन नहीं था। बाद में फिर कोशिश करें।</string>
+    <string name="update_install">डाउनलोड करके इंस्टॉल करें</string>
+    <string name="update_install_ready">इंस्टॉल करें</string>
+    <string name="update_retry">फिर कोशिश करें</string>
+    <string name="update_skip">यह वर्शन छोड़ें</string>
+    <string name="update_skipped">आपने यह वर्शन छोड़ दिया है, इसलिए इसकी सूचनाएं नहीं आएंगी।</string>
+    <string name="update_progress">%2$s में से %1$s</string>
+    <string name="update_verifying">डाउनलोड की जांच हो रही है…</string>
+    <string name="update_installing">इंस्टॉल हो रहा है। Android आपसे पुष्टि मांग सकता है।</string>
+    <string name="update_notes">नया क्या है</string>
+    <string name="update_page">GitHub पर खोलें</string>
+    <string name="update_auto">अपने-आप जांचें</string>
+    <string name="update_auto_summary">दिन में एक बार। आपकी मर्ज़ी के बिना कुछ इंस्टॉल नहीं होता।</string>
+    <string name="update_wifi_only">सिर्फ़ वाई-फ़ाई पर डाउनलोड करें</string>
+    <string name="update_note">अपडेट GitHub पर प्रोजेक्ट के पेज से आते हैं। इंस्टॉल से पहले ऐप जांचता है कि फ़ाइल पूरी है और उसी कुंजी से साइन है जिससे यह वर्शन। अनुरोध के अलावा कुछ नहीं भेजा जाता।</string>
+    <string name="update_mobile_title">वाई-फ़ाई के बिना डाउनलोड करें?</string>
+    <string name="update_mobile_text">आप मोबाइल डेटा या सीमित डेटा वाले वाई-फ़ाई पर हैं। डाउनलोड %1$s का है।</string>
+    <string name="update_mobile_confirm">डाउनलोड करें</string>
+    <string name="update_permission">नया वर्शन डाउनलोड होकर जांच लिया गया है। SyncPipit के इसे इंस्टॉल करने से पहले Android को आपकी अनुमति चाहिए। सिर्फ़ इसके अपने अपडेट ही इंस्टॉल होते हैं।</string>
+    <string name="update_error_download">डाउनलोड बीच में रुक गया। फिर कोशिश करने पर वहीं से आगे बढ़ेगा।</string>
+    <string name="update_error_storage">इस डिवाइस पर काफ़ी खाली जगह नहीं है।</string>
+    <string name="update_error_no_digest">इस रिलीज़ का कोई checksum नहीं है, इसलिए डाउनलोड की जांच नहीं हो सकती। इसे इंस्टॉल नहीं किया गया।</string>
+    <string name="update_error_digest">डाउनलोड खराब था और मिटा दिया गया। फिर कोशिश करें।</string>
+    <string name="update_error_signature">यह फ़ाइल असली SyncPipit अपडेट नहीं है और मिटा दी गई। कृपया इसकी रिपोर्ट करें।</string>
+    <string name="update_error_not_newer">यह फ़ाइल इंस्टॉल किए गए वर्शन से नई नहीं है। कुछ नहीं बदला गया।</string>
+    <string name="update_error_cancelled">इंस्टॉल रद्द कर दिया गया। डाउनलोड रखा गया है।</string>
+    <string name="update_error_blocked">Android या किसी सुरक्षा ऐप ने इंस्टॉल रोक दिया।</string>
+    <string name="update_error_conflict">Android ने यह वर्शन नहीं लिया। यह इस डिवाइस या इंस्टॉल किए ऐप के लिए सही नहीं है।</string>
+    <string name="update_error_install">Android अपडेट इंस्टॉल नहीं कर सका।</string>
+</resources>
