@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_channel_syncing">সিঙ্ক</string>
+    <string name="sync_channel_syncing_about">ফাইল কপি হওয়ার অগ্রগতি</string>
+    <string name="sync_channel_watching">নজরদারি</string>
+    <string name="sync_channel_watching_about">নতুন ফাইলের জন্য ফোল্ডারে নজর রাখার সময়, বা সিঙ্ক ওয়াই-ফাই বা চার্জারের অপেক্ষায় থাকলে দেখানো হয়। এটি বন্ধ করতে পারেন।</string>
+    <string name="sync_channel_results">ফলাফল</string>
+    <string name="sync_channel_results_about">শেষ হওয়া সিঙ্কে কী বদলেছে</string>
+    <string name="sync_channel_problems">সমস্যা</string>
+    <string name="sync_channel_problems_about">ব্যর্থ সিঙ্ক, কনফ্লিক্ট, আর আপনার সিদ্ধান্তের অপেক্ষায় থাকা মোছা</string>
+    <string name="sync_channel_updates">আপডেট</string>
+    <string name="sync_channel_updates_about">SyncPipit-এর নতুন ভার্সন</string>
+
+    <string name="sync_syncing">সিঙ্ক হচ্ছে</string>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_syncing_pair">%1$s সিঙ্ক হচ্ছে</string>
+    <string name="sync_phase_starting">প্রস্তুত হচ্ছে</string>
+    <string name="sync_phase_waking">সার্ভার জাগানো হচ্ছে</string>
+    <string name="sync_phase_looking">পরিবর্তন খোঁজা হচ্ছে</string>
+    <string name="sync_phase_stopping">থামানো হচ্ছে</string>
+    <!-- The quantity is the total. -->
+    <plurals name="sync_progress">
+        <item quantity="one">%2$dটির মধ্যে %1$dটি ফাইল</item>
+        <item quantity="other">%2$dটির মধ্যে %1$dটি ফাইল</item>
+    </plurals>
+    <!-- %3$s: amount of data, e.g. 3.4 MB -->
+    <plurals name="sync_progress_speed">
+        <item quantity="one">%2$dটির মধ্যে %1$dটি ফাইল, প্রতি সেকেন্ডে %3$s</item>
+        <item quantity="other">%2$dটির মধ্যে %1$dটি ফাইল, প্রতি সেকেন্ডে %3$s</item>
+    </plurals>
+    <string name="sync_action_stop">থামান</string>
+    <plurals name="sync_waiting_pairs">
+        <item quantity="one">আরও %1$dটি অপেক্ষায়</item>
+        <item quantity="other">আরও %1$dটি অপেক্ষায়</item>
+    </plurals>
+
+    <plurals name="sync_watching_folders">
+        <item quantity="one">%1$dটি ফোল্ডারে নজর রাখা হচ্ছে</item>
+        <item quantity="other">%1$dটি ফোল্ডারে নজর রাখা হচ্ছে</item>
+    </plurals>
+    <string name="sync_watching_text">নতুন ফাইল সেভ হওয়া মাত্রই আপলোড হয়</string>
+    <string name="sync_waiting_title">সিঙ্ক অপেক্ষায় আছে</string>
+    <string name="sync_waiting_text">আপনার নেটওয়ার্ক ও ব্যাটারির শর্ত পূরণ হলে শুরু হবে</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_held_title">%1$s-এ আপনার সিদ্ধান্ত দরকার</string>
+    <plurals name="sync_held_deletes">
+        <item quantity="one">সিঙ্ক %1$dটি ফাইল মুছত। কিছুই মোছা হয়নি। এগোনোর আগে তালিকাটি দেখুন।</item>
+        <item quantity="other">সিঙ্ক %1$dটি ফাইল মুছত। কিছুই মোছা হয়নি। এগোনোর আগে তালিকাটি দেখুন।</item>
+    </plurals>
+    <string name="sync_held_empty">এক পাশ হঠাৎ খালি। কিছুই মোছা হয়নি। সিঙ্ক এগোনোর আগে দুটি ফোল্ডারই দেখুন।</string>
+    <string name="sync_held_review">প্রথম সিঙ্ক এখন থাকা কিছু ফাইল মুছবে বা প্রতিস্থাপন করবে। এগোনোর আগে তালিকাটি দেখুন।</string>
+    <plurals name="sync_conflicts_title">
+        <item quantity="one">%1$dটি ফাইল দুই পাশেই বদলেছে</item>
+        <item quantity="other">%1$dটি ফাইল দুই পাশেই বদলেছে</item>
+    </plurals>
+    <string name="sync_conflicts_text">ফোল্ডার জোড়া: %1$s। কোনো ভার্সন হারায়নি। দেখতে অ্যাপ খুলুন।</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_done_title">%1$s সিঙ্ক হয়েছে</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">%1$dটি ফাইল আপলোড হয়েছে</item>
+        <item quantity="other">%1$dটি ফাইল আপলোড হয়েছে</item>
+    </plurals>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%1$dটি ফাইল ডাউনলোড হয়েছে</item>
+        <item quantity="other">%1$dটি ফাইল ডাউনলোড হয়েছে</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%1$dটি ফাইল মোছা হয়েছে</item>
+        <item quantity="other">%1$dটি ফাইল মোছা হয়েছে</item>
+    </plurals>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_failed_title">%1$s সিঙ্ক করা যায়নি</string>
+    <!-- %2$s: name of a folder pair -->
+    <plurals name="sync_partial_title">
+        <item quantity="one">%2$s-এর %1$dটি ফাইল সিঙ্ক করা যায়নি</item>
+        <item quantity="other">%2$s-এর %1$dটি ফাইল সিঙ্ক করা যায়নি</item>
+    </plurals>
+    <string name="sync_stale_title">%1$s অনেক দিন সিঙ্ক হয়নি</string>
+    <plurals name="sync_stale_text">
+        <item quantity="one">শেষ সম্পূর্ণ সিঙ্ক হয়েছিল %1$d দিন আগে। কী আটকাচ্ছে দেখতে অ্যাপ খুলুন।</item>
+        <item quantity="other">শেষ সম্পূর্ণ সিঙ্ক হয়েছিল %1$d দিন আগে। কী আটকাচ্ছে দেখতে অ্যাপ খুলুন।</item>
+    </plurals>
+
+    <string name="sync_error_no_network">নেটওয়ার্ক সংযোগ ছিল না। পরের সিঙ্কে আবার চেষ্টা হবে।</string>
+    <string name="sync_error_unreachable">সার্ভার সাড়া দেয়নি। এটি চালু আছে কিনা এবং এই নেটওয়ার্ক থেকে পৌঁছানো যায় কিনা দেখুন।</string>
+    <string name="sync_error_sign_in">সাইন ইন-এর মেয়াদ শেষ হয়ে গেছে। সিঙ্ক চালিয়ে যেতে অ্যাকাউন্টটি আবার সংযোগ করুন।</string>
+    <string name="sync_error_denied">অ্যাক্সেস প্রত্যাখ্যান করা হয়েছে। ফোল্ডার ও অ্যাকাউন্টের অনুমতি দেখুন।</string>
+    <string name="sync_error_quota">অ্যাকাউন্ট ভরে গেছে। সেখানে জায়গা খালি করুন বা প্ল্যান বদলান, তারপর আবার সিঙ্ক করুন।</string>
+    <string name="sync_error_device_full">এই ডিভাইস প্রায় ভরে গেছে। জায়গা খালি করে আবার সিঙ্ক করুন।</string>
+    <string name="sync_error_rate">সার্ভিস বিরতি চেয়েছে। পরের সিঙ্কে আবার চেষ্টা হবে।</string>
+    <string name="sync_error_local_missing">এই ডিভাইসের ফোল্ডারটি পাওয়া যাচ্ছে না। এটি SD কার্ড বা USB ড্রাইভে থাকলে আবার লাগান। কিছুই মোছা হয়নি।</string>
+    <string name="sync_error_remote_missing">রিমোট ফোল্ডারটি পাওয়া যাচ্ছে না। আবার তৈরি করুন বা অন্যটি বেছে নিন। কিছুই মোছা হয়নি।</string>
+    <string name="sync_error_not_writable">এই ডিভাইসের ফোল্ডারটিতে লেখা যাচ্ছে না।</string>
+    <string name="sync_error_permission">SyncPipit-এর আপনার ফাইল পড়ার অনুমতি নেই। সেটিংসে সব ফাইলে অ্যাক্সেস দিন।</string>
+    <string name="sync_error_identity">সার্ভারের পরিচয় নিশ্চিত করা যায়নি বা বদলে গেছে। যাচাই করতে অ্যাকাউন্টটি আবার সংযোগ করুন।</string>
+    <string name="sync_error_server">সার্ভার একটি ত্রুটি জানিয়েছে। পরের সিঙ্কে আবার চেষ্টা হবে।</string>
+    <string name="sync_error_other">কী হয়েছে দেখতে অ্যাপ খুলুন।</string>
+</resources>
