@@ -52,7 +52,7 @@ class JsonBackupManager internal constructor(
         val sealed = if (password != null && file.sealed != null) file.unseal(password) else null
         if (sealed != null) {
             connector.importConfig(sealed.engineConfig)
-            sealed.secrets.forEach { (name, value) -> secrets.put(name, value) }
+            file.secretsToRestore(sealed).forEach { (name, value) -> secrets.put(name, value) }
         }
         db.withTransaction {
             file.accounts.forEach { account ->

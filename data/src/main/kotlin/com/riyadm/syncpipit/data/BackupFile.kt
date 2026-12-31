@@ -2,6 +2,7 @@ package com.riyadm.syncpipit.data
 
 import com.riyadm.syncpipit.core.contract.BackupException
 import com.riyadm.syncpipit.core.contract.BackupProblem
+import com.riyadm.syncpipit.core.contract.SecretStore
 import com.riyadm.syncpipit.core.model.Account
 import com.riyadm.syncpipit.core.model.AppSettings
 import com.riyadm.syncpipit.core.model.FolderPair
@@ -63,6 +64,12 @@ internal data class BackupFile(
         } catch (e: SerializationException) {
             throw damaged(e)
         }
+    }
+
+    /** The passwords and client secrets that belong to this file's pairs and services. Any other name, such as the engine's own password, is ignored. */
+    fun secretsToRestore(from: BackupSecrets): Map<String, String> {
+        val names = settings.oauthClientIds.keys.map(SecretStore::oauthSecret) + pairs.map { SecretStore.pairPassword(it.id) }
+        return from.secrets.filterKeys { it in names }
     }
 
     /** The readable part is authenticated together with the secrets: nobody can point a pair elsewhere and keep the sign-ins. */

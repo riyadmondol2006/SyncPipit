@@ -2,6 +2,7 @@ package com.riyadm.syncpipit.data
 
 import com.riyadm.syncpipit.core.contract.BackupException
 import com.riyadm.syncpipit.core.contract.BackupProblem
+import com.riyadm.syncpipit.core.contract.SecretStore
 import com.riyadm.syncpipit.core.model.Account
 import com.riyadm.syncpipit.core.model.AppSettings
 import com.riyadm.syncpipit.core.model.FolderPair
@@ -54,6 +55,13 @@ class BackupFileTest {
         assertEquals(BackupProblem.NOT_A_BACKUP, problem { read(text.dropLast(20)) })
         assertEquals(BackupProblem.DAMAGED, problem { read("""{"format":"syncpipit-backup","version":1}""") })
         assertEquals("pair without its account", BackupProblem.DAMAGED, problem { read(text.replace("\"accountId\":\"a\"", "\"accountId\":\"b\"")) })
+    }
+
+    @Test fun `only secrets of its own pairs and services are restored`() {
+        val own = file.copy(settings = AppSettings(oauthClientIds = mapOf("gdrive" to "id")))
+        val wanted = mapOf(SecretStore.pairPassword("p") to "a", SecretStore.oauthSecret("gdrive") to "b")
+        val foreign = mapOf(SecretStore.ENGINE_CONFIG_PASSWORD to "known to the sender", SecretStore.pairPassword("other") to "c", SecretStore.oauthSecret("box") to "d")
+        assertEquals(wanted, own.secretsToRestore(BackupSecrets(secrets = wanted + foreign)))
     }
 
     /** Ids become names of config sections and of a cache folder that is deleted with everything in it. */
