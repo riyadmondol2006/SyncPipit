@@ -1,0 +1,1 @@
+-keep class com.riyadm.syncpipit.engine.NativeEngine { native <methods>; }

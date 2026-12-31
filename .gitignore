@@ -1,0 +1,16 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+# native engine output (built by engine/build-native.sh)
+engine/src/main/jniLibs/
+# signing material must never be committed
+*.jks
+*.keystore
+*.p12
+keystore.properties
+# local assistant state
+.claude/
