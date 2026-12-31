@@ -51,7 +51,7 @@
     <string name="err_access_denied">Akses ditolak.</string>
     <string name="err_quota_full">Penyimpanan remote penuh.</string>
     <string name="err_device_full">Ruang penyimpanan perangkat ini habis.</string>
-    <string name="err_rate_limited">Layanan meminta kami memperlambat.</string>
+    <string name="err_rate_limited">Layanan meminta kami memperlambat permintaan.</string>
     <string name="err_local_folder_missing">Folder di perangkat tidak ada.</string>
     <string name="err_remote_folder_missing">File atau folder di remote tidak ada.</string>
     <string name="err_local_not_writable">Folder di perangkat tidak bisa ditulisi.</string>
