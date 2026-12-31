@@ -555,6 +555,20 @@ class PairRunnerTest {
         assertEquals("old text", remote.file("Sub/edited.txt").readText())
     }
 
+    @Test fun `restoring several versions of one file loses none of them`() = runBlocking {
+        for (version in listOf("one", "two!", "three")) {
+            write(device, "a.txt", version)
+            sync()
+        }
+        assertEquals(2, trash.items.value.size)
+        now += 60_000
+        runner.restore(pairs.get(), account, settings, trash.items.value)
+        val left = remote.dir.walkTopDown().filter { it.isFile }.map { it.readText() }.toList()
+        assertEquals(listOf("one", "three", "two!"), left.sorted())
+        assertEquals(trash.items.value.size, trash.items.value.map { it.trashPath }.toSet().size)
+        assertTrue(trash.items.value.all { remote.file(it.trashPath).exists() })
+    }
+
     @Test fun `purging removes the files and their folders`() = runBlocking {
         write(device, "Sub/a.txt", "x")
         write(device, "b.txt", "x")

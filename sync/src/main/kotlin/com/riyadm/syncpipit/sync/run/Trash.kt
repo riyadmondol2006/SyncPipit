@@ -19,6 +19,7 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Keeps what sync is about to delete or overwrite, in `.syncpipit-trash/<date>/<time>/<path>` on the same side.
@@ -38,6 +39,9 @@ internal class Trash(
     /** One folder per run, so the same file can be replaced many times a day without any name clash. */
     private val folder = "${ReservedNames.TRASH_DIR}/" + STAMP.format(Instant.ofEpochMilli(now()).atZone(zone))
 
+    /** Restoring several versions of one file replaces it several times in the same run. */
+    private val used = ConcurrentHashMap.newKeySet<String>()
+
     /** Moves the file away, or returns null when it is not kept and the caller deletes or overwrites it. */
     suspend fun keepLocal(path: String, entry: Entry, replaced: Boolean): TrashItem? {
         if (!safety.localTrash) return null
@@ -51,8 +55,9 @@ internal class Trash(
     }
 
     private suspend fun keep(path: String, entry: Entry, onDevice: Boolean, replaced: Boolean, move: suspend (String) -> Unit): TrashItem {
+        val place = generateSequence(1) { it + 1 }.map { if (it == 1) folder else "$folder-$it" }.first { used.add("$it/$path".lowercase(Locale.ROOT)) }
         val item = TrashItem(
-            pairId = pairId, onDevice = onDevice, originalPath = path, trashPath = "$folder/$path",
+            pairId = pairId, onDevice = onDevice, originalPath = path, trashPath = "$place/$path",
             size = entry.size.coerceAtLeast(0), removedAt = now(), replaced = replaced,
         )
         move(item.trashPath)
