@@ -1,13 +1,14 @@
 package com.riyadm.syncpipit.sync.run
 
-import com.riyadm.syncpipit.core.contract.BaselineRepository
 import com.riyadm.syncpipit.core.contract.ActivityRepository
+import com.riyadm.syncpipit.core.contract.BaselineRepository
 import com.riyadm.syncpipit.core.contract.ConflictRepository
 import com.riyadm.syncpipit.core.contract.PairRepository
 import com.riyadm.syncpipit.core.contract.RemoteStorage
 import com.riyadm.syncpipit.core.contract.TrashRepository
 import com.riyadm.syncpipit.core.model.Account
 import com.riyadm.syncpipit.core.model.AppSettings
+import com.riyadm.syncpipit.core.model.ConflictChoice
 import com.riyadm.syncpipit.core.model.FolderPair
 import com.riyadm.syncpipit.core.model.PairHold
 import com.riyadm.syncpipit.core.model.ProviderSpec
@@ -49,8 +50,8 @@ internal sealed interface RunMode {
     /** The user rejected the removals: what one side is missing is copied back from the other. */
     data object RestoreMissing : RunMode
 
-    /** One path whose conflict the user decided; the pair carries the matching policy. */
-    data object Resolve : RunMode
+    /** The user decided the conflict about the one path in [RunRequest.paths]. */
+    data class Resolve(val choice: ConflictChoice) : RunMode
 }
 
 internal class RunRequest(

@@ -7,6 +7,8 @@ import com.riyadm.syncpipit.core.contract.remote
 import com.riyadm.syncpipit.core.model.Account
 import com.riyadm.syncpipit.core.model.AppSettings
 import com.riyadm.syncpipit.core.model.Conflict
+import com.riyadm.syncpipit.core.model.ConflictChoice
+import com.riyadm.syncpipit.core.model.ConflictPolicy
 import com.riyadm.syncpipit.core.model.ErrorKind
 import com.riyadm.syncpipit.core.model.EventType
 import com.riyadm.syncpipit.core.model.FolderPair
@@ -15,6 +17,7 @@ import com.riyadm.syncpipit.core.model.RunResult
 import com.riyadm.syncpipit.core.model.SkipReason
 import com.riyadm.syncpipit.core.model.SyncError
 import com.riyadm.syncpipit.core.model.SyncException
+import com.riyadm.syncpipit.core.model.SyncMethod
 import com.riyadm.syncpipit.core.model.SyncRun
 import com.riyadm.syncpipit.core.model.TrashItem
 import com.riyadm.syncpipit.core.model.Trigger
@@ -22,6 +25,7 @@ import com.riyadm.syncpipit.core.model.WakeOnLan
 import com.riyadm.syncpipit.core.plan.Action
 import com.riyadm.syncpipit.core.plan.BaseEntry
 import com.riyadm.syncpipit.core.plan.Entry
+import com.riyadm.syncpipit.core.plan.PlanRequest
 import com.riyadm.syncpipit.core.plan.Skipped
 import com.riyadm.syncpipit.core.plan.SyncFilter
 import com.riyadm.syncpipit.core.plan.SyncPlan
@@ -60,8 +64,11 @@ internal class PairRunner(private val deps: RunnerDeps) {
             try {
                 run.execute()
                 recorder.save()
-            } catch (e: SyncException) {
-                problem = e.error
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Also what nobody expected: trouble with one pair must not take the app and the other pairs down.
+                problem = (e as? SyncException)?.error ?: SyncError(ErrorKind.UNKNOWN, e.stackTraceToString().take(MAX_TRACE))
                 saveWhatIsDone(recorder)
             }
             withContext(NonCancellable) { finished(run.finish(problem)) }
@@ -131,6 +138,10 @@ internal class PairRunner(private val deps: RunnerDeps) {
             }
             problem?.let { throw it }
         }
+
+    private companion object {
+        const val MAX_TRACE = 2_000
+    }
 }
 
 /** Reads both sides of a pair. */
@@ -225,9 +236,11 @@ private class PairRun(
     private var newHold: PairHold? = null
     private var onHold = false
     private var newConflicts = 0
+    private var started = false
 
-    /** Paths whose copy on the other side is proven by this run. */
+    /** Paths whose copy on the other side is proven by this run, and those of them that were sent just now. */
     private val copied = ConcurrentHashMap.newKeySet<String>()
+    private val uploaded = ConcurrentHashMap.newKeySet<String>()
     private val failedUploadSizes = ConcurrentHashMap.newKeySet<Long>()
     private val failedDownloadSizes = ConcurrentHashMap.newKeySet<Long>()
     private val touchedFiles = Collections.synchronizedList(ArrayList<File>())
@@ -244,7 +257,8 @@ private class PairRun(
         tolerance = maxOf(tolerance, traits.timePrecisionMs ?: UNKNOWN_PRECISION_MS)
         scannedAt = deps.now()
         if (request.paths != null) {
-            carryOut(planFor(request.paths, base, traits))
+            val plan = planFor(request.paths, base, traits)
+            if (request.mode is RunMode.Resolve) resolve(plan, request.mode.choice, traits) else carryOut(plan)
             return
         }
 
@@ -353,23 +367,26 @@ private class PairRun(
                 if (mode.deletes == null || now <= mode.deletes + settings.safety.minDeletes) decision.plan(attended = true) else cautious
             }
             RunMode.RestoreMissing -> copyBack(cautious)
-            RunMode.Normal, RunMode.Resolve -> cautious
+            is RunMode.Resolve, RunMode.Normal -> cautious
         }
     }
 
     /** Turns every removal around: the file is copied from the side that still has it. Works for mirrors too. */
     private suspend fun copyBack(plan: SyncPlan): SyncPlan {
+        val withheld = plan.withheld.toHashSet()
         val turned = (plan.actions + plan.withheld).mapNotNull { action ->
             when (action) {
                 is Action.DeleteRemote -> if (action.afterMove) action else Action.Download(action.path, action.entry)
                 is Action.DeleteLocal -> if (action.afterMove) action else Action.Upload(action.path, action.path, action.entry)
                 is Action.RemoveRemoteDir -> Action.MakeLocalDir(action.path)
                 is Action.RemoveLocalDir -> Action.MakeRemoteDir(action.path)
-                else -> action.takeUnless { it in plan.withheld }
+                else -> action.takeUnless { it in withheld }
             }
         }
         // Without their rows the files count as new, so the intention survives if this run is interrupted.
-        val missing = (plan.actions + plan.withheld).filter { it is Action.DeleteRemote || it is Action.DeleteLocal || it is Action.RemoveRemoteDir || it is Action.RemoveLocalDir }.map { it.path }
+        val missing = (plan.actions + plan.withheld).filter {
+            it is Action.DeleteRemote && !it.afterMove || it is Action.DeleteLocal && !it.afterMove || it is Action.RemoveRemoteDir || it is Action.RemoveLocalDir
+        }.map { it.path }
         deps.baseline.remove(pair, missing)
         missing.forEach(known::remove)
         return plan.copy(actions = turned, hold = null, withheld = emptyList())
@@ -383,28 +400,52 @@ private class PairRun(
         val asked = HashSet<String>()
         val found = Collections.synchronizedList(ArrayList<Entry>())
         var wanted = local.map { rows[it.path]?.remotePath ?: it.path }.toSet()
-        while (true) {
+        var plan: SyncPlan
+        do {
             inParallel(wanted.toList(), STAT_WIDTH) { path -> remote.stat(root, path)?.let { found += it } }
             asked += wanted
-            val decision = scan.decision(local, found.toList(), rows, traits)
-            // A date folder path is known only after planning, and it may be taken.
-            wanted = decision.quick().uploads.map { it.remotePath }.toSet() - asked
-            if (wanted.isEmpty()) {
-                val plan = decision.plan(attended = false)
-                val resolving = request.mode == RunMode.Resolve
-                return plan.copy(
-                    actions = plan.actions.filter {
-                        it.path in paths && when (it) {
-                            is Action.Adopt, is Action.Upload, is Action.KeepBoth, is Action.ReportConflict -> true
-                            is Action.DeleteLocal -> it.afterMove
-                            is Action.Download -> resolving
-                            else -> false
-                        }
-                    },
-                    hold = null, withheld = emptyList(),
-                )
+            plan = scan.decision(local, found.toList(), rows, traits).plan(attended = false)
+            // The name in a date folder is known only after planning, and it may be taken.
+            wanted = plan.uploads.map { it.remotePath }.toSet() - asked
+        } while (wanted.isNotEmpty())
+        val actions = plan.actions.filter {
+            it.path in paths && when (it) {
+                is Action.Adopt, is Action.Upload, is Action.KeepBoth, is Action.ReportConflict -> true
+                is Action.DeleteLocal -> it.afterMove
+                is Action.Download -> request.mode is RunMode.Resolve
+                else -> false
             }
         }
+        return plan.copy(actions = actions, hold = null, withheld = emptyList())
+    }
+
+    /** Carries out what the user decided about one path. If the two sides agree again by now, the plan has nothing to report. */
+    private suspend fun resolve(plan: SyncPlan, choice: ConflictChoice, traits: RemoteTraits) {
+        val open = plan.actions.filterIsInstance<Action.ReportConflict>().singleOrNull()
+        val path = request.paths!!.single()
+        if (open == null) carryOut(plan) else {
+            val decided = when (choice) {
+                ConflictChoice.KEEP_DEVICE -> Action.Upload(path, open.remote.path, open.local, open.remote)
+                ConflictChoice.KEEP_REMOTE -> Action.Download(path, open.remote, open.local)
+                ConflictChoice.KEEP_BOTH -> Action.KeepBoth(path, nameForSecondCopy(open, traits), open.local, open.remote)
+            }
+            carryOut(plan.copy(actions = listOf(decided), skipped = emptyList()))
+            // An upload-only pair may put the renamed file into a date folder, so it goes through the planner like any new file.
+            if (decided is Action.KeepBoth && !pair.method.downloads) carryOut(planFor(setOf(decided.renamedTo), known, traits))
+        }
+        if (recorder.run.failed == 0 && !retry.get()) deps.conflicts.remove(pair.id, path)
+    }
+
+    /** The planner names second copies; asking it as if this were a two-way pair keeps the names the same everywhere. */
+    private fun nameForSecondCopy(open: Action.ReportConflict, traits: RemoteTraits): String {
+        val twoWay = pair.copy(method = SyncMethod.TWO_WAY, conflictPolicy = ConflictPolicy.KEEP_BOTH, dateFolderTemplate = null)
+        val plan = SyncPlanner.plan(
+            PlanRequest(
+                twoWay, listOf(open.local), listOf(open.remote.copy(path = open.path)), emptyMap(), traits, settings, false, deps.now(),
+                compared = mapOf(open.path to false), deviceName = deps.deviceName(), zone = deps.zone(),
+            ),
+        )
+        return plan.actions.filterIsInstance<Action.KeepBoth>().single().renamedTo
     }
 
     private suspend fun updateHold(plan: SyncPlan) {
@@ -426,7 +467,8 @@ private class PairRun(
     // --- Carrying out the plan ------------------------------------------------------------------------------------
 
     private suspend fun carryOut(plan: SyncPlan) {
-        if (attended || !plan.isQuiet) recorder.note(EventType.RUN_STARTED)
+        if (!started && (attended || !plan.isQuiet)) recorder.note(EventType.RUN_STARTED)
+        started = true
         reportSkipped(plan)
         val actions = plan.actions
         for (action in actions) when (action) {
@@ -575,7 +617,10 @@ private class PairRun(
         }
         if (!done) return emptyList()
         val renamed = fs.stat(a.renamedTo) ?: a.local.copy(path = a.renamedTo)
-        return listOf(Action.Download(a.path, a.remote), Action.Upload(a.renamedTo, a.renamedTo, renamed))
+        return buildList {
+            if (pair.method.downloads) add(Action.Download(a.path, a.remote))
+            if (pair.method.downloads && pair.method.uploads) add(Action.Upload(a.renamedTo, a.renamedTo, renamed))
+        }
     }
 
     private suspend fun reportConflict(a: Action.ReportConflict) {
@@ -620,6 +665,7 @@ private class PairRun(
                 // The row describes the version that was sent. If the file changed since, the next run sees that and sends it again.
                 recorder.done(EventType.UPLOAD, a.path, size, kept?.trashPath, row(a.path, a.source, sent.copy(path = a.remotePath))) { copy(uploaded = uploaded + 1, bytesUp = bytesUp + size) }
                 copied += a.path
+                uploaded += a.path
             }
         } finally {
             progress.transferEnded(a.path, true, size)
@@ -697,7 +743,11 @@ private class PairRun(
             var kept: TrashItem? = null
             if (current != null) {
                 if (current.isDir || current.size != a.entry.size || current.time != a.entry.time) throw SkipFile(SkipReason.CHANGING)
-                // "Then delete" is meant to free space, and the copy on the service is proven.
+                // "Then delete" is meant to free space, so nothing goes to the trash. The copy on the service must be there right now.
+                if (a.afterMove && a.path !in uploaded) {
+                    val copy = remote.stat(root, known[a.path]?.remotePath ?: a.path)
+                    if (copy == null || copy.size >= 0 && copy.size != current.size) throw SkipFile(SkipReason.CHANGING)
+                }
                 if (!a.afterMove) kept = trash.keepLocal(a.path, current, replaced = false)
                 if (kept == null) fs.delete(a.path)
                 touched(a.path)
