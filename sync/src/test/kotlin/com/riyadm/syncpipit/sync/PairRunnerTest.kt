@@ -471,6 +471,26 @@ class PairRunnerTest {
         assertEquals(30, remote.names().size)
     }
 
+    @Test fun `rejecting stays in force when copying back is interrupted`() {
+        for (kind in listOf(ErrorKind.FILE_CHANGED, ErrorKind.NO_NETWORK)) {
+            method(SyncMethod.UPLOAD_MIRROR)
+            wipeHalf()
+            sync(Trigger.SCHEDULE)
+            val all = remote.names()
+            // Few enough are left then to pass the guard.
+            failOn("download", "f7.txt", kind)
+            assertTrue(sync(mode = RunMode.RestoreMissing).retry)
+            remote.before = { _, _ -> }
+            assertFalse(File(device, "f7.txt").exists())
+            sync(Trigger.RETRY)
+            assertEquals("the user has not agreed to any delete", all, remote.names())
+            assertNotNull(pairs.get().hold)
+            sync(mode = RunMode.RestoreMissing)
+            assertEquals(all, onDevice())
+            assertNull(pairs.get().hold)
+        }
+    }
+
     @Test fun `an unreviewed mirror only adds`() {
         method(SyncMethod.UPLOAD_MIRROR) { it.copy(reviewed = false) }
         write(device, "a.txt", "mine")

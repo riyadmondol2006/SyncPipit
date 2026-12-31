@@ -292,7 +292,8 @@ private class PairRun(
         if (request.mode != RunMode.RestoreMissing) updateHold(plan)
         carryOut(plan)
         dropSettledConflicts(plan)
-        if (request.mode == RunMode.RestoreMissing && recorder.run.failed == 0) deps.pairs.update(pair.id) { it.copy(hold = null) }
+        // Until everything is back, what is missing would count as deleted again.
+        if (request.mode == RunMode.RestoreMissing && recorder.run.failed == 0 && !retry.get()) deps.pairs.update(pair.id) { it.copy(hold = null) }
         if (cursor != null && recorder.run.failed == 0 && !retry.get() && !onHold) {
             recorder.save()
             deps.baseline.setCursor(pair, CursorRecord(deps.now(), fingerprint(), cursor).encode())

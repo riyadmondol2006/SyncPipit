@@ -627,6 +627,11 @@ private class Planner(private val r: PlanRequest) {
                     hold = HoldReason.MASS_DELETE
                     withheld = removals + folderRemovals
                 }
+                // The question is still open, also when fewer deletes are left than it took to ask.
+                propagated > 0 && pair.hold != null && pair.hold.reason != HoldReason.NOT_REVIEWED -> {
+                    hold = pair.hold.reason
+                    withheld = removals + folderRemovals
+                }
             }
         }
         val held = withheld.toHashSet()

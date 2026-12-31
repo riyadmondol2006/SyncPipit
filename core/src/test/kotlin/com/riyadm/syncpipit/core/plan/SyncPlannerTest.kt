@@ -5,6 +5,7 @@ import com.riyadm.syncpipit.core.model.AppSettings
 import com.riyadm.syncpipit.core.model.ConflictPolicy
 import com.riyadm.syncpipit.core.model.FolderPair
 import com.riyadm.syncpipit.core.model.HoldReason
+import com.riyadm.syncpipit.core.model.PairHold
 import com.riyadm.syncpipit.core.model.SkipReason
 import com.riyadm.syncpipit.core.model.SyncMethod
 import com.riyadm.syncpipit.core.model.SyncOptions
@@ -338,6 +339,16 @@ class SyncPlannerTest {
         expect(p, "up new")
         val approved = plan(local = names.drop(20).map { f(it) }, remote = names.map { f(it) }, base = names.map { b(it) }, attended = true)
         assertEquals(20, approved.remoteDeletes.size)
+    }
+
+    @Test fun `a hold lasts until the user decides or nothing is left to delete`() {
+        val base = (1..40).map { b("f$it") }
+        val held = twoWay.copy(hold = PairHold(HoldReason.MASS_DELETE, 12))
+        val p = plan(held, base.drop(2).map { f(it.path) }, base.map { f(it.path) }, base)
+        assertEquals(HoldReason.MASS_DELETE, p.hold)
+        assertEquals(2, p.withheld.size)
+        assertEquals(null, plan(held, base.map { f(it.path) }, base.map { f(it.path) }, base).hold)
+        assertEquals(null, plan(held, base.drop(2).map { f(it.path) }, base.map { f(it.path) }, base, attended = true).hold)
     }
 
     @Test fun `few deletes pass the guard`() {
