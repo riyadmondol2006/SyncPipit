@@ -2,6 +2,9 @@ package com.riyadm.syncpipit.ui.main.editor
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,6 +44,7 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -106,11 +110,11 @@ fun PairEditorScreen(pairId: String?, accountId: String?, nav: Navigator) {
     }
     val toForm = { page = Page.FORM }
     val account = state.account
-    when (page) {
+    when (if (account == null && page == Page.REMOTE_FOLDER) Page.FORM else page) {
         Page.DEVICE_FOLDER -> DeviceFolderPicker(
             model.folders, state.pair.localRoot, { nav.open(Route.Permissions) }, { path -> model.edit { it.copy(localRoot = path) }; toForm() }, toForm,
         )
-        Page.REMOTE_FOLDER -> if (account == null) toForm() else RemoteFolderPicker(account, state.pair.remoteRoot, { model.setRemote(it); toForm() }, toForm)
+        Page.REMOTE_FOLDER -> RemoteFolderPicker(account!!, state.pair.remoteRoot, { model.setRemote(it); toForm() }, toForm)
         Page.METHOD -> MethodPicker(state.pair.method, state.deviceWritable != false, { model.setMethod(it); toForm() }, toForm)
         Page.FORM -> Form(model, state, list, nav) { page = it }
     }
@@ -223,7 +227,7 @@ private fun Finding.text(): String {
         Finding.Kind.DEVICE_READ_ONLY -> stringResource(R.string.find_read_only)
         Finding.Kind.MIRROR_DELETES_DEVICE -> stringResource(R.string.find_mirror_device, name)
         Finding.Kind.MIRROR_DELETES_REMOTE -> stringResource(R.string.find_mirror_remote, name)
-        Finding.Kind.PASSWORD_SHORT -> stringResource(R.string.find_password_short, MIN_PASSWORD)
+        Finding.Kind.PASSWORD_SHORT -> pluralStringResource(R.plurals.find_password_short, MIN_PASSWORD, MIN_PASSWORD)
         Finding.Kind.PASSWORD_DIFFERENT -> stringResource(R.string.find_password_different)
         Finding.Kind.BAD_DATE_FOLDER -> stringResource(R.string.find_date_folder)
         Finding.Kind.SHARED_DEVICE -> stringResource(R.string.find_shared_device, name)
@@ -459,6 +463,6 @@ private fun Fold(title: String, summary: String, icon: Int, force: Boolean = fal
             onClick = { chosen = !chosen },
             trailing = { Icon(painterResource(R.drawable.ic_expand), null, Modifier.rotate(if (open) 180f else 0f), tint = MaterialTheme.colorScheme.onSurfaceVariant) },
         )
-        AnimatedVisibility(open) { Column(Modifier.padding(bottom = 8.dp), content = content) }
+        AnimatedVisibility(open, enter = fadeIn(tween(180)), exit = ExitTransition.None) { Column(Modifier.padding(bottom = 8.dp), content = content) }
     }
 }

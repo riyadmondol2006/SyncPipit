@@ -23,7 +23,9 @@ import com.riyadm.syncpipit.core.model.SyncError
 import com.riyadm.syncpipit.core.model.SyncException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * One-line messages at the bottom of whatever screen is visible, and the place to start work that must finish even if the
@@ -40,7 +42,8 @@ class Messages : ViewModel() {
     /** Runs [block]; a failure is reported here, success only when [done] is given. */
     fun launch(done: String? = null, block: suspend () -> Unit): Job = viewModelScope.launch {
         try {
-            block()
+            // Closing the app in the middle must not leave a pair half saved or half deleted.
+            withContext(NonCancellable) { block() }
             if (done != null) show(done)
         } catch (e: CancellationException) {
             throw e

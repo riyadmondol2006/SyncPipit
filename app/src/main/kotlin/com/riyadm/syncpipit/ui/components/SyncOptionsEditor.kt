@@ -78,7 +78,7 @@ private fun SizeRow(title: String, bytes: Long, formats: Formats, icon: Int? = n
     var asking by rememberSaveable { mutableStateOf(false) }
     val custom = -1L
     val choices = listOf(0L to stringResource(R.string.opts_no_limit)) +
-        (SizeSteps + bytes).filter { it > 0 }.distinct().sorted().map { it to stringResource(R.string.opts_up_to, formats.limit(it)) } +
+        (SizeSteps + bytes).filter { it > 0 }.distinct().sorted().map { it to formats.limit(it) } +
         (custom to stringResource(R.string.sched_custom))
     ChoiceRow(title, choices, bytes, { if (it == custom) asking = true else onChange(it) }, icon = icon?.let { painterResource(it) })
     if (asking) {

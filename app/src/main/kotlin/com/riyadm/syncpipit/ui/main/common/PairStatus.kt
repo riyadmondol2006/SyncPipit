@@ -5,6 +5,7 @@ import com.riyadm.syncpipit.core.contract.SyncState
 import com.riyadm.syncpipit.core.model.Account
 import com.riyadm.syncpipit.core.model.AccountStatus
 import com.riyadm.syncpipit.core.model.FolderPair
+import com.riyadm.syncpipit.core.model.HoldReason
 import com.riyadm.syncpipit.core.model.RunResult
 import com.riyadm.syncpipit.core.model.SyncRun
 
@@ -50,10 +51,10 @@ fun PairFacts.status(sync: SyncState): PairStatus = when {
     sync.running && sync.pairId == pair.id -> PairStatus.Syncing
     sync.running && pair.id in sync.queued -> PairStatus.Queued
     !pair.enabled -> PairStatus.Off
-    pair.hold != null -> PairStatus.Held
+    pair.hold != null && pair.hold?.reason != HoldReason.NOT_REVIEWED -> PairStatus.Held
     Blocker.STORAGE_PERMISSION in blockers -> PairStatus.StoragePermission
     Blocker.SIGN_IN_REQUIRED in blockers || account?.status == AccountStatus.SIGN_IN_REQUIRED -> PairStatus.SignIn
-    Blocker.NEEDS_REVIEW in blockers -> PairStatus.NeedsReview
+    Blocker.NEEDS_REVIEW in blockers || pair.hold != null -> PairStatus.NeedsReview
     lastRun?.result == RunResult.FAILED || lastRun?.result == RunResult.PARTIAL && lastRun.failed > 0 -> PairStatus.Failed(lastRun)
     conflicts > 0 -> PairStatus.Conflicts(conflicts)
     waitingFor() != null -> PairStatus.Waiting(waitingFor()!!)

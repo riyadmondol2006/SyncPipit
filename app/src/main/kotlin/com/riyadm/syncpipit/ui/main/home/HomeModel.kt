@@ -69,7 +69,8 @@ data class HomeState(
 
 fun attentionFor(facts: List<PairFacts>, accounts: List<Account>, settings: AppSettings, conditions: DeviceConditions, now: Long): List<Attention> = buildList {
     val active = facts.filter { it.pair.enabled }
-    if (active.isNotEmpty() && !conditions.storageAccess) add(Attention.StoragePermission)
+    // Folders from the system picker carry their own permission.
+    if (!conditions.storageAccess && active.any { it.pair.localRoot.startsWith("/") }) add(Attention.StoragePermission)
     accounts.filter { it.status == AccountStatus.SIGN_IN_REQUIRED }.forEach { add(Attention.SignIn(it)) }
     active.forEach { fact ->
         // A status of its own, not of a sync that happens to be running.

@@ -7,6 +7,7 @@ import android.content.Intent
 import android.net.Uri
 import android.webkit.MimeTypeMap
 import androidx.core.content.FileProvider
+import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
 import com.riyadm.syncpipit.AppContainer
 import com.riyadm.syncpipit.core.contract.RemoteRoot
@@ -60,7 +61,7 @@ class EventFiles(private val context: Context, private val app: AppContainer) {
     suspend fun onDevice(pair: FolderPair, path: String): DeviceFile? = withContext(Dispatchers.IO) {
         if (path.isEmpty()) return@withContext null
         if (pair.localRoot.startsWith("content://")) {
-            val file = path.split('/').fold(DocumentFile.fromTreeUri(context, Uri.parse(pair.localRoot))) { folder, name -> folder?.findFile(name) }
+            val file = path.split('/').fold(DocumentFile.fromTreeUri(context, pair.localRoot.toUri())) { folder, name -> folder?.findFile(name) }
             file?.takeIf { it.isFile }?.let { DeviceFile(it.uri, RelPath.name(path), it.lastModified()) }
         } else {
             File(pair.localRoot, path).takeIf { it.isFile && it.canRead() }?.let(::lend)

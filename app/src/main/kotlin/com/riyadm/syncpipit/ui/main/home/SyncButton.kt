@@ -59,7 +59,8 @@ fun rememberSyncNow(): (List<String>) -> Unit {
     }
     return remember(app) {
         { ids ->
-            val onMobile = conditions.online && !conditions.wifi
+            // A wired connection is neither Wi-Fi nor something to warn about.
+            val onMobile = conditions.online && !conditions.wifi && conditions.metered
             if (onMobile && settings?.warnManualSyncOnMobile != false) asking = ids else app.sync.syncNow(ids)
         }
     }

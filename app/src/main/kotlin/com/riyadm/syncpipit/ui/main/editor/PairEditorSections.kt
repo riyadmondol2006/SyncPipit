@@ -34,6 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
@@ -220,7 +221,7 @@ fun EncryptionRules(model: PairEditorModel, state: EditorState) {
         } else {
             if (state.original?.encryption != null) Text(stringResource(R.string.encryption_again), style = MaterialTheme.typography.bodyMedium)
             val shown = state.draft.attempted
-            Password(model.password, stringResource(R.string.encryption_password), stringResource(R.string.find_password_short, MIN_PASSWORD), shown && state.findings.any { it.kind == Finding.Kind.PASSWORD_SHORT })
+            Password(model.password, stringResource(R.string.encryption_password), pluralStringResource(R.plurals.find_password_short, MIN_PASSWORD, MIN_PASSWORD), shown && state.findings.any { it.kind == Finding.Kind.PASSWORD_SHORT })
             val differs = state.findings.any { it.kind == Finding.Kind.PASSWORD_DIFFERENT } && (shown || model.passwordAgain.text.length >= model.password.text.length)
             Password(model.passwordAgain, stringResource(R.string.encryption_password_again), if (differs) stringResource(R.string.find_password_different) else null, differs)
         }

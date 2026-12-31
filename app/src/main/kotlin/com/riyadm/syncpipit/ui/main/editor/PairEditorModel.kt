@@ -101,7 +101,9 @@ class PairEditorModel(
 
     val state: StateFlow<EditorState?> = combine(draft.filterNotNull(), start.filterNotNull(), stored, writable, typed) { draft, start, (pairs, accounts, settings), writable, (first, second) ->
         val newPassword = draft.pair.encryption != null && !start.hasPassword
-        val input = PairInput(draft.pair, draft.remoteChosen, writable, first.takeIf { newPassword }, second.takeIf { newPassword })
+        // An account can be removed while the form is open, or before an old pair is edited.
+        val pair = if (accounts.any { it.id == draft.pair.accountId }) draft.pair else draft.pair.copy(accountId = "")
+        val input = PairInput(pair, draft.remoteChosen, writable, first.takeIf { newPassword }, second.takeIf { newPassword })
         EditorState(
             draft = draft,
             original = start.original,

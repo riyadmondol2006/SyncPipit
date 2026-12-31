@@ -4,6 +4,9 @@ import android.content.ClipData
 import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -106,7 +109,7 @@ private fun Problem(error: SyncError, pair: FolderPair?, nav: Navigator, onDismi
                 TextButton({ raw = !raw }) { Text(stringResource(if (raw) R.string.event_hide_detail else R.string.event_show_detail)) }
             }
         }
-        AnimatedVisibility(raw) {
+        AnimatedVisibility(raw, enter = fadeIn(tween(180)), exit = ExitTransition.None) {
             Surface(color = MaterialTheme.colorScheme.surfaceContainerHighest, shape = MaterialTheme.shapes.small) {
                 SelectionContainer {
                     Text(error.detail, Modifier.fillMaxWidth().padding(12.dp), style = MaterialTheme.typography.bodySmall.copy(fontFamily = FontFamily.Monospace))

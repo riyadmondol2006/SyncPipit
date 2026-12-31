@@ -11,12 +11,15 @@ import com.riyadm.syncpipit.ui.main.editor.Finding.Kind
 import com.riyadm.syncpipit.ui.main.editor.PairInput
 import com.riyadm.syncpipit.ui.main.editor.deviceKey
 import com.riyadm.syncpipit.ui.main.editor.findings
+import com.riyadm.syncpipit.ui.main.editor.nearestExisting
 import com.riyadm.syncpipit.ui.main.editor.tidy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.io.File
+import java.nio.file.Files
 
 class PairRulesTest {
     private val root = "/storage/emulated/0"
@@ -119,5 +122,15 @@ class PairRulesTest {
         assertEquals("$root/My Files/a+b", deviceKey("content://com.android.externalstorage.documents/tree/primary%3AMy%20Files%2Fa+b"))
         assertEquals("/storage/1A2B-3C4D", deviceKey("content://com.android.externalstorage.documents/tree/1A2B-3C4D%3A"))
         assertEquals("content://org.other/tree/x", deviceKey("content://org.other/tree/x"))
+    }
+
+    @Test fun `a missing folder opens the picker at the nearest one that is left`() {
+        val top = Files.createTempDirectory("pipit").toFile()
+        val left = File(top, "DCIM").apply { mkdir() }
+        assertEquals(left.path, nearestExisting(left))
+        assertEquals(left.path, nearestExisting(File(left, "Camera/2026")))
+        // A storage that is gone leaves only folders of the system above it.
+        assertEquals("", nearestExisting(File("/no-such-volume/Music")))
+        top.deleteRecursively()
     }
 }

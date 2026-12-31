@@ -42,20 +42,18 @@ fun DeviceFolderPicker(folders: DeviceFolders, start: String, onPermissions: () 
     var roots by remember { mutableStateOf<List<StorageRoot>?>(null) }
     var path by rememberSaveable { mutableStateOf(start.takeIf { it.startsWith("/") }.orEmpty()) }
     var listing by remember { mutableStateOf<Listing>(Listing.Loading) }
-    var attempt by remember { mutableIntStateOf(0) }
     val system = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { uri: Uri? ->
         if (uri != null) messages?.launch { onChoose(folders.adopt(uri)) }
     }
 
-    LaunchedEffect(Unit) { roots = folders.roots() }
-    LaunchedEffect(path, attempt, conditions.storageAccess) {
+    LaunchedEffect(Unit) {
+        if (path.isNotEmpty()) path = folders.nearest(path)
+        roots = folders.roots()
+    }
+    LaunchedEffect(path, conditions.storageAccess) {
         if (path.isEmpty()) return@LaunchedEffect
         listing = Listing.Loading
-        listing = try {
-            Listing.Folders(folders.children(path))
-        } catch (e: SyncException) {
-            Listing.Failed(e.error)
-        }
+        listing = folders.children(path)?.let(Listing::Folders) ?: Listing.Locked
     }
 
     val known = roots
@@ -77,10 +75,10 @@ fun DeviceFolderPicker(folders: DeviceFolders, start: String, onPermissions: () 
         onOpen = { path = "$path/$it" },
         onUp = if (atTop) null else { { path = if (volume == null || path == volume.path) "" else path.substringBeforeLast('/') } },
         onClose = onClose,
-        onRetry = { attempt++ },
+        onRetry = {},
         choose = stringResource(R.string.picker_use, inside.lastOrNull() ?: volume?.name.orEmpty()),
-        onChoose = if (atTop) null else { { onChoose(path) } },
-        onCreate = if (atTop) null else { { name -> messages?.launch { path = folders.create(path, name) } } },
+        onChoose = if (atTop || listing !is Listing.Folders) null else { { onChoose(path) } },
+        onCreate = if (atTop || listing !is Listing.Folders) null else { { name -> messages?.launch { path = folders.create(path, name) } } },
         entrance = if (!atTop || known == null) null else {
             {
                 if (!conditions.storageAccess) {

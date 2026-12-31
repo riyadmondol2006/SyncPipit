@@ -78,6 +78,13 @@ class StatusTest {
         assertEquals(listOf(Attention.SignIn(out)), attentionFor(listOf(stale, stale.copy(pair = stale.pair.copy(id = "p2"))), listOf(out), AppSettings(), fine, now))
     }
 
+    @Test fun `folders from the system picker do not need file access`() {
+        val none = fine.copy(storageAccess = false)
+        val picked = facts().let { it.copy(pair = it.pair.copy(localRoot = "content://com.android.externalstorage.documents/tree/primary%3AX")) }
+        assertTrue(attentionFor(listOf(picked), listOf(account), AppSettings(), none, now).isEmpty())
+        assertEquals(listOf(Attention.StoragePermission), attentionFor(listOf(picked, facts("p2")), listOf(account), AppSettings(), none, now))
+    }
+
     @Test fun `stale warnings can be turned off and skip disabled pairs`() {
         val old = facts(success = now - 30 * 24 * hour)
         val off = AppSettings().let { it.copy(notifications = it.notifications.copy(staleDays = 0)) }
@@ -91,6 +98,8 @@ class StatusTest {
         assertEquals(PairStatus.Syncing, held.status(syncing))
         assertEquals(PairStatus.Queued, facts("p2").status(syncing))
         assertEquals(PairStatus.Held, held.status(idle))
+        val unseen = held.copy(pair = held.pair.copy(hold = PairHold(HoldReason.NOT_REVIEWED)))
+        assertEquals(PairStatus.NeedsReview, unseen.status(idle))
         assertEquals(PairStatus.Off, held.copy(pair = held.pair.copy(enabled = false)).status(idle))
         assertEquals(PairStatus.StoragePermission, facts(blockers = listOf(Blocker.NEEDS_REVIEW, Blocker.STORAGE_PERMISSION)).status(idle))
         assertEquals(PairStatus.NeedsReview, facts(blockers = listOf(Blocker.AUTOSYNC_OFF, Blocker.NEEDS_REVIEW)).status(idle))

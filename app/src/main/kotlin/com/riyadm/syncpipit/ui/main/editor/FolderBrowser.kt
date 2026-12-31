@@ -61,6 +61,9 @@ sealed interface Listing {
     data object Loading : Listing
     data class Folders(val names: List<String>) : Listing
     data class Failed(val error: SyncError) : Listing
+
+    /** A device folder that Android does not open for other apps. */
+    data object Locked : Listing
 }
 
 /** One step of the path; [open] goes there. */
@@ -125,6 +128,7 @@ fun FolderBrowser(
                         TextButton(onRetry) { Text(stringResource(R.string.main_retry)) }
                     }
                 }
+                Listing.Locked -> item { EmptyState(painterResource(R.drawable.ic_lock), stringResource(R.string.picker_locked), stringResource(R.string.picker_locked_text)) }
                 is Listing.Folders -> {
                     if (listing.names.isEmpty()) {
                         item {
