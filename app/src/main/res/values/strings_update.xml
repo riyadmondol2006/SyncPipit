@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Updates -->
+    <string name="update_title">Updates</string>
+    <string name="update_badge">%1$s available</string>
+    <string name="update_channel">App updates</string>
+    <string name="update_channel_description">Tells you when a new version of SyncPipit is out</string>
+    <string name="update_notification_title">SyncPipit %1$s is available</string>
+    <string name="update_notification_text">See what is new and install it</string>
+    <string name="update_ready_title">The update is ready</string>
+    <string name="update_ready_text">Tap to confirm the installation</string>
+    <string name="update_installed">Installed version</string>
+    <string name="update_check">Check for updates</string>
+    <string name="update_checking">Checking\u2026</string>
+    <string name="update_checked">Last checked: %1$s</string>
+    <string name="update_never_checked">Not checked yet</string>
+    <string name="update_current">This is the latest version.</string>
+    <string name="update_newer">Version %1$s is out.</string>
+    <string name="update_no_release">No version has been published yet.</string>
+    <string name="update_rate_limited">GitHub allows only a few checks per hour from one connection. Try again after %1$s.</string>
+    <string name="update_offline">GitHub could not be reached. Check the internet connection.</string>
+    <string name="update_unusable">The answer from GitHub contained no version for this device. Try again later.</string>
+    <string name="update_install">Download and install</string>
+    <string name="update_retry">Try again</string>
+    <string name="update_skip">Skip this version</string>
+    <string name="update_skipped">You skipped this version, so there are no notifications about it.</string>
+    <string name="update_progress">%1$s of %2$s</string>
+    <string name="update_verifying">Checking the download\u2026</string>
+    <string name="update_installing">Installing. Android may ask you to confirm.</string>
+    <string name="update_notes">What is new</string>
+    <string name="update_page">Open on GitHub</string>
+    <string name="update_auto">Check automatically</string>
+    <string name="update_auto_summary">Once a day. Nothing is installed without you.</string>
+    <string name="update_wifi_only">Download on Wi-Fi only</string>
+    <string name="update_note">Updates come from the project\u2019s page on GitHub. Before installing, the app checks that the file is complete and signed with the same key as this version. Nothing but the request itself is sent.</string>
+    <string name="update_mobile_title">Download without Wi-Fi?</string>
+    <string name="update_mobile_text">You are on mobile data or a Wi-Fi network with limited data. The download is %1$s.</string>
+    <string name="update_mobile_confirm">Download</string>
+    <string name="update_permission">The new version is downloaded and checked. Android needs your permission before SyncPipit can install it. Only its own updates are ever installed.</string>
+    <string name="update_error_download">The download was interrupted. It continues from the same place when you try again.</string>
+    <string name="update_error_storage">There is not enough free space on this device.</string>
+    <string name="update_error_no_digest">This release has no checksum, so the download cannot be verified. It was not installed.</string>
+    <string name="update_error_digest">The download is damaged and was deleted. Try again.</string>
+    <string name="update_error_signature">The file is not a genuine SyncPipit update and was deleted. Please report this.</string>
+    <string name="update_error_not_newer">The file is not newer than the installed version. Nothing was changed.</string>
+    <string name="update_error_cancelled">The installation was cancelled. The download is kept.</string>
+    <string name="update_error_blocked">Android or a security app blocked the installation.</string>
+    <string name="update_error_conflict">Android refused this version. It does not fit this device or the installed app.</string>
+    <string name="update_error_install">Android could not install the update.</string>
+</resources>
