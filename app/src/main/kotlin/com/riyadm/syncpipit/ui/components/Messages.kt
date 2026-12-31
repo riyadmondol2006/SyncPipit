@@ -1,18 +1,21 @@
 package com.riyadm.syncpipit.ui.components
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarResult
 import androidx.compose.material3.SnackbarVisuals
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.riyadm.syncpipit.core.model.ErrorKind
@@ -52,7 +55,7 @@ class Messages : ViewModel() {
         // The newest message is the one the user is waiting for.
         showing?.cancel()
         showing = viewModelScope.launch {
-            if (host.showSnackbar(line) == androidx.compose.material3.SnackbarResult.ActionPerformed) onAction()
+            if (host.showSnackbar(line) == SnackbarResult.ActionPerformed) onAction()
         }
     }
 
@@ -75,11 +78,13 @@ fun MessageHost() {
     SnackbarHost(messages.host) { data ->
         val line = data.visuals as? Messages.Line
         Snackbar(
+            Modifier.padding(12.dp),
+            shape = MaterialTheme.shapes.small,
             action = line?.actionLabel?.let { label ->
                 { TextButton(data::performAction) { Text(label, color = MaterialTheme.colorScheme.inversePrimary) } }
             },
         ) {
-            Text(line?.error?.let { stringResource(it.sentence) } ?: data.visuals.message, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier)
+            Text(line?.error?.let { stringResource(it.sentence) } ?: data.visuals.message, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
     }
 }

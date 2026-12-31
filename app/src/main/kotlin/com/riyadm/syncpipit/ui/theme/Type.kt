@@ -7,6 +7,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import com.riyadm.syncpipit.R
 
 @OptIn(ExperimentalTextApi::class)
@@ -16,7 +17,8 @@ private fun hanken(weight: FontWeight) =
 /** Scripts the font does not cover (Bengali, Arabic, CJK...) fall back to the system font. */
 val Hanken = FontFamily(hanken(FontWeight.Normal), hanken(FontWeight.Medium), hanken(FontWeight.SemiBold), hanken(FontWeight.Bold))
 
-private fun TextStyle.pipit(weight: FontWeight? = null) = copy(fontFamily = Hanken, fontWeight = weight ?: fontWeight)
+/** Material's tracking is tuned for Roboto; Hanken Grotesk is spaced for text as it is and only looks loose with it. */
+private fun TextStyle.pipit(weight: FontWeight? = null) = copy(fontFamily = Hanken, fontWeight = weight ?: fontWeight, letterSpacing = 0.sp)
 
 internal val PipitTypography = Typography().run {
     copy(

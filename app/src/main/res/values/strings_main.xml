@@ -327,6 +327,7 @@
     <string name="event_share">Share</string>
     <string name="event_fetch">Download and open</string>
     <string name="event_fetch_text">The file is not on this device. This gets a copy to look at.</string>
+    <string name="event_settle">Choose which version to keep</string>
     <string name="event_restore">Restore the previous copy</string>
     <string name="event_copy_path">Copy path</string>
     <string name="event_copied">Copied</string>
@@ -399,6 +400,7 @@
 
     <!-- Pair editor -->
     <string name="editor_name">Name</string>
+    <string name="editor_name_empty">If empty: %1$s</string>
     <string name="editor_where">Folders</string>
     <string name="editor_device_folder">Device folder</string>
     <string name="editor_remote_folder">Remote folder</string>
@@ -631,7 +633,7 @@
     <!-- A time of day, for the newer of two versions -->
     <string name="conflicts_newer">%1$s, newer</string>
     <string name="conflicts_no_time">Date unknown</string>
-    <string name="conflicts_all">All</string>
+    <string name="conflicts_all">Settle all at once</string>
     <string name="conflicts_all_title">One answer for all</string>
     <string name="bulk_newer">Keep the newer</string>
     <string name="bulk_newer_text">For each file the newer version replaces the older one. If it is not clear which one is newer, both are kept.</string>
@@ -646,10 +648,12 @@
     <string name="trash_title">Previous copies</string>
     <string name="trash_none">No previous copies</string>
     <string name="trash_none_text">Files that sync deletes or replaces are kept here for a while, so you can bring them back.</string>
-    <string name="trash_deleted">Deleted %1$s · %2$s · %3$s</string>
-    <string name="trash_replaced">Replaced %1$s · %2$s · %3$s</string>
-    <string name="trash_on_device">on device</string>
-    <string name="trash_on_remote">on remote</string>
+    <string name="trash_deleted_device">Deleted on this device</string>
+    <string name="trash_deleted_remote">Deleted on the remote</string>
+    <string name="trash_replaced_device">Replaced on this device</string>
+    <string name="trash_replaced_remote">Replaced on the remote</string>
+    <!-- How long ago, then the size -->
+    <string name="trash_when_size">%1$s · %2$s</string>
     <string name="trash_restore">Restore %1$s</string>
     <string name="trash_delete">Delete %1$s for good</string>
     <string name="trash_restored_one">%1$s restored</string>

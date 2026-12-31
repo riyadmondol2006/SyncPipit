@@ -1,19 +1,20 @@
 package com.riyadm.syncpipit.ui.main.activity
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.painterResource
@@ -25,6 +26,8 @@ import com.riyadm.syncpipit.core.model.EventType
 import com.riyadm.syncpipit.core.model.SyncEvent
 import com.riyadm.syncpipit.core.util.RelPath
 import com.riyadm.syncpipit.ui.components.Formats
+import com.riyadm.syncpipit.ui.components.fileText
+import com.riyadm.syncpipit.ui.components.isLargeText
 import com.riyadm.syncpipit.ui.components.sentence
 import com.riyadm.syncpipit.ui.main.common.label
 import com.riyadm.syncpipit.ui.theme.status
@@ -53,7 +56,7 @@ fun SyncEvent.sentence(): String {
         EventType.ERROR -> if (name.isEmpty()) R.string.event_error_plain else R.string.event_error
         EventType.INFO -> if (name.isEmpty()) R.string.event_info_plain else R.string.event_info
     }
-    return stringResource(id, name)
+    return stringResource(id, fileText(name))
 }
 
 @get:DrawableRes
@@ -88,27 +91,48 @@ private fun SyncEvent.secondLine(formats: Formats): String {
     return when {
         error != null -> stringResource(error.kind.sentence)
         skip != null -> stringResource(skip.label)
-        size > 0 && folder.isNotEmpty() -> stringResource(R.string.event_folder_size, folder, formats.size(size))
+        size > 0 && folder.isNotEmpty() -> stringResource(R.string.event_folder_size, fileText(folder), formats.size(size))
         size > 0 -> formats.size(size)
-        else -> folder
+        else -> fileText(folder)
     }
 }
 
-/** One event in a list. */
+/** One event in a list. Built from plain modifiers, because a long history composes a lot of these while it is flung. */
 @Composable
 fun EventRow(event: SyncEvent, formats: Formats, shape: Shape, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val quiet = MaterialTheme.colorScheme.onSurfaceVariant
-    Surface(onClick, modifier, shape = shape, color = MaterialTheme.colorScheme.surfaceContainerLow) {
-        Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.spacedBy(16.dp)) {
-            Icon(painterResource(event.type.icon), null, Modifier.padding(top = 2.dp).size(20.dp), tint = event.type.color())
-            Column(Modifier.weight(1f)) {
-                Text(event.sentence(), style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                val second = event.secondLine(formats)
-                if (second.isNotEmpty()) {
-                    Text(second, style = MaterialTheme.typography.bodyMedium.tabular, color = quiet, maxLines = if (event.error == null) 1 else 3, overflow = if (event.error == null) TextOverflow.MiddleEllipsis else TextOverflow.Ellipsis)
+    Row(
+        modifier.clip(shape).background(MaterialTheme.colorScheme.surfaceContainerLow).clickable(onClick = onClick)
+            .heightIn(min = 56.dp).padding(horizontal = 16.dp, vertical = 10.dp),
+        Arrangement.spacedBy(16.dp),
+    ) {
+        Icon(painterResource(event.type.icon), null, Modifier.padding(top = 2.dp).size(20.dp), tint = event.type.color())
+        Column(Modifier.weight(1f)) {
+            Text(event.sentence(), style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            val time: @Composable () -> Unit = { Text(formats.clock(event.time), style = MaterialTheme.typography.bodyMedium.tabular, color = quiet) }
+            // The time shares the quiet line, so the sentence gets the whole width.
+            if (isLargeText()) {
+                SecondLine(event, formats, Modifier)
+                time()
+            } else {
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    SecondLine(event, formats, Modifier.weight(1f))
+                    time()
                 }
             }
-            Text(formats.clock(event.time), Modifier.padding(top = 2.dp), style = MaterialTheme.typography.bodySmall.tabular, color = quiet)
         }
     }
+}
+
+@Composable
+private fun SecondLine(event: SyncEvent, formats: Formats, modifier: Modifier) {
+    val failed = event.error != null
+    Text(
+        event.secondLine(formats),
+        modifier,
+        style = MaterialTheme.typography.bodyMedium.tabular,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        maxLines = if (failed) 3 else 1,
+        overflow = if (failed) TextOverflow.Ellipsis else TextOverflow.MiddleEllipsis,
+    )
 }

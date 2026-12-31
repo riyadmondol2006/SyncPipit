@@ -35,7 +35,6 @@ import com.riyadm.syncpipit.R
 import com.riyadm.syncpipit.core.model.SyncEvent
 import com.riyadm.syncpipit.core.model.SyncRun
 import com.riyadm.syncpipit.nav.Navigator
-import com.riyadm.syncpipit.nav.Route
 import com.riyadm.syncpipit.ui.components.EmptyState
 import com.riyadm.syncpipit.ui.components.Formats
 import com.riyadm.syncpipit.ui.components.Notice
@@ -58,19 +57,18 @@ import com.riyadm.syncpipit.ui.main.common.look
 fun RunDetailScreen(runId: Long, nav: Navigator) {
     val app = LocalApp.current
     val model = viewModel { RunModel(app, runId) }
-    val loaded by model.run.collectAsStateWithLifecycle()
-    val events by model.rows.collectAsStateWithLifecycle()
+    val page by model.page.collectAsStateWithLifecycle()
     val pairs by app.pairs.pairs.collectAsStateWithLifecycle(emptyList())
     val formats = rememberFormats()
     val list = rememberLazyListState()
     var opened by remember { mutableStateOf<SyncEvent?>(null) }
-    LoadMore(list, events, model::loadMore)
+    LoadMore(list, page, model::loadMore)
 
-    val run = loaded?.value
+    val run = page?.run
     val pair = pairs.find { it.id == run?.pairId }
     PipitScreen(pair?.displayName() ?: run?.pairName ?: stringResource(R.string.run_title), onBack = nav::back, listState = list, spacing = 0.dp) {
-        val shown = events
-        if (loaded == null || shown == null) {
+        val shown = page?.events
+        if (shown == null) {
             item { Box(Modifier.fillMaxWidth().heightIn(min = 240.dp), Alignment.Center) { CircularProgressIndicator() } }
             return@PipitScreen
         }

@@ -231,13 +231,17 @@ private fun SearchBar(text: String, onChange: (String) -> Unit, onClose: () -> U
 
 @Composable
 private fun Filters(query: ActivityQuery, pairs: List<FolderPair>, set: ((ActivityQuery) -> ActivityQuery) -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = ScreenPadding).padding(bottom = 4.dp),
-        Arrangement.spacedBy(8.dp),
-    ) {
-        if (pairs.size > 1) PairChip(query.pairId, pairs) { id -> set { it.copy(pairId = id) } }
-        EventGroup.entries.forEach { group ->
-            FilterChip(query.group == group, { set { it.copy(group = group) } }, { Text(stringResource(group.label)) })
+    Box(Modifier.fillMaxWidth(), Alignment.Center) {
+        // Lines up with the list below, but scrolls to the edges of a phone.
+        Row(
+            Modifier.widthIn(max = ContentMaxWidth + ScreenPadding * 2).fillMaxWidth().horizontalScroll(rememberScrollState())
+                .padding(horizontal = ScreenPadding).padding(bottom = 4.dp),
+            Arrangement.spacedBy(8.dp),
+        ) {
+            if (pairs.size > 1) PairChip(query.pairId, pairs) { id -> set { it.copy(pairId = id) } }
+            EventGroup.entries.forEach { group ->
+                FilterChip(query.group == group, { set { it.copy(group = group) } }, { Text(stringResource(group.label)) })
+            }
         }
     }
 }
@@ -320,11 +324,9 @@ private fun Events(
 
 @Composable
 private fun DayHeading(text: String) {
-    Text(
-        text,
-        Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface).pipitItem().padding(start = 4.dp, top = 12.dp, bottom = 4.dp).semantics { heading() },
-        style = MaterialTheme.typography.titleMedium,
-    )
+    Box(Modifier.fillMaxWidth().background(MaterialTheme.colorScheme.surface), Alignment.Center) {
+        Text(text, Modifier.pipitItem().padding(start = 4.dp, top = 12.dp, bottom = 4.dp).semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+    }
 }
 
 @Composable

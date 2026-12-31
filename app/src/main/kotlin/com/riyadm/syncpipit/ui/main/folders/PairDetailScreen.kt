@@ -3,7 +3,6 @@ package com.riyadm.syncpipit.ui.main.folders
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -11,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
@@ -21,7 +21,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -37,12 +36,12 @@ import com.riyadm.syncpipit.R
 import com.riyadm.syncpipit.core.contract.SyncPhase
 import com.riyadm.syncpipit.core.contract.SyncState
 import com.riyadm.syncpipit.core.model.AppSettings
-import com.riyadm.syncpipit.core.model.FolderPair
 import com.riyadm.syncpipit.core.model.NetworkChoice
 import com.riyadm.syncpipit.core.model.SyncRun
 import com.riyadm.syncpipit.core.plan.SyncPlanner
 import com.riyadm.syncpipit.nav.Navigator
 import com.riyadm.syncpipit.nav.Route
+import com.riyadm.syncpipit.ui.components.ButtonPair
 import com.riyadm.syncpipit.ui.components.EmptyState
 import com.riyadm.syncpipit.ui.components.Formats
 import com.riyadm.syncpipit.ui.components.Notice
@@ -50,20 +49,19 @@ import com.riyadm.syncpipit.ui.components.PipitRow
 import com.riyadm.syncpipit.ui.components.PipitScreen
 import com.riyadm.syncpipit.ui.components.Section
 import com.riyadm.syncpipit.ui.components.StatusPill
-import com.riyadm.syncpipit.ui.components.Tone
 import com.riyadm.syncpipit.ui.components.container
 import com.riyadm.syncpipit.ui.components.onContainer
 import com.riyadm.syncpipit.ui.components.pipitItem
 import com.riyadm.syncpipit.ui.components.rememberFormats
 import com.riyadm.syncpipit.ui.components.rememberNow
 import com.riyadm.syncpipit.ui.components.scheduleText
-import com.riyadm.syncpipit.ui.components.sentence
 import com.riyadm.syncpipit.ui.main.common.Fact
 import com.riyadm.syncpipit.ui.main.common.MethodDiagram
 import com.riyadm.syncpipit.ui.main.common.PairFacts
 import com.riyadm.syncpipit.ui.main.common.PairStatus
 import com.riyadm.syncpipit.ui.main.common.displayName
 import com.riyadm.syncpipit.ui.main.common.explanation
+import com.riyadm.syncpipit.ui.main.common.failedText
 import com.riyadm.syncpipit.ui.main.common.heldText
 import com.riyadm.syncpipit.ui.main.common.icon
 import com.riyadm.syncpipit.ui.main.common.label
@@ -125,15 +123,17 @@ fun PairDetailScreen(pairId: String, nav: Navigator) {
         item(key = "status") { StatusBlock(facts, status, sync, formats, now, Modifier.pipitItem()) }
         problem(facts, status, nav)
         item(key = "buttons") {
-            Row(Modifier.pipitItem(), Arrangement.spacedBy(8.dp)) {
-                val tall = Modifier.weight(1f).heightIn(min = 52.dp)
-                if (status == PairStatus.Syncing || status == PairStatus.Queued) {
-                    FilledTonalButton(app.sync::cancel, tall, enabled = sync.phase != SyncPhase.CANCELLING) { Text(stringResource(R.string.home_stop)) }
-                } else {
-                    Button({ syncNow(listOf(pairId)) }, tall) { Text(stringResource(R.string.home_sync_now)) }
-                }
-                FilledTonalButton({ nav.open(Route.Preview(pairId)) }, tall) { Text(stringResource(R.string.pair_preview_short)) }
-            }
+            ButtonPair(
+                Modifier.pipitItem(),
+                { size ->
+                    if (status == PairStatus.Syncing || status == PairStatus.Queued) {
+                        FilledTonalButton(app.sync::cancel, size, enabled = sync.phase != SyncPhase.CANCELLING) { Text(stringResource(R.string.home_stop)) }
+                    } else {
+                        Button({ syncNow(listOf(pairId)) }, size) { Text(stringResource(R.string.home_sync_now)) }
+                    }
+                },
+                { size -> FilledTonalButton({ nav.open(Route.Preview(pairId)) }, size) { Text(stringResource(R.string.pair_preview_short)) } },
+            )
         }
         item(key = "method") {
             Section(stringResource(R.string.pair_what), Modifier.pipitItem()) {
@@ -193,15 +193,13 @@ private fun LazyListScope.problem(facts: PairFacts, status: PairStatus, nav: Nav
                 facts.account?.let { nav.open(Route.Connect(it.providerId, it.id)) } ?: nav.open(Route.Accounts)
             }
             PairStatus.StoragePermission -> Triple(stringResource(R.string.card_storage_text), R.string.card_allow) { nav.open(Route.Permissions) }
-            is PairStatus.Failed -> Triple(
-                stringResource(status.run.error?.kind?.sentence ?: R.string.card_failed_text), R.string.card_details,
-            ) { nav.open(Route.RunDetail(status.run.id)) }
+            is PairStatus.Failed -> Triple(failedText(status.run), R.string.card_details) { nav.open(Route.RunDetail(status.run.id)) }
             is PairStatus.Conflicts -> Triple(stringResource(R.string.card_conflicts_text), R.string.card_choose) { nav.open(Route.Conflicts) }
             PairStatus.Syncing, PairStatus.Queued, PairStatus.Off, is PairStatus.Waiting, PairStatus.NeverSynced, PairStatus.UpToDate -> return@item
         }
         val tone = status.look().tone
         Notice(text, tone, Modifier.pipitItem()) {
-            Button(go, colors = androidx.compose.material3.ButtonDefaults.buttonColors(tone.onContainer(), tone.container())) { Text(stringResource(action)) }
+            Button(go, colors = ButtonDefaults.buttonColors(tone.onContainer(), tone.container())) { Text(stringResource(action)) }
         }
     }
 }
@@ -240,7 +238,7 @@ private fun LazyListScope.history(state: PairDetailState, formats: Formats, now:
                     title = formats.ago(run.startedAt, now),
                     summary = runSummary(run, formats),
                     onClick = { nav.open(Route.RunDetail(run.id)) },
-                    trailing = { run.look().let { StatusPill(it.text, it.tone, Modifier.padding(start = 0.dp)) } },
+                    trailing = { run.look().let { StatusPill(it.text, it.tone) } },
                 )
             }
             if (state.previousCopies > 0) {

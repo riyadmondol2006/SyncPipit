@@ -67,9 +67,9 @@ class FakeContainer(private val cache: File, empty: Boolean = false, scene: Stri
         repeat(40) { add(SyncEvent(30L + it, 2, "p2", now - hour - it * 400, if (it % 5 == 0) EventType.DOWNLOAD else EventType.UPLOAD, "Projects/Sub $it/File name $it.docx", 30_000L * (it + 1))) }
         add(SyncEvent(5, 2, "p2", now - hour, EventType.SKIPPED, "Archive/huge.zip", 5_000_000_000, SkipReason.TOO_LARGE))
         // A year of history, for scrolling.
-        if (scene == "many") repeat(50_000) { add(SyncEvent(-1L - it, 1000L + it / 60, if (it / 60 % 2 == 0) "p1" else "p2", now - 26 * hour - it * 600_000L, if (it % 9 == 0) EventType.DOWNLOAD else EventType.UPLOAD, "Archive/Year/File $it.jpg", 2_000L * (it % 900 + 1))) }
+        repeat(if (scene == "many") 50_000 else if (scene == "some") 1_000 else 0) { add(SyncEvent(-1L - it, 1000L + it / 60, if (it / 60 % 2 == 0) "p1" else "p2", now - 26 * hour - it * 600_000L, if (it % 9 == 0) EventType.DOWNLOAD else EventType.UPLOAD, "Archive/Year/File $it.jpg", 2_000L * (it % 900 + 1))) }
     }
-    private val settingsState = MutableStateFlow(AppSettings(onboardingDone = !empty || scene == "home", theme = theme))
+    private val settingsState = MutableStateFlow(AppSettings(onboardingDone = !empty || scene == "home", theme = theme, swipeTabs = scene == "swipe"))
 
     override val accounts = object : AccountRepository {
         override val accounts = accountList

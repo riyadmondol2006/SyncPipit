@@ -10,6 +10,9 @@ import com.riyadm.syncpipit.core.model.EventType
 import com.riyadm.syncpipit.core.model.FolderPair
 import com.riyadm.syncpipit.core.model.SyncEvent
 import com.riyadm.syncpipit.core.model.SyncRun
+import java.time.Instant
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.delay
@@ -26,9 +29,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transform
 import kotlinx.coroutines.flow.update
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
 
 enum class EventGroup(@StringRes val label: Int, val types: Set<EventType>) {
     ALL(R.string.activity_all, emptySet()),
@@ -48,7 +48,7 @@ sealed interface ActivityRow {
 }
 
 /** One day of runs and events; the list gets one block per day, however many rows there are. */
-data class ActivityDay(val date: LocalDate, val key: String, val rows: List<ActivityRow>)
+class ActivityDay(val date: LocalDate, val key: String, val rows: List<ActivityRow>)
 
 /** The run's own heading already says these. */
 private val inHeading = setOf(EventType.RUN_STARTED, EventType.RUN_FINISHED, EventType.RUN_CANCELLED)
@@ -88,7 +88,8 @@ data class ActivityQuery(val group: EventGroup = EventGroup.ALL, val text: Strin
     val isFiltered get() = group != EventGroup.ALL || text.isNotBlank() || pairId != null
 }
 
-data class ActivityPage(val days: List<ActivityDay>, val query: ActivityQuery, val more: Boolean)
+/** Not a data class: comparing two pages would walk through every row, on the main thread, each time one arrives. */
+class ActivityPage(val days: List<ActivityDay>, val query: ActivityQuery, val more: Boolean)
 
 /** Emits the first value at once and then at most one per [periodMs], always ending on the latest. */
 fun <T> Flow<T>.calm(periodMs: Long): Flow<T> = conflate().transform { emit(it); delay(periodMs) }
@@ -127,24 +128,20 @@ class ActivityModel(private val app: AppContainer) : ViewModel() {
     }
 }
 
-/** The events of one run, loaded the same way. */
+/** One run with its events; compared by identity like [ActivityPage]. [run] is null once it was pruned or cleared. */
+class RunPage(val run: SyncRun?, val events: List<SyncEvent>, val more: Boolean)
+
 @OptIn(ExperimentalCoroutinesApi::class)
 class RunModel(app: AppContainer, runId: Long) : ViewModel() {
     private val limit = MutableStateFlow(FIRST_PAGE)
 
-    /** A null run inside a loaded value means it is gone. */
-    val run: StateFlow<Loaded<SyncRun?>?> = app.activity.run(runId).map { Loaded(it) }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
-
-    private val events = limit.flatMapLatest { n -> app.activity.events(EventFilter(runId = runId), n).calm(400).map { it to (it.size >= n) } }
-        .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
-    val rows: StateFlow<List<SyncEvent>?> = events.map { found -> found?.first?.filter { it.type !in inHeading } }
-        .flowOn(Dispatchers.Default)
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    val page: StateFlow<RunPage?> = limit.flatMapLatest { limit ->
+        combine(app.activity.run(runId), app.activity.events(EventFilter(runId = runId), limit)) { run, events ->
+            RunPage(run, events.filter { it.type !in inHeading }, more = events.size >= limit)
+        }.calm(400)
+    }.flowOn(Dispatchers.Default).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     fun loadMore() {
-        if (events.value?.second == true) limit.update(::nextLimit)
+        if (page.value?.more == true) limit.update(::nextLimit)
     }
 }
-
-class Loaded<T>(val value: T)

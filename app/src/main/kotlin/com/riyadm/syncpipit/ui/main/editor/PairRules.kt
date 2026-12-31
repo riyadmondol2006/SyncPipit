@@ -7,6 +7,7 @@ import com.riyadm.syncpipit.core.plan.SyncPlanner
 import com.riyadm.syncpipit.core.util.DateFolders
 import com.riyadm.syncpipit.ui.main.common.deletesRemote
 import com.riyadm.syncpipit.ui.main.common.displayName
+import java.net.URLDecoder
 
 const val MIN_PASSWORD = 8
 
@@ -85,7 +86,7 @@ private val volumeTree = Regex("^content://com\\.android\\.externalstorage\\.doc
 
 /** The same folder can be known by its path or by an address from the system picker; both give the same key. */
 internal fun deviceKey(root: String): String {
-    val id = volumeTree.matchEntire(root)?.groupValues?.get(1)?.let { java.net.URLDecoder.decode(it.replace("+", "%2B"), "UTF-8") }
+    val id = volumeTree.matchEntire(root)?.groupValues?.get(1)?.let { URLDecoder.decode(it.replace("+", "%2B"), "UTF-8") }
     val path = when {
         id == null -> root
         id.startsWith("primary:") -> "/storage/emulated/0/${id.substringAfter(':')}"

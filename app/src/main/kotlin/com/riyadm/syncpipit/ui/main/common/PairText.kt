@@ -17,6 +17,7 @@ import com.riyadm.syncpipit.core.model.SyncMethod
 import com.riyadm.syncpipit.core.model.SyncRun
 import com.riyadm.syncpipit.core.model.Trigger
 import com.riyadm.syncpipit.ui.components.Tone
+import com.riyadm.syncpipit.ui.components.sentence
 
 @get:StringRes
 val SyncMethod.title: Int
@@ -210,4 +211,15 @@ fun SyncRun.look(): StatusLook = when (result) {
     RunResult.FAILED -> StatusLook(stringResource(R.string.run_failed), Tone.ERROR, R.drawable.ic_error)
     RunResult.CANCELLED -> StatusLook(stringResource(R.string.run_cancelled), Tone.NEUTRAL, R.drawable.ic_stop)
     RunResult.HELD -> StatusLook(stringResource(R.string.run_held), Tone.WARNING, R.drawable.ic_shield)
+}
+
+/** Why the last sync counts as failed. */
+@Composable
+fun failedText(run: SyncRun): String {
+    val error = run.error
+    return when {
+        run.failed > 0 -> pluralStringResource(R.plurals.card_failed_files, run.failed, run.failed)
+        error != null -> stringResource(error.kind.sentence)
+        else -> stringResource(R.string.card_failed_text)
+    }
 }

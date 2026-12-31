@@ -38,6 +38,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -46,6 +47,7 @@ import com.riyadm.syncpipit.LocalApp
 import com.riyadm.syncpipit.R
 import com.riyadm.syncpipit.core.util.RelPath
 import com.riyadm.syncpipit.nav.Navigator
+import com.riyadm.syncpipit.ui.components.ButtonPair
 import com.riyadm.syncpipit.ui.components.ConfirmDialog
 import com.riyadm.syncpipit.ui.components.EmptyState
 import com.riyadm.syncpipit.ui.components.Formats
@@ -54,6 +56,7 @@ import com.riyadm.syncpipit.ui.components.Notice
 import com.riyadm.syncpipit.ui.components.PipitScreen
 import com.riyadm.syncpipit.ui.components.Tone
 import com.riyadm.syncpipit.ui.components.advice
+import com.riyadm.syncpipit.ui.components.fileText
 import com.riyadm.syncpipit.ui.components.pipitItem
 import com.riyadm.syncpipit.ui.components.rememberFormats
 import com.riyadm.syncpipit.ui.components.sentence
@@ -166,9 +169,9 @@ private fun PlanLine(row: PlanRow, group: PlanGroup, formats: Formats) {
     Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 16.dp, vertical = 10.dp), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
         Icon(painterResource(group.icon), null, Modifier.size(20.dp), tint = if (group.removes) MaterialTheme.colorScheme.error else quiet)
         Column(Modifier.weight(1f)) {
-            Text(RelPath.name(row.path), style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(fileText(RelPath.name(row.path)), style = MaterialTheme.typography.bodyLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
             val folder = RelPath.parent(row.path)
-            if (folder.isNotEmpty()) Text(folder, style = MaterialTheme.typography.bodyMedium, color = quiet, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            if (folder.isNotEmpty()) Text(fileText(folder), style = MaterialTheme.typography.bodyMedium, color = quiet, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
             row.note?.let { Text(it.text(group), style = MaterialTheme.typography.bodyMedium, color = quiet, maxLines = 2, overflow = TextOverflow.Ellipsis) }
         }
         if (row.size > 0) Text(formats.size(row.size), style = MaterialTheme.typography.bodyMedium.tabular, color = quiet)
@@ -179,7 +182,7 @@ private fun PlanLine(row: PlanRow, group: PlanGroup, formats: Formats) {
 private fun PlanNote.text(group: PlanGroup): String = when (this) {
     is PlanNote.Text -> stringResource(id)
     is PlanNote.Why -> stringResource(reason.label)
-    is PlanNote.From -> stringResource(if (group == PlanGroup.UPLOAD) R.string.plan_goes_to else R.string.plan_was_at, path)
+    is PlanNote.From -> stringResource(if (group == PlanGroup.UPLOAD) R.string.plan_goes_to else R.string.plan_was_at, fileText(path))
 }
 
 @Composable
@@ -192,22 +195,34 @@ private fun Decision(state: PreviewState.Ready, formats: Formats, nav: Navigator
     var deleting by rememberSaveable { mutableStateOf(false) }
 
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
-        FlowRow(
-            Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)).padding(horizontal = 16.dp, vertical = 12.dp),
-            Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            Arrangement.spacedBy(8.dp),
+        Column(
+            Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)).padding(top = 12.dp, bottom = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             val tall = Modifier.heightIn(min = 52.dp)
             if (held) {
-                Button({ deleting = true }, tall, colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.error, MaterialTheme.colorScheme.onError)) { Text(stringResource(R.string.preview_delete)) }
-                FilledTonalButton({ nav.back(); messages?.launch { app.sync.restoreMissing(pair.id) } }, tall) { Text(stringResource(R.string.preview_copy_back)) }
-                TextButton(nav::back, tall) { Text(stringResource(R.string.preview_later)) }
+                ButtonPair(
+                    Modifier.pipitItem(),
+                    { size ->
+                        Button({ deleting = true }, size, colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.error, MaterialTheme.colorScheme.onError)) {
+                            Text(stringResource(R.string.preview_delete), textAlign = TextAlign.Center)
+                        }
+                    },
+                    { size ->
+                        FilledTonalButton({ nav.back(); messages?.launch { app.sync.restoreMissing(pair.id) } }, size) {
+                            Text(stringResource(R.string.preview_copy_back), textAlign = TextAlign.Center)
+                        }
+                    },
+                )
+                TextButton(nav::back) { Text(stringResource(R.string.preview_later)) }
             } else if (!pair.reviewed || pair.hold != null) {
-                Button({ nav.back(); messages?.launch { app.sync.approve(pair.id) } }, tall) { Text(stringResource(R.string.preview_start)) }
-                TextButton(nav::back, tall) { Text(stringResource(R.string.preview_not_now)) }
+                Button({ nav.back(); messages?.launch { app.sync.approve(pair.id) } }, tall.pipitItem()) { Text(stringResource(R.string.preview_start), textAlign = TextAlign.Center) }
+                TextButton(nav::back) { Text(stringResource(R.string.preview_not_now)) }
+            } else if (state.groups.isNotEmpty()) {
+                Button({ nav.back(); syncNow(listOf(pair.id)) }, tall.pipitItem()) { Text(stringResource(R.string.home_sync_now)) }
+                TextButton(nav::back) { Text(stringResource(R.string.preview_not_now)) }
             } else {
-                if (state.groups.isNotEmpty()) Button({ nav.back(); syncNow(listOf(pair.id)) }, tall) { Text(stringResource(R.string.home_sync_now)) }
-                TextButton(nav::back, tall) { Text(stringResource(R.string.main_close)) }
+                Button(nav::back, tall.pipitItem()) { Text(stringResource(R.string.main_close)) }
             }
         }
     }

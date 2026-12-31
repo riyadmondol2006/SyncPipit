@@ -5,6 +5,7 @@ import androidx.compose.ui.res.stringResource
 import com.riyadm.syncpipit.R
 import com.riyadm.syncpipit.core.model.Account
 import com.riyadm.syncpipit.core.model.FolderPair
+import com.riyadm.syncpipit.ui.components.fileText
 import java.net.URLDecoder
 
 /** A device folder the way a person would name it: which storage, and where on it. */
@@ -51,15 +52,15 @@ fun DevicePlace.text(): String {
     val storage = storage.label()
     return when {
         path.isEmpty() -> storage
-        this.storage == DevicePlace.Storage.INTERNAL -> path
-        else -> stringResource(R.string.place_on_storage, storage, path)
+        this.storage == DevicePlace.Storage.INTERNAL -> fileText(path)
+        else -> stringResource(R.string.place_on_storage, storage, fileText(path))
     }
 }
 
 @Composable
 fun remoteText(account: Account?, remoteRoot: String): String {
     val name = account?.name ?: stringResource(R.string.pair_account_missing)
-    return stringResource(R.string.place_on_storage, name, remoteRoot.ifEmpty { stringResource(R.string.place_whole_account) })
+    return stringResource(R.string.place_on_storage, name, if (remoteRoot.isEmpty()) stringResource(R.string.place_whole_account) else fileText(remoteRoot))
 }
 
 /** A pair always has something to be called by, even before it was named. */

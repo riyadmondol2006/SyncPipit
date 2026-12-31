@@ -49,7 +49,8 @@ fun planGroups(plan: SyncPlan): Map<PlanGroup, List<PlanRow>> {
     plan.actions.forEach { action -> rowOf(action)?.let { (group, row) -> add(group, row) } }
     plan.withheld.forEach { action -> rowOf(action)?.let { (group, row) -> add(PlanGroup.HELD, row.copy(note = heldNote(group) ?: row.note)) } }
     plan.skipped.forEach { add(PlanGroup.SKIPPED, PlanRow(it.path, it.size, PlanNote.Why(it.reason))) }
-    return groups
+    // A plain map: a sorted one throws when asked for null, and "no group chosen" is null.
+    return groups.toMap()
 }
 
 private fun heldNote(group: PlanGroup): PlanNote? = when (group) {

@@ -9,9 +9,9 @@ import android.os.storage.StorageManager
 import androidx.documentfile.provider.DocumentFile
 import com.riyadm.syncpipit.core.model.ErrorKind
 import com.riyadm.syncpipit.core.model.SyncException
+import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.io.File
 
 data class StorageRoot(val name: String, val path: String, val removable: Boolean)
 
@@ -43,12 +43,13 @@ class DeviceFolders(private val context: Context) {
         folder.path
     }
 
-    suspend fun isWritable(root: String): Boolean = withContext(Dispatchers.IO) {
+    /** Null when the folder is not there, for example because its SD card is out: that says nothing about write access. */
+    suspend fun isWritable(root: String): Boolean? = withContext(Dispatchers.IO) {
         if (root.startsWith("content://")) {
             val uri = Uri.parse(root)
             context.contentResolver.persistedUriPermissions.any { it.uri == uri && it.isWritePermission } && DocumentFile.fromTreeUri(context, uri)?.canWrite() == true
         } else {
-            File(root).canWrite()
+            File(root).takeIf { it.isDirectory }?.canWrite()
         }
     }
 

@@ -9,7 +9,6 @@ import android.webkit.MimeTypeMap
 import androidx.core.content.FileProvider
 import androidx.documentfile.provider.DocumentFile
 import com.riyadm.syncpipit.AppContainer
-import com.riyadm.syncpipit.R
 import com.riyadm.syncpipit.core.contract.RemoteRoot
 import com.riyadm.syncpipit.core.contract.remote
 import com.riyadm.syncpipit.core.model.Account
@@ -21,14 +20,14 @@ import com.riyadm.syncpipit.core.model.SyncEvent
 import com.riyadm.syncpipit.core.model.SyncException
 import com.riyadm.syncpipit.core.util.DateFolders
 import com.riyadm.syncpipit.core.util.RelPath
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 import java.io.File
 import java.time.ZoneId
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
-/** Lends single files to other apps. Its own class, so it never clashes with another provider in the manifest. */
-class SharedFiles : FileProvider(R.xml.shared_files)
+/** Lends single files to other apps (see res/xml/shared_files.xml). Its own class, so it never clashes with another provider in the manifest. */
+class SharedFiles : FileProvider()
 
 /** A file on this device that another app may read. */
 class DeviceFile(val uri: Uri, val name: String, val modified: Long) {

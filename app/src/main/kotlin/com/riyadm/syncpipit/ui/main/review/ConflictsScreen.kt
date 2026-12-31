@@ -2,6 +2,7 @@ package com.riyadm.syncpipit.ui.main.review
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -39,6 +40,7 @@ import com.riyadm.syncpipit.ui.components.EmptyState
 import com.riyadm.syncpipit.ui.components.Formats
 import com.riyadm.syncpipit.ui.components.LocalMessages
 import com.riyadm.syncpipit.ui.components.PipitScreen
+import com.riyadm.syncpipit.ui.components.fileText
 import com.riyadm.syncpipit.ui.components.pipitItem
 import com.riyadm.syncpipit.ui.components.rememberFormats
 import com.riyadm.syncpipit.ui.main.common.displayName
@@ -79,7 +81,6 @@ fun ConflictsScreen(nav: Navigator) {
     PipitScreen(
         title = stringResource(R.string.conflicts_title),
         onBack = nav::back,
-        actions = { if ((open?.size ?: 0) > 1) TextButton({ choosing = true }) { Text(stringResource(R.string.conflicts_all)) } },
     ) {
         if (open == null) return@PipitScreen
         if (open.isEmpty()) {
@@ -87,7 +88,12 @@ fun ConflictsScreen(nav: Navigator) {
             return@PipitScreen
         }
         item(key = "intro") {
-            Text(stringResource(R.string.conflicts_text), Modifier.pipitItem(), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Column(Modifier.pipitItem()) {
+                Text(stringResource(R.string.conflicts_text), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (open.size > 1) {
+                    TextButton({ choosing = true }, contentPadding = PaddingValues(horizontal = 0.dp)) { Text(stringResource(R.string.conflicts_all), color = MaterialTheme.colorScheme.secondary) }
+                }
+            }
         }
         items(open, key = { "${it.pairId}/${it.path}" }) { conflict ->
             ConflictCard(conflict, names[conflict.pairId].orEmpty(), formats, Modifier.pipitItem().animateItem()) { choice ->
@@ -115,10 +121,10 @@ private fun ConflictCard(conflict: Conflict, pair: String, formats: Formats, mod
     Surface(modifier, MaterialTheme.shapes.large, MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.padding(16.dp), Arrangement.spacedBy(16.dp)) {
             Column {
-                Text(RelPath.name(conflict.path), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
+                Text(fileText(RelPath.name(conflict.path)), Modifier.semantics { heading() }, style = MaterialTheme.typography.titleMedium)
                 val folder = RelPath.parent(conflict.path)
                 Text(
-                    if (folder.isEmpty()) pair else stringResource(R.string.place_on_storage, pair, folder),
+                    if (folder.isEmpty()) pair else stringResource(R.string.place_on_storage, pair, fileText(folder)),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 2,

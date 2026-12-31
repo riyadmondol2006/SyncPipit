@@ -58,9 +58,9 @@ import com.riyadm.syncpipit.ui.components.Tone
 import com.riyadm.syncpipit.ui.main.common.displayName
 import com.riyadm.syncpipit.ui.main.common.label
 import com.riyadm.syncpipit.ui.theme.status
+import java.time.ZoneId
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.time.ZoneId
 
 private typealias Edit = ((FolderPair) -> FolderPair) -> Unit
 

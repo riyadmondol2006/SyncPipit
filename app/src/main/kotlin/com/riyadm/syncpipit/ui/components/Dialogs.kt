@@ -29,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
@@ -134,7 +135,7 @@ fun <T> ChoiceRow(
     onChoose: (T) -> Unit,
     modifier: Modifier = Modifier,
     summary: String? = null,
-    icon: androidx.compose.ui.graphics.painter.Painter? = null,
+    icon: Painter? = null,
     enabled: Boolean = true,
 ) {
     var open by rememberSaveable { mutableStateOf(false) }

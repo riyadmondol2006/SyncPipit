@@ -8,7 +8,7 @@ import com.riyadm.syncpipit.core.model.ThemeMode
 /**
  * Lets a debug build start on sample data:
  * `adb shell am start -S -n <package>/com.riyadm.syncpipit.MainActivity --ez fake true`, with `--ez empty true` for a fresh
- * install, `--es scene ok|mobile|syncing|many` for a certain situation and `--es theme light|dark|black`.
+ * install, `--es scene ok|mobile|syncing|some|many|swipe` for a certain situation and `--es theme light|dark|black`.
  */
 class DebugApp : SyncPipitApp() {
     private var fake: FakeContainer? = null

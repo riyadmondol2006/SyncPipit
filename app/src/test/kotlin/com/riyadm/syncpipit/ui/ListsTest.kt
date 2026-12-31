@@ -21,6 +21,7 @@ import com.riyadm.syncpipit.ui.main.review.BulkChoice
 import com.riyadm.syncpipit.ui.main.review.PlanGroup
 import com.riyadm.syncpipit.ui.main.review.planGroups
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -83,6 +84,8 @@ class ListsTest {
         // What can hurt is shown first.
         assertEquals(groups.keys.sorted(), groups.keys.toList())
         assertEquals(PlanGroup.HELD, groups.keys.first())
+        val nothingChosen: PlanGroup? = null
+        assertFalse(nothingChosen in groups)
     }
 
     @Test fun `keep the newer never guesses`() {

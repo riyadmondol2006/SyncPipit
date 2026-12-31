@@ -27,6 +27,7 @@ import com.riyadm.syncpipit.core.contract.ActiveTransfer
 import com.riyadm.syncpipit.core.contract.SyncPhase
 import com.riyadm.syncpipit.core.util.RelPath
 import com.riyadm.syncpipit.ui.components.Formats
+import com.riyadm.syncpipit.ui.components.fileText
 import com.riyadm.syncpipit.ui.components.timeLeft
 import com.riyadm.syncpipit.ui.main.common.displayName
 import com.riyadm.syncpipit.ui.main.common.label
@@ -82,7 +83,7 @@ private fun FileProgress(file: ActiveTransfer, formats: Formats) {
             Modifier.size(20.dp),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        Text(RelPath.name(file.path), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+        Text(fileText(RelPath.name(file.path)), Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
         if (file.total > 0) Text(formats.percent(file.bytes.toFloat() / file.total), style = MaterialTheme.typography.bodyMedium.tabular)
     }
 }

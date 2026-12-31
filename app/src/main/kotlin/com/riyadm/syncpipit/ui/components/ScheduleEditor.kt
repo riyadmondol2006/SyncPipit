@@ -1,5 +1,6 @@
 package com.riyadm.syncpipit.ui.components
 
+import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -148,7 +149,7 @@ private fun WeeklyRows(schedule: Schedule.Weekly, formats: Formats, onChange: (S
 @Composable
 private fun TimeDialog(onDismiss: () -> Unit, onPick: (Int) -> Unit) {
     val context = LocalContext.current
-    val state = rememberTimePickerState(8, 0, android.text.format.DateFormat.is24HourFormat(context))
+    val state = rememberTimePickerState(8, 0, DateFormat.is24HourFormat(context))
     TimePickerDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(R.string.sched_add_time)) },

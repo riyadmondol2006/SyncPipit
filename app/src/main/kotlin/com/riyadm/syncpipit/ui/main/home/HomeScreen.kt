@@ -8,14 +8,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -24,7 +22,6 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -37,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
@@ -52,8 +50,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.riyadm.syncpipit.LocalApp
 import com.riyadm.syncpipit.R
+import com.riyadm.syncpipit.core.contract.SyncPhase
 import com.riyadm.syncpipit.core.model.Account
-import com.riyadm.syncpipit.core.model.SyncRun
 import com.riyadm.syncpipit.nav.Navigator
 import com.riyadm.syncpipit.nav.Route
 import com.riyadm.syncpipit.ui.components.Formats
@@ -66,12 +64,12 @@ import com.riyadm.syncpipit.ui.components.onContainer
 import com.riyadm.syncpipit.ui.components.pipitItem
 import com.riyadm.syncpipit.ui.components.rememberFormats
 import com.riyadm.syncpipit.ui.components.rememberNow
-import com.riyadm.syncpipit.ui.components.sentence
 import com.riyadm.syncpipit.ui.main.common.ChangeCounts
 import com.riyadm.syncpipit.ui.main.common.SplitScreen
+import com.riyadm.syncpipit.ui.main.common.displayName
+import com.riyadm.syncpipit.ui.main.common.failedText
 import com.riyadm.syncpipit.ui.main.common.heldText
 import com.riyadm.syncpipit.ui.main.common.icon
-import com.riyadm.syncpipit.ui.main.common.displayName
 import com.riyadm.syncpipit.ui.main.common.sentence
 import com.riyadm.syncpipit.ui.main.common.short
 import com.riyadm.syncpipit.ui.main.shell.ScrollUpOnReselect
@@ -187,7 +185,7 @@ private fun statusLines(state: HomeState, formats: Formats, now: Long): List<Str
 private fun MainButton(state: HomeState, nav: Navigator, onSync: () -> Unit, onStop: () -> Unit) {
     val modifier = Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 56.dp)
     when {
-        state.sync.running -> FilledTonalButton(onStop, modifier, enabled = state.sync.phase != com.riyadm.syncpipit.core.contract.SyncPhase.CANCELLING) {
+        state.sync.running -> FilledTonalButton(onStop, modifier, enabled = state.sync.phase != SyncPhase.CANCELLING) {
             ButtonContent(R.drawable.ic_stop, stringResource(R.string.home_stop))
         }
         state.headline == Headline.NothingSetUp && state.accounts.isEmpty() ->
@@ -268,21 +266,11 @@ private fun AttentionCard(item: Attention, formats: Formats, now: Long, nav: Nav
     }
 }
 
-@Composable
-private fun failedText(run: SyncRun): String {
-    val error = run.error
-    return when {
-        run.failed > 0 -> pluralStringResource(R.plurals.card_failed_files, run.failed, run.failed)
-        error != null -> stringResource(error.kind.sentence)
-        else -> stringResource(R.string.card_failed_text)
-    }
-}
-
 private fun LazyListScope.lastRun(state: HomeState, formats: Formats, now: Long, nav: Navigator) {
     val run = state.lastRun ?: return
     item(key = "last-run") {
         Section(stringResource(R.string.home_recent), Modifier.pipitItem()) {
-            Surface({ nav.open(Route.RunDetail(run.id)) }, color = androidx.compose.ui.graphics.Color.Transparent) {
+            Surface({ nav.open(Route.RunDetail(run.id)) }, color = Color.Transparent) {
                 Column(Modifier.fillMaxWidth().padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                     val name = state.pairNames[run.pairId]?.displayName() ?: run.pairName
                     Column {
@@ -306,7 +294,7 @@ private fun LazyListScope.accounts(accounts: List<Account>, formats: Formats, na
         val app = LocalApp.current
         Section(stringResource(R.string.home_accounts), Modifier.pipitItem()) {
             accounts.forEach { account ->
-                Surface({ nav.open(Route.AccountEditor(account.id)) }, color = androidx.compose.ui.graphics.Color.Transparent) {
+                Surface({ nav.open(Route.AccountEditor(account.id)) }, color = Color.Transparent) {
                     Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                         Icon(painterResource(app.connector.provider(account.providerId).group.icon), null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {

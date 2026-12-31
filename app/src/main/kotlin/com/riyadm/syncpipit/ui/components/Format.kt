@@ -1,6 +1,7 @@
 package com.riyadm.syncpipit.ui.components
 
 import android.content.res.Resources
+import android.text.format.DateFormat
 import androidx.annotation.PluralsRes
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
@@ -14,15 +15,16 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
 import com.riyadm.syncpipit.R
-import kotlinx.coroutines.delay
 import java.text.NumberFormat
 import java.time.Instant
 import java.time.LocalDate
+import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
+import kotlinx.coroutines.delay
 
 /** Powers of 1000, the way Android's own storage screens count. */
 enum class SizeUnit(@StringRes val text: Int) {
@@ -83,10 +85,10 @@ fun timeLeft(bytesDone: Long, bytesTotal: Long, bytesPerSecond: Long): Long? {
 
 /** Turns numbers and times into text for the current language, region and 12/24-hour setting. */
 class Formats(private val res: Resources, private val locale: Locale, use24Hour: Boolean, private val zone: ZoneId = ZoneId.systemDefault()) {
-    private val clock = DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, if (use24Hour) "Hm" else "hm"), locale)
+    private val clock = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, if (use24Hour) "Hm" else "hm"), locale)
     private val clockSeconds =
-        DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, if (use24Hour) "Hms" else "hms"), locale)
-    private val dayMonth = DateTimeFormatter.ofPattern(android.text.format.DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale)
+        DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, if (use24Hour) "Hms" else "hms"), locale)
+    private val dayMonth = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale)
     private val date = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)
     private val number = NumberFormat.getIntegerInstance(locale)
     private val percent = NumberFormat.getPercentInstance(locale)
@@ -141,7 +143,7 @@ class Formats(private val res: Resources, private val locale: Locale, use24Hour:
 
     fun clock(time: Long): String = clock.format(at(time))
     fun clockSeconds(time: Long): String = clockSeconds.format(at(time))
-    fun minuteOfDay(minutes: Int): String = clock.format(java.time.LocalTime.of(minutes / 60 % 24, minutes % 60))
+    fun minuteOfDay(minutes: Int): String = clock.format(LocalTime.of(minutes / 60 % 24, minutes % 60))
     fun date(time: Long): String = date.format(at(time))
     fun dateTime(time: Long): String = res.getString(R.string.fmt_date_time, date(time), clock(time))
     fun dayOf(time: Long): LocalDate = at(time).toLocalDate()
@@ -161,7 +163,7 @@ fun rememberFormats(): Formats {
     val resources = LocalResources.current
     val context = LocalContext.current
     val locale = LocalConfiguration.current.locales[0]
-    val use24Hour = android.text.format.DateFormat.is24HourFormat(context)
+    val use24Hour = DateFormat.is24HourFormat(context)
     return remember(resources, locale, use24Hour) { Formats(resources, locale, use24Hour) }
 }
 

@@ -20,12 +20,13 @@ import androidx.compose.ui.unit.dp
 import com.riyadm.syncpipit.R
 import com.riyadm.syncpipit.core.model.SyncRun
 import com.riyadm.syncpipit.ui.components.Formats
+import com.riyadm.syncpipit.ui.components.isLargeText
 import com.riyadm.syncpipit.ui.theme.tabular
 
 /** What one run did, always in the same four places so it can be read at a glance. */
 @Composable
 fun ChangeCounts(run: SyncRun, formats: Formats, modifier: Modifier = Modifier) {
-    FlowRow(modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Arrangement.spacedBy(16.dp), maxItemsInEachRow = 2) {
+    FlowRow(modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Arrangement.spacedBy(16.dp), maxItemsInEachRow = if (isLargeText()) 1 else 2) {
         Count(run.uploaded, R.string.count_uploaded, R.drawable.ic_upload, formats, Modifier.weight(1f))
         Count(run.downloaded, R.string.count_downloaded, R.drawable.ic_download, formats, Modifier.weight(1f))
         Count(run.deletedLocal, R.string.count_deleted_device, R.drawable.ic_smartphone, formats, Modifier.weight(1f))

@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
@@ -37,6 +38,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -53,6 +55,7 @@ import com.riyadm.syncpipit.R
 import com.riyadm.syncpipit.core.model.ConflictPolicy
 import com.riyadm.syncpipit.core.model.FolderPair
 import com.riyadm.syncpipit.core.model.SyncMethod
+import com.riyadm.syncpipit.core.model.SyncOptions
 import com.riyadm.syncpipit.core.plan.SyncPlanner
 import com.riyadm.syncpipit.nav.Navigator
 import com.riyadm.syncpipit.nav.Route
@@ -72,6 +75,7 @@ import com.riyadm.syncpipit.ui.components.SizeOptions
 import com.riyadm.syncpipit.ui.components.SwitchRow
 import com.riyadm.syncpipit.ui.components.TextDialog
 import com.riyadm.syncpipit.ui.components.Tone
+import com.riyadm.syncpipit.ui.components.fileText
 import com.riyadm.syncpipit.ui.components.pipitItem
 import com.riyadm.syncpipit.ui.components.rememberFormats
 import com.riyadm.syncpipit.ui.components.scheduleText
@@ -113,7 +117,7 @@ fun PairEditorScreen(pairId: String?, accountId: String?, nav: Navigator) {
 }
 
 @Composable
-private fun Form(model: PairEditorModel, state: EditorState, list: androidx.compose.foundation.lazy.LazyListState, nav: Navigator, open: (Page) -> Unit) {
+private fun Form(model: PairEditorModel, state: EditorState, list: LazyListState, nav: Navigator, open: (Page) -> Unit) {
     val messages = LocalMessages.current
     val scope = rememberCoroutineScope()
     val formats = rememberFormats()
@@ -249,7 +253,7 @@ private fun NameField(pair: FolderPair, edit: ((FolderPair) -> FolderPair) -> Un
         onValueChange = { text -> name = text; edit { it.copy(name = text) } },
         modifier = modifier,
         label = { Text(stringResource(R.string.editor_name)) },
-        placeholder = { if (suggestion.isNotEmpty()) Text(suggestion) },
+        supportingText = if (name.isBlank() && suggestion.isNotEmpty()) { { Text(stringResource(R.string.editor_name_empty, suggestion)) } } else null,
         singleLine = true,
         keyboardOptions = KeyboardOptions(KeyboardCapitalization.Sentences, imeAction = ImeAction.Done),
     )
@@ -283,7 +287,7 @@ private fun Where(state: EditorState, model: PairEditorModel, nav: Navigator, op
                 account == null -> stringResource(R.string.editor_account_first)
                 !state.draft.remoteChosen -> stringResource(R.string.editor_choose_folder)
                 pair.remoteRoot.isEmpty() -> stringResource(R.string.place_whole_account)
-                else -> pair.remoteRoot
+                else -> fileText(pair.remoteRoot)
             },
             icon = painterResource(R.drawable.ic_folder),
             enabled = account != null,
@@ -309,7 +313,7 @@ private fun How(state: EditorState, edit: ((FolderPair) -> FolderPair) -> Unit, 
     val pair = state.pair
     val provider = state.account?.let { app.connector.provider(it.providerId) }
     Section(stringResource(R.string.editor_how), modifier) {
-        Surface(onMethod, color = androidx.compose.ui.graphics.Color.Transparent) {
+        Surface(onMethod, color = Color.Transparent) {
             Column(Modifier.padding(16.dp), Arrangement.spacedBy(8.dp)) {
                 MethodSummary(pair.method)
                 Text(stringResource(R.string.editor_change_method), Modifier.align(Alignment.End), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.secondary)
@@ -432,7 +436,7 @@ private fun Limits(state: EditorState, edit: ((FolderPair) -> FolderPair) -> Uni
         summary = stringResource(R.string.editor_default_options_text),
     )
     if (own != null) {
-        val change = { new: com.riyadm.syncpipit.core.model.SyncOptions -> edit { it.copy(options = new) } }
+        val change = { new: SyncOptions -> edit { it.copy(options = new) } }
         SwitchRow(stringResource(R.string.editor_autosync), own.autosync, { change(own.copy(autosync = it)) })
         NetworkOptions(own, conditions.ssid, change)
         PowerOptions(own, formats, change)

@@ -15,6 +15,7 @@ import com.riyadm.syncpipit.core.model.ErrorKind
 import com.riyadm.syncpipit.core.model.FolderPair
 import com.riyadm.syncpipit.core.model.SyncException
 import com.riyadm.syncpipit.core.model.SyncMethod
+import java.util.UUID
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -29,7 +30,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
-import java.util.UUID
 
 @Serializable
 data class PairDraft(val pair: FolderPair, val remoteChosen: Boolean, /** The user pressed Save; from then on missing fields are marked. */ val attempted: Boolean = false)

@@ -1,6 +1,7 @@
 package com.riyadm.syncpipit.ui.main.activity
 
 import android.content.ClipData
+import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.layout.Arrangement
@@ -42,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.syncpipit.LocalApp
 import com.riyadm.syncpipit.R
+import com.riyadm.syncpipit.core.model.ErrorKind
 import com.riyadm.syncpipit.core.model.FolderPair
 import com.riyadm.syncpipit.core.model.ProviderGroup
 import com.riyadm.syncpipit.core.model.SyncError
@@ -49,16 +51,19 @@ import com.riyadm.syncpipit.core.model.SyncEvent
 import com.riyadm.syncpipit.core.model.SyncException
 import com.riyadm.syncpipit.core.util.RelPath
 import com.riyadm.syncpipit.nav.Navigator
+import com.riyadm.syncpipit.nav.Route
 import com.riyadm.syncpipit.ui.components.ConfirmDialog
 import com.riyadm.syncpipit.ui.components.Formats
 import com.riyadm.syncpipit.ui.components.LocalMessages
 import com.riyadm.syncpipit.ui.components.PipitRow
 import com.riyadm.syncpipit.ui.components.advice
+import com.riyadm.syncpipit.ui.components.fileText
 import com.riyadm.syncpipit.ui.components.sentence
 import com.riyadm.syncpipit.ui.main.common.Fact
 import com.riyadm.syncpipit.ui.main.common.displayName
 import com.riyadm.syncpipit.ui.main.common.fixFor
 import com.riyadm.syncpipit.ui.main.common.label
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 
 /** Everything known about one event, and what can be done with its file. [pair] is null once the pair was deleted. */
@@ -84,7 +89,7 @@ fun EventSheet(event: SyncEvent, pair: FolderPair?, formats: Formats, nav: Navig
                     Fact(stringResource(R.string.event_time), stringResource(R.string.fmt_date_time, formats.date(event.time), formats.clockSeconds(event.time)))
                 }
             }
-            if (event.path.isNotEmpty()) FileActions(event, pair, onDismiss)
+            if (event.path.isNotEmpty()) FileActions(event, pair, nav, onDismiss)
         }
     }
 }
@@ -119,7 +124,7 @@ private sealed interface Local {
 }
 
 @Composable
-private fun FileActions(event: SyncEvent, pair: FolderPair?, onDismiss: () -> Unit) {
+private fun FileActions(event: SyncEvent, pair: FolderPair?, nav: Navigator, onDismiss: () -> Unit) {
     val app = LocalApp.current
     val context = LocalContext.current
     val resources = LocalResources.current
@@ -128,6 +133,7 @@ private fun FileActions(event: SyncEvent, pair: FolderPair?, onDismiss: () -> Un
     val scope = rememberCoroutineScope()
     val files = remember(app, context) { EventFiles(context.applicationContext, app) }
     val trash by app.trash.items.collectAsStateWithLifecycle(emptyList())
+    val conflicts by app.conflicts.conflicts.collectAsStateWithLifecycle(emptyList())
     var local by remember(event.id) { mutableStateOf<Local>(Local.Looking) }
     var busy by remember { mutableStateOf<Int?>(null) }
     var linking by remember { mutableStateOf(false) }
@@ -139,22 +145,28 @@ private fun FileActions(event: SyncEvent, pair: FolderPair?, onDismiss: () -> Un
             busy = label
             try {
                 block()
-            } catch (e: SyncException) {
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
                 onDismiss()
-                messages?.show(e.error)
+                messages?.show((e as? SyncException)?.error ?: SyncError(ErrorKind.UNKNOWN, e.toString()))
             } finally {
                 busy = null
             }
         }
     }
 
-    val copied = stringResource(R.string.event_copied)
+    // From Android 13 the system confirms every copy itself.
+    val copied = if (Build.VERSION.SDK_INT < 33) stringResource(R.string.event_copied) else null
     val copy: (String) -> Unit = { text ->
         onDismiss()
         messages?.launch(copied) { clipboard.setClipEntry(ClipEntry(ClipData.newPlainText(RelPath.name(event.path), text))) }
     }
 
     Column(Modifier.padding(top = 12.dp)) {
+        if (conflicts.any { it.pairId == event.pairId && it.path == event.path }) {
+            ActionRow(R.string.event_settle, R.drawable.ic_conflict, busy) { onDismiss(); nav.open(Route.Conflicts) }
+        }
         when (val state = local) {
             Local.Looking -> Unit
             is Local.Here -> {
@@ -172,7 +184,7 @@ private fun FileActions(event: SyncEvent, pair: FolderPair?, onDismiss: () -> Un
             }
         }
         trash.find { it.pairId == event.pairId && it.trashPath == event.trashPath }?.let { item ->
-            val restored = stringResource(R.string.trash_restored_one, RelPath.name(item.originalPath))
+            val restored = stringResource(R.string.trash_restored_one, fileText(RelPath.name(item.originalPath)))
             ActionRow(R.string.event_restore, R.drawable.ic_restore, busy) {
                 onDismiss()
                 messages?.launch(restored) { app.sync.restoreFromTrash(listOf(item)) }
@@ -188,7 +200,7 @@ private fun FileActions(event: SyncEvent, pair: FolderPair?, onDismiss: () -> Un
         val none = stringResource(R.string.event_link_none)
         ConfirmDialog(
             title = stringResource(R.string.event_link_title),
-            text = stringResource(R.string.event_link_text, RelPath.name(event.path)),
+            text = stringResource(R.string.event_link_text, fileText(RelPath.name(event.path))),
             confirm = stringResource(R.string.event_link_confirm),
             onConfirm = {
                 work(R.string.event_link) {
