@@ -28,6 +28,7 @@ val ErrorKind.sentence: Int
         ErrorKind.STORAGE_PERMISSION -> R.string.err_storage_permission
         ErrorKind.SERVER_ERROR -> R.string.err_server_error
         ErrorKind.CANCELLED -> R.string.err_cancelled
+        ErrorKind.TIMES_NOT_KEPT -> R.string.err_times_not_kept
         ErrorKind.UNKNOWN -> R.string.err_unknown
     }
 
@@ -55,5 +56,6 @@ val ErrorKind.advice: Int
         ErrorKind.STORAGE_PERMISSION -> R.string.fix_storage_permission
         ErrorKind.SERVER_ERROR -> R.string.fix_server_error
         ErrorKind.CANCELLED -> R.string.fix_cancelled
+        ErrorKind.TIMES_NOT_KEPT -> R.string.fix_times_not_kept
         ErrorKind.UNKNOWN -> R.string.fix_unknown
     }

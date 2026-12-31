@@ -38,6 +38,7 @@ fun fixFor(kind: ErrorKind, pair: FolderPair?, nav: Navigator): Fix? = when (kin
     ErrorKind.LOCAL_FOLDER_MISSING, ErrorKind.REMOTE_FOLDER_MISSING, ErrorKind.LOCAL_NOT_WRITABLE, ErrorKind.FILE_TOO_LARGE, ErrorKind.INVALID_NAME ->
         pair?.let { Fix(stringResource(R.string.fix_open_pair)) { nav.open(Route.PairEditor(it.id)) } }
     ErrorKind.NO_NETWORK, ErrorKind.TIMEOUT, ErrorKind.ACCESS_DENIED, ErrorKind.QUOTA_FULL, ErrorKind.DEVICE_FULL, ErrorKind.RATE_LIMITED,
-    ErrorKind.FILE_CHANGED, ErrorKind.VERIFY_FAILED, ErrorKind.SERVER_ERROR, ErrorKind.CANCELLED, ErrorKind.UNKNOWN,
+    ErrorKind.FILE_CHANGED, ErrorKind.VERIFY_FAILED, ErrorKind.SERVER_ERROR, ErrorKind.CANCELLED, ErrorKind.TIMES_NOT_KEPT,
+    ErrorKind.UNKNOWN,
     -> null
 }

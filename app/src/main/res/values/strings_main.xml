@@ -64,6 +64,7 @@
     <string name="err_storage_permission">SyncPipit may not read your files.</string>
     <string name="err_server_error">The server reported a problem.</string>
     <string name="err_cancelled">Sync was stopped.</string>
+    <string name="err_times_not_kept">Downloaded files show the time of the download.</string>
     <string name="err_unknown">Something unexpected went wrong.</string>
 
     <!-- What to do about it -->
@@ -87,6 +88,7 @@
     <string name="fix_storage_permission">Allow file access so sync can continue.</string>
     <string name="fix_server_error">This is usually temporary. Sync tries again later.</string>
     <string name="fix_cancelled">Files that were already copied stay where they are. The next sync picks up the rest.</string>
+    <string name="fix_times_not_kept">Android does not let apps set the date of a file on this storage. Sync remembers the original date, so nothing is copied twice.</string>
     <string name="fix_unknown">Try again. If it keeps happening, the details below help to find the cause.</string>
     <string name="fix_open_account">Open account</string>
     <string name="fix_open_pair">Open folder pair</string>
