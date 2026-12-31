@@ -19,6 +19,7 @@ import com.riyadm.syncpipit.core.model.FolderPair
 import com.riyadm.syncpipit.core.model.ProviderGroup
 import com.riyadm.syncpipit.core.model.SyncEvent
 import com.riyadm.syncpipit.core.model.SyncException
+import com.riyadm.syncpipit.core.model.TrashItem
 import com.riyadm.syncpipit.core.util.DateFolders
 import com.riyadm.syncpipit.core.util.RelPath
 import java.io.File
@@ -106,3 +107,13 @@ fun SyncEvent.mayBeOnRemote(pair: FolderPair): Boolean = path.isNotEmpty() && ty
 
 /** Links to encrypted files are useless, and plain network shares have none. */
 fun SyncEvent.mayHaveLink(pair: FolderPair, group: ProviderGroup): Boolean = mayBeOnRemote(pair) && pair.encryption == null && group != ProviderGroup.NETWORK
+
+/**
+ * The copy this event put aside, if it is still kept. Both sides name their copies the same way, so the side has to match
+ * too: restoring the other one would overwrite the wrong file.
+ */
+fun SyncEvent.previousCopy(trash: List<TrashItem>): TrashItem? {
+    val path = trashPath ?: return null
+    val onDevice = type == EventType.DOWNLOAD || type == EventType.DELETE_LOCAL || type == EventType.MOVE_LOCAL
+    return trash.find { it.pairId == pairId && it.trashPath == path && it.onDevice == onDevice }
+}

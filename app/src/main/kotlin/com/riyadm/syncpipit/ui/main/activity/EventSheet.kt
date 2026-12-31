@@ -186,7 +186,7 @@ private fun FileActions(event: SyncEvent, pair: FolderPair?, nav: Navigator, onD
                 }
             }
         }
-        trash.find { it.pairId == event.pairId && it.trashPath == event.trashPath }?.let { item ->
+        event.previousCopy(trash)?.let { item ->
             val restored = stringResource(R.string.trash_restored_one, fileText(RelPath.name(item.originalPath)))
             ActionRow(R.string.event_restore, R.drawable.ic_restore, busy) {
                 onDismiss()

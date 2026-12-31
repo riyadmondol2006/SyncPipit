@@ -8,6 +8,7 @@ import com.riyadm.syncpipit.core.model.RunResult
 import com.riyadm.syncpipit.core.model.SkipReason
 import com.riyadm.syncpipit.core.model.SyncEvent
 import com.riyadm.syncpipit.core.model.SyncRun
+import com.riyadm.syncpipit.core.model.TrashItem
 import com.riyadm.syncpipit.core.model.Trigger
 import com.riyadm.syncpipit.core.plan.Action
 import com.riyadm.syncpipit.core.plan.Entry
@@ -15,6 +16,7 @@ import com.riyadm.syncpipit.core.plan.Skipped
 import com.riyadm.syncpipit.core.plan.SyncPlan
 import com.riyadm.syncpipit.ui.main.activity.ActivityRow
 import com.riyadm.syncpipit.ui.main.activity.activityDays
+import com.riyadm.syncpipit.ui.main.activity.previousCopy
 import com.riyadm.syncpipit.ui.main.common.DevicePlace
 import com.riyadm.syncpipit.ui.main.common.DevicePlace.Storage
 import com.riyadm.syncpipit.ui.main.review.BulkChoice
@@ -94,6 +96,18 @@ class ListsTest {
         assertEquals(ConflictChoice.KEEP_REMOTE, BulkChoice.NEWER.choiceFor(conflict(10, 20)))
         assertEquals(ConflictChoice.KEEP_BOTH, BulkChoice.NEWER.choiceFor(conflict(10, 10)))
         assertEquals(ConflictChoice.KEEP_BOTH, BulkChoice.NEWER.choiceFor(conflict(10, 0)))
+    }
+
+    @Test fun `restoring from an event brings back the copy of the right side`() {
+        fun item(id: Long, onDevice: Boolean, pair: String = "p") = TrashItem(id, pair, onDevice, "a.txt", "t/a.txt", 1, 0, replaced = true)
+        val trash = listOf(item(1, true, "other"), item(2, onDevice = false), item(3, onDevice = true))
+        fun copyOf(type: EventType, path: String? = "t/a.txt") = SyncEvent(1, 1, "p", 0, type, "a.txt", trashPath = path).previousCopy(trash)?.id
+        assertEquals(3L, copyOf(EventType.DOWNLOAD))
+        assertEquals(3L, copyOf(EventType.DELETE_LOCAL))
+        assertEquals(2L, copyOf(EventType.UPLOAD))
+        assertEquals(2L, copyOf(EventType.DELETE_REMOTE))
+        assertNull(copyOf(EventType.UPLOAD, path = null))
+        assertNull(copyOf(EventType.UPLOAD, path = "t/gone.txt"))
     }
 
     @Test fun `device folders are named by storage and path`() {
