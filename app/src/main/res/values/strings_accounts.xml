@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accounts -->
+    <string name="accounts_title">Accounts</string>
+    <string name="accounts_add">Add account</string>
+    <string name="accounts_empty">No storage connected</string>
+    <string name="accounts_empty_text">Connect a cloud service, your own server or a NAS to have somewhere to sync to.</string>
+    <string name="account_connected">Connected</string>
+    <string name="account_sign_in">Sign-in needed</string>
+    <string name="account_unreachable">Not reachable</string>
+    <string name="account_reconnect">Reconnect</string>
+    <string name="quota_used">%1$s used</string>
+    <string name="quota_used_of">%1$s of %2$s used</string>
+    <string name="quota_nearly_full">Nearly full: %1$s of %2$s left</string>
+    <string name="drag_to_sort">Drag to change the order</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+
+    <!-- One account -->
+    <string name="account_title">Account</string>
+    <string name="account_sign_in_text">The sign-in has expired or was withdrawn. Reconnect to keep syncing. Your folder pairs stay as they are.</string>
+    <string name="account_name">Name</string>
+    <string name="account_change_sign_in">Sign in again</string>
+    <string name="account_change_sign_in_summary">New password, other user or other server address</string>
+    <string name="account_connection">Connection</string>
+    <string name="account_wifi">Connect only on these Wi-Fi networks</string>
+    <string name="account_wifi_any">Anywhere</string>
+    <string name="smart_changes">Quick change check</string>
+    <string name="smart_changes_summary">Asks the service what changed instead of listing every folder. Switch it off if changes are missed.</string>
+    <string name="account_pairs">Folder pairs</string>
+    <string name="account_whole">Everything in the account</string>
+    <string name="account_new_pair">New folder pair</string>
+    <string name="account_remove">Remove account</string>
+    <string name="account_remove_title">Remove %1$s?</string>
+    <plurals name="account_remove_pairs">
+        <item quantity="one">This folder pair is removed with it: %1$s</item>
+        <item quantity="other">These folder pairs are removed with it: %1$s</item>
+    </plurals>
+    <string name="account_remove_files">No files are deleted, neither on this device nor in the storage.</string>
+    <string name="account_remove_encrypted">At least one of these pairs is encrypted. Without its password the files in the storage cannot be read. Make sure you have it written down.</string>
+    <string name="account_remove_action">Remove</string>
+    <string name="account_remove_failed">The sign-in could not be deleted, so the account was kept. Try again.</string>
+
+    <!-- Wake-on-LAN -->
+    <string name="wake_title">Wake-on-LAN</string>
+    <string name="wake_switch">Wake the server before syncing</string>
+    <string name="wake_summary">For a NAS or computer that sleeps</string>
+    <string name="wake_mac">Hardware (MAC) address</string>
+    <string name="wake_mac_help">12 digits and letters, for example 00:1A:2B:3C:4D:5E</string>
+    <string name="wake_broadcast">Broadcast address</string>
+    <string name="wake_broadcast_help">255.255.255.255 works in most homes. For another subnet, use its own, such as 192.168.2.255.</string>
+    <string name="wake_wait">Wait after waking</string>
+    <string name="wake_test">Send a test</string>
+    <string name="wake_sent">Wake-up packet sent</string>
+    <string name="wake_failed">Could not be sent. Are you on Wi-Fi?</string>
+    <string name="wake_note">Wake-on-LAN must also be switched on in the server\u2019s own settings.</string>
+
+    <!-- Choosing a service -->
+    <string name="choose_title">Choose a service</string>
+    <string name="choose_search">Search services</string>
+    <string name="choose_clear">Clear search</string>
+    <string name="choose_none">Nothing found for \u201c%1$s\u201d</string>
+    <string name="choose_none_text">Many services also speak a common protocol. Try WebDAV, SFTP or S3.</string>
+    <string name="group_cloud">Cloud services</string>
+    <string name="group_self_hosted">Your own cloud</string>
+    <string name="group_network">Servers and NAS</string>
+    <string name="group_object">Object storage</string>
+    <string name="beta">Beta</string>
+
+    <!-- Connecting -->
+    <string name="connect_title">Connect %1$s</string>
+    <string name="reconnect_title">Reconnect %1$s</string>
+    <string name="connect_beta">%1$s has no official interface for other apps. This connection works, but can stop when the service changes something. Keep another copy of important files.</string>
+    <string name="connect_oauth_text">You sign in on the website of %1$s. SyncPipit never sees your password.</string>
+    <string name="connect_advanced">Advanced</string>
+    <string name="connect_action">Connect</string>
+    <string name="connect_continue_browser">Continue in the browser</string>
+    <string name="connect_check_fields">Check the marked fields.</string>
+    <string name="connect_keep_secret">Leave empty to keep the saved one.</string>
+    <string name="connect_working">Connecting\u2026</string>
+    <string name="connect_channel">Sign-in</string>
+    <string name="connect_channel_description">Shown while you sign in to a service in the browser</string>
+    <string name="connect_notification_title">Signing in to %1$s</string>
+    <string name="connect_notification_text">Finish in the browser, then come back.</string>
+    <string name="problem_required">This is needed.</string>
+    <string name="problem_port">A port is a number from 1 to 65535.</string>
+    <string name="problem_host">Only the name or IP address, without slashes or spaces.</string>
+    <string name="problem_url">This is not a web address.</string>
+    <string name="problem_unencrypted">This address is not encrypted. Use https, or allow unencrypted http under Advanced.</string>
+    <string name="key_file_choose">Choose file</string>
+    <string name="key_file_change">Change file</string>
+
+    <!-- Sign-in steps -->
+    <string name="browser_title">Continue in the browser</string>
+    <string name="browser_text">Sign in to %1$s and allow access. This screen goes on by itself afterwards.</string>
+    <string name="browser_again">Open again</string>
+    <string name="browser_other">Is the sign-in stuck? Copy this address into another browser on this device:</string>
+    <string name="browser_copy">Copy address</string>
+    <string name="identity_ssh_title">Do you know this server?</string>
+    <string name="identity_ssh_text">You are connecting to %1$s for the first time. Compare this fingerprint with the one your server shows. If they match, nobody is listening in.</string>
+    <string name="identity_cert_title">Unknown certificate</string>
+    <string name="identity_cert_text">%1$s uses a certificate that no public authority vouches for. That is normal for a home server. Compare the fingerprint with the one in the server\u2019s settings.</string>
+    <string name="identity_changed_title">The server\u2019s identity has changed</string>
+    <string name="identity_changed_text">%1$s shows another fingerprint than last time.</string>
+    <string name="identity_changed_warning">Somebody could be posing as your server to read your password and files. Continue only if you know the reason, for example a reinstalled server or a renewed certificate.</string>
+    <string name="identity_changed_confirm">I know why it changed</string>
+    <string name="identity_fingerprint">Fingerprint</string>
+    <string name="identity_trust">Trust and continue</string>
+    <string name="identity_trust_new">Trust new identity</string>
+    <string name="identity_reject">Do not connect</string>
+    <string name="code_title">One more step</string>
+    <string name="code_text">Enter the code from your authenticator app or from the message you received.</string>
+    <string name="code_field">Code</string>
+    <string name="choose_drive">Choose what to connect</string>
+    <string name="done_title">%1$s is connected</string>
+    <string name="done_reconnected">%1$s is connected again</string>
+    <string name="done_text">Next, choose which folder to keep in sync with it.</string>
+    <string name="done_create_pair">Create a folder pair</string>
+    <string name="done_continue_setup">Continue setup</string>
+
+    <!-- Why connecting failed -->
+    <string name="failed_title">Could not connect</string>
+    <string name="failed_cancelled">Sign-in cancelled</string>
+    <string name="failed_cancelled_text">Nothing was changed. You can start again at any time.</string>
+    <string name="failed_edit">Change details</string>
+    <string name="failed_details">Technical details</string>
+    <string name="failed_offline">This device is offline. Connect to the internet and try again.</string>
+    <string name="failed_host">This address was not found. Check the spelling.</string>
+    <string name="failed_host_lan">This server was not found. Check the name, and that this device is on the same network. If the name does not work, try the IP address.</string>
+    <string name="failed_timeout">The service does not answer. It may be down for a moment. Try again later.</string>
+    <string name="failed_timeout_lan">The server does not answer. Check that it is switched on, that this device is on the same network, and that the port is right.</string>
+    <string name="failed_denied">The server refused the sign-in. Check user name and password. Some services need an app password when two-factor sign-in is on.</string>
+    <string name="failed_denied_oauth">Access was not allowed. Sign in again and confirm every permission the page asks for.</string>
+    <string name="failed_certificate">The server\u2019s certificate was not accepted, so nothing was sent.</string>
+    <string name="failed_host_key">The server\u2019s identity was not accepted, so nothing was sent.</string>
+    <string name="failed_rate_limited">%1$s is turning requests away because there were too many. Wait a few minutes. Your own client ID avoids this.</string>
+    <string name="failed_folder">The sign-in worked, but the folder or share does not exist. Check its name.</string>
+    <string name="failed_server">%1$s reported an error of its own. Try again later.</string>
+    <string name="failed_unknown">Something unexpected happened. The technical details may say more.</string>
+    <string name="failed_local_network">Android does not allow SyncPipit to reach devices on your network.</string>
+
+    <!-- Own OAuth client -->
+    <string name="own_client_title">Use your own client ID (optional)</string>
+    <string name="own_client_hint_google">Recommended for large folders, and for everyone from April 2027</string>
+    <string name="own_client_active">Your own client ID</string>
+    <string name="own_client_why">All users of the built-in client ID share its limits. With your own, only your requests count. Most people do not need one.</string>
+    <string name="own_client_why_google">Google counts the requests of everyone who uses the same client ID. From April 2027 it will slow the shared one down heavily, so syncing can take much longer or stop for hours. Your own client ID is free, takes about ten minutes, and only your requests count.</string>
+    <string name="own_client_id">Client ID</string>
+    <string name="own_client_secret">Client secret</string>
+    <string name="own_client_how">How to get one</string>
+    <string name="own_client_open">Open %1$s</string>
+    <string name="own_client_redirect">Redirect address</string>
+    <string name="own_client_scopes">Permissions</string>
+    <string name="own_client_steps_google">Open the Google Cloud console and create a project. Any name will do.\nUnder APIs &amp; Services, Library, search for Google Drive API and enable it.\nOpen OAuth consent screen. Enter an app name and your e-mail address, and choose External as the audience.\nUnder Data access, add the three permissions listed below.\nUnder Clients, create an OAuth client of the type Desktop app. Copy its ID and secret into the fields above.\nUnder Audience, choose Publish app. Otherwise Google ends the sign-in after 7 days.\nContinue in the browser from here. Google warns that the app is not verified. It is your own: choose Advanced, then continue.</string>
+    <string name="own_client_steps_microsoft">Open App registrations in the Azure portal and create a new registration.\nAs account types, choose any organisation plus personal Microsoft accounts.\nAs redirect address, choose Web and enter the address below.\nUnder Certificates &amp; secrets, create a client secret. Copy its Value, not its ID. It is valid for two years at most.\nUnder API permissions, Microsoft Graph, Delegated, add the permissions below.\nThe client ID is the Application ID on the overview page.</string>
+    <string name="own_client_steps_dropbox">Create an app in the Dropbox App Console: Scoped access, Full Dropbox, any free name.\nUnder Permissions, tick the entries below and submit.\nUnder Settings, add the redirect address below.\nThe App key is the client ID, the App secret is the client secret.</string>
+    <string name="own_client_steps_other">Look for the developer or API page of the service and register an app there.\nIf it asks for a redirect address, enter the one below.\nAllow reading and writing files.\nCopy the client ID and the client secret into the fields above.</string>
+
+    <!-- Permissions -->
+    <string name="perm_title">Permissions</string>
+    <string name="perm_allowed">Allowed</string>
+    <plurals name="perm_missing">
+        <item quantity="one">%1$d missing</item>
+        <item quantity="other">%1$d missing</item>
+    </plurals>
+    <string name="perm_files">Files on this device</string>
+    <string name="perm_files_why">To read the folders you choose, and to save what comes from your storage. SyncPipit touches no other files.</string>
+    <string name="perm_files_without">Without it, nothing can be synced.</string>
+    <string name="perm_notify">Notifications</string>
+    <string name="perm_notify_why">To tell you when something needs you, such as an expired sign-in or a conflict.</string>
+    <string name="perm_notify_without">Without it, problems show only when you open the app.</string>
+    <string name="perm_battery">Run in the background</string>
+    <string name="perm_battery_why">Android puts apps to sleep to save power. This exception lets SyncPipit sync on time while the screen is off.</string>
+    <string name="perm_battery_without">Without it, scheduled syncs can come hours late or not at all.</string>
+    <string name="perm_lan">Devices on your network</string>
+    <string name="perm_lan_why">To reach a NAS, home server or computer on the same Wi-Fi.</string>
+    <string name="perm_lan_without">Without it, only storage on the internet works.</string>
+    <string name="perm_more">Also good to know</string>
+    <string name="perm_location">Wi-Fi names</string>
+    <string name="perm_location_text">Location access is asked for only if you limit syncing to certain Wi-Fi networks.</string>
+    <string name="perm_maker_text">Some makers stop background apps on top of what Android does.</string>
+    <string name="perm_note">You can take back every permission in Android\u2019s settings.</string>
+
+    <!-- Introduction -->
+    <string name="onboarding_step">Step %1$d of %2$d</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_start">Get started</string>
+    <string name="onboarding_later">Do this later</string>
+    <string name="onboarding_welcome">Keep folders in step with your own storage</string>
+    <string name="onboarding_welcome_text">SyncPipit copies folders between this device and the cloud, server or NAS you choose. In one direction or both, by itself.</string>
+    <string name="onboarding_direct">Straight to your storage</string>
+    <string name="onboarding_direct_text">Files travel only between this device and the storage you connect. There is no server of ours in between, and nothing is collected.</string>
+    <string name="onboarding_safe">Careful with your files</string>
+    <string name="onboarding_safe_text">You see a preview before anything can be deleted. Replaced and deleted files wait in a trash for 30 days.</string>
+    <string name="onboarding_open">Free and open source</string>
+    <string name="onboarding_open_text">No ads, no subscription, no locked features.</string>
+    <string name="onboarding_permissions">What the app needs</string>
+    <string name="onboarding_permissions_text">Android asks you to confirm each of these. You can change them at any time.</string>
+    <string name="onboarding_storage">Connect your storage</string>
+    <string name="onboarding_storage_text">Where should your files go? You can add more later.</string>
+    <string name="onboarding_all_services">All services</string>
+    <string name="onboarding_all_services_text">More clouds, SFTP, FTP, S3 and others</string>
+    <string name="onboarding_another">Connect another</string>
+    <string name="onboarding_what">What would you like to sync?</string>
+    <string name="onboarding_what_text">Pick a way to begin. The others stay available later.</string>
+    <string name="onboarding_no_account">Connect a storage in the step before to create folder pairs.</string>
+    <string name="onboarding_no_files">Allow access to your files first. Without it no folder can be synced.</string>
+    <string name="onboarding_test">Try it with a test folder</string>
+    <string name="onboarding_test_text">Creates \u201cSyncPipit test\u201d on this device and in your storage. Put a file into one, tap Sync now, and see it arrive in the other. Then delete it and find it in the trash.</string>
+    <string name="onboarding_test_where">Where should the test folder go?</string>
+    <string name="onboarding_test_failed">The test folder could not be created. Check the connection and try again.</string>
+    <string name="onboarding_own">Sync my own folder</string>
+    <string name="onboarding_own_text">Choose a folder here, a folder there, and the direction.</string>
+    <string name="onboarding_restore">Restore a backup</string>
+    <string name="onboarding_restore_text">Brings accounts, folder pairs and settings over from another installation.</string>
+    <string name="onboarding_look">Just look around</string>
+    <string name="onboarding_look_text">Set everything up later.</string>
+</resources>

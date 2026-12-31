@@ -49,6 +49,9 @@ sealed interface Route : NavKey {
 class Navigator(private val stack: MutableList<NavKey>) {
     val current: NavKey? get() = stack.lastOrNull()
 
+    /** The open tab, or onboarding. */
+    val root: NavKey? get() = stack.firstOrNull()
+
     fun open(route: Route) {
         if (stack.lastOrNull() != route) stack.add(route)
     }
