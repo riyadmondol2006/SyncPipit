@@ -338,7 +338,7 @@ private fun How(state: EditorState, edit: ((FolderPair) -> FolderPair) -> Unit, 
                 { choice -> edit { it.copy(conflictPolicy = choice) } },
             )
         }
-        if (pair.method != SyncMethod.UPLOAD_ONLY && pair.method != SyncMethod.DOWNLOAD_ONLY) {
+        if (pair.method == SyncMethod.TWO_WAY || pair.method.movesSource) {
             SwitchRow(stringResource(R.string.editor_empty_folders), pair.deleteEmptyFolders, { on -> edit { it.copy(deleteEmptyFolders = on) } }, summary = stringResource(R.string.editor_empty_folders_text))
         }
         if (pair.method.deletesRemote && provider?.supportsPermanentDelete == true) {
