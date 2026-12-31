@@ -2,12 +2,15 @@ package com.riyadm.syncpipit.data
 
 import androidx.room.withTransaction
 import com.riyadm.syncpipit.core.contract.AccountConnector
+import com.riyadm.syncpipit.core.contract.BackupException
 import com.riyadm.syncpipit.core.contract.BackupManager
+import com.riyadm.syncpipit.core.contract.BackupProblem
 import com.riyadm.syncpipit.core.contract.BackupSummary
 import com.riyadm.syncpipit.core.contract.SecretStore
 import com.riyadm.syncpipit.core.contract.SettingsRepository
 import com.riyadm.syncpipit.core.model.AccountStatus
 import com.riyadm.syncpipit.core.model.LockSettings
+import com.riyadm.syncpipit.core.model.SyncException
 import com.riyadm.syncpipit.data.db.SyncDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -51,7 +54,11 @@ class JsonBackupManager internal constructor(
         val file = read(input)
         val sealed = if (password != null && file.sealed != null) file.unseal(password) else null
         if (sealed != null) {
-            connector.importConfig(sealed.engineConfig)
+            try {
+                connector.importConfig(sealed.engineConfig)
+            } catch (e: SyncException) {
+                throw BackupException(BackupProblem.DAMAGED, e.message.orEmpty(), e)
+            }
             file.secretsToRestore(sealed).forEach { (name, value) -> secrets.put(name, value) }
         }
         db.withTransaction {
