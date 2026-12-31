@@ -68,7 +68,11 @@ android {
         resources.excludes += setOf("META-INF/{AL2.0,LGPL2.1}", "META-INF/versions/**", "DebugProbesKt.bin")
     }
 
-    androidResources { generateLocaleConfig = true }
+    androidResources {
+        generateLocaleConfig = true
+        // Keeps out the libraries' other languages and their pseudo-locales for testing.
+        localeFilters += listOf("en", "ar", "bn", "de", "es", "fr", "hi", "in", "it", "pt", "ru", "tr", "zh-rCN")
+    }
     buildFeatures {
         compose = true
         buildConfig = true

@@ -220,4 +220,5 @@
     <string name="onboarding_restore_text">Reprend les comptes, paires de dossiers et paramètres d’une autre installation.</string>
     <string name="onboarding_look">Juste jeter un œil</string>
     <string name="onboarding_look_text">Tout configurer plus tard.</string>
+    <string name="failed_not_encrypted">Le serveur ne chiffre pas la connexion. Activez le chiffrement sur le serveur, ou ne l’exigez pas sous « Avancé ».</string>
 </resources>

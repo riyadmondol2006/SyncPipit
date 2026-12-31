@@ -46,7 +46,7 @@
     <!-- What went wrong -->
     <string name="err_no_network">Нет подключения к интернету.</string>
     <string name="err_host_not_found">Сервер не найден.</string>
-    <string name="err_timeout">Сервер слишком долго не отвечал.</string>
+    <string name="err_timeout">Сервер не отвечает.</string>
     <string name="err_sign_in_expired">Срок входа истек.</string>
     <string name="err_access_denied">Доступ запрещен.</string>
     <string name="err_quota_full">Хранилище заполнено.</string>
@@ -453,7 +453,7 @@
     <string name="find_no_account">Выберите аккаунт.</string>
     <string name="find_no_remote_folder">Выберите папку в хранилище.</string>
     <string name="find_same_pair">Пара «%1$s» уже синхронизирует эти две папки. Замените одну из них.</string>
-    <string name="find_read_only">SyncPipit не может записывать в эту папку на устройстве. Выберите другую папку или способ, при котором файлы только загружаются.</string>
+    <string name="find_read_only">SyncPipit не может записывать в эту папку на устройстве. Если она на карте памяти, выберите ее снова через «Системный выбор папки». Иначе выберите другую папку или способ, при котором файлы только загружаются.</string>
     <string name="find_mirror_device">Пара «%1$s» скачивает в ту же папку на устройстве. Зеркало снова удалит эти файлы. Используйте разные папки.</string>
     <string name="find_mirror_remote">Пара «%1$s» загружает в ту же папку в хранилище. Зеркало снова удалит эти файлы. Используйте разные папки.</string>
     <string name="find_password_different">Пароли не совпадают.</string>
@@ -660,4 +660,8 @@
     <string name="trash_empty_action">Удалить все</string>
     <string name="trash_delete_text">Эти копии будут удалены навсегда. Отменить это нельзя.</string>
     <string name="trash_delete_confirm">Удалить навсегда</string>
+    <string name="err_times_not_kept">У скачанных файлов будет указано время скачивания.</string>
+    <string name="fix_times_not_kept">Android не разрешает приложениям задавать дату файлов в этой памяти. Синхронизация помнит исходную дату, поэтому ничего не копируется дважды.</string>
+    <string name="err_not_encrypted">Сервер не шифрует соединение.</string>
+    <string name="fix_not_encrypted">Включите шифрование на сервере или не требуйте его в аккаунте.</string>
 </resources>

@@ -222,4 +222,5 @@
         <item quantity="many">Не хватает: %1$d</item>
         <item quantity="other">Не хватает: %1$d</item>
     </plurals>
+    <string name="failed_not_encrypted">Сервер не шифрует соединение. Включите шифрование на сервере или не требуйте его в разделе «Дополнительно».</string>
 </resources>

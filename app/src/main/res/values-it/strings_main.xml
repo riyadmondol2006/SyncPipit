@@ -44,7 +44,7 @@
     <!-- What went wrong -->
     <string name="err_no_network">Nessuna connessione a Internet.</string>
     <string name="err_host_not_found">Server non trovato.</string>
-    <string name="err_timeout">Il server ha impiegato troppo a rispondere.</string>
+    <string name="err_timeout">Il server non risponde.</string>
     <string name="err_sign_in_expired">L\'accesso è scaduto.</string>
     <string name="err_access_denied">Accesso negato.</string>
     <string name="err_quota_full">Lo spazio remoto è pieno.</string>
@@ -436,7 +436,7 @@
     <string name="find_no_account">Scegli un account.</string>
     <string name="find_no_remote_folder">Scegli una cartella remota.</string>
     <string name="find_same_pair">%1$s sincronizza già queste due cartelle. Cambiane una.</string>
-    <string name="find_read_only">SyncPipit non può scrivere in questa cartella del dispositivo. Scegline un\'altra o un metodo di solo caricamento.</string>
+    <string name="find_read_only">SyncPipit non può scrivere in questa cartella del dispositivo. Se è su una scheda di memoria, sceglila di nuovo con “Usa il selettore di sistema”. Altrimenti scegli un’altra cartella o un metodo di solo caricamento.</string>
     <string name="find_mirror_device">%1$s scarica nella stessa cartella del dispositivo. La copia speculare eliminerebbe di nuovo quei file. Usa cartelle separate.</string>
     <string name="find_mirror_remote">%1$s carica nella stessa cartella remota. La copia speculare eliminerebbe di nuovo quei file. Usa cartelle separate.</string>
     <string name="find_password_different">Le due password non coincidono.</string>
@@ -634,4 +634,8 @@
     <string name="trash_empty_action">Elimina tutto</string>
     <string name="trash_delete_text">Queste copie vengono rimosse definitivamente. L\'operazione non si può annullare.</string>
     <string name="trash_delete_confirm">Elimina per sempre</string>
+    <string name="err_times_not_kept">I file scaricati mostrano l’ora del download.</string>
+    <string name="fix_times_not_kept">Android non permette alle app di impostare la data di un file su questa memoria. La sincronizzazione ricorda la data originale, quindi nulla viene copiato due volte.</string>
+    <string name="err_not_encrypted">Il server non cifra la connessione.</string>
+    <string name="fix_not_encrypted">Attiva la crittografia sul server o non richiederla più nell’account.</string>
 </resources>

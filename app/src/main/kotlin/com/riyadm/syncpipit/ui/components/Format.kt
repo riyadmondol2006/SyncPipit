@@ -56,6 +56,13 @@ sealed interface Ago {
     data object Date : Ago
 }
 
+internal fun roundingFor(ms: Long): Long = when {
+    ms < 3_600_000L -> 0
+    ms < 23 * 3_600_000L -> 1_800_000L
+    ms in 86_400_000L until 6 * 86_400_000L -> 43_200_000L
+    else -> 0
+}
+
 /** Distance between two moments, ignoring direction. */
 fun distance(from: Long, to: Long): Ago {
     val minutes = kotlin.math.abs(to - from) / 60_000
@@ -117,7 +124,8 @@ class Formats(private val res: Resources, private val locale: Locale, use24Hour:
         Ago.Date -> date(time)
     }
 
-    fun until(time: Long, now: Long): String = when (val d = distance(now, time)) {
+    /** Rounded to the nearest hour or day: "in 1 hour" for 1 h 59 min would be misleading. */
+    fun until(time: Long, now: Long): String = when (val d = distance(now, time + roundingFor(time - now))) {
         Ago.Now -> res.getString(R.string.fmt_in_a_moment)
         is Ago.Minutes -> plural(R.plurals.fmt_in_minutes, d.count)
         is Ago.Hours -> plural(R.plurals.fmt_in_hours, d.count)

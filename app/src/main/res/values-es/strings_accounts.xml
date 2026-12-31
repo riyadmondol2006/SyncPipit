@@ -220,4 +220,5 @@
     <string name="onboarding_restore_text">Trae las cuentas, los pares de carpetas y los ajustes de otra instalación.</string>
     <string name="onboarding_look">Solo echar un vistazo</string>
     <string name="onboarding_look_text">Configúralo todo más tarde.</string>
+    <string name="failed_not_encrypted">El servidor no cifra la conexión. Activa el cifrado en el servidor o no lo exijas en “Avanzado”.</string>
 </resources>

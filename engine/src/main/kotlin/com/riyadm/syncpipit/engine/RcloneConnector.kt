@@ -51,6 +51,9 @@ class RcloneConnector(
 ) : AccountConnector {
     private val context = context.applicationContext
 
+    /** Servers the user confirmed since the app started, with exactly the key they showed. */
+    private val trusted = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
+
     override val providers: List<ProviderSpec> get() = ProviderCatalog.all
 
     override fun provider(id: String): ProviderSpec = ProviderCatalog.find(id) ?: throw IllegalArgumentException("Unknown provider $id")
@@ -164,8 +167,12 @@ class RcloneConnector(
         }
 
         private suspend fun confirm(server: String, fingerprint: String, changed: Boolean, isSsh: Boolean, refused: ErrorKind) {
-            if (ask(ConnectStep.ConfirmIdentity(server, fingerprint, changed, isSsh)) != "yes") {
-                throw SyncException(refused, "$server was not trusted")
+            // Trusted a moment ago, before the password turned out to be wrong: the same key needs no second look.
+            if (!trusted.contains("$server $fingerprint")) {
+                if (ask(ConnectStep.ConfirmIdentity(server, fingerprint, changed, isSsh)) != "yes") {
+                    throw SyncException(refused, "$server was not trusted")
+                }
+                trusted += "$server $fingerprint"
             }
         }
 

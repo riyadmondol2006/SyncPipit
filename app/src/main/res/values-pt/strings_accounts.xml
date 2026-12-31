@@ -220,4 +220,5 @@
     <string name="onboarding_restore_text">Traz contas, pares de pastas e configurações de outra instalação.</string>
     <string name="onboarding_look">Só dar uma olhada</string>
     <string name="onboarding_look_text">Configure tudo depois.</string>
+    <string name="failed_not_encrypted">O servidor não criptografa a conexão. Ative a criptografia no servidor ou não a exija em “Avançado”.</string>
 </resources>

@@ -209,4 +209,5 @@
     <string name="onboarding_restore_text">Hesapları, klasör çiftlerini ve ayarları başka bir kurulumdan taşır.</string>
     <string name="onboarding_look">Sadece göz at</string>
     <string name="onboarding_look_text">Her şeyi sonra kurun.</string>
+    <string name="failed_not_encrypted">Sunucu bağlantıyı şifrelemiyor. Sunucuda şifrelemeyi açın veya “Gelişmiş” altında zorunlu tutmayın.</string>
 </resources>

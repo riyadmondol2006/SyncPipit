@@ -46,7 +46,7 @@
     <!-- What went wrong -->
     <string name="err_no_network">No hay conexión a Internet.</string>
     <string name="err_host_not_found">No se ha encontrado el servidor.</string>
-    <string name="err_timeout">El servidor ha tardado demasiado en responder.</string>
+    <string name="err_timeout">El servidor no responde.</string>
     <string name="err_sign_in_expired">El inicio de sesión ha caducado.</string>
     <string name="err_access_denied">Se ha denegado el acceso.</string>
     <string name="err_quota_full">El almacenamiento remoto está lleno.</string>
@@ -453,7 +453,7 @@
     <string name="find_no_account">Elige una cuenta.</string>
     <string name="find_no_remote_folder">Elige una carpeta remota.</string>
     <string name="find_same_pair">%1$s ya sincroniza estas dos carpetas. Cambia una de ellas.</string>
-    <string name="find_read_only">SyncPipit no puede escribir en esta carpeta del dispositivo. Elige otra carpeta o un método que solo suba archivos.</string>
+    <string name="find_read_only">SyncPipit no puede escribir en esta carpeta del dispositivo. Si está en una tarjeta de memoria, vuelve a elegirla con “Usar el selector del sistema”. Si no, elige otra carpeta o un método que solo suba archivos.</string>
     <string name="find_mirror_device">%1$s descarga en la misma carpeta del dispositivo. El espejo volvería a eliminar esos archivos. Usa carpetas distintas.</string>
     <string name="find_mirror_remote">%1$s sube a la misma carpeta remota. El espejo volvería a eliminar esos archivos. Usa carpetas distintas.</string>
     <string name="find_password_different">Las dos contraseñas no coinciden.</string>
@@ -660,4 +660,8 @@
     <string name="trash_empty_action">Eliminar todo</string>
     <string name="trash_delete_text">Estas copias se eliminan definitivamente. Esta acción no se puede deshacer.</string>
     <string name="trash_delete_confirm">Eliminar definitivamente</string>
+    <string name="err_times_not_kept">Los archivos descargados muestran la hora de la descarga.</string>
+    <string name="fix_times_not_kept">Android no permite que las apps cambien la fecha de un archivo en este almacenamiento. La sincronización recuerda la fecha original, así que nada se copia dos veces.</string>
+    <string name="err_not_encrypted">El servidor no cifra la conexión.</string>
+    <string name="fix_not_encrypted">Activa el cifrado en el servidor o deja de exigirlo en la cuenta.</string>
 </resources>

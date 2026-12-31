@@ -209,4 +209,5 @@
     <string name="onboarding_restore_text">Übernimmt Konten, Ordnerpaare und Einstellungen aus einer anderen Installation.</string>
     <string name="onboarding_look">Nur umsehen</string>
     <string name="onboarding_look_text">Alles später einrichten.</string>
+    <string name="failed_not_encrypted">Der Server verschlüsselt die Verbindung nicht. Schalte die Verschlüsselung auf dem Server ein oder verlange sie unter „Erweitert“ nicht.</string>
 </resources>

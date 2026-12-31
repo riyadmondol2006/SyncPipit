@@ -46,7 +46,7 @@
     <!-- What went wrong -->
     <string name="err_no_network">इंटरनेट कनेक्शन नहीं है।</string>
     <string name="err_host_not_found">सर्वर नहीं मिला।</string>
-    <string name="err_timeout">सर्वर ने जवाब देने में बहुत समय लिया।</string>
+    <string name="err_timeout">सर्वर जवाब नहीं दे रहा।</string>
     <string name="err_sign_in_expired">साइन-इन की अवधि खत्म हो गई है।</string>
     <string name="err_access_denied">ऐक्सेस नहीं दिया गया।</string>
     <string name="err_quota_full">रिमोट स्टोरेज भर गया है।</string>
@@ -453,7 +453,7 @@
     <string name="find_no_account">खाता चुनें।</string>
     <string name="find_no_remote_folder">रिमोट फ़ोल्डर चुनें।</string>
     <string name="find_same_pair">%1$s पहले से इन्हीं दो फ़ोल्डर को सिंक करती है। इनमें से एक बदलें।</string>
-    <string name="find_read_only">SyncPipit इस डिवाइस फ़ोल्डर में लिख नहीं सकता। कोई दूसरा फ़ोल्डर चुनें, या ऐसा तरीका जो सिर्फ़ अपलोड करता हो।</string>
+    <string name="find_read_only">SyncPipit इस डिवाइस फ़ोल्डर में लिख नहीं सकता। अगर यह मेमोरी कार्ड पर है, तो इसे “सिस्टम पिकर इस्तेमाल करें” से फिर चुनें। नहीं तो कोई दूसरा फ़ोल्डर लें, या ऐसा तरीका जो सिर्फ़ अपलोड करता हो।</string>
     <string name="find_mirror_device">%1$s इसी डिवाइस फ़ोल्डर में डाउनलोड करती है। मिरर उन फ़ाइलों को फिर से मिटा देगा। अलग-अलग फ़ोल्डर इस्तेमाल करें।</string>
     <string name="find_mirror_remote">%1$s इसी रिमोट फ़ोल्डर में अपलोड करती है। मिरर उन फ़ाइलों को फिर से मिटा देगा। अलग-अलग फ़ोल्डर इस्तेमाल करें।</string>
     <string name="find_password_different">दोनों पासवर्ड एक जैसे नहीं हैं।</string>
@@ -660,4 +660,8 @@
     <string name="trash_empty_action">सब मिटाएं</string>
     <string name="trash_delete_text">ये कॉपी हमेशा के लिए हट जाएंगी। इसे पहले जैसा नहीं किया जा सकता।</string>
     <string name="trash_delete_confirm">हमेशा के लिए मिटाएं</string>
+    <string name="err_times_not_kept">डाउनलोड की गई फ़ाइलों पर डाउनलोड का समय दिखेगा।</string>
+    <string name="fix_times_not_kept">इस स्टोरेज पर Android ऐप्लिकेशन को फ़ाइल की तारीख सेट नहीं करने देता। सिंक असली तारीख याद रखता है, इसलिए कुछ भी दो बार कॉपी नहीं होता।</string>
+    <string name="err_not_encrypted">सर्वर कनेक्शन को एन्क्रिप्ट नहीं करता।</string>
+    <string name="fix_not_encrypted">सर्वर पर एन्क्रिप्शन चालू करें, या खाते में इसे ज़रूरी रखना बंद करें।</string>
 </resources>

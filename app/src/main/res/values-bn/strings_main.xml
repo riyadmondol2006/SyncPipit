@@ -46,7 +46,7 @@
     <!-- What went wrong -->
     <string name="err_no_network">ইন্টারনেট সংযোগ নেই।</string>
     <string name="err_host_not_found">সার্ভারটি খুঁজে পাওয়া যায়নি।</string>
-    <string name="err_timeout">সার্ভার সাড়া দিতে অনেক বেশি সময় নিয়েছে।</string>
+    <string name="err_timeout">সার্ভার সাড়া দিচ্ছে না।</string>
     <string name="err_sign_in_expired">সাইন ইন-এর মেয়াদ শেষ হয়ে গেছে।</string>
     <string name="err_access_denied">অ্যাক্সেস দেওয়া হয়নি।</string>
     <string name="err_quota_full">রিমোট স্টোরেজ ভরে গেছে।</string>
@@ -453,7 +453,7 @@
     <string name="find_no_account">একটি অ্যাকাউন্ট বেছে নিন।</string>
     <string name="find_no_remote_folder">একটি রিমোট ফোল্ডার বেছে নিন।</string>
     <string name="find_same_pair">%1$s আগে থেকেই এই দুটি ফোল্ডার সিঙ্ক করছে। যেকোনো একটি বদলান।</string>
-    <string name="find_read_only">SyncPipit এই ডিভাইস ফোল্ডারে লিখতে পারে না। অন্য ফোল্ডার বা শুধু আপলোড করে এমন পদ্ধতি বেছে নিন।</string>
+    <string name="find_read_only">SyncPipit এই ডিভাইস ফোল্ডারে লিখতে পারে না। এটি মেমোরি কার্ডে থাকলে “সিস্টেম পিকার ব্যবহার করুন” দিয়ে আবার বেছে নিন। নইলে অন্য ফোল্ডার বা শুধু আপলোড করে এমন পদ্ধতি নিন।</string>
     <string name="find_mirror_device">%1$s একই ডিভাইস ফোল্ডারে ডাউনলোড করে। মিরর সেই ফাইলগুলো আবার মুছে ফেলবে। আলাদা ফোল্ডার ব্যবহার করুন।</string>
     <string name="find_mirror_remote">%1$s একই রিমোট ফোল্ডারে আপলোড করে। মিরর সেই ফাইলগুলো আবার মুছে ফেলবে। আলাদা ফোল্ডার ব্যবহার করুন।</string>
     <string name="find_password_different">পাসওয়ার্ড দুটি এক নয়।</string>
@@ -660,4 +660,8 @@
     <string name="trash_empty_action">সব মুছুন</string>
     <string name="trash_delete_text">এই কপিগুলো চিরতরে মুছে যাবে। এটি আর ফেরানো যাবে না।</string>
     <string name="trash_delete_confirm">চিরতরে মুছুন</string>
+    <string name="err_times_not_kept">ডাউনলোড করা ফাইলে ডাউনলোডের সময় দেখাবে।</string>
+    <string name="fix_times_not_kept">এই স্টোরেজে Android অ্যাপকে ফাইলের তারিখ বসাতে দেয় না। সিঙ্ক আসল তারিখ মনে রাখে, তাই কোনো ফাইল দুবার কপি হয় না।</string>
+    <string name="err_not_encrypted">সার্ভার সংযোগ এনক্রিপ্ট করে না।</string>
+    <string name="fix_not_encrypted">সার্ভারে এনক্রিপশন চালু করুন, অথবা অ্যাকাউন্টে এটি বাধ্যতামূলক রাখা বন্ধ করুন।</string>
 </resources>

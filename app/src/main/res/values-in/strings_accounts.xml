@@ -216,4 +216,5 @@
     <string name="onboarding_restore_text">Membawa akun, pasangan folder, dan setelan dari instalasi lain.</string>
     <string name="onboarding_look">Lihat-lihat dulu</string>
     <string name="onboarding_look_text">Siapkan semuanya nanti.</string>
+    <string name="failed_not_encrypted">Server tidak mengenkripsi koneksi. Aktifkan enkripsi di server, atau jangan mewajibkannya di “Lanjutan”.</string>
 </resources>

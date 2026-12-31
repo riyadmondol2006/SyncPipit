@@ -169,9 +169,12 @@ func rcProbeTLS(ctx context.Context, in rc.Params) (rc.Params, error) {
 	}
 	defer func() { _ = raw.Close() }()
 	if startTLS == "ftp" {
+		// A server that expects TLS from the start waits for us as we wait for its greeting.
+		_ = raw.SetDeadline(time.Now().Add(15 * time.Second))
 		if err = ftpAuthTLS(raw); err != nil {
 			return nil, err
 		}
+		_ = raw.SetDeadline(time.Time{})
 	}
 	var chain []*x509.Certificate
 	conn := tls.Client(raw, &tls.Config{

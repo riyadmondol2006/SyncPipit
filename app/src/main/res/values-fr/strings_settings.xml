@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Words used on many screens -->
     <string name="action_allow">Autoriser</string>
     <string name="action_cancel">Annuler</string>
@@ -111,7 +111,7 @@
     <string name="metered_wifi">Wi-Fi avec données limitées</string>
     <string name="metered_wifi_summary">Points d’accès et réseaux marqués comme limités dans Android</string>
     <string name="slow_mobile">Réseaux mobiles lents</string>
-    <string name="slow_mobile_summary">Connexions 2G et 3G</string>
+    <string name="slow_mobile_summary">2G et connexions similaires</string>
     <string name="roaming">En itinérance</string>
     <string name="roaming_summary">Peut coûter cher à l’étranger</string>
     <string name="wifi_allowed">Seulement sur ces réseaux Wi-Fi</string>
@@ -193,12 +193,12 @@
         <item quantity="many">%1$d de paires de dossiers ont leur propre planification et ignorent celle-ci.</item>
         <item quantity="other">%1$d paires de dossiers ont leur propre planification et ignorent celle-ci.</item>
     </plurals>
-    <plurals name="every_minutes">
+    <plurals name="every_minutes" tools:ignore="ImpliedQuantity">
         <item quantity="one">Toutes les minutes</item>
         <item quantity="many">Toutes les %1$d de minutes</item>
         <item quantity="other">Toutes les %1$d minutes</item>
     </plurals>
-    <plurals name="every_hours">
+    <plurals name="every_hours" tools:ignore="ImpliedQuantity">
         <item quantity="one">Toutes les heures</item>
         <item quantity="many">Toutes les %1$d d’heures</item>
         <item quantity="other">Toutes les %1$d heures</item>

@@ -44,7 +44,7 @@
     <!-- What went wrong -->
     <string name="err_no_network">Keine Internetverbindung.</string>
     <string name="err_host_not_found">Der Server wurde nicht gefunden.</string>
-    <string name="err_timeout">Der Server hat zu lange nicht geantwortet.</string>
+    <string name="err_timeout">Der Server antwortet nicht.</string>
     <string name="err_sign_in_expired">Die Anmeldung ist abgelaufen.</string>
     <string name="err_access_denied">Zugriff verweigert.</string>
     <string name="err_quota_full">Der Speicher der Gegenstelle ist voll.</string>
@@ -436,7 +436,7 @@
     <string name="find_no_account">Wähle ein Konto.</string>
     <string name="find_no_remote_folder">Wähle einen Remote-Ordner.</string>
     <string name="find_same_pair">%1$s synchronisiert diese beiden Ordner schon. Ändere einen davon.</string>
-    <string name="find_read_only">SyncPipit kann nicht in diesen Geräteordner schreiben. Wähle einen anderen Ordner oder eine Methode, die nur hochlädt.</string>
+    <string name="find_read_only">SyncPipit kann nicht in diesen Geräteordner schreiben. Liegt er auf einer Speicherkarte, wähle ihn mit „Systemauswahl verwenden“ noch einmal aus. Nimm sonst einen anderen Ordner oder eine Methode, die nur hochlädt.</string>
     <string name="find_mirror_device">%1$s lädt in denselben Geräteordner herunter. Die Spiegelung würde diese Dateien wieder löschen. Verwende getrennte Ordner.</string>
     <string name="find_mirror_remote">%1$s lädt in denselben Remote-Ordner hoch. Die Spiegelung würde diese Dateien wieder löschen. Verwende getrennte Ordner.</string>
     <string name="find_password_different">Die beiden Passwörter sind nicht gleich.</string>
@@ -634,4 +634,8 @@
     <string name="trash_empty_action">Alle löschen</string>
     <string name="trash_delete_text">Diese Kopien werden endgültig entfernt. Das lässt sich nicht rückgängig machen.</string>
     <string name="trash_delete_confirm">Endgültig löschen</string>
+    <string name="err_times_not_kept">Heruntergeladene Dateien zeigen die Uhrzeit des Downloads.</string>
+    <string name="fix_times_not_kept">Android lässt Apps auf diesem Speicher kein Dateidatum setzen. Die Synchronisierung merkt sich das ursprüngliche Datum, daher wird nichts doppelt kopiert.</string>
+    <string name="err_not_encrypted">Der Server verschlüsselt die Verbindung nicht.</string>
+    <string name="fix_not_encrypted">Schalte die Verschlüsselung auf dem Server ein oder verlange sie im Konto nicht mehr.</string>
 </resources>

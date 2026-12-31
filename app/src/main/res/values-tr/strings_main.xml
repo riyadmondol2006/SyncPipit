@@ -44,7 +44,7 @@
     <!-- What went wrong -->
     <string name="err_no_network">İnternet bağlantısı yok.</string>
     <string name="err_host_not_found">Sunucu bulunamadı.</string>
-    <string name="err_timeout">Sunucunun yanıtı çok uzun sürdü.</string>
+    <string name="err_timeout">Sunucu yanıt vermiyor.</string>
     <string name="err_sign_in_expired">Oturumun süresi doldu.</string>
     <string name="err_access_denied">Erişim reddedildi.</string>
     <string name="err_quota_full">Uzak depolama dolu.</string>
@@ -436,7 +436,7 @@
     <string name="find_no_account">Bir hesap seçin.</string>
     <string name="find_no_remote_folder">Bir uzak klasör seçin.</string>
     <string name="find_same_pair">%1$s bu iki klasörü zaten eşitliyor. Birini değiştirin.</string>
-    <string name="find_read_only">SyncPipit bu cihaz klasörüne yazamıyor. Başka bir klasör veya yalnızca yükleyen bir yöntem seçin.</string>
+    <string name="find_read_only">SyncPipit bu cihaz klasörüne yazamıyor. Klasör bir hafıza kartındaysa “Sistem seçiciyi kullan” ile yeniden seçin. Değilse başka bir klasör veya yalnızca yükleyen bir yöntem seçin.</string>
     <string name="find_mirror_device">%1$s aynı cihaz klasörüne indiriyor. Yansıtma bu dosyaları yeniden siler. Ayrı klasörler kullanın.</string>
     <string name="find_mirror_remote">%1$s aynı uzak klasöre yüklüyor. Yansıtma bu dosyaları yeniden siler. Ayrı klasörler kullanın.</string>
     <string name="find_password_different">İki parola aynı değil.</string>
@@ -634,4 +634,8 @@
     <string name="trash_empty_action">Tümünü sil</string>
     <string name="trash_delete_text">Bu kopyalar kalıcı olarak silinir. Bu işlem geri alınamaz.</string>
     <string name="trash_delete_confirm">Kalıcı olarak sil</string>
+    <string name="err_times_not_kept">İndirilen dosyalar indirme zamanını gösterir.</string>
+    <string name="fix_times_not_kept">Android, uygulamaların bu depolamada dosya tarihini ayarlamasına izin vermiyor. Eşitleme asıl tarihi hatırlar, bu yüzden hiçbir şey iki kez kopyalanmaz.</string>
+    <string name="err_not_encrypted">Sunucu bağlantıyı şifrelemiyor.</string>
+    <string name="fix_not_encrypted">Sunucuda şifrelemeyi açın veya hesapta zorunlu tutmayı bırakın.</string>
 </resources>

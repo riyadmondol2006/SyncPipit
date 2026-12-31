@@ -100,7 +100,7 @@
     <string name="metered_wifi">WLAN mit begrenztem Volumen</string>
     <string name="metered_wifi_summary">Hotspots und Netzwerke, die du in Android als getaktet markiert hast</string>
     <string name="slow_mobile">Langsame Mobilfunknetze</string>
-    <string name="slow_mobile_summary">2G- und 3G-Verbindungen</string>
+    <string name="slow_mobile_summary">2G und ähnlich langsame Verbindungen</string>
     <string name="roaming">Beim Roaming</string>
     <string name="roaming_summary">Kann im Ausland teuer werden</string>
     <string name="wifi_allowed">Nur in diesen WLANs</string>

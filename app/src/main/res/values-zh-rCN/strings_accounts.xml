@@ -216,4 +216,5 @@
     <plurals name="perm_missing">
         <item quantity="other">缺少 %1$d 项</item>
     </plurals>
+    <string name="failed_not_encrypted">服务器未加密连接。请在服务器上开启加密，或在“高级”中取消加密要求。</string>
 </resources>

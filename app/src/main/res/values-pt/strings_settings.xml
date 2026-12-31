@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Words used on many screens -->
     <string name="action_allow">Permitir</string>
     <string name="action_cancel">Cancelar</string>
@@ -111,7 +111,7 @@
     <string name="metered_wifi">Wi-Fi com dados limitados</string>
     <string name="metered_wifi_summary">Pontos de acesso e redes marcadas como limitadas no Android</string>
     <string name="slow_mobile">Redes móveis lentas</string>
-    <string name="slow_mobile_summary">Conexões 2G e 3G</string>
+    <string name="slow_mobile_summary">2G e conexões semelhantes</string>
     <string name="roaming">Em roaming</string>
     <string name="roaming_summary">Pode sair caro no exterior</string>
     <string name="wifi_allowed">Só nestas redes Wi-Fi</string>
@@ -193,12 +193,12 @@
         <item quantity="many">%1$d de pares de pastas têm o próprio agendamento e ignoram este.</item>
         <item quantity="other">%1$d pares de pastas têm o próprio agendamento e ignoram este.</item>
     </plurals>
-    <plurals name="every_minutes">
+    <plurals name="every_minutes" tools:ignore="ImpliedQuantity">
         <item quantity="one">A cada minuto</item>
         <item quantity="many">A cada %1$d de minutos</item>
         <item quantity="other">A cada %1$d minutos</item>
     </plurals>
-    <plurals name="every_hours">
+    <plurals name="every_hours" tools:ignore="ImpliedQuantity">
         <item quantity="one">A cada hora</item>
         <item quantity="many">A cada %1$d de horas</item>
         <item quantity="other">A cada %1$d horas</item>

@@ -46,7 +46,7 @@
     <!-- What went wrong -->
     <string name="err_no_network">لا يوجد اتصال بالإنترنت.</string>
     <string name="err_host_not_found">تعذّر العثور على الخادم.</string>
-    <string name="err_timeout">استغرق الخادم وقتًا طويلًا دون رد.</string>
+    <string name="err_timeout">الخادم لا يستجيب.</string>
     <string name="err_sign_in_expired">انتهت صلاحية تسجيل الدخول.</string>
     <string name="err_access_denied">تم رفض الوصول.</string>
     <string name="err_quota_full">مساحة التخزين البعيد ممتلئة.</string>
@@ -453,7 +453,7 @@
     <string name="find_no_account">اختر حسابًا.</string>
     <string name="find_no_remote_folder">اختر مجلدًا بعيدًا.</string>
     <string name="find_same_pair">يزامن \u2068%1$s\u2069 هذين المجلدين بالفعل. غيّر أحدهما.</string>
-    <string name="find_read_only">لا يستطيع SyncPipit الكتابة في هذا المجلد على الجهاز. اختر مجلدًا آخر أو طريقة ترفع فقط.</string>
+    <string name="find_read_only">لا يستطيع SyncPipit الكتابة في هذا المجلد على الجهاز. إذا كان على بطاقة ذاكرة، فاختره مجددًا عبر «استخدام أداة اختيار النظام». وإلا فاختر مجلدًا آخر أو طريقة ترفع فقط.</string>
     <string name="find_mirror_device">ينزّل \u2068%1$s\u2069 إلى المجلد نفسه على الجهاز. سيحذف النسخ المطابق تلك الملفات من جديد. استخدم مجلدين منفصلين.</string>
     <string name="find_mirror_remote">يرفع \u2068%1$s\u2069 إلى المجلد البعيد نفسه. سيحذف النسخ المطابق تلك الملفات من جديد. استخدم مجلدين منفصلين.</string>
     <string name="find_password_different">كلمتا المرور غير متطابقتين.</string>
@@ -660,4 +660,8 @@
     <string name="trash_empty_action">حذف الكل</string>
     <string name="trash_delete_text">تُحذف هذه النسخ نهائيًا. لا يمكن التراجع عن ذلك.</string>
     <string name="trash_delete_confirm">حذف نهائي</string>
+    <string name="err_times_not_kept">تعرض الملفات التي نُزّلت وقت تنزيلها.</string>
+    <string name="fix_times_not_kept">لا يسمح Android للتطبيقات بضبط تاريخ الملفات على وحدة التخزين هذه. تتذكر المزامنة التاريخ الأصلي، لذلك لا يُنسخ شيء مرتين.</string>
+    <string name="err_not_encrypted">لا يشفّر الخادم الاتصال.</string>
+    <string name="fix_not_encrypted">فعّل التشفير على الخادم، أو لا تشترطه في الحساب.</string>
 </resources>

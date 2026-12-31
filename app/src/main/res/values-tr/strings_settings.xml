@@ -100,7 +100,7 @@
     <string name="metered_wifi">Sınırlı verili Wi-Fi</string>
     <string name="metered_wifi_summary">Hotspot\'lar ve Android\'de sayaçlı işaretlediğiniz ağlar</string>
     <string name="slow_mobile">Yavaş mobil ağlar</string>
-    <string name="slow_mobile_summary">2G ve 3G bağlantılar</string>
+    <string name="slow_mobile_summary">2G ve benzeri bağlantılar</string>
     <string name="roaming">Dolaşımdayken</string>
     <string name="roaming_summary">Yurt dışında pahalı olabilir</string>
     <string name="wifi_allowed">Yalnızca bu Wi-Fi ağlarında</string>

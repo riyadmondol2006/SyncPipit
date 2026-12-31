@@ -48,6 +48,8 @@ import com.riyadm.syncpipit.ui.components.pipitItem
 import com.riyadm.syncpipit.ui.components.rememberFormats
 import com.riyadm.syncpipit.ui.main.common.displayName
 import com.riyadm.syncpipit.ui.theme.tabular
+import androidx.compose.material3.LinearWavyProgressIndicator
+import androidx.compose.runtime.remember
 
 /** One answer for every open conflict. */
 enum class BulkChoice(val label: Int, val warning: Int) {
@@ -79,6 +81,20 @@ fun ConflictsScreen(nav: Navigator) {
     var choosing by rememberSaveable { mutableStateOf(false) }
     var bulk by rememberSaveable { mutableStateOf<BulkChoice?>(null) }
     val names = pairs.associate { it.id to it.displayName() }
+    var settling by remember { mutableStateOf(emptySet<String>()) }
+    val settle = { chosen: List<Pair<Conflict, ConflictChoice>> ->
+        settling = settling + chosen.map { it.first.key }
+        messages?.launch {
+            try {
+                chosen.forEach { (conflict, choice) ->
+                    app.sync.resolve(conflict, choice)
+                    settling = settling - conflict.key
+                }
+            } finally {
+                settling = settling - chosen.map { it.first.key }.toSet()
+            }
+        }
+    }
 
     val open = conflicts
     PipitScreen(
@@ -98,9 +114,9 @@ fun ConflictsScreen(nav: Navigator) {
                 }
             }
         }
-        items(open, key = { "${it.pairId}/${it.path}" }) { conflict ->
-            ConflictCard(conflict, names[conflict.pairId].orEmpty(), formats, Modifier.pipitItem().animateItem()) { choice ->
-                messages?.launch { app.sync.resolve(conflict, choice) }
+        items(open, key = { it.key }) { conflict ->
+            ConflictCard(conflict, names[conflict.pairId].orEmpty(), formats, conflict.key in settling, Modifier.pipitItem().animateItem()) { choice ->
+                settle(listOf(conflict to choice))
             }
         }
     }
@@ -113,14 +129,17 @@ fun ConflictsScreen(nav: Navigator) {
             title = formats.plural(R.plurals.conflicts_bulk_title, count),
             text = stringResource(choice.warning),
             confirm = stringResource(choice.label),
-            onConfirm = { messages?.launch { open.orEmpty().forEach { app.sync.resolve(it, choice.choiceFor(it)) } } },
+            onConfirm = { settle(open.orEmpty().map { it to choice.choiceFor(it) }) },
             onDismiss = { bulk = null },
         )
     }
 }
 
+private val Conflict.key get() = "$pairId/$path"
+
+/** [busy]: the answer was given and the files are being put in place, which takes a while on a slow server. */
 @Composable
-private fun ConflictCard(conflict: Conflict, pair: String, formats: Formats, modifier: Modifier, onChoose: (ConflictChoice) -> Unit) {
+private fun ConflictCard(conflict: Conflict, pair: String, formats: Formats, busy: Boolean, modifier: Modifier, onChoose: (ConflictChoice) -> Unit) {
     Surface(modifier, MaterialTheme.shapes.large, MaterialTheme.colorScheme.surfaceContainerLow) {
         Column(Modifier.padding(16.dp), Arrangement.spacedBy(16.dp)) {
             Column {
@@ -136,17 +155,18 @@ private fun ConflictCard(conflict: Conflict, pair: String, formats: Formats, mod
             }
             Row(Modifier.height(IntrinsicSize.Max), Arrangement.spacedBy(12.dp)) {
                 val newer = when { conflict.localTime <= 0 || conflict.remoteTime <= 0 -> 0; else -> conflict.localTime.compareTo(conflict.remoteTime) }
-                Side(R.string.conflicts_device, conflict.localSize, conflict.localTime, newer > 0, formats, R.string.conflicts_keep_device, Modifier.weight(1f)) { onChoose(ConflictChoice.KEEP_DEVICE) }
-                Side(R.string.conflicts_remote, conflict.remoteSize, conflict.remoteTime, newer < 0, formats, R.string.conflicts_keep_remote, Modifier.weight(1f)) { onChoose(ConflictChoice.KEEP_REMOTE) }
+                Side(R.string.conflicts_device, conflict.localSize, conflict.localTime, newer > 0, formats, R.string.conflicts_keep_device, busy, Modifier.weight(1f)) { onChoose(ConflictChoice.KEEP_DEVICE) }
+                Side(R.string.conflicts_remote, conflict.remoteSize, conflict.remoteTime, newer < 0, formats, R.string.conflicts_keep_remote, busy, Modifier.weight(1f)) { onChoose(ConflictChoice.KEEP_REMOTE) }
             }
-            OutlinedButton({ onChoose(ConflictChoice.KEEP_BOTH) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) { Text(stringResource(R.string.conflicts_keep_both)) }
+            if (busy) LinearWavyProgressIndicator(Modifier.fillMaxWidth(), MaterialTheme.colorScheme.tertiary, MaterialTheme.colorScheme.surfaceContainerHighest)
+            OutlinedButton({ onChoose(ConflictChoice.KEEP_BOTH) }, Modifier.fillMaxWidth().heightIn(min = 48.dp), enabled = !busy) { Text(stringResource(R.string.conflicts_keep_both)) }
         }
     }
 }
 
 /** One version of the file with the button that keeps it right below. */
 @Composable
-private fun Side(title: Int, size: Long, time: Long, newer: Boolean, formats: Formats, keep: Int, modifier: Modifier, onKeep: () -> Unit) {
+private fun Side(title: Int, size: Long, time: Long, newer: Boolean, formats: Formats, keep: Int, busy: Boolean, modifier: Modifier, onKeep: () -> Unit) {
     Column(modifier, Arrangement.spacedBy(2.dp)) {
         Text(stringResource(title), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
         Text(formats.size(size), style = MaterialTheme.typography.titleMedium.tabular)
@@ -160,6 +180,6 @@ private fun Side(title: Int, size: Long, time: Long, newer: Boolean, formats: Fo
         }
         // Pushes the button down, so both stay on one line when the texts above differ in height.
         Spacer(Modifier.weight(1f))
-        FilledTonalButton(onKeep, Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 48.dp)) { Text(stringResource(keep), textAlign = TextAlign.Center) }
+        FilledTonalButton(onKeep, Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 48.dp), enabled = !busy) { Text(stringResource(keep), textAlign = TextAlign.Center) }
     }
 }

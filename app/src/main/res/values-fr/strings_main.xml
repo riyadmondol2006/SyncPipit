@@ -46,7 +46,7 @@
     <!-- What went wrong -->
     <string name="err_no_network">Pas de connexion Internet.</string>
     <string name="err_host_not_found">Serveur introuvable.</string>
-    <string name="err_timeout">Le serveur a mis trop de temps à répondre.</string>
+    <string name="err_timeout">Le serveur ne répond pas.</string>
     <string name="err_sign_in_expired">La connexion au compte a expiré.</string>
     <string name="err_access_denied">Accès refusé.</string>
     <string name="err_quota_full">Le stockage distant est plein.</string>
@@ -453,7 +453,7 @@
     <string name="find_no_account">Choisissez un compte.</string>
     <string name="find_no_remote_folder">Choisissez un dossier distant.</string>
     <string name="find_same_pair">%1$s synchronise déjà ces deux dossiers. Changez l’un d’eux.</string>
-    <string name="find_read_only">SyncPipit ne peut pas écrire dans ce dossier de l’appareil. Choisissez-en un autre ou une méthode qui ne fait qu’envoyer.</string>
+    <string name="find_read_only">SyncPipit ne peut pas écrire dans ce dossier de l’appareil. S’il est sur une carte mémoire, choisissez-le de nouveau avec « Utiliser le sélecteur système ». Sinon, prenez un autre dossier ou une méthode qui ne fait qu’envoyer.</string>
     <string name="find_mirror_device">%1$s télécharge dans le même dossier de l’appareil. Le miroir supprimerait ces fichiers. Utilisez des dossiers distincts.</string>
     <string name="find_mirror_remote">%1$s envoie dans le même dossier distant. Le miroir supprimerait ces fichiers. Utilisez des dossiers distincts.</string>
     <string name="find_password_different">Les deux mots de passe sont différents.</string>
@@ -660,4 +660,8 @@
     <string name="trash_empty_action">Tout supprimer</string>
     <string name="trash_delete_text">Ces copies sont supprimées définitivement. Cette action est irréversible.</string>
     <string name="trash_delete_confirm">Supprimer définitivement</string>
+    <string name="err_times_not_kept">Les fichiers téléchargés affichent l’heure du téléchargement.</string>
+    <string name="fix_times_not_kept">Android ne laisse pas les applications définir la date d’un fichier sur ce stockage. La synchronisation retient la date d’origine, donc rien n’est copié deux fois.</string>
+    <string name="err_not_encrypted">Le serveur ne chiffre pas la connexion.</string>
+    <string name="fix_not_encrypted">Activez le chiffrement sur le serveur, ou ne l’exigez plus dans le compte.</string>
 </resources>

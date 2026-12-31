@@ -66,7 +66,7 @@
     <string name="metered_wifi">限流量的 WLAN</string>
     <string name="metered_wifi_summary">热点，以及您在 Android 中标记为按流量计费的网络</string>
     <string name="slow_mobile">慢速移动网络</string>
-    <string name="slow_mobile_summary">2G 和 3G 连接</string>
+    <string name="slow_mobile_summary">2G 及类似的慢速网络</string>
     <string name="roaming">漫游时</string>
     <string name="roaming_summary">在境外可能费用很高</string>
     <string name="wifi_allowed">仅限这些 WLAN 网络</string>

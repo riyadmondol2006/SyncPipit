@@ -109,7 +109,7 @@
     <string name="metered_wifi">Wi-Fi con dati limitati</string>
     <string name="metered_wifi_summary">Hotspot e reti che in Android hai segnato come a consumo</string>
     <string name="slow_mobile">Reti mobili lente</string>
-    <string name="slow_mobile_summary">Connessioni 2G e 3G</string>
+    <string name="slow_mobile_summary">2G e connessioni simili</string>
     <string name="roaming">In roaming</string>
     <string name="roaming_summary">All\'estero può costare molto</string>
     <string name="wifi_allowed">Solo su queste reti Wi-Fi</string>

@@ -218,4 +218,5 @@
     <string name="onboarding_restore_text">অন্য ইনস্টলেশন থেকে অ্যাকাউন্ট, ফোল্ডার জোড়া ও সেটিংস নিয়ে আসে।</string>
     <string name="onboarding_look">শুধু ঘুরে দেখব</string>
     <string name="onboarding_look_text">পরে সবকিছু সেট আপ করব।</string>
+    <string name="failed_not_encrypted">সার্ভার সংযোগ এনক্রিপ্ট করে না। সার্ভারে এনক্রিপশন চালু করুন, অথবা “উন্নত” অংশে এটি বাধ্যতামূলক রাখবেন না।</string>
 </resources>

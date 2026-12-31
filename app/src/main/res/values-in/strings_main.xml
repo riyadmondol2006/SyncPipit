@@ -46,7 +46,7 @@
     <!-- What went wrong -->
     <string name="err_no_network">Tidak ada koneksi internet.</string>
     <string name="err_host_not_found">Server tidak ditemukan.</string>
-    <string name="err_timeout">Server terlalu lama menjawab.</string>
+    <string name="err_timeout">Server tidak menjawab.</string>
     <string name="err_sign_in_expired">Masa berlaku login sudah habis.</string>
     <string name="err_access_denied">Akses ditolak.</string>
     <string name="err_quota_full">Penyimpanan remote penuh.</string>
@@ -453,7 +453,7 @@
     <string name="find_no_account">Pilih akun.</string>
     <string name="find_no_remote_folder">Pilih folder remote.</string>
     <string name="find_same_pair">%1$s sudah menyinkronkan kedua folder ini. Ubah salah satunya.</string>
-    <string name="find_read_only">SyncPipit tidak bisa menulis ke folder perangkat ini. Pilih folder lain atau metode yang hanya mengunggah.</string>
+    <string name="find_read_only">SyncPipit tidak bisa menulis ke folder perangkat ini. Jika folder ada di kartu memori, pilih lagi dengan “Pakai pemilih sistem”. Jika tidak, pilih folder lain atau metode yang hanya mengunggah.</string>
     <string name="find_mirror_device">%1$s mengunduh ke folder perangkat yang sama. Pencerminan akan menghapus file-file itu lagi. Gunakan folder terpisah.</string>
     <string name="find_mirror_remote">%1$s mengunggah ke folder remote yang sama. Pencerminan akan menghapus file-file itu lagi. Gunakan folder terpisah.</string>
     <string name="find_password_different">Kedua sandi tidak sama.</string>
@@ -660,4 +660,8 @@
     <string name="trash_empty_action">Hapus semua</string>
     <string name="trash_delete_text">Salinan ini dihapus selamanya. Tindakan ini tidak bisa diurungkan.</string>
     <string name="trash_delete_confirm">Hapus selamanya</string>
+    <string name="err_times_not_kept">File yang diunduh menampilkan waktu pengunduhan.</string>
+    <string name="fix_times_not_kept">Android tidak mengizinkan aplikasi mengatur tanggal file di penyimpanan ini. Sinkronisasi mengingat tanggal aslinya, jadi tidak ada yang disalin dua kali.</string>
+    <string name="err_not_encrypted">Server tidak mengenkripsi koneksi.</string>
+    <string name="fix_not_encrypted">Aktifkan enkripsi di server, atau jangan mewajibkannya di akun.</string>
 </resources>

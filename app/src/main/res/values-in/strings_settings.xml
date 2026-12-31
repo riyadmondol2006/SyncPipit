@@ -93,7 +93,7 @@
     <string name="metered_wifi">Wi-Fi dengan kuota terbatas</string>
     <string name="metered_wifi_summary">Hotspot dan jaringan yang Anda tandai berbayar di Android</string>
     <string name="slow_mobile">Jaringan seluler lambat</string>
-    <string name="slow_mobile_summary">Koneksi 2G dan 3G</string>
+    <string name="slow_mobile_summary">2G dan koneksi serupa</string>
     <string name="roaming">Saat roaming</string>
     <string name="roaming_summary">Bisa mahal di luar negeri</string>
     <string name="wifi_allowed">Hanya di jaringan Wi-Fi ini</string>

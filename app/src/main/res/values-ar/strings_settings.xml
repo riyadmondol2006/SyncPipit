@@ -66,7 +66,7 @@
     <string name="metered_wifi">Wi-Fi محدودة البيانات</string>
     <string name="metered_wifi_summary">نقاط الاتصال والشبكات التي حددتها في Android على أنها محدودة الاستهلاك</string>
     <string name="slow_mobile">شبكات الجوّال البطيئة</string>
-    <string name="slow_mobile_summary">اتصالات 2G و3G</string>
+    <string name="slow_mobile_summary">اتصالات 2G وما يشبهها</string>
     <string name="roaming">أثناء التجوال</string>
     <string name="roaming_summary">قد يكون مكلفًا خارج البلد</string>
     <string name="wifi_allowed">على شبكات Wi-Fi هذه فقط</string>

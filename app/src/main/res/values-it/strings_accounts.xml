@@ -211,4 +211,5 @@
     <string name="onboarding_restore_text">Importa account, coppie di cartelle e impostazioni da un\'altra installazione.</string>
     <string name="onboarding_look">Do solo un\'occhiata</string>
     <string name="onboarding_look_text">Configuri tutto più tardi.</string>
+    <string name="failed_not_encrypted">Il server non cifra la connessione. Attiva la crittografia sul server o non richiederla in “Avanzate”.</string>
 </resources>

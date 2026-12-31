@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <plurals name="fmt_minutes_ago">
         <item quantity="one">há %1$d min</item>
         <item quantity="many">há %1$d min</item>
@@ -117,12 +117,12 @@
         <item quantity="many">A cada %1$d de minutos</item>
         <item quantity="other">A cada %1$d minutos</item>
     </plurals>
-    <plurals name="sched_every_hours">
+    <plurals name="sched_every_hours" tools:ignore="ImpliedQuantity">
         <item quantity="one">A cada hora</item>
         <item quantity="many">A cada %1$d de horas</item>
         <item quantity="other">A cada %1$d horas</item>
     </plurals>
-    <plurals name="sched_every_days">
+    <plurals name="sched_every_days" tools:ignore="ImpliedQuantity">
         <item quantity="one">Todos os dias</item>
         <item quantity="many">A cada %1$d de dias</item>
         <item quantity="other">A cada %1$d dias</item>

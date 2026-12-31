@@ -66,7 +66,7 @@
     <string name="metered_wifi">Wi-Fi с лимитом трафика</string>
     <string name="metered_wifi_summary">Точки доступа и сети, отмеченные в Android как лимитные</string>
     <string name="slow_mobile">Медленные мобильные сети</string>
-    <string name="slow_mobile_summary">Соединения 2G и 3G</string>
+    <string name="slow_mobile_summary">2G и подобные соединения</string>
     <string name="roaming">В роуминге</string>
     <string name="roaming_summary">За границей может дорого стоить</string>
     <string name="wifi_allowed">Только в этих сетях Wi-Fi</string>

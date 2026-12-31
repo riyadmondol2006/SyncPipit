@@ -226,4 +226,5 @@
         <item quantity="many">الناقص: %1$d</item>
         <item quantity="other">الناقص: %1$d</item>
     </plurals>
+    <string name="failed_not_encrypted">لا يشفّر الخادم الاتصال. فعّل التشفير على الخادم، أو لا تشترطه ضمن «خيارات متقدمة».</string>
 </resources>

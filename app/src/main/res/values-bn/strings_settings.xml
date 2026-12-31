@@ -102,7 +102,7 @@
     <string name="metered_wifi">সীমিত ডেটার ওয়াই-ফাই</string>
     <string name="metered_wifi_summary">হটস্পট এবং Android-এ যেসব নেটওয়ার্ক মিটারযুক্ত হিসেবে চিহ্নিত করেছেন</string>
     <string name="slow_mobile">ধীর মোবাইল নেটওয়ার্ক</string>
-    <string name="slow_mobile_summary">2G ও 3G সংযোগ</string>
+    <string name="slow_mobile_summary">2G ও এর মতো ধীর সংযোগ</string>
     <string name="roaming">রোমিংয়ে থাকাকালে</string>
     <string name="roaming_summary">বিদেশে খরচ বেশি হতে পারে</string>
     <string name="wifi_allowed">শুধু এই ওয়াই-ফাই নেটওয়ার্কগুলোতে</string>
