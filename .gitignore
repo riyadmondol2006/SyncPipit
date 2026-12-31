@@ -12,5 +12,3 @@ engine/src/main/jniLibs/
 *.keystore
 *.p12
 keystore.properties
-# local assistant state
-.claude/
