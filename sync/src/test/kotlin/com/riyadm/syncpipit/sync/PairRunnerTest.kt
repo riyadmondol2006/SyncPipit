@@ -238,6 +238,13 @@ class PairRunnerTest {
         assertTrue(baseline.rows.isEmpty())
     }
 
+    @Test fun `starting over during a run voids what the run still finishes`() {
+        write(device, "a.txt", "x")
+        remote.before = { op, _ -> if (op == "upload") pairs.startOver("p") }
+        assertEquals(RunResult.CANCELLED, sync().run.result)
+        assertTrue(baseline.rows.isEmpty())
+    }
+
     // --- Files that change meanwhile ------------------------------------------------------------------------------
 
     @Test fun `a device file edited before its delete survives`() {
