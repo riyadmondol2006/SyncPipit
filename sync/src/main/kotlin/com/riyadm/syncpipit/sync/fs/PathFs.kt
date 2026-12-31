@@ -39,7 +39,11 @@ internal class PathFs(
     override var keepsTimes = true
         private set
 
-    private fun file(path: String) = File(root, path)
+    /** The last line of defence: names come from servers, and the planner should have refused these already. */
+    private fun file(path: String): File {
+        if (path.split('/').any { it == ".." }) throw SyncException(ErrorKind.INVALID_NAME, path)
+        return File(root, path)
+    }
 
     private fun requireRoot() {
         checkAccess(root)

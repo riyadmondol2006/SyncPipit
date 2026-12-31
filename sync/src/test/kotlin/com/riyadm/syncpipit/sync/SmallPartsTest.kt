@@ -195,6 +195,18 @@ class PathFsTest {
         assertTrue(scan(root, recursive = false).getValue("Sub").isDir)
     }
 
+    @Test fun `paths cannot lead out of the folder`() {
+        val root = temp.newFolder("root")
+        val outside = File(root.parentFile, "outside.txt").apply { writeText("x") }
+        val fs = PathFs(root)
+        for (path in listOf("../outside.txt", "a/../../outside.txt", "..")) {
+            for (step in listOf({ fs.delete(path) }, { fs.makeDir(path) }, { fs.stat(path); Unit }, { fs.commit(fs.stage("x").apply { writeText("y") }, path, 0); Unit })) {
+                assertEquals(ErrorKind.INVALID_NAME, assertThrows(SyncException::class.java) { step() }.error.kind)
+            }
+        }
+        assertEquals("x", outside.readText())
+    }
+
     @Test fun `nothing is ever overwritten by a move`() {
         val root = temp.newFolder("root")
         File(root, "a").writeText("a"); File(root, "b").writeText("b")

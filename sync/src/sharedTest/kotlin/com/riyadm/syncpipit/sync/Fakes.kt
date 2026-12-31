@@ -26,6 +26,9 @@ class FakeRemote(val dir: File) : RemoteStorage {
     /** Files the service changes on arrival, as SharePoint does. */
     var rewrites: (String) -> Boolean = { false }
 
+    /** Names a hostile server adds to its listing. */
+    var claims = emptyList<String>()
+
     fun file(path: String) = File(dir, path)
     fun names() = dir.walkTopDown().filter { it.isFile }.map { it.relativeTo(dir).path }.filterNot { it.startsWith(".syncpipit-trash") }.toSortedSet()
     fun trash() = File(dir, ".syncpipit-trash").walkTopDown().filter { it.isFile }.map { it.name }.toSortedSet()
@@ -41,7 +44,7 @@ class FakeRemote(val dir: File) : RemoteStorage {
     override suspend fun traits(root: RemoteRoot) = traits
     override suspend fun list(root: RemoteRoot, recursive: Boolean, withHashes: Boolean): List<Entry> {
         call("list", "")
-        return dir.walkTopDown().maxDepth(if (recursive) Int.MAX_VALUE else 1).filter { it != dir }.map(::entry).toList()
+        return dir.walkTopDown().maxDepth(if (recursive) Int.MAX_VALUE else 1).filter { it != dir }.map(::entry).toList() + claims.map { entry(file(it)).copy(path = it) }
     }
     override suspend fun folders(account: Account, path: String) = emptyList<String>()
     override suspend fun stat(root: RemoteRoot, path: String): Entry? {
