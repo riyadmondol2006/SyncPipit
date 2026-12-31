@@ -31,6 +31,9 @@ internal interface Platform {
     fun watch(pairs: List<FolderPair>, settings: AppSettings)
     fun automationChanged(enabled: Boolean)
     fun announce(run: SyncRun)
+
+    /** For the system log: something failed that has no place in the activity list. */
+    fun warn(what: String, error: Exception)
     val notifier: Notifier
 
     /** Root of the shared storage, or an exception when the app may not write there. */

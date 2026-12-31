@@ -68,7 +68,7 @@ internal class PairRunner(private val deps: RunnerDeps) {
                 throw e
             } catch (e: Exception) {
                 // Also what nobody expected: trouble with one pair must not take the app and the other pairs down.
-                problem = (e as? SyncException)?.error ?: SyncError(ErrorKind.UNKNOWN, e.stackTraceToString().take(MAX_TRACE))
+                problem = explain(e)
                 saveWhatIsDone(recorder)
             }
             withContext(NonCancellable) { finished(run.finish(problem)) }
@@ -88,6 +88,25 @@ internal class PairRunner(private val deps: RunnerDeps) {
             // The pair was edited during the run, so its old rows must not be written.
         }
     }
+
+    private fun explain(e: Exception): SyncError = when {
+        e is SyncException -> e.error
+        generateSequence<Throwable>(e) { it.cause }.any { it.javaClass.simpleName == "SQLiteFullException" } -> SyncError(ErrorKind.DEVICE_FULL, e.toString())
+        else -> SyncError(ErrorKind.UNKNOWN, e.stackTraceToString().take(MAX_TRACE))
+    }
+
+    /** Those of [paths] that differ from the last sync. When the folder cannot be read all of them count, and the run reports why. */
+    suspend fun unsynced(pair: FolderPair, paths: Set<String>): Set<String> = withContext(Dispatchers.IO) {
+        val base = deps.baseline.load(pair.id)
+        val fs = deps.openFs(pair)
+        try {
+            paths.filterTo(HashSet()) { path -> fs.stat(path)?.let { !it.isDir && isUnsynced(it, base[path]) } == true }
+        } catch (_: SyncException) {
+            paths
+        }
+    }
+
+    private fun isUnsynced(e: Entry, row: BaseEntry?) = row == null || row.localSize != e.size || abs(row.localTime - e.time) > SyncPlanner.LOCAL_TIME_TOLERANCE_MS
 
     /** What a run would do now, and in [SyncPlan.withheld] what it would only do once the user accepts it. Changes nothing. */
     suspend fun preview(pair: FolderPair, account: Account, settings: AppSettings, onMobile: Boolean): SyncPlan = withContext(Dispatchers.IO) {
@@ -109,9 +128,7 @@ internal class PairRunner(private val deps: RunnerDeps) {
         if (base.isEmpty()) return@withContext emptySet()
         val filter = SyncFilter(pair, settings)
         deps.openFs(pair).scan(!pair.excludeSubfolders).filter { e ->
-            val row = base[e.path]
-            !e.isDir && e.blocked == null && (row == null || row.localSize != e.size || abs(row.localTime - e.time) > SyncPlanner.LOCAL_TIME_TOLERANCE_MS) &&
-                !filter.isReserved(e.path) && filter.check(e.path, false) == null
+            !e.isDir && e.blocked == null && isUnsynced(e, base[e.path]) && !filter.isReserved(e.path) && filter.check(e.path, false) == null
         }.mapTo(HashSet()) { it.path }
     }
 

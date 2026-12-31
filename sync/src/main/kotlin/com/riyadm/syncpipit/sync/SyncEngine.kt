@@ -147,21 +147,35 @@ internal class SyncEngine(
                 ticks.trySend(Unit)
             }
         }
-        scope.launch { for (tick in ticks) tick() }
+        scope.launch { for (tick in ticks) guarded("Planning failed") { tick() } }
         scope.launch {
             platform.conditions.collectLatest {
                 delay(conditionSettleMs)
-                applyBandwidth()
+                guarded("Bandwidth limit not set") { applyBandwidth() }
                 ticks.trySend(Unit)
             }
         }
         scope.launch {
             ready.await()
             for (item in work) {
-                while (true) runTask(next() ?: break)
-                upkeep()
+                while (true) {
+                    val task = next() ?: break
+                    guarded("Run failed") { runTask(task) }
+                }
+                guarded("Upkeep failed") { upkeep() }
                 ticks.trySend(Unit)
             }
+        }
+    }
+
+    /** A full disk makes even the database fail. That must cost one step, not the loop that would try again later. */
+    private suspend fun guarded(what: String, block: suspend () -> Unit) {
+        try {
+            block()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            platform.warn(what, e)
         }
     }
 
@@ -226,7 +240,7 @@ internal class SyncEngine(
             val pair = pairs.get(pairId) ?: return@keepBusy
             val blockers = blockers(pair, requested = false)
             when {
-                blockers.isEmpty() -> enqueue(Task(pairId, Waiting(Trigger.INSTANT, now()), paths = paths.takeIf { it.size <= MAX_INSTANT_FILES }))
+                blockers.isEmpty() -> enqueue(Task(pairId, Waiting(Trigger.INSTANT, now()), paths = paths))
                 blockers.all { it in Blockers.passing } -> {
                     // Later there may be more of them, so the whole pair runs then.
                     if (ledger.pair(pairId).waiting == null) planner.waitFor(pairId, Waiting(Trigger.INSTANT, now()))
@@ -262,7 +276,8 @@ internal class SyncEngine(
                 queue[index] = merge(queue[index], task)
             } else {
                 // The running pass covers another plain request, but not files that changed since it looked.
-                if (running?.pairId == task.pairId && task.mode == RunMode.Normal && task.paths == null && running?.paths == null && task.run.trigger != Trigger.INSTANT) return
+                val covered = running?.pairId == task.pairId && running?.paths == null && stop == null && task.mode == RunMode.Normal && task.paths == null
+                if (covered && task.run.trigger != Trigger.INSTANT) return
                 queue += task
                 _busy.update { it + 1 }
             }
@@ -274,7 +289,7 @@ internal class SyncEngine(
 
     private fun merge(a: Task, b: Task): Task {
         val run = if (a.run.requested || !b.run.requested) a.run else b.run
-        val paths = if (a.paths != null && b.paths != null) (a.paths + b.paths).takeIf { it.size <= MAX_INSTANT_FILES } else null
+        val paths = if (a.paths != null && b.paths != null) a.paths + b.paths else null
         return Task(a.pairId, run, if (b.mode != RunMode.Normal) b.mode else a.mode, paths)
     }
 
@@ -298,7 +313,7 @@ internal class SyncEngine(
         scope.launch {
             try {
                 ready.await()
-                block()
+                guarded("Command failed", block)
             } finally {
                 _busy.update { it - 1 }
             }
@@ -320,10 +335,14 @@ internal class SyncEngine(
 
     // --- Running --------------------------------------------------------------------------------------------------
 
-    private suspend fun runTask(task: Task) {
+    private suspend fun runTask(asked: Task) {
         try {
-            val pair = pairs.get(task.pairId) ?: return
+            val pair = pairs.get(asked.pairId) ?: return
             val account = accounts.get(pair.accountId)
+            val changed = asked.paths?.let { runner.unsynced(pair, it) }
+            // The watcher also reports what sync itself has just downloaded.
+            if (changed?.isEmpty() == true) return
+            val task = Task(asked.pairId, asked.run, asked.mode, changed?.takeIf { it.size <= MAX_INSTANT_FILES })
             platform.refreshConditions()
             val blockers = blockers(pair, requested = false)
             if (account == null) return
@@ -337,7 +356,17 @@ internal class SyncEngine(
             applyBandwidth()
             val request = RunRequest(pair, account, settings.current(), task.run.trigger, !conditions.value.wifi, task.mode, task.paths)
             val job = scope.launch {
-                lockOf(pair.id).withLock { runner.run(request, RunProgress(_state)) { finished(task, pair, it) } }
+                lockOf(pair.id).withLock {
+                    try {
+                        runner.run(request, RunProgress(_state)) { finished(task, pair, it) }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        // Not even the result could be written. Without this the pair would count as still running.
+                        platform.warn("${pair.id} could not be recorded", e)
+                        planner.finished(pair.id, task.run, full = task.paths == null, tryAgain = true, request.settings)
+                    }
+                }
             }
             runningPair = pair
             runningJob = job

@@ -44,6 +44,7 @@ class SyncEngineTest {
         @Volatile var automation = false
         val announced = CopyOnWriteArrayList<SyncRun>()
         val told = CopyOnWriteArrayList<String>()
+        val warned = CopyOnWriteArrayList<String>()
         override fun refreshConditions() = Unit
         override suspend fun awaitNetworkAccess() = Unit
         override fun keepAlive() = Unit
@@ -52,6 +53,7 @@ class SyncEngineTest {
         override fun watch(pairs: List<FolderPair>, settings: AppSettings) { watched = pairs.map { it.id } }
         override fun automationChanged(enabled: Boolean) { automation = enabled }
         override fun announce(run: SyncRun) { announced += run }
+        override fun warn(what: String, error: Exception) { warned += what }
         override fun sharedStorage(): File = temp.root
         override val notifier = object : Notifier {
             override fun held(pair: FolderPair, hold: PairHold) { told += "held ${pair.id} ${hold.deletes}" }
@@ -231,6 +233,18 @@ class SyncEngineTest {
         until("a retry for the manual run, even with autosync off") { platform.alarm == now + 5 * MINUTE }
     }
 
+    @Test fun `a full disk costs one run, not the engine`() {
+        write("a.txt")
+        activity.broken = true
+        startEngine()
+        until("tried") { platform.warned.isNotEmpty() && engine.busy.value == 0 && platform.alarm == now + 5 * MINUTE }
+        activity.broken = false
+        now = platform.alarm!!
+        engine.reschedule()
+        until("uploaded") { remote.file("a.txt").exists() && engine.busy.value == 0 }
+        assertEquals(RunResult.SUCCESS, activity.runs.value.last().result)
+    }
+
     // --- Stopping -------------------------------------------------------------------------------------------------
 
     private fun block(op: String): CompletableDeferred<Unit> {
@@ -340,6 +354,18 @@ class SyncEngineTest {
         assertTrue(remote.file("new.txt").exists())
         assertFalse(remote.calls.any { it.startsWith("list") })
         assertEquals(50 * MINUTE, platform.alarm!! - now)
+    }
+
+    @Test fun `files that sync downloaded itself are not new`() {
+        pairs.pairs.value = listOf(pairs.pairs.value.single().copy(instantUpload = true))
+        File(remote.dir, "theirs.txt").writeText("x")
+        startEngine()
+        runs(1)
+        assertTrue(File(device, "theirs.txt").exists())
+        remote.calls.clear()
+        engine.filesChanged("p", setOf("theirs.txt", "gone.txt"))
+        nothingHappens(1)
+        assertTrue(remote.calls.isEmpty())
     }
 
     @Test fun `files written on mobile data go out on Wi-Fi`() {

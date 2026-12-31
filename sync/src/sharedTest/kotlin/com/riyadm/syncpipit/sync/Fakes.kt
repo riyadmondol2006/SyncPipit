@@ -133,13 +133,17 @@ class FakeBaseline(private val pairs: PairRepository) : BaselineRepository {
 class FakeActivity : ActivityRepository {
     val runs = MutableStateFlow(emptyList<SyncRun>())
     val events = CopyOnWriteArrayList<SyncEvent>()
+
+    /** The database cannot be written. */
+    @Volatile var broken = false
+    private fun check() { if (broken) throw IllegalStateException("database or disk is full") }
     override fun events(filter: EventFilter, limit: Int) = flowOf(events.toList())
     override fun runs(pairId: String?, limit: Int) = runs
     override fun lastRunPerPair() = runs.map { l -> l.associateBy { it.pairId } }
     override fun lastSuccessPerPair() = runs.map { l -> l.filter { it.result == RunResult.SUCCESS }.associate { it.pairId to it.endedAt!! } }
-    override suspend fun startRun(run: SyncRun): Long { val id = runs.value.size + 1L; runs.update { it + run.copy(id = id) }; return id }
-    override suspend fun updateRun(run: SyncRun) = runs.update { l -> l.map { if (it.id == run.id) run else it } }
-    override suspend fun log(events: List<SyncEvent>) { this.events += events }
+    override suspend fun startRun(run: SyncRun): Long { check(); val id = runs.value.size + 1L; runs.update { it + run.copy(id = id) }; return id }
+    override suspend fun updateRun(run: SyncRun) { check(); runs.update { l -> l.map { if (it.id == run.id) run else it } } }
+    override suspend fun log(events: List<SyncEvent>) { check(); this.events += events }
     override suspend fun clear() = events.clear()
     override suspend fun prune(olderThan: Long) = Unit
     override suspend fun closeAbandonedRuns() = Unit

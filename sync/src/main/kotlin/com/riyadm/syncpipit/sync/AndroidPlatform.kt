@@ -9,6 +9,7 @@ import android.os.Environment
 import android.os.Handler
 import android.os.Looper
 import android.provider.MediaStore
+import android.util.Log
 import com.riyadm.syncpipit.core.contract.Blocker
 import com.riyadm.syncpipit.core.model.AppSettings
 import com.riyadm.syncpipit.core.model.ErrorKind
@@ -50,8 +51,9 @@ internal class AndroidPlatform(
 
     fun start() {
         notifier.createChannels()
+        // Before the engine starts: it must not take "not known yet" for "offline".
         monitor.start()
-        SyncWorker.checkRegularly(context)
+        scope.launch { SyncWorker.checkRegularly(context) }
         scope.launch {
             // Media changes come in bursts; compare once they pause.
             compare.collectLatest {
@@ -110,6 +112,10 @@ internal class AndroidPlatform(
     )
 
     override fun announce(run: SyncRun) = context.sendBroadcast(AutomationReceiver.finished(run))
+
+    override fun warn(what: String, error: Exception) {
+        Log.w("SyncEngine", what, error)
+    }
 
     override fun sharedStorage(): File {
         if (!StorageAccess.granted(context)) throw SyncException(ErrorKind.STORAGE_PERMISSION, "All files access is off")
