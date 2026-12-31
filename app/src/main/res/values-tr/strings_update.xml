@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Updates -->
+    <string name="update_title">Güncellemeler</string>
+    <string name="update_badge">%1$s mevcut</string>
+    <string name="update_channel">Uygulama güncellemeleri</string>
+    <string name="update_channel_description">SyncPipit\'in yeni sürümü çıkınca haber verir</string>
+    <string name="update_notification_title">SyncPipit %1$s çıktı</string>
+    <string name="update_notification_text">Yenilikleri görün ve yükleyin</string>
+    <string name="update_ready_title">Güncelleme hazır</string>
+    <string name="update_ready_text">Yüklemeyi onaylamak için dokunun</string>
+    <string name="update_installed">Yüklü sürüm</string>
+    <string name="update_check">Güncellemeleri denetle</string>
+    <string name="update_checking">Denetleniyor…</string>
+    <string name="update_checked">Son denetim: %1$s</string>
+    <string name="update_never_checked">Henüz denetlenmedi</string>
+    <string name="update_current">Bu en son sürüm.</string>
+    <string name="update_newer">%1$s sürümü çıktı.</string>
+    <string name="update_no_release">Henüz yayınlanmış bir sürüm yok.</string>
+    <string name="update_rate_limited">GitHub bir bağlantıdan saatte yalnızca birkaç denetime izin veriyor. %1$s sonra yeniden deneyin.</string>
+    <string name="update_offline">GitHub\'a ulaşılamadı. İnternet bağlantısını kontrol edin.</string>
+    <string name="update_unusable">GitHub\'ın yanıtında bu cihaz için sürüm yoktu. Daha sonra yeniden deneyin.</string>
+    <string name="update_install">İndir ve yükle</string>
+    <string name="update_install_ready">Yükle</string>
+    <string name="update_retry">Yeniden dene</string>
+    <string name="update_skip">Bu sürümü atla</string>
+    <string name="update_skipped">Bu sürümü atladınız; bununla ilgili bildirim gelmez.</string>
+    <string name="update_progress">%1$s / %2$s</string>
+    <string name="update_verifying">İndirme denetleniyor…</string>
+    <string name="update_installing">Yükleniyor. Android onay isteyebilir.</string>
+    <string name="update_notes">Yenilikler</string>
+    <string name="update_page">GitHub\'da aç</string>
+    <string name="update_auto">Otomatik denetle</string>
+    <string name="update_auto_summary">Günde bir kez. Siz olmadan hiçbir şey yüklenmez.</string>
+    <string name="update_wifi_only">Yalnızca Wi-Fi\'da indir</string>
+    <string name="update_note">Güncellemeler projenin GitHub sayfasından gelir. Uygulama, yüklemeden önce dosyanın eksiksiz olduğunu ve bu sürümle aynı anahtarla imzalandığını denetler. İsteğin kendisinden başka bir şey gönderilmez.</string>
+    <string name="update_mobile_title">Wi-Fi olmadan indirilsin mi?</string>
+    <string name="update_mobile_text">Mobil veri veya sınırlı verili bir Wi-Fi ağı kullanıyorsunuz. İndirme boyutu: %1$s.</string>
+    <string name="update_mobile_confirm">İndir</string>
+    <string name="update_permission">Yeni sürüm indirildi ve denetlendi. SyncPipit\'in yükleyebilmesi için Android izninizi istiyor. Yalnızca kendi güncellemeleri yüklenir.</string>
+    <string name="update_error_download">İndirme yarıda kesildi. Yeniden denediğinizde kaldığı yerden sürer.</string>
+    <string name="update_error_storage">Cihazda yeterli boş alan yok.</string>
+    <string name="update_error_no_digest">Bu yayında sağlama toplamı yok, bu yüzden indirme doğrulanamıyor. Yüklenmedi.</string>
+    <string name="update_error_digest">İndirilen dosya bozuk olduğu için silindi. Yeniden deneyin.</string>
+    <string name="update_error_signature">Dosya gerçek bir SyncPipit güncellemesi değil ve silindi. Lütfen bunu bildirin.</string>
+    <string name="update_error_not_newer">Dosya yüklü sürümden yeni değil. Hiçbir şey değişmedi.</string>
+    <string name="update_error_cancelled">Yükleme iptal edildi. İndirilen dosya saklanır.</string>
+    <string name="update_error_blocked">Android veya bir güvenlik uygulaması yüklemeyi engelledi.</string>
+    <string name="update_error_conflict">Android bu sürümü reddetti. Bu cihaza veya yüklü uygulamaya uymuyor.</string>
+    <string name="update_error_install">Android güncellemeyi yükleyemedi.</string>
+</resources>

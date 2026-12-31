@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the connection steps and of the page the browser shows after a sign-in. -->
+<resources>
+    <string name="engine_code_needed">Hesabınızın iki adımlı doğrulama kodunu girin.</string>
+    <string name="engine_code_apple">Apple cihazlarınızda gösterilen kodu girin veya kısa mesaj almak için sms yazın.</string>
+    <string name="engine_code_sms">Kısa mesajdaki kodu girin.</string>
+    <string name="engine_choose_library">Kitaplık seçin</string>
+    <string name="engine_choose_site">Site seçin</string>
+    <string name="engine_choose_shared_drive">Ortak drive seçin</string>
+    <string name="engine_choose_team">Ekip seçin</string>
+    <string name="engine_choose_workspace">Çalışma alanı seçin</string>
+    <string name="engine_choose_phone">Kodun gönderileceği yer</string>
+    <string name="engine_choose_other">Bir seçenek seçin</string>
+    <string name="engine_no_browser_login">Bu sunucu tarayıcıyla oturum açmayı desteklemiyor. Kullanıcı adı ve uygulama parolasıyla açın.</string>
+    <string name="engine_page_done_title">Oturum açtınız</string>
+    <string name="engine_page_done_text">SyncPipit\'e dönebilirsiniz. Bu sekme kapatılabilir.</string>
+    <string name="engine_page_done_button">SyncPipit\'e dön</string>
+    <string name="engine_page_failed_title">Oturum açılamadı</string>
+    <string name="engine_page_failed_text">SyncPipit\'e dönüp yeniden deneyin.</string>
+</resources>
