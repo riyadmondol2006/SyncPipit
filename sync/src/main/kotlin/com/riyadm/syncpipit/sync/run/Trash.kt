@@ -60,9 +60,14 @@ internal class Trash(
             pairId = pairId, onDevice = onDevice, originalPath = path, trashPath = "$place/$path",
             size = entry.size.coerceAtLeast(0), removedAt = now(), replaced = replaced,
         )
-        move(item.trashPath)
-        // Moved but not in the list would be a file the user cannot find any more.
+        // Listed first. Should the process end in between, a file missing from the list could never be found again.
         withContext(NonCancellable) { index.add(item) }
+        try {
+            move(item.trashPath)
+        } catch (e: Exception) {
+            withContext(NonCancellable) { unlist(item) }
+            throw e
+        }
         return item
     }
 
@@ -73,9 +78,12 @@ internal class Trash(
         } catch (_: SyncException) {
             return@withContext
         }
-        index.remove(index.items.first().filter { it.pairId == pairId && it.onDevice == item.onDevice && it.trashPath == item.trashPath }.map { it.id })
+        unlist(item)
         tidy(listOf(item))
     }
+
+    private suspend fun unlist(item: TrashItem) =
+        index.remove(index.items.first().filter { it.pairId == pairId && it.onDevice == item.onDevice && it.trashPath == item.trashPath }.map { it.id })
 
     /** Brings [item] back; call [tidy] after the last one. A file that has taken its place meanwhile goes to the trash instead. */
     suspend fun restore(item: TrashItem) {

@@ -19,7 +19,7 @@ class FakeRemote(val dir: File) : RemoteStorage {
     /** Called before every operation with its name and path; throw to make it fail. */
     var before: suspend (String, String) -> Unit = { _, _ -> }
 
-    /** Called after an upload or download is complete. */
+    /** Called after an upload, download or move is complete. */
     var after: suspend (String, String) -> Unit = { _, _ -> }
     var cursor: String? = null
 
@@ -87,6 +87,7 @@ class FakeRemote(val dir: File) : RemoteStorage {
         val target = file(to).let { if (from.equals(to, ignoreCase = true)) File(it.parentFile, to.substringAfterLast('/')) else it }
         target.parentFile!!.mkdirs()
         check(file(from).renameTo(target)) { "$from -> $to" }
+        after("move", from)
     }
     override suspend fun delete(root: RemoteRoot, path: String) { call("delete", path); check(file(path).isFile && file(path).delete()) { path } }
     override suspend fun makeDir(root: RemoteRoot, path: String) { call("makeDir", path); file(path).mkdirs() }

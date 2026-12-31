@@ -582,6 +582,23 @@ class PairRunnerTest {
         assertEquals("old text", remote.file("Sub/edited.txt").readText())
     }
 
+    @Test fun `what is moved to the trash is in the list even if the app is killed right then`() {
+        write(device, "a.txt", "old")
+        sync()
+        write(device, "a.txt", "newer")
+        remote.after = { op, _ -> if (op == "move") throw Error("killed") }
+        assertTrue(runCatching { sync() }.isFailure)
+        assertEquals("old", remote.file(trash.items.value.single().trashPath).readText())
+        remote.after = { _, _ -> }
+        sync()
+        assertEquals("newer", remote.file("a.txt").readText())
+        // A move that was refused leaves no entry behind.
+        write(device, "a.txt", "newest!")
+        failOn("move")
+        sync()
+        assertEquals(1, trash.items.value.size)
+    }
+
     @Test fun `restoring several versions of one file loses none of them`() = runBlocking {
         for (version in listOf("one", "two!", "three")) {
             write(device, "a.txt", version)
