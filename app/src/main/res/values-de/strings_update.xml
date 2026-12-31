@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Updates -->
+    <string name="update_title">Updates</string>
+    <string name="update_badge">%1$s verfügbar</string>
+    <string name="update_channel">App-Updates</string>
+    <string name="update_channel_description">Sagt dir, wenn eine neue Version von SyncPipit da ist</string>
+    <string name="update_notification_title">SyncPipit %1$s ist verfügbar</string>
+    <string name="update_notification_text">Neuerungen ansehen und installieren</string>
+    <string name="update_ready_title">Das Update ist bereit</string>
+    <string name="update_ready_text">Tippe, um die Installation zu bestätigen</string>
+    <string name="update_installed">Installierte Version</string>
+    <string name="update_check">Nach Updates suchen</string>
+    <string name="update_checking">Suche läuft …</string>
+    <string name="update_checked">Zuletzt geprüft: %1$s</string>
+    <string name="update_never_checked">Noch nicht geprüft</string>
+    <string name="update_current">Das ist die neueste Version.</string>
+    <string name="update_newer">Version %1$s ist da.</string>
+    <string name="update_no_release">Es wurde noch keine Version veröffentlicht.</string>
+    <string name="update_rate_limited">GitHub erlaubt nur wenige Abfragen pro Stunde von einem Anschluss. Versuch es nach %1$s erneut.</string>
+    <string name="update_offline">GitHub war nicht erreichbar. Prüfe die Internetverbindung.</string>
+    <string name="update_unusable">Die Antwort von GitHub enthielt keine Version für dieses Gerät. Versuch es später erneut.</string>
+    <string name="update_install">Laden und installieren</string>
+    <string name="update_install_ready">Installieren</string>
+    <string name="update_retry">Erneut versuchen</string>
+    <string name="update_skip">Diese Version überspringen</string>
+    <string name="update_skipped">Du hast diese Version übersprungen, daher gibt es dazu keine Benachrichtigungen.</string>
+    <string name="update_progress">%1$s von %2$s</string>
+    <string name="update_verifying">Download wird geprüft …</string>
+    <string name="update_installing">Wird installiert. Android fragt eventuell nach Bestätigung.</string>
+    <string name="update_notes">Was ist neu</string>
+    <string name="update_page">Auf GitHub öffnen</string>
+    <string name="update_auto">Automatisch suchen</string>
+    <string name="update_auto_summary">Einmal am Tag. Ohne dich wird nichts installiert.</string>
+    <string name="update_wifi_only">Nur im WLAN laden</string>
+    <string name="update_note">Updates kommen von der Projektseite auf GitHub. Vor der Installation prüft die App, ob die Datei vollständig und mit demselben Schlüssel wie diese Version signiert ist. Außer der Anfrage selbst wird nichts gesendet.</string>
+    <string name="update_mobile_title">Ohne WLAN herunterladen?</string>
+    <string name="update_mobile_text">Du nutzt mobile Daten oder ein WLAN mit begrenztem Volumen. Der Download ist %1$s groß.</string>
+    <string name="update_mobile_confirm">Herunterladen</string>
+    <string name="update_permission">Die neue Version ist geladen und geprüft. Android braucht deine Erlaubnis, bevor SyncPipit sie installieren kann. Es werden immer nur die eigenen Updates installiert.</string>
+    <string name="update_error_download">Der Download wurde unterbrochen. Beim nächsten Versuch geht es an derselben Stelle weiter.</string>
+    <string name="update_error_storage">Auf diesem Gerät ist nicht genug Speicherplatz frei.</string>
+    <string name="update_error_no_digest">Diese Veröffentlichung hat keine Prüfsumme, daher lässt sich der Download nicht überprüfen. Er wurde nicht installiert.</string>
+    <string name="update_error_digest">Der Download ist beschädigt und wurde gelöscht. Versuch es noch einmal.</string>
+    <string name="update_error_signature">Die Datei ist kein echtes SyncPipit-Update und wurde gelöscht. Bitte melde das.</string>
+    <string name="update_error_not_newer">Die Datei ist nicht neuer als die installierte Version. Es wurde nichts geändert.</string>
+    <string name="update_error_cancelled">Die Installation wurde abgebrochen. Der Download bleibt erhalten.</string>
+    <string name="update_error_blocked">Android oder eine Sicherheits-App hat die Installation blockiert.</string>
+    <string name="update_error_conflict">Android hat diese Version abgelehnt. Sie passt nicht zu diesem Gerät oder zur installierten App.</string>
+    <string name="update_error_install">Android konnte das Update nicht installieren.</string>
+</resources>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="fmt_minutes_ago">
+        <item quantity="one">%1$d dk önce</item>
+        <item quantity="other">%1$d dk önce</item>
+    </plurals>
+    <plurals name="fmt_hours_ago">
+        <item quantity="one">%1$d saat önce</item>
+        <item quantity="other">%1$d saat önce</item>
+    </plurals>
+    <plurals name="fmt_days_ago">
+        <item quantity="one">%1$d gün önce</item>
+        <item quantity="other">%1$d gün önce</item>
+    </plurals>
+    <plurals name="fmt_in_minutes">
+        <item quantity="one">%1$d dk sonra</item>
+        <item quantity="other">%1$d dk sonra</item>
+    </plurals>
+    <plurals name="fmt_in_hours">
+        <item quantity="one">%1$d saat sonra</item>
+        <item quantity="other">%1$d saat sonra</item>
+    </plurals>
+    <plurals name="fmt_in_days">
+        <item quantity="one">%1$d gün sonra</item>
+        <item quantity="other">%1$d gün sonra</item>
+    </plurals>
+    <plurals name="home_attention_text">
+        <item quantity="one">%1$d konu yanıtınızı bekliyor.</item>
+        <item quantity="other">%1$d konu yanıtınızı bekliyor.</item>
+    </plurals>
+    <!-- %2$s is the reason, for example "Waiting for Wi-Fi" -->
+    <plurals name="home_partly_waiting">
+        <item quantity="one">%1$d klasör çifti duraklatıldı: %2$s</item>
+        <item quantity="other">%1$d klasör çifti duraklatıldı: %2$s</item>
+    </plurals>
+    <plurals name="home_show_more">
+        <item quantity="one">%1$d tane daha göster</item>
+        <item quantity="other">%1$d tane daha göster</item>
+    </plurals>
+    <!-- %1$s is a folder pair, %2$d how many come after it -->
+    <plurals name="home_then_more">
+        <item quantity="one">Sırada: %1$s ve %2$d tane daha</item>
+        <item quantity="other">Sırada: %1$s ve %2$d tane daha</item>
+    </plurals>
+    <plurals name="card_conflicts_title">
+        <item quantity="one">%1$d dosyanın iki sürümü var</item>
+        <item quantity="other">%1$d dosyanın iki sürümü var</item>
+    </plurals>
+    <plurals name="card_failed_files">
+        <item quantity="one">%1$d dosya eşitlenemedi.</item>
+        <item quantity="other">%1$d dosya eşitlenemedi.</item>
+    </plurals>
+    <plurals name="held_mass_delete">
+        <item quantity="one">Sonraki eşitleme %1$d dosya silecek; bu normalden fazla. Siz karar verene kadar hiçbir şey silinmez.</item>
+        <item quantity="other">Sonraki eşitleme %1$d dosya silecek; bu normalden fazla. Siz karar verene kadar hiçbir şey silinmez.</item>
+    </plurals>
+    <plurals name="held_source_empty">
+        <item quantity="one">Bir taraf birden boş görünüyor. Eşitleme diğer taraftaki %1$d dosyayı siler. Siz karar verene kadar hiçbir şey silinmez.</item>
+        <item quantity="other">Bir taraf birden boş görünüyor. Eşitleme diğer taraftaki %1$d dosyayı siler. Siz karar verene kadar hiçbir şey silinmez.</item>
+    </plurals>
+    <plurals name="status_conflicts">
+        <item quantity="one">%1$d çakışma</item>
+        <item quantity="other">%1$d çakışma</item>
+    </plurals>
+    <plurals name="status_files_failed">
+        <item quantity="one">%1$d dosya başarısız</item>
+        <item quantity="other">%1$d dosya başarısız</item>
+    </plurals>
+    <plurals name="sum_uploaded">
+        <item quantity="one">%1$d yüklendi</item>
+        <item quantity="other">%1$d yüklendi</item>
+    </plurals>
+    <plurals name="sum_downloaded">
+        <item quantity="one">%1$d indirildi</item>
+        <item quantity="other">%1$d indirildi</item>
+    </plurals>
+    <plurals name="sum_deleted">
+        <item quantity="one">%1$d silindi</item>
+        <item quantity="other">%1$d silindi</item>
+    </plurals>
+    <plurals name="editor_delay_days">
+        <item quantity="one">%1$d gün bekle</item>
+        <item quantity="other">%1$d gün bekle</item>
+    </plurals>
+    <plurals name="files_patterns">
+        <item quantity="one">%1$d kalıp</item>
+        <item quantity="other">%1$d kalıp</item>
+    </plurals>
+    <plurals name="find_password_short">
+        <item quantity="one">Parola için en az %1$d karakter kullanın.</item>
+        <item quantity="other">Parola için en az %1$d karakter kullanın.</item>
+    </plurals>
+    <plurals name="sched_every_minutes">
+        <item quantity="one">%1$d dakikada bir</item>
+        <item quantity="other">%1$d dakikada bir</item>
+    </plurals>
+    <plurals name="sched_every_hours">
+        <item quantity="one">Saat başı</item>
+        <item quantity="other">%1$d saatte bir</item>
+    </plurals>
+    <plurals name="sched_every_days">
+        <item quantity="one">Her gün</item>
+        <item quantity="other">%1$d günde bir</item>
+    </plurals>
+    <plurals name="preview_same">
+        <item quantity="one">%1$d dosya zaten aynı</item>
+        <item quantity="other">%1$d dosya zaten aynı</item>
+    </plurals>
+    <plurals name="preview_delete_device">
+        <item quantity="one">Bu cihazda %1$d dosya silinecek.</item>
+        <item quantity="other">Bu cihazda %1$d dosya silinecek.</item>
+    </plurals>
+    <plurals name="preview_delete_remote">
+        <item quantity="one">Uzak tarafta %1$d dosya silinecek.</item>
+        <item quantity="other">Uzak tarafta %1$d dosya silinecek.</item>
+    </plurals>
+    <plurals name="conflicts_bulk_title">
+        <item quantity="one">%1$d çakışma çözülsün mü?</item>
+        <item quantity="other">%1$d çakışma çözülsün mü?</item>
+    </plurals>
+    <plurals name="trash_count">
+        <item quantity="one">%1$d dosya</item>
+        <item quantity="other">%1$d dosya</item>
+    </plurals>
+    <plurals name="trash_text">
+        <item quantity="one">Eşitlemenin sildiği veya değiştirdiği dosyalar. %1$d gün saklanır.</item>
+        <item quantity="other">Eşitlemenin sildiği veya değiştirdiği dosyalar. %1$d gün saklanır.</item>
+    </plurals>
+    <plurals name="trash_delete_title">
+        <item quantity="one">%1$d kopya silinsin mi?</item>
+        <item quantity="other">%1$d kopya silinsin mi?</item>
+    </plurals>
+</resources>

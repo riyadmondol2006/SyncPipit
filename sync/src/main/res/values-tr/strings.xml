@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_channel_syncing">Eşitleme</string>
+    <string name="sync_channel_syncing_about">Dosyalar kopyalanırken ilerleme</string>
+    <string name="sync_channel_watching">İzleme</string>
+    <string name="sync_channel_watching_about">Klasörler yeni dosyalar için izlenirken veya eşitleme Wi-Fi ya da şarj cihazı beklerken gösterilir. Bunu kapatabilirsiniz.</string>
+    <string name="sync_channel_results">Sonuçlar</string>
+    <string name="sync_channel_results_about">Biten eşitlemenin neyi değiştirdiği</string>
+    <string name="sync_channel_problems">Sorunlar</string>
+    <string name="sync_channel_problems_about">Başarısız eşitlemeler, çakışmalar ve kararınızı bekleyen silmeler</string>
+    <string name="sync_channel_updates">Güncellemeler</string>
+    <string name="sync_channel_updates_about">SyncPipit\'in yeni sürümleri</string>
+    <string name="sync_syncing">Eşitleniyor</string>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_syncing_pair">Eşitleniyor: %1$s</string>
+    <string name="sync_phase_starting">Hazırlanıyor</string>
+    <string name="sync_phase_waking">Sunucu uyandırılıyor</string>
+    <string name="sync_phase_looking">Değişiklikler aranıyor</string>
+    <string name="sync_phase_stopping">Durduruluyor</string>
+    <!-- The quantity is the total. -->
+    <plurals name="sync_progress">
+        <item quantity="one">%1$d / %2$d dosya</item>
+        <item quantity="other">%1$d / %2$d dosya</item>
+    </plurals>
+    <!-- %3$s: amount of data, e.g. 3.4 MB -->
+    <plurals name="sync_progress_speed">
+        <item quantity="one">%1$d / %2$d dosya, saniyede %3$s</item>
+        <item quantity="other">%1$d / %2$d dosya, saniyede %3$s</item>
+    </plurals>
+    <string name="sync_action_stop">Durdur</string>
+    <plurals name="sync_waiting_pairs">
+        <item quantity="one">%1$d tane daha bekliyor</item>
+        <item quantity="other">%1$d tane daha bekliyor</item>
+    </plurals>
+    <plurals name="sync_watching_folders">
+        <item quantity="one">%1$d klasör izleniyor</item>
+        <item quantity="other">%1$d klasör izleniyor</item>
+    </plurals>
+    <string name="sync_watching_text">Yeni dosyalar kaydedilir kaydedilmez yüklenir</string>
+    <string name="sync_waiting_title">Eşitleme bekliyor</string>
+    <string name="sync_waiting_text">Ağ ve pil koşullarınız sağlanınca başlar</string>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_held_title">%1$s kararınızı bekliyor</string>
+    <plurals name="sync_held_deletes">
+        <item quantity="one">Eşitleme %1$d dosya silecek. Henüz hiçbir şey silinmedi. Devam etmeden önce listeyi kontrol edin.</item>
+        <item quantity="other">Eşitleme %1$d dosya silecek. Henüz hiçbir şey silinmedi. Devam etmeden önce listeyi kontrol edin.</item>
+    </plurals>
+    <string name="sync_held_empty">Bir taraf birden boşaldı. Hiçbir şey silinmedi. Eşitleme sürmeden önce iki klasörü de kontrol edin.</string>
+    <string name="sync_held_review">İlk eşitleme şu an var olan dosyaları silecek veya değiştirecek. Devam etmeden önce listeyi kontrol edin.</string>
+    <plurals name="sync_conflicts_title">
+        <item quantity="one">%1$d dosya iki tarafta da değişti</item>
+        <item quantity="other">%1$d dosya iki tarafta da değişti</item>
+    </plurals>
+    <string name="sync_conflicts_text">Klasör çifti: %1$s. Hiçbir sürüm kaybolmadı. Görmek için uygulamayı açın.</string>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_done_title">%1$s eşitlendi</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">%1$d dosya yüklendi</item>
+        <item quantity="other">%1$d dosya yüklendi</item>
+    </plurals>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%1$d dosya indirildi</item>
+        <item quantity="other">%1$d dosya indirildi</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%1$d dosya silindi</item>
+        <item quantity="other">%1$d dosya silindi</item>
+    </plurals>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_failed_title">%1$s eşitlenemedi</string>
+    <!-- %2$s: name of a folder pair -->
+    <plurals name="sync_partial_title">
+        <item quantity="one">%2$s: %1$d dosya eşitlenemedi</item>
+        <item quantity="other">%2$s: %1$d dosya eşitlenemedi</item>
+    </plurals>
+    <string name="sync_stale_title">%1$s bir süredir eşitlenmedi</string>
+    <plurals name="sync_stale_text">
+        <item quantity="one">Son tam eşitleme %1$d gün önceydi. Neyin engellediğini görmek için uygulamayı açın.</item>
+        <item quantity="other">Son tam eşitleme %1$d gün önceydi. Neyin engellediğini görmek için uygulamayı açın.</item>
+    </plurals>
+    <string name="sync_error_no_network">Ağ bağlantısı yoktu. Sonraki eşitleme yeniden dener.</string>
+    <string name="sync_error_unreachable">Sunucu yanıt vermedi. Açık olduğunu ve bu ağdan ulaşılabildiğini kontrol edin.</string>
+    <string name="sync_error_sign_in">Oturumun süresi doldu. Eşitlemeye devam etmek için hesabı yeniden bağlayın.</string>
+    <string name="sync_error_denied">Erişim reddedildi. Klasörün ve hesabın izinlerini kontrol edin.</string>
+    <string name="sync_error_quota">Hesap dolu. Orada yer açın veya planı değiştirin, sonra yeniden eşitleyin.</string>
+    <string name="sync_error_device_full">Cihaz neredeyse dolu. Yer açıp yeniden eşitleyin.</string>
+    <string name="sync_error_rate">Hizmet ara verilmesini istedi. Sonraki eşitleme yeniden dener.</string>
+    <string name="sync_error_local_missing">Bu cihazdaki klasör yok. SD kartta veya USB sürücüdeyse yeniden takın. Hiçbir şey silinmedi.</string>
+    <string name="sync_error_remote_missing">Uzak klasör yok. Yeniden oluşturun veya başka bir klasör seçin. Hiçbir şey silinmedi.</string>
+    <string name="sync_error_not_writable">Bu cihazdaki klasöre yazılamıyor.</string>
+    <string name="sync_error_permission">SyncPipit dosyalarınızı okuyamıyor. Ayarlar\'dan tüm dosyalara erişime izin verin.</string>
+    <string name="sync_error_identity">Sunucunun kimliği doğrulanamadı veya değişmiş. Kontrol etmek için hesabı yeniden bağlayın.</string>
+    <string name="sync_error_server">Sunucu bir hata bildirdi. Sonraki eşitleme yeniden dener.</string>
+    <string name="sync_error_other">Neler olduğunu görmek için uygulamayı açın.</string>
+</resources>
