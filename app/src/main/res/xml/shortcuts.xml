@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_sync"
+        android:shortcutId="sync-now"
+        android:shortcutLongLabel="@string/shortcut_sync_all_long"
+        android:shortcutShortLabel="@string/shortcut_sync_all">
+        <!-- The package is a literal: debug builds with another id have to use a pinned shortcut instead. -->
+        <intent
+            android:action="com.riyadm.syncpipit.action.SYNC_NOW"
+            android:targetClass="com.riyadm.syncpipit.shortcut.TrampolineActivity"
+            android:targetPackage="com.riyadm.syncpipit" />
+    </shortcut>
+</shortcuts>
