@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accounts -->
+    <string name="accounts_title">Akun</string>
+    <string name="accounts_add">Tambah akun</string>
+    <string name="accounts_empty">Belum ada penyimpanan terhubung</string>
+    <string name="accounts_empty_text">Hubungkan layanan cloud, server sendiri, atau NAS sebagai tujuan sinkronisasi.</string>
+    <string name="account_connected">Terhubung</string>
+    <string name="account_sign_in">Perlu login</string>
+    <string name="account_unreachable">Tidak terjangkau</string>
+    <string name="account_reconnect">Hubungkan ulang</string>
+    <string name="quota_used">%1$s terpakai</string>
+    <string name="quota_used_of">%1$s dari %2$s terpakai</string>
+    <string name="quota_nearly_full">Hampir penuh: sisa %1$s dari %2$s</string>
+    <string name="drag_to_sort">Seret untuk mengubah urutan</string>
+    <string name="move_up">Naikkan</string>
+    <string name="move_down">Turunkan</string>
+
+    <!-- One account -->
+    <string name="account_title">Akun</string>
+    <string name="account_sign_in_text">Login sudah kedaluwarsa atau dicabut. Hubungkan ulang agar sinkronisasi berlanjut. Pasangan folder Anda tetap seperti semula.</string>
+    <string name="account_name">Nama</string>
+    <string name="account_change_sign_in">Login lagi</string>
+    <string name="account_change_sign_in_summary">Sandi baru, pengguna lain, atau alamat server lain</string>
+    <string name="account_connection">Koneksi</string>
+    <string name="account_wifi">Hanya terhubung di jaringan Wi-Fi ini</string>
+    <string name="account_wifi_any">Di mana saja</string>
+    <string name="smart_changes">Pemeriksaan perubahan cepat</string>
+    <string name="smart_changes_summary">Bertanya ke layanan apa yang berubah, bukan mendaftar semua folder. Matikan jika ada perubahan yang terlewat.</string>
+    <string name="account_pairs">Pasangan folder</string>
+    <string name="account_whole">Seluruh isi akun</string>
+    <string name="account_new_pair">Pasangan folder baru</string>
+    <string name="account_remove">Hapus akun</string>
+    <string name="account_remove_title">Hapus %1$s?</string>
+    <plurals name="account_remove_pairs">
+        <item quantity="other">Pasangan folder ini ikut dihapus: %1$s</item>
+    </plurals>
+    <string name="account_remove_files">Tidak ada file yang dihapus, baik di perangkat ini maupun di remote.</string>
+    <string name="account_remove_encrypted">Setidaknya satu dari pasangan ini terenkripsi. Tanpa sandinya, file di remote tidak bisa dibaca. Pastikan Anda sudah mencatatnya.</string>
+    <string name="account_remove_action">Hapus</string>
+    <string name="account_remove_failed">Data login tidak bisa dihapus, jadi akun dipertahankan. Coba lagi.</string>
+
+    <!-- Wake-on-LAN -->
+    <string name="wake_title">Wake-on-LAN</string>
+    <string name="wake_switch">Bangunkan server sebelum sinkronisasi</string>
+    <string name="wake_summary">Untuk NAS atau komputer yang tidur</string>
+    <string name="wake_mac">Alamat perangkat keras (MAC)</string>
+    <string name="wake_mac_help">12 angka dan huruf, misalnya 00:1A:2B:3C:4D:5E</string>
+    <string name="wake_broadcast">Alamat broadcast</string>
+    <string name="wake_broadcast_help">255.255.255.255 berfungsi di kebanyakan rumah. Untuk subnet lain, pakai alamatnya sendiri, seperti 192.168.2.255.</string>
+    <string name="wake_wait">Tunggu setelah membangunkan</string>
+    <string name="wake_test">Kirim uji coba</string>
+    <string name="wake_sent">Paket pembangun terkirim</string>
+    <string name="wake_failed">Tidak bisa dikirim. Apakah Anda memakai Wi-Fi?</string>
+    <string name="wake_note">Wake-on-LAN juga harus diaktifkan di setelan server.</string>
+
+    <!-- Choosing a service -->
+    <string name="choose_title">Pilih layanan</string>
+    <string name="choose_search">Cari layanan</string>
+    <string name="choose_clear">Hapus pencarian</string>
+    <string name="choose_none">Tidak ada hasil untuk “%1$s”</string>
+    <string name="choose_none_text">Banyak layanan juga mendukung protokol umum. Coba WebDAV, SFTP, atau S3.</string>
+    <string name="group_cloud">Layanan cloud</string>
+    <string name="group_self_hosted">Cloud milik sendiri</string>
+    <string name="group_network">Server dan NAS</string>
+    <string name="group_object">Penyimpanan objek</string>
+    <string name="beta">Beta</string>
+
+    <!-- Connecting -->
+    <string name="connect_title">Hubungkan penyimpanan</string>
+    <string name="reconnect_title">Login lagi</string>
+    <string name="connect_beta">%1$s tidak punya antarmuka resmi untuk aplikasi lain. Koneksi ini berfungsi, tetapi bisa berhenti jika layanan mengubah sesuatu. Simpan salinan lain dari file penting.</string>
+    <string name="connect_oauth_text">Anda login di situs web layanan. SyncPipit tidak pernah melihat sandi Anda.</string>
+    <string name="connect_advanced">Lanjutan</string>
+    <string name="connect_action">Hubungkan</string>
+    <string name="connect_continue_browser">Lanjutkan di browser</string>
+    <string name="connect_check_fields">Periksa kolom yang ditandai.</string>
+    <string name="connect_keep_secret">Kosongkan untuk mempertahankan yang tersimpan.</string>
+    <string name="connect_working">Menghubungkan…</string>
+    <string name="connect_channel">Login</string>
+    <string name="connect_channel_description">Ditampilkan saat Anda login ke layanan di browser</string>
+    <string name="connect_notification_title">Login ke %1$s</string>
+    <string name="connect_notification_text">Selesaikan di browser, lalu kembali.</string>
+    <string name="connect_finished_title">%1$s sudah menjawab</string>
+    <string name="connect_finished_text">Ketuk untuk melanjutkan di SyncPipit.</string>
+    <string name="problem_required">Wajib diisi.</string>
+    <string name="problem_port">Port adalah angka dari 1 hingga 65535.</string>
+    <string name="problem_host">Hanya nama atau alamat IP, tanpa garis miring atau spasi.</string>
+    <string name="problem_url">Ini bukan alamat web.</string>
+    <string name="problem_unencrypted">Alamat ini tidak terenkripsi. Pakai https, atau izinkan http tanpa enkripsi di Lanjutan.</string>
+    <string name="key_file_choose">Pilih file</string>
+    <string name="key_file_change">Ganti file</string>
+
+    <!-- Sign-in steps -->
+    <string name="browser_title">Lanjutkan di browser</string>
+    <string name="browser_text">Login ke %1$s dan izinkan akses. Setelah itu layar ini lanjut sendiri.</string>
+    <string name="browser_again">Buka lagi</string>
+    <string name="browser_other">Login macet? Salin alamat ini ke browser lain di perangkat ini:</string>
+    <string name="browser_copy">Salin alamat</string>
+    <string name="identity_ssh_title">Apakah Anda mengenal server ini?</string>
+    <string name="identity_ssh_text">Anda terhubung ke %1$s untuk pertama kalinya. Bandingkan sidik jari ini dengan yang ditampilkan server Anda. Jika cocok, tidak ada yang menyadap.</string>
+    <string name="identity_cert_title">Sertifikat tidak dikenal</string>
+    <string name="identity_cert_text">%1$s memakai sertifikat yang tidak dijamin oleh otoritas publik mana pun. Itu normal untuk server rumahan. Bandingkan sidik jarinya dengan yang ada di setelan server.</string>
+    <string name="identity_changed_title">Identitas server telah berubah</string>
+    <string name="identity_changed_text">%1$s menampilkan sidik jari yang berbeda dari sebelumnya.</string>
+    <string name="identity_changed_warning">Seseorang bisa saja menyamar sebagai server Anda untuk membaca sandi dan file Anda. Lanjutkan hanya jika Anda tahu sebabnya, misalnya server dipasang ulang atau sertifikat diperbarui.</string>
+    <string name="identity_changed_confirm">Saya tahu mengapa berubah</string>
+    <string name="identity_fingerprint">Sidik jari</string>
+    <string name="identity_trust">Percayai dan lanjutkan</string>
+    <string name="identity_trust_new">Percayai identitas baru</string>
+    <string name="identity_reject">Jangan hubungkan</string>
+    <string name="code_title">Satu langkah lagi</string>
+    <string name="code_text">Masukkan kode dari aplikasi autentikator atau dari pesan yang Anda terima.</string>
+    <string name="code_field">Kode</string>
+    <string name="choose_drive">Pilih yang ingin dihubungkan</string>
+    <string name="done_title">%1$s terhubung</string>
+    <string name="done_reconnected">%1$s terhubung lagi</string>
+    <string name="done_moved">Akun ini sekarang mengarah ke tempat lain dari sebelumnya. Pasangan foldernya dibandingkan dari awal. Lihat pratinjaunya sebelum sinkronisasi otomatis berlanjut.</string>
+    <string name="done_text">Selanjutnya, pilih folder yang akan disinkronkan dengannya.</string>
+    <string name="done_create_pair">Buat pasangan folder</string>
+    <string name="done_continue_setup">Lanjutkan penyiapan</string>
+
+    <!-- Why connecting failed -->
+    <string name="failed_title">Tidak bisa terhubung</string>
+    <string name="failed_cancelled">Login dibatalkan</string>
+    <string name="failed_cancelled_text">Tidak ada yang diubah. Anda bisa memulai lagi kapan saja.</string>
+    <string name="failed_edit">Ubah detail</string>
+    <string name="failed_details">Detail teknis</string>
+    <string name="failed_offline">Perangkat ini offline. Hubungkan ke internet dan coba lagi.</string>
+    <string name="failed_host">Alamat ini tidak ditemukan. Periksa ejaannya.</string>
+    <string name="failed_host_lan">Server ini tidak ditemukan. Periksa namanya, dan pastikan perangkat ini di jaringan yang sama. Jika nama tidak berhasil, coba alamat IP.</string>
+    <string name="failed_timeout">Layanan tidak menjawab. Mungkin sedang gangguan sebentar. Coba lagi nanti.</string>
+    <string name="failed_timeout_lan">Server tidak menjawab. Pastikan server menyala, perangkat ini di jaringan yang sama, dan port-nya benar.</string>
+    <string name="failed_denied">Server menolak login. Periksa nama pengguna dan sandi. Sebagian layanan memerlukan sandi aplikasi saat verifikasi dua langkah aktif.</string>
+    <string name="failed_denied_oauth">Akses tidak diizinkan. Login lagi dan setujui semua izin yang diminta halaman tersebut.</string>
+    <string name="failed_certificate">Sertifikat server tidak diterima, jadi tidak ada yang dikirim.</string>
+    <string name="failed_host_key">Identitas server tidak diterima, jadi tidak ada yang dikirim.</string>
+    <string name="failed_rate_limited">%1$s menolak permintaan karena terlalu banyak. Tunggu beberapa menit. Client ID sendiri mencegah hal ini.</string>
+    <string name="failed_folder">Login berhasil, tetapi folder atau share tidak ada. Periksa namanya.</string>
+    <string name="failed_server">%1$s melaporkan kesalahan di sisinya. Coba lagi nanti.</string>
+    <string name="failed_unknown">Terjadi sesuatu yang tak terduga. Detail teknis mungkin menjelaskan lebih lanjut.</string>
+    <string name="failed_local_network">Android tidak mengizinkan SyncPipit menjangkau perangkat di jaringan Anda.</string>
+
+    <!-- Own OAuth client -->
+    <string name="own_client_title">Gunakan client ID sendiri (opsional)</string>
+    <string name="own_client_hint_google">Disarankan untuk folder besar, dan untuk semua orang mulai April 2027</string>
+    <string name="own_client_active">Client ID Anda sendiri</string>
+    <string name="own_client_why">Semua pengguna client ID bawaan berbagi batasnya. Dengan milik sendiri, hanya permintaan Anda yang dihitung. Kebanyakan orang tidak memerlukannya.</string>
+    <string name="own_client_why_google">Google menghitung permintaan semua orang yang memakai client ID yang sama. Mulai April 2027 Google akan sangat memperlambat ID bersama, sehingga sinkronisasi bisa jauh lebih lama atau berhenti berjam-jam. Client ID sendiri gratis, butuh sekitar sepuluh menit, dan hanya permintaan Anda yang dihitung.</string>
+    <string name="own_client_id">Client ID</string>
+    <string name="own_client_secret">Client secret</string>
+    <string name="own_client_how">Cara mendapatkannya</string>
+    <string name="own_client_open">Buka %1$s</string>
+    <string name="own_client_redirect">Alamat redirect</string>
+    <string name="own_client_scopes">Izin</string>
+    <string name="own_client_steps_google">Buka Google Cloud console dan buat project. Nama apa saja boleh.\nDi APIs &amp; Services, Library, cari Google Drive API lalu Enable.\nBuka OAuth consent screen. Isi nama aplikasi dan alamat email Anda, lalu pilih External sebagai audience.\nDi Data access, tambahkan tiga izin yang tercantum di bawah.\nDi Clients, buat OAuth client bertipe Desktop app. Salin ID dan secret-nya ke kolom di atas.\nDi Audience, pilih Publish app. Jika tidak, Google mengakhiri login setelah 7 hari.\nLanjutkan di browser dari sini. Google memperingatkan bahwa aplikasi belum diverifikasi. Aplikasi itu milik Anda sendiri: pilih Advanced, lalu lanjutkan.</string>
+    <string name="own_client_steps_microsoft">Buka App registrations di Azure portal dan buat registration baru.\nUntuk jenis akun, pilih organisasi apa pun plus akun Microsoft pribadi.\nUntuk redirect address, pilih Web dan masukkan alamat di bawah.\nDi Certificates &amp; secrets, buat client secret. Salin Value-nya, bukan ID-nya. Berlaku paling lama dua tahun.\nDi API permissions, Microsoft Graph, Delegated, tambahkan izin di bawah.\nClient ID adalah Application ID di halaman Overview.</string>
+    <string name="own_client_steps_dropbox">Buat aplikasi di Dropbox App Console: Scoped access, Full Dropbox, nama apa saja yang belum dipakai.\nDi Permissions, centang entri di bawah lalu Submit.\nDi Settings, tambahkan redirect address di bawah.\nApp key adalah client ID, App secret adalah client secret.</string>
+    <string name="own_client_steps_other">Cari halaman developer atau API milik layanan dan daftarkan aplikasi di sana.\nJika diminta redirect address, masukkan yang di bawah.\nIzinkan membaca dan menulis file.\nSalin client ID dan client secret ke kolom di atas.</string>
+
+    <!-- Permissions -->
+    <string name="perm_title">Izin</string>
+    <string name="perm_allowed">Diizinkan</string>
+    <plurals name="perm_missing">
+        <item quantity="other">%1$d belum diizinkan</item>
+    </plurals>
+    <string name="perm_files">File di perangkat ini</string>
+    <string name="perm_files_why">Untuk membaca folder yang Anda pilih, dan menyimpan yang datang dari penyimpanan Anda. SyncPipit tidak menyentuh file lain.</string>
+    <string name="perm_files_without">Tanpa izin ini, tidak ada yang bisa disinkronkan.</string>
+    <string name="perm_notify">Notifikasi</string>
+    <string name="perm_notify_why">Untuk memberi tahu saat Anda diperlukan, seperti login kedaluwarsa atau konflik.</string>
+    <string name="perm_notify_without">Tanpa izin ini, masalah hanya terlihat saat Anda membuka aplikasi.</string>
+    <string name="perm_battery">Berjalan di latar belakang</string>
+    <string name="perm_battery_why">Android menidurkan aplikasi untuk menghemat daya. Pengecualian ini membuat SyncPipit bisa sinkron tepat waktu saat layar mati.</string>
+    <string name="perm_battery_without">Tanpa ini, sinkronisasi terjadwal bisa terlambat berjam-jam atau tidak berjalan sama sekali.</string>
+    <string name="perm_lan">Perangkat di jaringan Anda</string>
+    <string name="perm_lan_why">Untuk menjangkau NAS, server rumah, atau komputer di Wi-Fi yang sama.</string>
+    <string name="perm_lan_without">Tanpa ini, hanya penyimpanan di internet yang berfungsi.</string>
+    <string name="perm_more">Perlu juga diketahui</string>
+    <string name="perm_location">Nama Wi-Fi</string>
+    <string name="perm_location_text">Akses lokasi hanya diminta jika Anda membatasi sinkronisasi ke jaringan Wi-Fi tertentu.</string>
+    <string name="perm_maker_text">Sebagian produsen menghentikan aplikasi latar belakang di luar apa yang dilakukan Android.</string>
+    <string name="perm_note">Anda bisa mencabut setiap izin di setelan Android.</string>
+
+    <!-- Introduction -->
+    <string name="onboarding_step">Langkah %1$d dari %2$d</string>
+    <string name="onboarding_skip">Lewati</string>
+    <string name="onboarding_start">Mulai</string>
+    <string name="onboarding_later">Nanti saja</string>
+    <string name="onboarding_welcome">Jaga folder tetap selaras dengan penyimpanan Anda</string>
+    <string name="onboarding_welcome_text">SyncPipit menyalin folder antara perangkat ini dan cloud, server, atau NAS pilihan Anda. Satu arah atau dua arah, secara otomatis.</string>
+    <string name="onboarding_direct">Langsung ke penyimpanan Anda</string>
+    <string name="onboarding_direct_text">File hanya berpindah antara perangkat ini dan penyimpanan yang Anda hubungkan. Tidak ada server kami di tengahnya, dan tidak ada data yang dikumpulkan.</string>
+    <string name="onboarding_safe">Berhati-hati dengan file Anda</string>
+    <string name="onboarding_safe_text">Anda melihat pratinjau sebelum apa pun bisa dihapus. File yang diganti dan dihapus disimpan selama 30 hari.</string>
+    <string name="onboarding_open">Gratis, tanpa fitur terkunci</string>
+    <string name="onboarding_open_text">Tanpa iklan, tanpa langganan, tanpa fitur terkunci.</string>
+    <string name="onboarding_permissions">Yang dibutuhkan aplikasi</string>
+    <string name="onboarding_permissions_text">Android meminta Anda menyetujui masing-masing. Anda bisa mengubahnya kapan saja.</string>
+    <string name="onboarding_storage">Hubungkan penyimpanan Anda</string>
+    <string name="onboarding_storage_text">Ke mana file Anda akan disimpan? Anda bisa menambah lagi nanti.</string>
+    <string name="onboarding_all_services">Semua layanan</string>
+    <string name="onboarding_all_services_text">Cloud lainnya, SFTP, FTP, S3, dan lain-lain</string>
+    <string name="onboarding_another">Hubungkan lagi</string>
+    <string name="onboarding_what">Apa yang ingin Anda sinkronkan?</string>
+    <string name="onboarding_what_text">Pilih cara untuk memulai. Pilihan lain tetap tersedia nanti.</string>
+    <string name="onboarding_no_account">Hubungkan penyimpanan di langkah sebelumnya untuk membuat pasangan folder.</string>
+    <string name="onboarding_no_files">Izinkan akses ke file Anda dulu. Tanpa itu tidak ada folder yang bisa disinkronkan.</string>
+    <string name="onboarding_test">Coba dengan folder uji</string>
+    <string name="onboarding_test_text">Membuat “SyncPipit test” di perangkat ini dan di penyimpanan Anda. Taruh file di salah satunya, ketuk Sinkronkan sekarang, dan lihat file itu muncul di yang lain. Lalu hapus dan kembalikan dari Salinan sebelumnya.</string>
+    <string name="onboarding_test_where">Folder uji mau ditaruh di mana?</string>
+    <string name="onboarding_test_failed">Folder uji tidak bisa dibuat. Periksa koneksi dan coba lagi.</string>
+    <string name="onboarding_own">Sinkronkan folder saya</string>
+    <string name="onboarding_own_text">Pilih folder di sini, folder di sana, dan arahnya.</string>
+    <string name="onboarding_restore">Pulihkan cadangan</string>
+    <string name="onboarding_restore_text">Membawa akun, pasangan folder, dan setelan dari instalasi lain.</string>
+    <string name="onboarding_look">Lihat-lihat dulu</string>
+    <string name="onboarding_look_text">Siapkan semuanya nanti.</string>
+</resources>

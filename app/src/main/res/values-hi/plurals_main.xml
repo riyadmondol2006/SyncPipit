@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="fmt_minutes_ago">
+        <item quantity="one">%1$d मिनट पहले</item>
+        <item quantity="other">%1$d मिनट पहले</item>
+    </plurals>
+    <plurals name="fmt_hours_ago">
+        <item quantity="one">%1$d घंटा पहले</item>
+        <item quantity="other">%1$d घंटे पहले</item>
+    </plurals>
+    <plurals name="fmt_days_ago">
+        <item quantity="one">%1$d दिन पहले</item>
+        <item quantity="other">%1$d दिन पहले</item>
+    </plurals>
+    <plurals name="fmt_in_minutes">
+        <item quantity="one">%1$d मिनट में</item>
+        <item quantity="other">%1$d मिनट में</item>
+    </plurals>
+    <plurals name="fmt_in_hours">
+        <item quantity="one">%1$d घंटे में</item>
+        <item quantity="other">%1$d घंटे में</item>
+    </plurals>
+    <plurals name="fmt_in_days">
+        <item quantity="one">%1$d दिन में</item>
+        <item quantity="other">%1$d दिन में</item>
+    </plurals>
+    <plurals name="home_attention_text">
+        <item quantity="one">%1$d बात पर आपका जवाब चाहिए।</item>
+        <item quantity="other">%1$d बातों पर आपका जवाब चाहिए।</item>
+    </plurals>
+    <!-- %2$s is the reason, for example "Waiting for Wi-Fi" -->
+    <plurals name="home_partly_waiting">
+        <item quantity="one">%1$d फ़ोल्डर जोड़ी रुकी है: %2$s</item>
+        <item quantity="other">%1$d फ़ोल्डर जोड़ियां रुकी हैं: %2$s</item>
+    </plurals>
+    <plurals name="home_show_more">
+        <item quantity="one">%1$d और दिखाएं</item>
+        <item quantity="other">%1$d और दिखाएं</item>
+    </plurals>
+    <!-- %1$s is a folder pair, %2$d how many come after it -->
+    <plurals name="home_then_more">
+        <item quantity="one">इसके बाद: %1$s और %2$d और</item>
+        <item quantity="other">इसके बाद: %1$s और %2$d और</item>
+    </plurals>
+    <plurals name="card_conflicts_title">
+        <item quantity="one">%1$d फ़ाइल के दो वर्शन हैं</item>
+        <item quantity="other">%1$d फ़ाइलों के दो-दो वर्शन हैं</item>
+    </plurals>
+    <plurals name="card_failed_files">
+        <item quantity="one">%1$d फ़ाइल सिंक नहीं हो सकी।</item>
+        <item quantity="other">%1$d फ़ाइलें सिंक नहीं हो सकीं।</item>
+    </plurals>
+    <plurals name="held_mass_delete">
+        <item quantity="one">अगला सिंक %1$d फ़ाइल मिटाएगा, जो आम से ज़्यादा है। आपके फ़ैसले तक कुछ नहीं मिटेगा।</item>
+        <item quantity="other">अगला सिंक %1$d फ़ाइलें मिटाएगा, जो आम से ज़्यादा है। आपके फ़ैसले तक कुछ नहीं मिटेगा।</item>
+    </plurals>
+    <plurals name="held_source_empty">
+        <item quantity="one">एक तरफ़ अचानक खाली दिख रही है। सिंक करने पर दूसरी तरफ़ की %1$d फ़ाइल मिट जाएगी। आपके फ़ैसले तक कुछ नहीं मिटेगा।</item>
+        <item quantity="other">एक तरफ़ अचानक खाली दिख रही है। सिंक करने पर दूसरी तरफ़ की %1$d फ़ाइलें मिट जाएंगी। आपके फ़ैसले तक कुछ नहीं मिटेगा।</item>
+    </plurals>
+    <plurals name="status_conflicts">
+        <item quantity="one">%1$d टकराव</item>
+        <item quantity="other">%1$d टकराव</item>
+    </plurals>
+    <plurals name="status_files_failed">
+        <item quantity="one">%1$d फ़ाइल फ़ेल</item>
+        <item quantity="other">%1$d फ़ाइलें फ़ेल</item>
+    </plurals>
+    <plurals name="sum_uploaded">
+        <item quantity="one">%1$d अपलोड</item>
+        <item quantity="other">%1$d अपलोड</item>
+    </plurals>
+    <plurals name="sum_downloaded">
+        <item quantity="one">%1$d डाउनलोड</item>
+        <item quantity="other">%1$d डाउनलोड</item>
+    </plurals>
+    <plurals name="sum_deleted">
+        <item quantity="one">%1$d मिटाई</item>
+        <item quantity="other">%1$d मिटाई</item>
+    </plurals>
+    <plurals name="editor_delay_days">
+        <item quantity="one">%1$d दिन इंतज़ार</item>
+        <item quantity="other">%1$d दिन इंतज़ार</item>
+    </plurals>
+    <plurals name="files_patterns">
+        <item quantity="one">%1$d पैटर्न</item>
+        <item quantity="other">%1$d पैटर्न</item>
+    </plurals>
+    <plurals name="find_password_short">
+        <item quantity="one">पासवर्ड में कम से कम %1$d वर्ण रखें।</item>
+        <item quantity="other">पासवर्ड में कम से कम %1$d वर्ण रखें।</item>
+    </plurals>
+    <plurals name="sched_every_minutes">
+        <item quantity="one">हर %1$d मिनट</item>
+        <item quantity="other">हर %1$d मिनट</item>
+    </plurals>
+    <plurals name="sched_every_hours">
+        <item quantity="one">हर %1$d घंटे</item>
+        <item quantity="other">हर %1$d घंटे</item>
+    </plurals>
+    <plurals name="sched_every_days">
+        <item quantity="one">हर %1$d दिन</item>
+        <item quantity="other">हर %1$d दिन</item>
+    </plurals>
+    <plurals name="preview_same">
+        <item quantity="one">%1$d फ़ाइल पहले से एक जैसी</item>
+        <item quantity="other">%1$d फ़ाइलें पहले से एक जैसी</item>
+    </plurals>
+    <plurals name="preview_delete_device">
+        <item quantity="one">इस डिवाइस से %1$d फ़ाइल मिटाई जाएगी।</item>
+        <item quantity="other">इस डिवाइस से %1$d फ़ाइलें मिटाई जाएंगी।</item>
+    </plurals>
+    <plurals name="preview_delete_remote">
+        <item quantity="one">रिमोट से %1$d फ़ाइल मिटाई जाएगी।</item>
+        <item quantity="other">रिमोट से %1$d फ़ाइलें मिटाई जाएंगी।</item>
+    </plurals>
+    <plurals name="conflicts_bulk_title">
+        <item quantity="one">%1$d टकराव निपटाएं?</item>
+        <item quantity="other">%1$d टकराव निपटाएं?</item>
+    </plurals>
+    <plurals name="trash_count">
+        <item quantity="one">%1$d फ़ाइल</item>
+        <item quantity="other">%1$d फ़ाइलें</item>
+    </plurals>
+    <plurals name="trash_text">
+        <item quantity="one">वे फ़ाइलें जिन्हें सिंक ने मिटाया या बदला। ये %1$d दिन रखी जाती हैं।</item>
+        <item quantity="other">वे फ़ाइलें जिन्हें सिंक ने मिटाया या बदला। ये %1$d दिन रखी जाती हैं।</item>
+    </plurals>
+    <plurals name="trash_delete_title">
+        <item quantity="one">%1$d कॉपी मिटाएं?</item>
+        <item quantity="other">%1$d कॉपी मिटाएं?</item>
+    </plurals>
+</resources>

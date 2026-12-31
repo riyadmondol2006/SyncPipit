@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_channel_syncing">सिंक</string>
+    <string name="sync_channel_syncing_about">फ़ाइलें कॉपी होने की प्रगति</string>
+    <string name="sync_channel_watching">निगरानी</string>
+    <string name="sync_channel_watching_about">तब दिखती है जब नई फ़ाइलों के लिए फ़ोल्डर पर नज़र रखी जा रही हो, या सिंक वाई-फ़ाई या चार्जर का इंतज़ार कर रहा हो। आप इसे बंद कर सकते हैं।</string>
+    <string name="sync_channel_results">नतीजे</string>
+    <string name="sync_channel_results_about">पूरे हुए सिंक में क्या बदला</string>
+    <string name="sync_channel_problems">समस्याएं</string>
+    <string name="sync_channel_problems_about">फ़ेल सिंक, टकराव, और आपके फ़ैसले का इंतज़ार करते मिटाने के काम</string>
+    <string name="sync_channel_updates">अपडेट</string>
+    <string name="sync_channel_updates_about">SyncPipit के नए वर्शन</string>
+
+    <string name="sync_syncing">सिंक हो रहा है</string>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_syncing_pair">%1$s सिंक हो रही है</string>
+    <string name="sync_phase_starting">तैयारी हो रही है</string>
+    <string name="sync_phase_waking">सर्वर को जगाया जा रहा है</string>
+    <string name="sync_phase_looking">बदलाव देखे जा रहे हैं</string>
+    <string name="sync_phase_stopping">रोका जा रहा है</string>
+    <!-- The quantity is the total. -->
+    <plurals name="sync_progress">
+        <item quantity="one">%2$d में से %1$d फ़ाइल</item>
+        <item quantity="other">%2$d में से %1$d फ़ाइलें</item>
+    </plurals>
+    <!-- %3$s: amount of data, e.g. 3.4 MB -->
+    <plurals name="sync_progress_speed">
+        <item quantity="one">%2$d में से %1$d फ़ाइल, %3$s प्रति सेकंड</item>
+        <item quantity="other">%2$d में से %1$d फ़ाइलें, %3$s प्रति सेकंड</item>
+    </plurals>
+    <string name="sync_action_stop">रोकें</string>
+    <plurals name="sync_waiting_pairs">
+        <item quantity="one">%1$d और इंतज़ार में</item>
+        <item quantity="other">%1$d और इंतज़ार में</item>
+    </plurals>
+
+    <plurals name="sync_watching_folders">
+        <item quantity="one">%1$d फ़ोल्डर पर नज़र</item>
+        <item quantity="other">%1$d फ़ोल्डर पर नज़र</item>
+    </plurals>
+    <string name="sync_watching_text">नई फ़ाइलें सेव होते ही अपलोड होती हैं</string>
+    <string name="sync_waiting_title">सिंक इंतज़ार में है</string>
+    <string name="sync_waiting_text">नेटवर्क और बैटरी की आपकी शर्तें पूरी होने पर शुरू होगा</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_held_title">%1$s को आपका फ़ैसला चाहिए</string>
+    <plurals name="sync_held_deletes">
+        <item quantity="one">सिंक %1$d फ़ाइल मिटाता। कुछ भी नहीं मिटाया गया है। आगे बढ़ने से पहले सूची जांचें।</item>
+        <item quantity="other">सिंक %1$d फ़ाइलें मिटाता। कुछ भी नहीं मिटाया गया है। आगे बढ़ने से पहले सूची जांचें।</item>
+    </plurals>
+    <string name="sync_held_empty">एक तरफ़ अचानक खाली है। कुछ भी नहीं मिटाया गया है। सिंक आगे बढ़ने से पहले दोनों फ़ोल्डर जांचें।</string>
+    <string name="sync_held_review">पहला सिंक अभी मौजूद फ़ाइलों को मिटाएगा या बदलेगा। आगे बढ़ने से पहले सूची जांचें।</string>
+    <plurals name="sync_conflicts_title">
+        <item quantity="one">%1$d फ़ाइल दोनों तरफ़ बदली गई</item>
+        <item quantity="other">%1$d फ़ाइलें दोनों तरफ़ बदली गईं</item>
+    </plurals>
+    <string name="sync_conflicts_text">फ़ोल्डर जोड़ी: %1$s। कोई वर्शन नहीं खोया है। देखने के लिए ऐप खोलें।</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_done_title">%1$s सिंक हो गई</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">%1$d फ़ाइल अपलोड हुई</item>
+        <item quantity="other">%1$d फ़ाइलें अपलोड हुईं</item>
+    </plurals>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%1$d फ़ाइल डाउनलोड हुई</item>
+        <item quantity="other">%1$d फ़ाइलें डाउनलोड हुईं</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%1$d फ़ाइल मिटाई गई</item>
+        <item quantity="other">%1$d फ़ाइलें मिटाई गईं</item>
+    </plurals>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_failed_title">%1$s सिंक नहीं हो सकी</string>
+    <!-- %2$s: name of a folder pair -->
+    <plurals name="sync_partial_title">
+        <item quantity="one">%2$s में %1$d फ़ाइल सिंक नहीं हो सकी</item>
+        <item quantity="other">%2$s में %1$d फ़ाइलें सिंक नहीं हो सकीं</item>
+    </plurals>
+    <string name="sync_stale_title">%1$s काफ़ी समय से सिंक नहीं हुई</string>
+    <plurals name="sync_stale_text">
+        <item quantity="one">पिछला पूरा सिंक %1$d दिन पहले हुआ था। क्या रोक रहा है, यह देखने के लिए ऐप खोलें।</item>
+        <item quantity="other">पिछला पूरा सिंक %1$d दिन पहले हुआ था। क्या रोक रहा है, यह देखने के लिए ऐप खोलें।</item>
+    </plurals>
+
+    <string name="sync_error_no_network">नेटवर्क कनेक्शन नहीं था। अगला सिंक फिर कोशिश करेगा।</string>
+    <string name="sync_error_unreachable">सर्वर ने जवाब नहीं दिया। देखें कि वह चालू है और इस नेटवर्क से उस तक पहुंचा जा सकता है।</string>
+    <string name="sync_error_sign_in">साइन-इन की अवधि खत्म हो गई है। सिंक जारी रखने के लिए खाता फिर से कनेक्ट करें।</string>
+    <string name="sync_error_denied">ऐक्सेस अस्वीकार हुआ। फ़ोल्डर और खाते की अनुमतियां जांचें।</string>
+    <string name="sync_error_quota">खाता भर गया है। वहां जगह खाली करें या प्लान बदलें, फिर दोबारा सिंक करें।</string>
+    <string name="sync_error_device_full">यह डिवाइस लगभग भर गया है। जगह खाली करें, फिर दोबारा सिंक करें।</string>
+    <string name="sync_error_rate">सेवा ने रुकने को कहा। अगला सिंक फिर कोशिश करेगा।</string>
+    <string name="sync_error_local_missing">इस डिवाइस का फ़ोल्डर नहीं मिल रहा। अगर वह SD कार्ड या USB ड्राइव पर है, तो उसे फिर लगाएं। कुछ भी नहीं मिटाया गया है।</string>
+    <string name="sync_error_remote_missing">रिमोट फ़ोल्डर नहीं मिल रहा। उसे फिर बनाएं या कोई दूसरा चुनें। कुछ भी नहीं मिटाया गया है।</string>
+    <string name="sync_error_not_writable">इस डिवाइस के फ़ोल्डर में लिखा नहीं जा सकता।</string>
+    <string name="sync_error_permission">SyncPipit को आपकी फ़ाइलें पढ़ने की अनुमति नहीं है। सेटिंग में सभी फ़ाइलों का ऐक्सेस दें।</string>
+    <string name="sync_error_identity">सर्वर की पहचान की पुष्टि नहीं हो सकी या वह बदल गई है। जांचने के लिए खाता फिर कनेक्ट करें।</string>
+    <string name="sync_error_server">सर्वर ने गड़बड़ी बताई। अगला सिंक फिर कोशिश करेगा।</string>
+    <string name="sync_error_other">क्या हुआ, यह देखने के लिए ऐप खोलें।</string>
+</resources>

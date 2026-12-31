@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Updates -->
+    <string name="update_title">আপডেট</string>
+    <string name="update_badge">%1$s পাওয়া যাচ্ছে</string>
+    <string name="update_channel">অ্যাপ আপডেট</string>
+    <string name="update_channel_description">SyncPipit-এর নতুন ভার্সন এলে জানায়</string>
+    <string name="update_notification_title">SyncPipit %1$s পাওয়া যাচ্ছে</string>
+    <string name="update_notification_text">নতুন কী আছে দেখে ইনস্টল করুন</string>
+    <string name="update_ready_title">আপডেট প্রস্তুত</string>
+    <string name="update_ready_text">ইনস্টল নিশ্চিত করতে ট্যাপ করুন</string>
+    <string name="update_installed">ইনস্টল করা ভার্সন</string>
+    <string name="update_check">আপডেট খুঁজুন</string>
+    <string name="update_checking">খোঁজা হচ্ছে…</string>
+    <string name="update_checked">শেষ খোঁজা হয়েছে: %1$s</string>
+    <string name="update_never_checked">এখনো খোঁজা হয়নি</string>
+    <string name="update_current">এটিই সর্বশেষ ভার্সন।</string>
+    <string name="update_newer">ভার্সন %1$s বেরিয়েছে।</string>
+    <string name="update_no_release">এখনো কোনো ভার্সন প্রকাশ করা হয়নি।</string>
+    <string name="update_rate_limited">GitHub একটি সংযোগ থেকে ঘণ্টায় অল্প কয়েকবার খোঁজার অনুমতি দেয়। %1$s-এর পর আবার চেষ্টা করুন।</string>
+    <string name="update_offline">GitHub-এ পৌঁছানো যায়নি। ইন্টারনেট সংযোগ দেখুন।</string>
+    <string name="update_unusable">GitHub-এর উত্তরে এই ডিভাইসের কোনো ভার্সন ছিল না। পরে আবার চেষ্টা করুন।</string>
+    <string name="update_install">ডাউনলোড করে ইনস্টল করুন</string>
+    <string name="update_install_ready">ইনস্টল করুন</string>
+    <string name="update_retry">আবার চেষ্টা করুন</string>
+    <string name="update_skip">এই ভার্সন এড়িয়ে যান</string>
+    <string name="update_skipped">আপনি এই ভার্সন এড়িয়ে গেছেন, তাই এটি নিয়ে বিজ্ঞপ্তি আসবে না।</string>
+    <string name="update_progress">%2$s-এর মধ্যে %1$s</string>
+    <string name="update_verifying">ডাউনলোড যাচাই হচ্ছে…</string>
+    <string name="update_installing">ইনস্টল হচ্ছে। Android আপনাকে নিশ্চিত করতে বলতে পারে।</string>
+    <string name="update_notes">নতুন কী আছে</string>
+    <string name="update_page">GitHub-এ খুলুন</string>
+    <string name="update_auto">স্বয়ংক্রিয়ভাবে খুঁজুন</string>
+    <string name="update_auto_summary">দিনে একবার। আপনাকে ছাড়া কিছুই ইনস্টল হয় না।</string>
+    <string name="update_wifi_only">শুধু ওয়াই-ফাইতে ডাউনলোড</string>
+    <string name="update_note">আপডেট আসে GitHub-এ প্রকল্পের পৃষ্ঠা থেকে। ইনস্টলের আগে অ্যাপ যাচাই করে ফাইলটি সম্পূর্ণ এবং এই ভার্সনের একই কী দিয়ে সাইন করা কিনা। অনুরোধটি ছাড়া আর কিছু পাঠানো হয় না।</string>
+    <string name="update_mobile_title">ওয়াই-ফাই ছাড়া ডাউনলোড করবেন?</string>
+    <string name="update_mobile_text">আপনি মোবাইল ডেটা বা সীমিত ডেটার ওয়াই-ফাইতে আছেন। ডাউনলোডের আকার %1$s।</string>
+    <string name="update_mobile_confirm">ডাউনলোড</string>
+    <string name="update_permission">নতুন ভার্সন ডাউনলোড ও যাচাই হয়েছে। SyncPipit এটি ইনস্টল করার আগে Android আপনার অনুমতি চায়। শুধু এর নিজের আপডেটই ইনস্টল হয়।</string>
+    <string name="update_error_download">ডাউনলোড বাধাগ্রস্ত হয়েছে। আবার চেষ্টা করলে একই জায়গা থেকে চলবে।</string>
+    <string name="update_error_storage">এই ডিভাইসে যথেষ্ট খালি জায়গা নেই।</string>
+    <string name="update_error_no_digest">এই রিলিজে কোনো checksum নেই, তাই ডাউনলোড যাচাই করা যায় না। এটি ইনস্টল করা হয়নি।</string>
+    <string name="update_error_digest">ডাউনলোডটি ক্ষতিগ্রস্ত ছিল এবং মুছে ফেলা হয়েছে। আবার চেষ্টা করুন।</string>
+    <string name="update_error_signature">ফাইলটি আসল SyncPipit আপডেট নয় এবং মুছে ফেলা হয়েছে। অনুগ্রহ করে এটি জানান।</string>
+    <string name="update_error_not_newer">ফাইলটি ইনস্টল করা ভার্সনের চেয়ে নতুন নয়। কিছুই বদলানো হয়নি।</string>
+    <string name="update_error_cancelled">ইনস্টল বাতিল হয়েছে। ডাউনলোডটি রাখা আছে।</string>
+    <string name="update_error_blocked">Android বা কোনো সিকিউরিটি অ্যাপ ইনস্টল আটকে দিয়েছে।</string>
+    <string name="update_error_conflict">Android এই ভার্সন গ্রহণ করেনি। এটি এই ডিভাইস বা ইনস্টল করা অ্যাপের সাথে খাপ খায় না।</string>
+    <string name="update_error_install">Android আপডেটটি ইনস্টল করতে পারেনি।</string>
+</resources>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Labels of the connection forms in ProviderCatalog.kt. They are looked up by name at run time. -->
+<resources>
+    <!-- Fields -->
+    <string name="field_access_key">Access key ID</string>
+    <string name="field_app_password">ऐप पासवर्ड</string>
+    <string name="field_apple_id">Apple खाते का ईमेल</string>
+    <string name="field_application_key">Application key</string>
+    <string name="field_bucket">Bucket</string>
+    <string name="field_data_region">डेटा क्षेत्र</string>
+    <string name="field_domain">डोमेन या वर्कग्रुप</string>
+    <string name="field_drive_id">Drive ID</string>
+    <string name="field_email">ईमेल</string>
+    <string name="field_endpoint">Endpoint</string>
+    <string name="field_folder_path">फ़ोल्डर पाथ</string>
+    <string name="field_ftp_security">एन्क्रिप्शन</string>
+    <string name="field_insecure">बिना एन्क्रिप्शन वाले http की अनुमति दें</string>
+    <string name="field_key_id">Key ID</string>
+    <string name="field_key_passphrase">कुंजी का पासफ़्रेज़</string>
+    <string name="field_login_token">निजी लॉगिन टोकन</string>
+    <string name="field_mailbox_password">मेलबॉक्स पासवर्ड</string>
+    <string name="field_microsoft_cloud">Microsoft क्लाउड</string>
+    <string name="field_one_time_code">दो-चरणों वाला कोड</string>
+    <string name="field_password">पासवर्ड</string>
+    <string name="field_port">पोर्ट</string>
+    <string name="field_private_key">निजी कुंजी</string>
+    <string name="field_private_key_file">निजी कुंजी फ़ाइल</string>
+    <string name="field_region">क्षेत्र</string>
+    <string name="field_secret_key">Secret access key</string>
+    <string name="field_server">सर्वर का नाम या IP पता</string>
+    <string name="field_server_url">सर्वर का पता</string>
+    <string name="field_service">सेवा</string>
+    <string name="field_share">शेयर और फ़ोल्डर</string>
+    <string name="field_shared_drive">शेयर की गई ड्राइव इस्तेमाल करें</string>
+    <string name="field_sign_in_as">इस रूप में साइन इन करें</string>
+    <string name="field_sign_in_with">इससे साइन इन करें</string>
+    <string name="field_site">साइट का पता या नाम</string>
+    <string name="field_smb_encrypt">एन्क्रिप्शन ज़रूरी</string>
+    <string name="field_start_folder">शुरुआती फ़ोल्डर</string>
+    <string name="field_user">उपयोगकर्ता नाम</string>
+
+    <!-- Help below a field -->
+    <string name="help_app_password">अपने खाते की सुरक्षा सेटिंग में एक बनाएं। आपका सामान्य पासवर्ड शायद यहां काम न करे।</string>
+    <string name="help_app_password_mailru">Mail.ru को Mail, Cloud और Calendar के ऐक्सेस वाला ऐप पासवर्ड चाहिए। इसे खाते की सुरक्षा सेटिंग में बनाएं।</string>
+    <string name="help_browser_login">ब्राउज़र से साइन-इन करने पर SyncPipit के लिए एक ऐप पासवर्ड बनता है, इसलिए आपका अपना पासवर्ड ऐप तक कभी नहीं पहुंचता।</string>
+    <string name="help_bucket">सभी bucket देखने के लिए खाली छोड़ें। एक bucket तक सीमित कुंजियों को उसका नाम चाहिए।</string>
+    <string name="help_cloud_server_url">जैसे cloud.example.org</string>
+    <string name="help_domain">जब तक सर्वर किसी Windows डोमेन में न हो, खाली छोड़ें।</string>
+    <string name="help_drive_id_kdrive">ब्राउज़र में kDrive खोलने पर पता बार में /drive/ के बाद वाली संख्या।</string>
+    <string name="help_endpoint">जैसे s3.example.com, bucket नाम के बिना।</string>
+    <string name="help_ftp_port">सामान्य पोर्ट के लिए खाली छोड़ें: 21, या implicit TLS के साथ 990।</string>
+    <string name="help_ftp_security">TLS के बिना आपका पासवर्ड और फ़ाइलें नेटवर्क पर बिना एन्क्रिप्शन जाती हैं। रास्ते में कोई भी उन्हें पढ़ सकता है। सादा FTP सिर्फ़ भरोसेमंद नेटवर्क पर इस्तेमाल करें।</string>
+    <string name="help_ftp_user">गुमनाम साइन-इन के लिए खाली छोड़ें।</string>
+    <string name="help_insecure">आपका पासवर्ड और फ़ाइलें नेटवर्क पर बिना एन्क्रिप्शन जाती हैं। इसे सिर्फ़ भरोसेमंद नेटवर्क के सर्वर के लिए इस्तेमाल करें।</string>
+    <string name="help_key_id_b2">किसी application key की ID इस्तेमाल करें। master key भी चलती है, पर वह हर चीज़ का ऐक्सेस देती है।</string>
+    <string name="help_key_passphrase">अगर कुंजी का पासफ़्रेज़ नहीं है, तो खाली छोड़ें।</string>
+    <string name="help_login_token_jottacloud">jottacloud.com पर Settings, Security में एक बनाएं। यह सिर्फ़ एक बार काम करता है।</string>
+    <string name="help_mailbox_password">सिर्फ़ दो-पासवर्ड वाले मोड के खातों के लिए।</string>
+    <string name="help_one_time_code">सिर्फ़ तब जब दो-चरणों वाला साइन-इन चालू हो। नया कोड डालें।</string>
+    <string name="help_password_icloud">आपका सामान्य Apple पासवर्ड, ऐप-विशेष पासवर्ड नहीं। फिर Apple आपके डिवाइस पर कोड भेजता है। लगभग महीने में एक बार फिर साइन इन करना होता है।</string>
+    <string name="help_pcloud_region">साइन-इन के समय अपने-आप पता चलता है। साइन-इन फ़ेल होने पर ही बदलें।</string>
+    <string name="help_private_key">OpenSSH या PEM फ़ॉर्मैट। कुंजी इस डिवाइस पर एन्क्रिप्ट करके रखी जाती है।</string>
+    <string name="help_region">जैसे eu-central-1। अगर सेवा में कोई नहीं है, तो खाली छोड़ें।</string>
+    <string name="help_share">जैसे photos या media/photos। सभी शेयर देखने के लिए खाली छोड़ें।</string>
+    <string name="help_shared_drive">My Drive के बजाय आपके संगठन की एक शेयर की गई ड्राइव कनेक्ट करता है।</string>
+    <string name="help_site">जैसे https://example.sharepoint.com/sites/team, या साइट के नाम का हिस्सा। मुख्य साइट के लिए खाली छोड़ें।</string>
+    <string name="help_smb_encrypt">अगर सर्वर कनेक्शन एन्क्रिप्ट नहीं करता, तो सिंक नहीं होगा। सर्वर पर एन्क्रिप्शन चालू वाला SMB 3 चाहिए।</string>
+    <string name="help_smb_server">जैसे 192.168.1.20 या nas.local। SMB 2 या नया ज़रूरी है।</string>
+    <string name="help_start_folder">होम फ़ोल्डर के लिए खाली छोड़ें। सबसे ऊपर से पाथ के लिए / से शुरू करें।</string>
+    <string name="help_webdav_url">पूरा WebDAV पता, जैसे https://example.org/dav</string>
+    <string name="help_zoho_region">ब्राउज़र में Zoho के लिए जो पता इस्तेमाल करते हैं, उसका आखिरी हिस्सा।</string>
+
+    <!-- Choices -->
+    <string name="choice_automatic">ऑटोमैटिक</string>
+    <string name="choice_browser">ब्राउज़र</string>
+    <string name="choice_ftp_plain">कोई नहीं (सादा FTP)</string>
+    <string name="choice_ftps_explicit">Explicit TLS</string>
+    <string name="choice_ftps_implicit">Implicit TLS</string>
+    <string name="choice_guest">मेहमान</string>
+    <string name="choice_home_folder">होम फ़ोल्डर</string>
+    <string name="choice_key_file">निजी कुंजी फ़ाइल</string>
+    <string name="choice_key_text">निजी कुंजी टेक्स्ट</string>
+    <string name="choice_microsoft_us_government">अमेरिकी सरकार</string>
+    <string name="choice_other">अन्य</string>
+    <string name="choice_password">पासवर्ड</string>
+    <string name="choice_region_australia">ऑस्ट्रेलिया</string>
+    <string name="choice_region_china">चीन</string>
+    <string name="choice_region_eu">यूरोप</string>
+    <string name="choice_region_global">वैश्विक</string>
+    <string name="choice_region_india">भारत</string>
+    <string name="choice_region_japan">जापान</string>
+    <string name="choice_region_us">अमेरिका</string>
+    <string name="choice_registered_user">रजिस्टर्ड उपयोगकर्ता</string>
+    <string name="choice_root_folder">सर्वर का सबसे ऊपरी स्तर</string>
+    <string name="choice_user_and_app_password">उपयोगकर्ता नाम और ऐप पासवर्ड</string>
+</resources>
