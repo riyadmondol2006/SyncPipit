@@ -63,6 +63,12 @@ class JsonBackupManager internal constructor(
                 val options = (pair.options ?: file.settings.syncOptions).copy(autosync = false)
                 pairs.replace(pair.copy(reviewed = false, hold = null, options = options))
             }
+            if (sealed != null) {
+                // Their account signs in as it did at the time of the backup, which may be to another place than now.
+                val accountIds = file.accounts.mapTo(HashSet()) { it.id }
+                val pairIds = file.pairs.mapTo(HashSet()) { it.id }
+                pairs.all().filter { it.accountId in accountIds && it.id !in pairIds }.forEach { pairs.startOver(it.id) }
+            }
         }
         settings.update { current ->
             file.settings.copy(

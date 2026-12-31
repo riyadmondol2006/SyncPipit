@@ -124,6 +124,21 @@ class BackupRoundTripTest {
         assertEquals("already signed in here", AccountStatus.CONNECTED, phone.accounts.get("a")!!.status)
     }
 
+    @Test fun pairsAddedAfterTheBackupStartOverWhenTheirAccountIsReplaced() = runBlocking {
+        val phone = Phone().also { fill(it) }
+        val open = export(phone, null)
+        val sealed = export(phone, "pw")
+        val later = FolderPair("later", "Music", localRoot = "/sdcard/Music", accountId = "a", remoteRoot = "Music")
+        phone.pairs.save(later)
+        phone.baseline.put(later, listOf(BaseEntry("x", false)))
+        phone.backup.restore(open.inputStream(), null)
+        assertEquals("the sign-in stayed", 1, phone.baseline.load("later").size)
+        // The account may have led to another server when the backup was made. What is missing there was not deleted.
+        phone.backup.restore(sealed.inputStream(), "pw")
+        assertTrue(phone.baseline.load("later").isEmpty())
+        assertNotNull(phone.pairs.get("later"))
+    }
+
     @Test fun aWrongPasswordChangesNothing() = runBlocking {
         val bytes = export(Phone().also { fill(it) }, "pw")
         val new = Phone()
