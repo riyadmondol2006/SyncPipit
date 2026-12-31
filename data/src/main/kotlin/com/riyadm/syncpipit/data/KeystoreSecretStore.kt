@@ -52,6 +52,8 @@ class KeystoreSecretStore internal constructor(context: Context, private val ali
         }
     }
 
+    override suspend fun has(key: String): Boolean = locked { prefs.contains(SECRET + key) }
+
     override suspend fun put(key: String, value: String?) = locked {
         if (value == null) {
             prefs.edit().remove(SECRET + key).commit()

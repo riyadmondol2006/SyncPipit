@@ -111,7 +111,9 @@ interface SettingsRepository {
 
 /** Small secrets, encrypted with an Android Keystore key. */
 interface SecretStore {
+    /** Null when there is none, and also while the Keystore does not answer; [has] tells the two apart. */
     suspend fun get(key: String): String?
+    suspend fun has(key: String): Boolean = get(key) != null
     suspend fun put(key: String, value: String?)
     suspend fun setPin(pin: String?)
     suspend fun checkPin(pin: String): Boolean
