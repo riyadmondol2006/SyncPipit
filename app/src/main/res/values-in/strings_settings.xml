@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Words used on many screens -->
+    <string name="action_allow">Izinkan</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_continue">Lanjutkan</string>
+    <string name="action_copy">Salin</string>
+    <string name="action_done">Selesai</string>
+    <string name="action_later">Nanti</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_try_again">Coba lagi</string>
+    <string name="copied">Disalin</string>
+    <string name="no_browser">Browser tidak ditemukan. Alamatnya sudah disalin.</string>
+    <string name="expanded">Diluaskan</string>
+    <string name="collapsed">Diciutkan</string>
+    <string name="settings_other_value">Nilai lain</string>
+    <string name="password_show">Tampilkan sandi</string>
+    <string name="password_hide">Sembunyikan sandi</string>
+    <string name="password_mismatch">Keduanya tidak cocok.</string>
+    <plurals name="password_min">
+        <item quantity="other">Minimal %1$d karakter</item>
+    </plurals>
+    <string name="limit_none">Tanpa batas</string>
+    <string name="limit_unlimited">Tidak terbatas</string>
+    <string name="size_mb">%1$d MB</string>
+    <string name="size_gb">%1$d GB</string>
+    <string name="speed_kb">%1$d KB/dtk</string>
+    <string name="speed_mb">%1$d MB/dtk</string>
+    <string name="today_at">Hari ini, %1$s</string>
+    <string name="tomorrow_at">Besok, %1$s</string>
+    <string name="yesterday_at">Kemarin, %1$s</string>
+    <string name="version_number">Versi %1$s</string>
+    <plurals name="seconds">
+        <item quantity="other">%1$d detik</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="other">%1$d menit</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="other">%1$d hari</item>
+    </plurals>
+    <plurals name="tries">
+        <item quantity="other">%1$d kali</item>
+    </plurals>
+    <plurals name="accounts">
+        <item quantity="other">%1$d akun</item>
+    </plurals>
+    <plurals name="pairs">
+        <item quantity="other">%1$d pasangan folder</item>
+    </plurals>
+
+    <!-- More -->
+    <string name="more_title">Lainnya</string>
+    <string name="more_storage">Penyimpanan</string>
+    <string name="more_accounts_none">Hubungkan penyimpanan pertama Anda</string>
+    <plurals name="accounts_connected">
+        <item quantity="other">%1$d terhubung</item>
+    </plurals>
+    <plurals name="accounts_need_sign_in">
+        <item quantity="other">%1$d perlu login</item>
+    </plurals>
+    <string name="more_permissions_ok">Semua sudah diizinkan</string>
+    <string name="more_permissions_summary">File, notifikasi, latar belakang</string>
+    <string name="more_sync">Sinkronisasi</string>
+    <string name="more_while_charging">Saat mengisi daya</string>
+    <string name="more_battery_above">Baterai di atas %1$d%%</string>
+    <string name="more_safety_trash">Menyimpan file terhapus selama %1$s</string>
+    <string name="more_safety_guard">Pelindung hapus massal aktif</string>
+    <string name="more_safety_off">Tanpa perlindungan</string>
+    <string name="more_app">Aplikasi</string>
+    <string name="more_notify_changes">Perubahan</string>
+    <string name="more_notify_errors">Masalah</string>
+    <string name="more_notify_stale">Sinkronisasi terlambat</string>
+    <string name="more_notify_none">Tidak ada</string>
+    <string name="more_lock_off">Tanpa kunci aplikasi</string>
+    <string name="more_lock_on">Kunci aplikasi aktif</string>
+    <string name="more_lock_settings">Setelan terkunci</string>
+    <string name="more_automation_on">Widget, aplikasi lain diizinkan</string>
+    <string name="more_automation_off">Widget, pintasan, aplikasi lain</string>
+    <string name="more_care">Perawatan dan bantuan</string>
+    <string name="more_backup">Simpan atau pulihkan pengaturan Anda</string>
+    <string name="more_support">Panduan, tanya jawab, laporkan masalah</string>
+    <string name="more_about">Privasi, kode sumber, lisensi</string>
+
+    <!-- Sync settings -->
+    <string name="sync_title">Syarat sinkronisasi</string>
+    <string name="autosync">Sinkronkan otomatis</string>
+    <string name="autosync_summary">Berjalan sesuai jadwal dan saat file berubah, begitu syarat di bawah terpenuhi. “Sinkronkan sekarang” bisa dipakai kapan saja.</string>
+    <string name="autosync_off">Sinkronisasi otomatis nonaktif</string>
+    <string name="internet_title">Internet</string>
+    <string name="network_wifi_only">Hanya Wi-Fi</string>
+    <string name="network_any">Wi-Fi dan data seluler</string>
+    <string name="metered_wifi">Wi-Fi dengan kuota terbatas</string>
+    <string name="metered_wifi_summary">Hotspot dan jaringan yang Anda tandai berbayar di Android</string>
+    <string name="slow_mobile">Jaringan seluler lambat</string>
+    <string name="slow_mobile_summary">Koneksi 2G dan 3G</string>
+    <string name="roaming">Saat roaming</string>
+    <string name="roaming_summary">Bisa mahal di luar negeri</string>
+    <string name="wifi_allowed">Hanya di jaringan Wi-Fi ini</string>
+    <string name="wifi_allowed_any">Semua jaringan</string>
+    <string name="wifi_blocked">Jangan pernah di jaringan Wi-Fi ini</string>
+    <string name="wifi_blocked_none">Tidak ada</string>
+    <string name="power_title">Daya</string>
+    <string name="charging_only">Hanya saat mengisi daya</string>
+    <string name="min_battery">Level baterai</string>
+    <string name="min_battery_any">Level berapa pun</string>
+    <string name="min_battery_above">Di atas %1$d%%</string>
+    <string name="battery_saver">Jeda saat Penghemat Baterai aktif</string>
+    <string name="battery_saver_summary">Mode hemat daya bawaan Android</string>
+    <string name="size_title">File terbesar</string>
+    <string name="size_unit">Ukuran dalam MB</string>
+    <string name="size_upload_wifi">Unggah lewat Wi-Fi</string>
+    <string name="size_download_wifi">Unduh lewat Wi-Fi</string>
+    <string name="size_same">Batas yang sama pada data seluler</string>
+    <string name="size_upload_mobile">Unggah lewat data seluler</string>
+    <string name="size_download_mobile">Unduh lewat data seluler</string>
+    <string name="size_note">File yang lebih besar dilewati dan dicantumkan di Aktivitas. File tidak pernah dihapus karena hal itu.</string>
+    <string name="transfers">Transfer</string>
+    <string name="parallel_uploads">Beberapa unggahan sekaligus</string>
+    <string name="parallel_uploads_summary">Lebih cepat untuk banyak file kecil. Matikan jika koneksi lambat.</string>
+    <string name="parallel_downloads">Beberapa unduhan sekaligus</string>
+    <string name="bandwidth_wifi">Batas kecepatan di Wi-Fi</string>
+    <string name="bandwidth_mobile">Batas kecepatan di data seluler</string>
+    <string name="speed_unit">Kecepatan dalam KB/dtk</string>
+    <string name="retry_title">Setelah sinkronisasi gagal</string>
+    <string name="retry_mode">Coba lagi</string>
+    <string name="retry_always">Selalu</string>
+    <string name="retry_autosync">Hanya sinkronisasi otomatis</string>
+    <string name="retry_never">Jangan pernah</string>
+    <string name="retry_wait">Jeda sebelum mencoba</string>
+    <string name="retry_max">Coba lagi maksimal</string>
+    <string name="retry_note">Hanya untuk masalah sementara, seperti koneksi terputus. Sandi yang salah langsung dilaporkan.</string>
+    <string name="manual_sync">“Sinkronkan sekarang”</string>
+    <string name="warn_mobile">Tanya sebelum memakai data seluler</string>
+    <string name="warn_mobile_summary">Saat Anda memulai sinkronisasi sendiri tanpa Wi-Fi</string>
+
+    <!-- Wi-Fi picker -->
+    <string name="wifi_name">Nama jaringan</string>
+    <string name="wifi_name_help">Persis seperti yang tampil di setelan Wi-Fi Android</string>
+    <string name="wifi_add">Tambah jaringan</string>
+    <string name="wifi_connected">Sedang terhubung</string>
+    <string name="wifi_location_title">Tampilkan jaringan di sekitar</string>
+    <string name="wifi_location_text">Android menganggap nama jaringan Wi-Fi sebagai data lokasi. Dengan akses lokasi, SyncPipit bisa menampilkan daftar jaringan di sini dan mengetahui jaringan mana yang Anda pakai. Aplikasi tidak membaca atau menyimpan lokasi Anda. Anda juga bisa mengetik namanya, tetapi aplikasi tetap perlu akses ini untuk mengenali jaringan.</string>
+    <string name="wifi_location_allow">Izinkan lokasi</string>
+    <string name="wifi_location_off">Lokasi dimatikan di perangkat ini, jadi Android menyembunyikan nama jaringan Wi-Fi.</string>
+    <string name="wifi_location_switch_on">Aktifkan</string>
+    <string name="wifi_background_title">Satu izin lagi</string>
+    <string name="wifi_background_text">Sinkronisasi berjalan saat aplikasi ditutup. Agar jaringan bisa dikenali saat itu, pilih “Izinkan sepanjang waktu” di halaman berikutnya. Sebelum itu, sinkronisasi yang dibatasi ke jaringan tertentu akan menunggu.</string>
+
+    <!-- Schedule -->
+    <string name="schedule_title">Jadwal</string>
+    <string name="schedule_when">Kapan sinkron</string>
+    <string name="schedule_interval">Pada interval teratur</string>
+    <string name="schedule_weekly">Pada hari dan jam tertentu</string>
+    <string name="schedule_manual">Hanya saat saya memulainya</string>
+    <string name="schedule_manual_summary">Pasangan yang langsung mengunggah file baru tetap melakukannya</string>
+    <string name="schedule_how_often">Seberapa sering</string>
+    <string name="schedule_days">Hari</string>
+    <string name="schedule_times">Waktu</string>
+    <string name="schedule_add_time">Tambah waktu</string>
+    <string name="schedule_remove_time">Hapus %1$s</string>
+    <string name="schedule_days_at">%1$s pukul %2$s</string>
+    <string name="schedule_every_day">Setiap hari</string>
+    <string name="schedule_no_time">Belum ada waktu dipilih</string>
+    <string name="schedule_next">Sinkronisasi otomatis berikutnya</string>
+    <string name="schedule_next_never">Tidak ada rencana</string>
+    <string name="schedule_next_soon">Begitu syaratnya terpenuhi</string>
+    <string name="schedule_autosync_off">Sinkronisasi otomatis dimatikan, jadi jadwal ini tidak berpengaruh.</string>
+    <string name="schedule_open_sync">Syarat sinkronisasi</string>
+    <string name="schedule_note">Android mungkin menggeser sinkronisasi beberapa menit untuk menghemat daya. Jika saat itu tidak ada Wi-Fi atau daya, sinkronisasi berjalan begitu keduanya tersedia lagi.</string>
+    <string name="schedule_note_short">Interval pendek memakai lebih banyak baterai dan perlu izin “berjalan di latar belakang”. Untuk foto, langsung mengunggah file baru lebih cepat dan ringan. Opsinya ada di pasangan folder.</string>
+    <string name="schedule_exact">Android mungkin memulai sinkronisasi terlambat beberapa menit. Agar tepat waktu, izinkan alarm dan pengingat.</string>
+    <plurals name="schedule_own">
+        <item quantity="other">%1$d pasangan folder punya jadwal sendiri dan tidak memakai jadwal ini.</item>
+    </plurals>
+    <plurals name="every_minutes">
+        <item quantity="other">Setiap %1$d menit</item>
+    </plurals>
+    <plurals name="every_hours">
+        <item quantity="other">Setiap %1$d jam</item>
+    </plurals>
+
+    <!-- Safety -->
+    <string name="safety_title">Jaring pengaman</string>
+    <string name="guard_title">Pelindung hapus massal</string>
+    <string name="guard_switch">Tahan sinkronisasi yang menghapus banyak</string>
+    <string name="guard_switch_summary">Melindungi dari folder yang dikosongkan, kartu memori yang tertukar, atau salah sentuh</string>
+    <string name="guard_min">Jumlah file</string>
+    <string name="guard_percent">Porsi dari pasangan folder</string>
+    <string name="at_least_percent">Minimal %1$d%%</string>
+    <plurals name="at_least_files">
+        <item quantity="other">Minimal %1$d file</item>
+    </plurals>
+    <plurals name="guard_note">
+        <item quantity="other">Sinkronisasi yang akan menghapus minimal %1$d file dan %2$d%% dari pasangan folder menunggu keputusan Anda. Lainnya tetap disinkronkan.</item>
+    </plurals>
+    <string name="guard_note_off">Tanpa pelindung, folder yang tidak sengaja dikosongkan juga akan dikosongkan di sisi lain.</string>
+    <string name="safety_trash_title">Salinan sebelumnya</string>
+    <string name="trash_device">Simpan file yang dihapus di perangkat ini</string>
+    <string name="trash_device_summary">File yang dihapus atau diganti sinkronisasi di sini</string>
+    <string name="trash_remote">Simpan file yang dihapus di remote</string>
+    <string name="trash_remote_summary">Jika layanan tidak punya tempat sampah sendiri</string>
+    <string name="trash_days">Simpan selama</string>
+    <string name="trash_open">Tampilkan salinan sebelumnya</string>
+    <string name="trash_open_summary">Lihat dan pulihkan file terhapus</string>
+    <string name="trash_note">Salinan sebelumnya disimpan di folder bernama .syncpipit-trash di samping file Anda dan memakan ruang di sana. Folder itu tidak pernah disinkronkan.</string>
+    <string name="history_title">Aktivitas</string>
+    <string name="history_days">Simpan riwayat selama</string>
+
+    <!-- Name patterns -->
+    <string name="patterns_title">Pola nama</string>
+    <plurals name="patterns_count">
+        <item quantity="other">Melewati %1$d pola</item>
+    </plurals>
+    <string name="patterns_intro">File dan folder yang cocok dengan salah satu pola ini dilewati di semua pasangan folder, di kedua sisi. File tidak pernah dihapus karena hal itu. Pasangan folder bisa punya pola tambahan sendiri.</string>
+    <string name="patterns_list">Dilewati</string>
+    <string name="patterns_empty">Tidak ada yang dilewati.</string>
+    <string name="patterns_add">Tambah pola</string>
+    <string name="patterns_edit">Edit pola</string>
+    <string name="patterns_edit_named">Edit %1$s</string>
+    <string name="patterns_remove_named">Hapus %1$s</string>
+    <string name="patterns_reset">Pulihkan default</string>
+    <string name="patterns_reset_title">Pulihkan daftar default?</string>
+    <string name="patterns_reset_text">Pola buatan Anda dihapus dari daftar.</string>
+    <string name="patterns_field">Pola</string>
+    <string name="patterns_field_help">Misalnya *.tmp atau Cache</string>
+    <string name="patterns_test">Coba</string>
+    <string name="patterns_test_path">File atau folder dalam pasangan</string>
+    <string name="patterns_skipped_by">Dilewati karena %1$s</string>
+    <string name="patterns_synced">Akan disinkronkan</string>
+    <string name="patterns_syntax">Cara kerja pola</string>
+    <string name="syntax_star">Nama apa pun yang berakhiran .tmp, di semua folder. * mewakili karakter apa pun kecuali /.</string>
+    <string name="syntax_question">\? mewakili tepat satu karakter.</string>
+    <string name="syntax_braces">Salah satu dari beberapa akhiran.</string>
+    <string name="syntax_range">Bilangan bulat antara 1 dan 80.</string>
+    <string name="syntax_class">Diawali a, b, atau c.</string>
+    <string name="syntax_not_class">Tidak diawali angka.</string>
+    <string name="syntax_folder">Semua file atau folder dengan nama ini, beserta seluruh isinya.</string>
+    <string name="syntax_anchor">Hanya di tingkat teratas pasangan folder, karena ada / di depan.</string>
+    <string name="syntax_deep">** juga melintasi folder: draft apa pun di kedalaman berapa pun di dalam Work.</string>
+    <string name="syntax_escape">\\ membaca karakter berikutnya apa adanya: nama yang diawali [old].</string>
+    <string name="syntax_case">Huruf besar dan kecil tidak dibedakan.</string>
+
+    <!-- Appearance -->
+    <string name="appearance_title">Tampilan</string>
+    <string name="theme_title">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="theme_black">Hitam</string>
+    <string name="dynamic_color">Warna dari wallpaper</string>
+    <string name="dynamic_color_summary">Warna bawaan Android, bukan warna tinta dan aprikot</string>
+    <string name="language_title">Bahasa</string>
+    <string name="language_app">Bahasa aplikasi</string>
+    <string name="language_system">Sama dengan perangkat</string>
+    <string name="language_more">Bantu terjemahkan SyncPipit di GitHub agar lebih banyak bahasa muncul di sini.</string>
+    <string name="behaviour_title">Perilaku</string>
+    <string name="swipe_tabs">Geser antar-tab</string>
+    <string name="swipe_tabs_summary">Ganti tab dengan menggeser ke samping</string>
+    <string name="hide_skipped">Sembunyikan file dilewati di Aktivitas</string>
+    <string name="hide_skipped_summary">File yang dilewati karena pola atau batas ukuran</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">Notifikasi</string>
+    <string name="notify_blocked">Android tidak mengizinkan notifikasi dari SyncPipit.</string>
+    <string name="notify_when">Beri tahu saya tentang</string>
+    <string name="notify_changes">File tersinkron</string>
+    <string name="notify_changes_summary">Setelah sinkronisasi otomatis yang menyalin atau menghapus sesuatu</string>
+    <string name="notify_errors">Masalah</string>
+    <string name="notify_errors_summary">Sinkronisasi gagal, konflik, login kedaluwarsa</string>
+    <string name="notify_stale">Sinkronisasi terlambat</string>
+    <string name="notify_stale_off">Nonaktif</string>
+    <string name="notify_stale_after">Setelah %1$s tanpa keberhasilan</string>
+    <string name="notify_stale_text">Memperingatkan Anda saat pasangan folder tidak berhasil disinkronkan selama ini.</string>
+    <string name="notify_always">Sinkronisasi yang menunggu keputusan Anda selalu memberi notifikasi.</string>
+    <string name="notify_system">Setelan Android</string>
+    <string name="notify_system_all">Semua notifikasi</string>
+    <string name="notify_system_all_summary">Suara, lencana, dan layar kunci</string>
+    <string name="notify_channel_off">Dimatikan di Android</string>
+
+    <!-- Security -->
+    <string name="security_title">Kunci aplikasi</string>
+    <string name="lock_switch">Kunci dengan PIN</string>
+    <string name="lock_switch_summary">Meminta PIN saat Anda membuka aplikasi</string>
+    <string name="lock_change_pin">Ubah PIN</string>
+    <string name="lock_biometrics">Sidik jari atau wajah</string>
+    <string name="lock_biometrics_summary">PIN tetap berfungsi</string>
+    <string name="lock_biometrics_none">Siapkan sidik jari atau wajah di Android dulu</string>
+    <string name="lock_biometric_confirm">Konfirmasi bahwa ini Anda</string>
+    <string name="lock_behaviour">Kapan mengunci</string>
+    <string name="lock_timeout">Kunci setelah keluar dari aplikasi</string>
+    <plurals name="lock_after_seconds">
+        <item quantity="other">Setelah %1$d detik</item>
+    </plurals>
+    <plurals name="lock_after_minutes">
+        <item quantity="other">Setelah %1$d menit</item>
+    </plurals>
+    <string name="lock_settings_only">Lindungi setelan saja</string>
+    <string name="lock_settings_only_summary">Status dan “Sinkronkan sekarang” tetap bisa dipakai tanpa PIN</string>
+    <string name="lock_forgotten">PIN yang lupa tidak bisa dipulihkan. Anda harus menghapus data aplikasi di Android dan menyiapkan semuanya lagi. File Anda tidak terpengaruh. Sinkronisasi tetap berjalan saat aplikasi terkunci.</string>
+    <string name="lock_title">SyncPipit terkunci</string>
+    <string name="lock_title_settings">Setelan terkunci</string>
+    <string name="lock_enter_pin">Masukkan PIN Anda</string>
+    <string name="lock_unlock">Buka kunci</string>
+    <string name="lock_use_pin">Pakai PIN</string>
+    <string name="lock_use_biometrics">Pakai sidik jari atau wajah</string>
+    <string name="lock_delete_digit">Hapus digit terakhir</string>
+    <string name="lock_wrong_pin">PIN salah.</string>
+    <string name="lock_wait">Terlalu banyak percobaan. Tunggu %1$s.</string>
+    <plurals name="lock_digits_entered">
+        <item quantity="other">%1$d digit dimasukkan</item>
+    </plurals>
+    <string name="lock_enter_current">Masukkan PIN saat ini</string>
+    <string name="lock_enter_current_text">Untuk memastikan ini Anda</string>
+    <string name="lock_choose_pin">Pilih PIN</string>
+    <string name="lock_choose_text">4 hingga 12 digit</string>
+    <string name="lock_repeat_pin">Masukkan lagi</string>
+    <string name="lock_save_pin">Simpan PIN</string>
+    <string name="lock_turn_off">Matikan kunci aplikasi</string>
+    <string name="lock_mismatch">Kedua PIN berbeda. Pilih lagi.</string>
+
+    <!-- Widgets, shortcuts and automation -->
+    <string name="automation_title">Otomatisasi</string>
+    <string name="quick_title">Akses cepat</string>
+    <string name="quick_status_widget">Widget status</string>
+    <string name="quick_pairs_widget">Widget pasangan folder</string>
+    <string name="quick_tile">Kartu Setelan Cepat</string>
+    <string name="quick_tile_summary">Mulai atau hentikan sinkronisasi dari panel notifikasi</string>
+    <string name="quick_tile_manual">Geser ke bawah dua kali, edit kartu, lalu seret “Sinkronkan sekarang” ke tempatnya</string>
+    <string name="quick_shortcut">Pintasan untuk pasangan folder</string>
+    <string name="quick_shortcut_summary">Ikon di layar utama yang hanya menyinkronkan pasangan ini</string>
+    <string name="quick_shortcut_choose">Pasangan folder mana yang harus disinkronkan?</string>
+    <string name="automation_apps">Kontrol dari aplikasi lain</string>
+    <string name="automation_switch">Izinkan aplikasi otomatisasi</string>
+    <string name="automation_switch_summary">Tasker, MacroDroid, Home Assistant, atau adb bisa memulai dan menghentikan sinkronisasi</string>
+    <string name="automation_secret">Kunci rahasia</string>
+    <string name="automation_secret_text">Setiap perintah harus berisi kunci rahasia ini. Berikan hanya kepada aplikasi yang Anda percaya.</string>
+    <string name="automation_copy_secret">Salin kunci rahasia</string>
+    <string name="automation_renew">Kunci rahasia baru</string>
+    <string name="automation_renew_title">Buat kunci rahasia baru?</string>
+    <string name="automation_renew_text">Perintah dengan kunci lama tidak berfungsi sampai Anda mengubahnya.</string>
+    <string name="automation_tasker">Di Tasker dan aplikasi serupa</string>
+    <string name="automation_tasker_text">Tambahkan tindakan “Send Intent”. Isi salah satu tindakan di bawah, package, class, dan extra, lalu pilih Broadcast Receiver sebagai target.</string>
+    <string name="automation_package">Package</string>
+    <string name="automation_class">Class</string>
+    <string name="automation_extras">Extra</string>
+    <string name="automation_names">Memilih pasangan folder</string>
+    <string name="automation_names_text">Tambahkan extra kedua berisi nama pasangan folder, dipisahkan koma. * mewakili karakter apa pun.</string>
+    <string name="automation_actions">Tindakan</string>
+    <string name="automation_sync">Sinkronkan sekarang</string>
+    <string name="automation_sync_text">Tanpa nama, semua pasangan folder yang aktif. Dengan nama, tepat yang disebut, meski nonaktif.</string>
+    <string name="automation_stop">Hentikan sinkronisasi yang berjalan</string>
+    <string name="automation_stop_text">File yang sudah disalin tetap ada.</string>
+    <string name="automation_on">Aktifkan sinkronisasi otomatis</string>
+    <string name="automation_on_text">Tanpa nama untuk seluruh aplikasi, dengan nama hanya untuk pasangan tersebut.</string>
+    <string name="automation_off">Matikan sinkronisasi otomatis</string>
+    <string name="automation_off_text">Tanpa nama untuk seluruh aplikasi, dengan nama hanya untuk pasangan tersebut.</string>
+    <string name="automation_pair_on">Aktifkan pasangan folder</string>
+    <string name="automation_pair_on_text">Perlu minimal satu nama.</string>
+    <string name="automation_pair_off">Nonaktifkan pasangan folder</string>
+    <string name="automation_pair_off_text">Perlu minimal satu nama.</string>
+    <string name="automation_optional">Bagian dengan folderPairs bersifat opsional.</string>
+    <string name="automation_answer">Jawaban</string>
+    <string name="automation_answer_text">adb mencetak hasilnya: ok, ditolak (otomatisasi nonaktif atau kunci salah), tidak ada pasangan folder dengan nama ini, folderPairs wajib diisi, atau tindakan tidak dikenal.</string>
+    <string name="automation_finished">Saat sinkronisasi selesai</string>
+    <string name="automation_finished_text">Selama otomatisasi diizinkan, SyncPipit mengumumkan setiap sinkronisasi yang selesai dengan broadcast ini. Extra-nya adalah folderPair, result, uploaded, downloaded, deleted, dan failed.</string>
+    <string name="automation_example_pair">Kamera</string>
+    <string name="automation_copy_action">Salin tindakan</string>
+    <string name="automation_copy_command">Salin perintah</string>
+
+    <!-- Status in widgets, tile and shortcuts -->
+    <string name="overview_ok">Sudah terbaru</string>
+    <string name="overview_syncing">Menyinkronkan</string>
+    <string name="overview_syncing_pair">Menyinkronkan %1$s</string>
+    <string name="overview_stopping">Menghentikan…</string>
+    <string name="overview_held">Perlu keputusan Anda</string>
+    <string name="overview_sign_in">Perlu login</string>
+    <string name="overview_failed">Sinkronisasi terakhir bermasalah</string>
+    <string name="overview_paused">Dijeda</string>
+    <string name="overview_never">Belum disinkronkan</string>
+    <string name="overview_no_pairs">Tidak ada pasangan folder</string>
+    <string name="tile_sync">Sinkronkan</string>
+    <string name="tile_stop">Hentikan sinkron</string>
+    <string name="tile_description">%1$s. %2$s</string>
+    <string name="widget_status_name">Status sinkronisasi</string>
+    <string name="widget_status_description">Status dan tombol untuk menyinkronkan semuanya</string>
+    <string name="widget_pairs_name">Pasangan folder</string>
+    <string name="widget_pairs_description">Semua pasangan folder, masing-masing dengan tombolnya</string>
+    <string name="widget_last_sync">Sinkron terakhir %1$s</string>
+    <string name="widget_synced_at">Disinkronkan %1$s</string>
+    <string name="widget_empty">Buat pasangan folder di aplikasi agar tampil di sini.</string>
+    <string name="widget_preview_pair_1">Kamera</string>
+    <string name="widget_preview_pair_2">Dokumen</string>
+    <string name="shortcut_sync_all">Sinkronkan</string>
+    <string name="shortcut_sync_all_long">Sinkronkan semua pasangan folder</string>
+    <string name="shortcut_sync_pair">Sinkronkan %1$s</string>
+    <string name="shortcut_syncing_pair">Menyinkronkan %1$s</string>
+    <string name="shortcut_syncing_all">Menyinkronkan</string>
+    <string name="shortcut_pair_gone">Pasangan folder ini sudah tidak ada.</string>
+    <string name="shortcut_nothing_to_sync">Tidak ada pasangan folder untuk disinkronkan.</string>
+
+    <!-- Sharing files to the app -->
+    <string name="share_target">Unggah ke folder sinkron</string>
+    <plurals name="share_title">
+        <item quantity="other">Unggah %1$d file</item>
+    </plurals>
+    <string name="share_pairs">Pasangan folder</string>
+    <string name="share_pairs_note">Masuk ke folder pasangan, lalu dari sana ke sisi lain.</string>
+    <string name="share_accounts">Folder lain</string>
+    <string name="share_here">Unggah ke sini</string>
+    <string name="share_no_folders">Tidak ada folder di sini.</string>
+    <string name="share_list_failed">Folder tidak bisa dimuat.</string>
+    <string name="share_no_account">Buka SyncPipit dan hubungkan penyimpanan dulu.</string>
+    <string name="share_copying">Membaca file, %1$d dari %2$d</string>
+    <string name="share_read_failed">Salah satu file tidak bisa dibaca. Tidak ada yang diunggah.</string>
+    <string name="share_nothing">Tidak ada file untuk diunggah.</string>
+    <string name="share_text_name">Teks yang dibagikan</string>
+    <string name="share_started">Mengunggah ke %1$s</string>
+    <string name="share_channel">File yang dibagikan</string>
+    <string name="share_channel_description">Progres file yang Anda unggah dari menu berbagi</string>
+    <plurals name="share_uploading">
+        <item quantity="other">Mengunggah %1$d file ke %2$s</item>
+    </plurals>
+    <plurals name="share_done">
+        <item quantity="other">%1$d file ada di %2$s</item>
+    </plurals>
+    <plurals name="share_failed">
+        <item quantity="other">%1$d file tidak bisa diunggah ke %2$s</item>
+    </plurals>
+
+    <!-- Backup -->
+    <string name="backup_title">Cadangkan dan pulihkan</string>
+    <string name="backup_create">Buat cadangan</string>
+    <string name="backup_create_summary">Menyimpan pengaturan Anda ke sebuah file. File yang disinkronkan tidak termasuk.</string>
+    <string name="backup_restore">Pulihkan cadangan</string>
+    <string name="backup_restore_summary">Menampilkan isinya sebelum ada yang diubah</string>
+    <string name="backup_contents">Isi cadangan</string>
+    <string name="backup_in_always">Selalu</string>
+    <string name="backup_in_always_summary">Akun, pasangan folder, dan setelan</string>
+    <string name="backup_in_password">Hanya dengan sandi</string>
+    <string name="backup_in_password_summary">Data login, sandi enkripsi, dan client secret milik Anda. Bagian file ini dienkripsi.</string>
+    <string name="backup_in_never">Tidak pernah</string>
+    <string name="backup_in_never_summary">File Anda, PIN kunci aplikasi, dan riwayat apa yang sudah disinkronkan. Pasangan yang dipulihkan membandingkan kedua sisi dari awal.</string>
+    <string name="backup_with">Dengan data login</string>
+    <string name="backup_with_summary">Dilindungi sandi. Setelah dipulihkan, semuanya terhubung lagi.</string>
+    <string name="backup_without">Tanpa data login</string>
+    <string name="backup_without_summary">Tanpa sandi. Setelah dipulihkan, Anda perlu login lagi ke setiap akun.</string>
+    <string name="backup_password">Sandi cadangan</string>
+    <string name="backup_password_repeat">Ulangi sandi</string>
+    <string name="backup_choose_place">Pilih lokasi</string>
+    <string name="backup_working">Tunggu sebentar…</string>
+    <string name="backup_saved">Cadangan disimpan</string>
+    <string name="backup_saved_with">Ingat sandinya: tanpa sandi, data login tidak bisa dipulihkan.</string>
+    <string name="backup_saved_without">Cadangan ini tidak berisi data login. Nama folder dan alamat server di dalamnya bisa dibaca.</string>
+    <string name="backup_restore_question">Pulihkan cadangan ini?</string>
+    <string name="backup_found">Dibuat: %1$s\nBerisi %2$s dan %3$s.</string>
+    <string name="backup_restore_effect">Setelan akan diganti. Akun dan pasangan folder dari cadangan ditambahkan, atau mengganti yang menjadi sumbernya. Pasangan lain tetap ada.\n\nSinkronisasi otomatis tetap nonaktif untuk pasangan yang dipulihkan sampai Anda memeriksanya satu per satu.</string>
+    <string name="backup_restore_action">Pulihkan</string>
+    <string name="backup_skip_password">Pulihkan tanpa data login</string>
+    <string name="backup_use_password">Pulihkan dengan data login</string>
+    <string name="backup_restored">Cadangan dipulihkan</string>
+    <string name="backup_restored_with">Buka tiap pasangan folder, lihat pratinjaunya, lalu aktifkan sinkronisasi otomatis.</string>
+    <string name="backup_restored_without">Login dulu ke akun Anda. Lalu buka tiap pasangan folder, lihat pratinjaunya, dan aktifkan sinkronisasi otomatis.</string>
+    <string name="backup_open_accounts">Akun</string>
+    <string name="backup_open_pairs">Pasangan folder</string>
+    <string name="backup_error_file">File tidak bisa dibaca atau ditulis. Pilih lokasi lain dan coba lagi.</string>
+    <string name="backup_error_other">File ini bukan cadangan SyncPipit.</string>
+    <string name="backup_error_damaged">Cadangan rusak atau tidak lengkap. Tidak ada yang diubah.</string>
+    <string name="backup_error_newer">Cadangan ini berasal dari SyncPipit versi lebih baru. Perbarui aplikasi dulu.</string>
+    <string name="backup_error_password">Sandi salah.</string>
+
+    <!-- Help -->
+    <string name="support_title">Bantuan</string>
+    <string name="guide_title">Panduan</string>
+    <string name="guide_pairs">Pasangan folder</string>
+    <string name="guide_pairs_text">Pasangan folder menghubungkan satu folder di perangkat ini dengan satu folder di remote, yaitu penyimpanan yang Anda hubungkan. Seluruh isinya disinkronkan, termasuk subfolder.\nAnda bisa punya pasangan sebanyak yang diinginkan, juga dengan remote berbeda. Dua pasangan sebaiknya tidak berisi folder yang sama.</string>
+    <string name="guide_methods">Metode sinkronisasi</string>
+    <string name="guide_methods_text">Dua arah: kedua sisi menjadi sama. File baru, yang berubah, dan yang dihapus diteruskan ke dua arah.\nUnggah: file baru dan yang berubah dikirim ke remote. Tidak ada yang dihapus di kedua sisi.\nUnggah, lalu hapus di sini: file dihapus dari perangkat setelah sampai dengan aman, langsung atau setelah beberapa hari.\nCerminkan ke remote: remote menjadi salinan persis folder perangkat. Apa pun yang hanya ada di remote dihapus di sana.\nTiga metode unduh melakukan hal yang sama ke arah sebaliknya.</string>
+    <string name="guide_first">Sinkronisasi pertama</string>
+    <string name="guide_first_text">Sinkronisasi otomatis pertama hanya menambahkan file dan tidak menghapus apa pun. File yang identik di kedua sisi dikenali dan tidak disalin lagi.\nMetode yang bisa menghapus baru berjalan setelah Anda melihat pratinjau dan menyetujuinya.</string>
+    <string name="guide_conflicts">Konflik</string>
+    <string name="guide_conflicts_text">Konflik terjadi saat file berubah di kedua sisi sejak sinkronisasi terakhir. Biasanya kedua versi disimpan: versi dari perangkat ini mendapat nama baru.\nDi pasangan folder, Anda bisa memilih bahwa yang lebih baru, perangkat, atau remote yang menang, atau Anda ditanya setiap kali.</string>
+    <string name="guide_trash">File yang dihapus dan diganti</string>
+    <string name="guide_trash_text">File yang dihapus atau diganti sinkronisasi disimpan sebagai salinan sebelumnya selama beberapa waktu. Anda bisa menemukannya di Lainnya, Jaring pengaman, dan mengembalikannya dari sana.\nJika layanan punya tempat sampah sendiri, file yang dihapus di remote masuk ke sana.</string>
+    <string name="guide_when">Kapan sinkronisasi berjalan</string>
+    <string name="guide_when_text">Sesuai jadwal, setiap kali Anda mengetuk Sinkronkan sekarang, dan segera setelah file berubah jika pasangan langsung mengunggah file baru.\nSinkronisasi otomatis menunggu syarat Anda, seperti Wi-Fi atau baterai yang cukup. Pasangan folder menunjukkan apa yang sedang ditunggu.</string>
+    <string name="guide_encryption">Folder terenkripsi</string>
+    <string name="guide_encryption_text">Pasangan folder bisa mengenkripsi file sebelum keluar dari perangkat. Remote hanya melihat data yang tidak terbaca, dan nama yang tidak terbaca jika Anda mau.\nTanpa sandi, tidak ada yang bisa memulihkan file. Di komputer, rclone bisa membukanya dengan sandi yang sama.</string>
+    <string name="guide_new_phone">Pindah ke ponsel baru</string>
+    <string name="guide_new_phone_text">Buat cadangan dengan data login di ponsel lama dan pulihkan di ponsel baru. Lalu periksa pratinjau setiap pasangan folder sebelum mengaktifkan sinkronisasi otomatis.\nMatikan sinkronisasi otomatis di ponsel lama, kalau tidak keduanya akan mengerjakan folder yang sama.</string>
+    <string name="faq_title">Pertanyaan umum</string>
+    <string name="faq_not_syncing">Mengapa pasangan tidak sinkron sendiri?</string>
+    <string name="faq_not_syncing_text">Buka pasangannya: di situ tertulis apa yang kurang, misalnya Wi-Fi, daya, atau login.\nJika tidak ada yang kurang tetapi sinkronisasi masih terlambat, izinkan SyncPipit berjalan di latar belakang, dan lihat petunjuk untuk ponsel Anda di bawah.</string>
+    <string name="faq_held">Mengapa sinkronisasi menunggu keputusan saya?</string>
+    <string name="faq_held_text">Sinkronisasi itu akan menghapus file dalam jumlah tidak biasa. Selebihnya sudah disinkronkan. Buka pasangannya untuk melihat daftarnya, lalu hapus file tersebut atau salin kembali.</string>
+    <string name="faq_skipped">Mengapa sebuah file tidak ada di sisi lain?</string>
+    <string name="faq_skipped_text">Cari di Aktivitas dan tampilkan file dilewati. Alasannya ada di sebelahnya: terlalu besar, dilewati karena pola, tersembunyi, atau nama yang tidak diizinkan di sana.</string>
+    <string name="faq_battery">Apakah boros baterai?</string>
+    <string name="faq_battery_text">Di antara sinkronisasi, hampir tidak. Sebagian besar daya terpakai untuk transfer. Interval lebih panjang, hanya Wi-Fi, dan sinkron saat mengisi daya paling membantu. Langsung mengunggah file baru lebih ringan daripada interval pendek.</string>
+    <string name="faq_slow">Mengapa sinkronisasi lambat?</string>
+    <string name="faq_slow_text">Banyak file kecil butuh waktu lebih lama daripada sedikit file besar, karena layanan menanganinya satu per satu. Sebagian layanan juga memperlambat aplikasi yang terlalu sering meminta. Periksa batas kecepatan di Syarat sinkronisasi.</string>
+    <string name="faq_drive">Google Drive bilang terlalu banyak permintaan</string>
+    <string name="faq_drive_text">Google menghitung permintaan semua pengguna client ID yang sama. Siapkan milik Anda sendiri: buka akun, pilih Login lagi, dan ikuti langkah di bagian “Gunakan client ID sendiri”.</string>
+    <string name="faq_sd">Bisakah saya menyinkronkan kartu memori atau drive USB?</string>
+    <string name="faq_sd_text">Bisa. Selama dilepas, pasangannya dijeda. Kartu yang tidak ada tidak pernah dianggap sebagai file terhapus.</string>
+    <string name="faq_android_data">Mengapa saya tidak bisa memilih Android/data?</string>
+    <string name="faq_android_data_text">Android menutup folder aplikasi lain dari semua aplikasi. Banyak aplikasi bisa menyimpan atau mengekspor file-nya ke tempat lain, misalnya ke Documents.</string>
+    <string name="faq_photos">Bisakah foto dihapus dari ponsel tetapi tetap disimpan di cloud?</string>
+    <string name="faq_photos_text">Bisa, dengan Unggah atau Unggah, lalu hapus di sini. Dengan Dua arah atau pencerminan, foto yang dihapus di satu sisi juga dihapus di sisi lain.</string>
+    <string name="faq_uninstall">Apa yang terjadi jika aplikasi di-uninstal?</string>
+    <string name="faq_uninstall_text">File Anda tetap ada di kedua sisi. Akun, pasangan folder, dan setelan hilang, jadi buat cadangan dulu.</string>
+    <string name="problem_title">Ada yang tidak berfungsi</string>
+    <string name="logging">Log detail</string>
+    <string name="logging_summary">Aktifkan, ulangi masalahnya, lalu bagikan log. Log tetap di perangkat ini.</string>
+    <string name="share_log">Bagikan log</string>
+    <string name="share_log_summary">Lewat email, aplikasi pesan, atau laporan</string>
+    <string name="share_log_text">Sandi, token, dan kunci rahasia tidak pernah ada di log.</string>
+    <string name="share_log_redact">Sembunyikan nama file dan folder</string>
+    <string name="share_log_redact_summary">Menggantinya dengan kode pendek</string>
+    <string name="share_log_action">Bagikan</string>
+    <string name="share_log_failed">Log tidak bisa ditulis. Apakah penyimpanan penuh?</string>
+    <string name="report">Laporkan masalah</string>
+    <string name="report_summary">Membuka GitHub dengan versi aplikasi, versi Android, dan model ponsel sudah terisi. Anda melihatnya sebelum dikirim.</string>
+    <string name="maker_title">Petunjuk latar belakang untuk ponsel Anda</string>
+    <string name="maker_intro">Sebagian produsen menghentikan aplikasi di latar belakang, apa pun yang diizinkan Android. Nama menu bisa sedikit berbeda antarversi.</string>
+    <string name="maker_intro_known">Ponsel %1$s menghentikan aplikasi di latar belakang, apa pun yang diizinkan Android. Nama menu bisa sedikit berbeda antarversi.</string>
+    <string name="maker_app_settings">Setelan aplikasi</string>
+    <string name="maker_samsung">Buka Setelan, Aplikasi, SyncPipit, Baterai, lalu pilih Tidak dibatasi.\nBuka Setelan, Baterai, Batas penggunaan latar belakang.\nTambahkan SyncPipit ke “Aplikasi yang tidak pernah tidur otomatis”.</string>
+    <string name="maker_xiaomi">Buka Setelan, Aplikasi, Kelola aplikasi, SyncPipit.\nAktifkan Mulai otomatis di latar belakang.\nDi Penghemat baterai, pilih Tanpa batasan.\nBuka aplikasi terbaru, tekan lama SyncPipit, lalu ketuk ikon gembok.</string>
+    <string name="maker_oneplus">Buka Setelan, Aplikasi, Manajemen aplikasi, SyncPipit, Penggunaan baterai.\nAktifkan Izinkan aktivitas latar belakang dan Izinkan peluncuran otomatis.\nBuka aplikasi terbaru, ketuk menu pada SyncPipit, lalu pilih Kunci.</string>
+    <string name="maker_oppo">Buka Setelan, Aplikasi, Manajemen aplikasi, SyncPipit, Penggunaan baterai.\nAktifkan Izinkan aktivitas latar belakang dan Izinkan peluncuran otomatis.\nBuka aplikasi terbaru, ketuk menu pada SyncPipit, lalu pilih Kunci.</string>
+    <string name="maker_huawei">Buka Setelan, Baterai, Peluncuran aplikasi.\nCari SyncPipit dan matikan Kelola secara otomatis.\nDi jendela yang muncul, izinkan Peluncuran otomatis, Peluncuran sekunder, dan Jalankan di latar belakang.</string>
+    <string name="maker_vivo">Buka Setelan, Baterai, Manajemen konsumsi daya latar belakang.\nPilih SyncPipit dan izinkan pemakaian daya tinggi di latar belakang.\nBuka Setelan, Aplikasi, Mulai otomatis, lalu aktifkan SyncPipit.</string>
+
+    <!-- About -->
+    <string name="about_title">Tentang</string>
+    <string name="about_text">Menjaga folder di perangkat ini tetap selaras dengan penyimpanan pilihan Anda. Gratis, tanpa iklan, dan kode sumbernya terbuka untuk publik.</string>
+    <string name="about_source">Kode sumber</string>
+    <string name="about_licenses_summary">Perangkat lunak yang menjadi dasar aplikasi ini</string>
+    <string name="about_trademarks">Nama layanan adalah milik pemiliknya masing-masing. SyncPipit tidak terkait dengan satu pun dari mereka.</string>
+    <string name="privacy_title">Privasi, dalam bahasa sederhana</string>
+    <string name="privacy_files">File Anda hanya pergi ke tempat yang Anda tuju: dari perangkat ini langsung ke penyimpanan yang Anda hubungkan, dan sebaliknya.</string>
+    <string name="privacy_no_tracking">Aplikasi ini tanpa analitik, tanpa iklan, dan tanpa akun pengguna. Pengembang tidak menerima apa pun tentang Anda atau file Anda.</string>
+    <string name="privacy_contacts">Aplikasi menghubungi layanan penyimpanan yang Anda siapkan dan, untuk mencari pembaruan, GitHub. GitHub lalu melihat alamat IP Anda, seperti situs web mana pun. Anda bisa mematikan pemeriksaan pembaruan.</string>
+    <string name="privacy_secrets">Data login disimpan terenkripsi di perangkat ini, dengan kunci di Keystore Android. Data itu hanya keluar dalam cadangan yang Anda lindungi dengan sandi.</string>
+    <string name="privacy_location">Jika Anda mengizinkan akses lokasi, akses itu hanya dipakai untuk membaca nama jaringan Wi-Fi saat ini.</string>
+    <string name="privacy_delete">Untuk menghapus semua yang diketahui aplikasi, hapus akun Anda atau uninstal aplikasinya.</string>
+    <string name="licenses_title">Lisensi</string>
+    <string name="licenses_intro">SyncPipit memakai proyek-proyek berikut. Ketuk salah satu untuk membaca lisensinya.</string>
+    <string name="licenses_app">Aplikasi</string>
+    <string name="licenses_engine">Mesin transfer</string>
+    <plurals name="licenses_count">
+        <item quantity="other">%1$d proyek</item>
+    </plurals>
+</resources>

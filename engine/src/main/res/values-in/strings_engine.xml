@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the connection steps and of the page the browser shows after a sign-in. -->
+<resources>
+    <string name="engine_code_needed">Masukkan kode verifikasi dua langkah akun Anda.</string>
+    <string name="engine_code_apple">Masukkan kode yang tampil di perangkat Apple Anda, atau ketik sms untuk menerima SMS.</string>
+    <string name="engine_code_sms">Masukkan kode dari SMS.</string>
+    <string name="engine_choose_library">Pilih pustaka</string>
+    <string name="engine_choose_site">Pilih situs</string>
+    <string name="engine_choose_shared_drive">Pilih drive bersama</string>
+    <string name="engine_choose_team">Pilih tim</string>
+    <string name="engine_choose_workspace">Pilih ruang kerja</string>
+    <string name="engine_choose_phone">Kirim kode ke</string>
+    <string name="engine_choose_other">Pilih opsi</string>
+    <string name="engine_no_browser_login">Server ini tidak menyediakan login lewat browser. Login dengan nama pengguna dan sandi aplikasi.</string>
+    <string name="engine_page_done_title">Anda sudah login</string>
+    <string name="engine_page_done_text">Anda bisa kembali ke SyncPipit. Tab ini boleh ditutup.</string>
+    <string name="engine_page_done_button">Kembali ke SyncPipit</string>
+    <string name="engine_page_failed_title">Login tidak berhasil</string>
+    <string name="engine_page_failed_text">Kembali ke SyncPipit dan coba lagi.</string>
+</resources>

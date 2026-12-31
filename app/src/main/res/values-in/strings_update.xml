@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Updates -->
+    <string name="update_title">Pembaruan</string>
+    <string name="update_badge">%1$s tersedia</string>
+    <string name="update_channel">Pembaruan aplikasi</string>
+    <string name="update_channel_description">Memberi tahu saat versi baru SyncPipit terbit</string>
+    <string name="update_notification_title">SyncPipit %1$s tersedia</string>
+    <string name="update_notification_text">Lihat yang baru dan instal</string>
+    <string name="update_ready_title">Pembaruan siap</string>
+    <string name="update_ready_text">Ketuk untuk mengonfirmasi instalasi</string>
+    <string name="update_installed">Versi terpasang</string>
+    <string name="update_check">Periksa pembaruan</string>
+    <string name="update_checking">Memeriksa…</string>
+    <string name="update_checked">Terakhir diperiksa: %1$s</string>
+    <string name="update_never_checked">Belum diperiksa</string>
+    <string name="update_current">Ini versi terbaru.</string>
+    <string name="update_newer">Versi %1$s sudah terbit.</string>
+    <string name="update_no_release">Belum ada versi yang diterbitkan.</string>
+    <string name="update_rate_limited">GitHub hanya mengizinkan beberapa pemeriksaan per jam dari satu koneksi. Coba lagi setelah %1$s.</string>
+    <string name="update_offline">GitHub tidak bisa dijangkau. Periksa koneksi internet.</string>
+    <string name="update_unusable">Jawaban dari GitHub tidak berisi versi untuk perangkat ini. Coba lagi nanti.</string>
+    <string name="update_install">Unduh dan instal</string>
+    <string name="update_install_ready">Instal</string>
+    <string name="update_retry">Coba lagi</string>
+    <string name="update_skip">Lewati versi ini</string>
+    <string name="update_skipped">Anda melewati versi ini, jadi tidak ada notifikasi tentangnya.</string>
+    <string name="update_progress">%1$s dari %2$s</string>
+    <string name="update_verifying">Memeriksa unduhan…</string>
+    <string name="update_installing">Menginstal. Android mungkin meminta konfirmasi Anda.</string>
+    <string name="update_notes">Yang baru</string>
+    <string name="update_page">Buka di GitHub</string>
+    <string name="update_auto">Periksa otomatis</string>
+    <string name="update_auto_summary">Sekali sehari. Tidak ada yang diinstal tanpa Anda.</string>
+    <string name="update_wifi_only">Unduh hanya lewat Wi-Fi</string>
+    <string name="update_note">Pembaruan berasal dari halaman proyek di GitHub. Sebelum menginstal, aplikasi memeriksa bahwa file-nya lengkap dan ditandatangani dengan kunci yang sama seperti versi ini. Tidak ada yang dikirim selain permintaan itu sendiri.</string>
+    <string name="update_mobile_title">Unduh tanpa Wi-Fi?</string>
+    <string name="update_mobile_text">Anda memakai data seluler atau Wi-Fi dengan kuota terbatas. Ukuran unduhan %1$s.</string>
+    <string name="update_mobile_confirm">Unduh</string>
+    <string name="update_permission">Versi baru sudah diunduh dan diperiksa. Android memerlukan izin Anda sebelum SyncPipit bisa menginstalnya. Hanya pembaruan aplikasi ini sendiri yang pernah diinstal.</string>
+    <string name="update_error_download">Unduhan terputus. Akan dilanjutkan dari titik yang sama saat Anda mencoba lagi.</string>
+    <string name="update_error_storage">Ruang kosong di perangkat ini tidak cukup.</string>
+    <string name="update_error_no_digest">Rilis ini tidak punya checksum, sehingga unduhan tidak bisa diverifikasi. Tidak diinstal.</string>
+    <string name="update_error_digest">Unduhan rusak dan sudah dihapus. Coba lagi.</string>
+    <string name="update_error_signature">File ini bukan pembaruan SyncPipit asli dan sudah dihapus. Harap laporkan.</string>
+    <string name="update_error_not_newer">File ini tidak lebih baru dari versi terpasang. Tidak ada yang diubah.</string>
+    <string name="update_error_cancelled">Instalasi dibatalkan. Unduhan disimpan.</string>
+    <string name="update_error_blocked">Android atau aplikasi keamanan memblokir instalasi.</string>
+    <string name="update_error_conflict">Android menolak versi ini. Versi ini tidak cocok dengan perangkat atau aplikasi yang terpasang.</string>
+    <string name="update_error_install">Android tidak bisa menginstal pembaruan.</string>
+</resources>

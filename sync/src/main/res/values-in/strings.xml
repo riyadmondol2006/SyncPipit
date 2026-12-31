@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_channel_syncing">Sinkronisasi</string>
+    <string name="sync_channel_syncing_about">Progres saat file disalin</string>
+    <string name="sync_channel_watching">Pemantauan</string>
+    <string name="sync_channel_watching_about">Ditampilkan saat folder dipantau untuk file baru, atau saat sinkronisasi menunggu Wi-Fi atau pengisi daya. Anda bisa mematikan yang ini.</string>
+    <string name="sync_channel_results">Hasil</string>
+    <string name="sync_channel_results_about">Yang diubah oleh sinkronisasi yang selesai</string>
+    <string name="sync_channel_problems">Masalah</string>
+    <string name="sync_channel_problems_about">Sinkronisasi gagal, konflik, dan penghapusan yang menunggu keputusan Anda</string>
+    <string name="sync_channel_updates">Pembaruan</string>
+    <string name="sync_channel_updates_about">Versi baru SyncPipit</string>
+
+    <string name="sync_syncing">Menyinkronkan</string>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_syncing_pair">Menyinkronkan %1$s</string>
+    <string name="sync_phase_starting">Bersiap</string>
+    <string name="sync_phase_waking">Membangunkan server</string>
+    <string name="sync_phase_looking">Mencari perubahan</string>
+    <string name="sync_phase_stopping">Menghentikan</string>
+    <!-- The quantity is the total. -->
+    <plurals name="sync_progress">
+        <item quantity="other">%1$d dari %2$d file</item>
+    </plurals>
+    <!-- %3$s: amount of data, e.g. 3.4 MB -->
+    <plurals name="sync_progress_speed">
+        <item quantity="other">%1$d dari %2$d file, %3$s per detik</item>
+    </plurals>
+    <string name="sync_action_stop">Hentikan</string>
+    <plurals name="sync_waiting_pairs">
+        <item quantity="other">%1$d lagi menunggu</item>
+    </plurals>
+
+    <plurals name="sync_watching_folders">
+        <item quantity="other">Memantau %1$d folder</item>
+    </plurals>
+    <string name="sync_watching_text">File baru diunggah begitu disimpan</string>
+    <string name="sync_waiting_title">Sinkronisasi menunggu</string>
+    <string name="sync_waiting_text">Akan dimulai saat syarat jaringan dan baterai Anda terpenuhi</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_held_title">%1$s perlu keputusan Anda</string>
+    <plurals name="sync_held_deletes">
+        <item quantity="other">Sinkronisasi akan menghapus %1$d file. Belum ada yang dihapus. Periksa daftarnya sebelum dilanjutkan.</item>
+    </plurals>
+    <string name="sync_held_empty">Satu sisi tiba-tiba kosong. Belum ada yang dihapus. Periksa kedua folder sebelum sinkronisasi dilanjutkan.</string>
+    <string name="sync_held_review">Sinkronisasi pertama akan menghapus atau mengganti file yang ada sekarang. Periksa daftarnya sebelum dilanjutkan.</string>
+    <plurals name="sync_conflicts_title">
+        <item quantity="other">%1$d file diubah di kedua sisi</item>
+    </plurals>
+    <string name="sync_conflicts_text">Di %1$s. Tidak ada versi yang hilang. Buka aplikasi untuk melihatnya.</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_done_title">%1$s tersinkron</string>
+    <plurals name="sync_uploaded">
+        <item quantity="other">%1$d file diunggah</item>
+    </plurals>
+    <plurals name="sync_downloaded">
+        <item quantity="other">%1$d file diunduh</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="other">%1$d file dihapus</item>
+    </plurals>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_failed_title">%1$s tidak bisa disinkronkan</string>
+    <!-- %2$s: name of a folder pair -->
+    <plurals name="sync_partial_title">
+        <item quantity="other">%1$d file di %2$s tidak bisa disinkronkan</item>
+    </plurals>
+    <string name="sync_stale_title">%1$s sudah lama tidak disinkronkan</string>
+    <plurals name="sync_stale_text">
+        <item quantity="other">Sinkronisasi lengkap terakhir %1$d hari lalu. Buka aplikasi untuk melihat apa yang menghalanginya.</item>
+    </plurals>
+
+    <string name="sync_error_no_network">Tidak ada koneksi jaringan. Sinkronisasi berikutnya akan mencoba lagi.</string>
+    <string name="sync_error_unreachable">Server tidak menjawab. Pastikan server menyala dan bisa dijangkau dari jaringan ini.</string>
+    <string name="sync_error_sign_in">Masa berlaku login sudah habis. Hubungkan ulang akun agar sinkronisasi berlanjut.</string>
+    <string name="sync_error_denied">Akses ditolak. Periksa izin folder dan akun.</string>
+    <string name="sync_error_quota">Akun penuh. Kosongkan ruang di sana atau ganti paket, lalu sinkronkan lagi.</string>
+    <string name="sync_error_device_full">Perangkat ini hampir penuh. Kosongkan ruang, lalu sinkronkan lagi.</string>
+    <string name="sync_error_rate">Layanan meminta jeda. Sinkronisasi berikutnya akan mencoba lagi.</string>
+    <string name="sync_error_local_missing">Folder di perangkat ini tidak ada. Jika ada di kartu SD atau drive USB, sambungkan lagi. Belum ada yang dihapus.</string>
+    <string name="sync_error_remote_missing">Folder remote tidak ada. Buat lagi atau pilih yang lain. Belum ada yang dihapus.</string>
+    <string name="sync_error_not_writable">Folder di perangkat ini tidak bisa ditulisi.</string>
+    <string name="sync_error_permission">SyncPipit tidak diizinkan membaca file Anda. Izinkan akses ke semua file di setelan.</string>
+    <string name="sync_error_identity">Identitas server tidak bisa dipastikan atau telah berubah. Hubungkan ulang akun untuk memeriksanya.</string>
+    <string name="sync_error_server">Server melaporkan kesalahan. Sinkronisasi berikutnya akan mencoba lagi.</string>
+    <string name="sync_error_other">Buka aplikasi untuk melihat apa yang terjadi.</string>
+</resources>

@@ -1,0 +1,663 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="main_add">Tambah</string>
+    <string name="main_cancel">Batal</string>
+    <string name="main_close">Tutup</string>
+    <string name="main_collapsed">Diciutkan</string>
+    <string name="main_create">Buat</string>
+    <string name="main_expanded">Diluaskan</string>
+    <string name="main_more_options">Opsi lainnya</string>
+    <string name="main_no">Tidak</string>
+    <string name="main_off">Nonaktif</string>
+    <string name="main_ok">Oke</string>
+    <string name="main_on">Aktif</string>
+    <string name="main_retry">Coba lagi</string>
+    <string name="main_save">Simpan</string>
+    <string name="main_yes">Ya</string>
+    <string name="tab_home">Beranda</string>
+    <string name="tab_activity">Aktivitas</string>
+    <string name="tab_folders">Folder</string>
+    <string name="tab_more">Lainnya</string>
+
+    <!-- Numbers and times. %1$s is a number that is already formatted for the language. -->
+    <string name="fmt_bytes">%1$s B</string>
+    <string name="fmt_kb">%1$s kB</string>
+    <string name="fmt_mb">%1$s MB</string>
+    <string name="fmt_gb">%1$s GB</string>
+    <string name="fmt_tb">%1$s TB</string>
+    <string name="fmt_pb">%1$s PB</string>
+    <string name="fmt_per_second">%1$s/dtk</string>
+    <string name="fmt_just_now">baru saja</string>
+    <string name="fmt_in_a_moment">sebentar lagi</string>
+    <string name="fmt_today">Hari ini</string>
+    <string name="fmt_yesterday">Kemarin</string>
+    <string name="fmt_days_short">%1$s hr</string>
+    <string name="fmt_hours_short">%1$s j</string>
+    <string name="fmt_minutes_short">%1$s mnt</string>
+    <string name="fmt_seconds_short">%1$s dtk</string>
+    <!-- Two parts of a duration: "1 h" and "12 min" -->
+    <string name="fmt_two_units">%1$s %2$s</string>
+    <string name="fmt_about_left">sekitar %1$s lagi</string>
+    <string name="fmt_under_a_minute_left">kurang dari satu menit lagi</string>
+    <!-- A date and a time of day -->
+    <string name="fmt_date_time">%1$s, %2$s</string>
+
+    <!-- What went wrong -->
+    <string name="err_no_network">Tidak ada koneksi internet.</string>
+    <string name="err_host_not_found">Server tidak ditemukan.</string>
+    <string name="err_timeout">Server terlalu lama menjawab.</string>
+    <string name="err_sign_in_expired">Masa berlaku login sudah habis.</string>
+    <string name="err_access_denied">Akses ditolak.</string>
+    <string name="err_quota_full">Penyimpanan remote penuh.</string>
+    <string name="err_device_full">Ruang penyimpanan perangkat ini habis.</string>
+    <string name="err_rate_limited">Layanan meminta kami memperlambat.</string>
+    <string name="err_local_folder_missing">Folder di perangkat tidak ada.</string>
+    <string name="err_remote_folder_missing">File atau folder di remote tidak ada.</string>
+    <string name="err_local_not_writable">Folder di perangkat tidak bisa ditulisi.</string>
+    <string name="err_file_changed">File berubah saat sedang disalin.</string>
+    <string name="err_file_too_large">File terlalu besar untuk layanan ini.</string>
+    <string name="err_invalid_name">Sisi lain tidak menerima nama file ini.</string>
+    <string name="err_certificate">Sertifikat server tidak tepercaya.</string>
+    <string name="err_host_key">Identitas server telah berubah.</string>
+    <string name="err_verify_failed">Salinan tidak cocok dengan aslinya.</string>
+    <string name="err_storage_permission">SyncPipit tidak diizinkan membaca file Anda.</string>
+    <string name="err_server_error">Server melaporkan masalah.</string>
+    <string name="err_cancelled">Sinkronisasi dihentikan.</string>
+    <string name="err_unknown">Terjadi kesalahan tak terduga.</string>
+
+    <!-- What to do about it -->
+    <string name="fix_no_network">Sinkronisasi berlanjut sendiri setelah Anda online lagi.</string>
+    <string name="fix_host_not_found">Periksa alamat server, dan pastikan perangkat ini ada di jaringan yang benar.</string>
+    <string name="fix_timeout">Pastikan server berjalan. Sinkronisasi akan dicoba lagi nanti.</string>
+    <string name="fix_sign_in_expired">Hubungkan ulang akun agar sinkronisasi berlanjut.</string>
+    <string name="fix_access_denied">Pastikan akun ini boleh membaca dan mengubah folder, dan tidak ada aplikasi lain yang sedang membuka filenya.</string>
+    <string name="fix_quota_full">Kosongkan ruang di remote atau tambah penyimpanan. Tidak ada yang hilang.</string>
+    <string name="fix_device_full">Kosongkan ruang di perangkat ini, lalu sinkronkan lagi.</string>
+    <string name="fix_rate_limited">Anda tidak perlu melakukan apa pun. Sinkronisasi akan dicoba lagi setelah jeda.</string>
+    <string name="fix_local_folder_missing">Pastikan kartu SD atau drive USB tersambung, atau pilih folder lain. Tidak ada yang dihapus di remote.</string>
+    <string name="fix_remote_folder_missing">Mungkin sudah dipindahkan atau diganti nama. Pilih lagi foldernya. Tidak ada yang dihapus di perangkat ini.</string>
+    <string name="fix_local_not_writable">Pilih folder lain, atau metode yang hanya mengunggah.</string>
+    <string name="fix_file_changed">Anda tidak perlu melakukan apa pun. File akan disalin pada sinkronisasi berikutnya.</string>
+    <string name="fix_file_too_large">Lewati file ini dengan batas ukuran atau pola di pasangan folder.</string>
+    <string name="fix_invalid_name">Ganti nama file, atau lewati dengan pola di pasangan folder.</string>
+    <string name="fix_certificate">Jika Anda tidak menduga hal ini, jangan lanjutkan. Jika tidak, hubungkan ulang akun dan periksa sertifikatnya.</string>
+    <string name="fix_host_key">Jika server tidak dipasang ulang, mungkin ada yang menyadap koneksi. Hubungkan ulang akun untuk memeriksanya.</string>
+    <string name="fix_verify_failed">Salinan yang rusak sudah dibuang. Sinkronisasi akan dicoba lagi.</string>
+    <string name="fix_storage_permission">Izinkan akses file agar sinkronisasi bisa berlanjut.</string>
+    <string name="fix_server_error">Biasanya ini hanya sementara. Sinkronisasi akan dicoba lagi nanti.</string>
+    <string name="fix_cancelled">File yang sudah disalin tetap di tempatnya. Sisanya disalin pada sinkronisasi berikutnya.</string>
+    <string name="fix_unknown">Coba lagi. Jika terus terjadi, detail di bawah membantu menemukan penyebabnya.</string>
+    <string name="fix_open_account">Buka akun</string>
+    <string name="fix_open_pair">Buka pasangan folder</string>
+    <string name="fix_open_permissions">Buka izin</string>
+
+    <!-- Home -->
+    <string name="home_ok">Semua sudah terbaru</string>
+    <string name="home_syncing">Menyinkronkan</string>
+    <string name="home_attention">Perlu perhatian</string>
+    <string name="home_paused">Dijeda</string>
+    <string name="home_first">Siap disinkronkan</string>
+    <string name="home_first_text">Belum semua folder disinkronkan.</string>
+    <string name="home_nothing">Belum ada yang perlu disinkronkan</string>
+    <string name="home_nothing_text">Hubungkan layanan penyimpanan dulu. Lalu pilih folder mana yang ingin tetap sinkron.</string>
+    <string name="home_no_pairs_text">Pilih satu folder di perangkat ini dan satu di akun Anda agar keduanya tetap sinkron.</string>
+    <string name="home_last_sync">Terakhir disinkronkan %1$s</string>
+    <string name="home_next">Berikutnya %1$s</string>
+    <string name="home_next_now">Berikutnya secepatnya</string>
+    <string name="home_sync_now">Sinkronkan sekarang</string>
+    <string name="home_stop">Hentikan</string>
+    <string name="home_add_account">Tambah akun</string>
+    <string name="home_files_of">%1$s dari %2$s file</string>
+    <string name="home_then">Lalu: %1$s</string>
+    <string name="home_recent">Sinkronisasi terakhir</string>
+    <string name="home_accounts">Akun</string>
+    <string name="home_free_of">%1$s kosong dari %2$s</string>
+    <string name="home_free">%1$s kosong</string>
+    <string name="home_used">%1$s terpakai</string>
+    <string name="home_quota_unknown">Layanan ini tidak melaporkan ruang penyimpanannya.</string>
+
+    <!-- Cards on Home -->
+    <string name="card_allow">Izinkan</string>
+    <string name="card_review">Tinjau</string>
+    <string name="card_reconnect">Hubungkan ulang</string>
+    <string name="card_choose">Pilih</string>
+    <string name="card_details">Lihat detail</string>
+    <string name="card_see_why">Lihat alasannya</string>
+    <string name="card_storage_title">Akses file nonaktif</string>
+    <string name="card_storage_text">SyncPipit tidak bisa melihat folder Anda, jadi tidak ada yang disinkronkan.</string>
+    <string name="card_sign_in_title">%1$s: login lagi</string>
+    <string name="card_sign_in_text">Masa berlaku login sudah habis. Folder di akun ini tidak disinkronkan.</string>
+    <string name="card_held_title">%1$s: penghapusan ditahan</string>
+    <string name="card_review_title">%1$s: periksa sebelum sinkronisasi pertama</string>
+    <string name="card_review_text">Metode ini bisa menghapus file. Lihat dulu apa yang akan dilakukannya, lalu mulai.</string>
+    <string name="card_conflicts_text">File berikut berubah di kedua sisi. Pilih versi yang ingin disimpan.</string>
+    <string name="card_failed_title">%1$s: tidak semuanya tersinkron</string>
+    <string name="card_failed_text">Sinkronisasi terakhir tidak selesai.</string>
+    <string name="card_stale_title">%1$s sudah lama tidak disinkronkan</string>
+    <string name="card_stale_text">Sinkronisasi terakhir yang berhasil: %1$s.</string>
+    <string name="card_battery_title">Android mungkin menghentikan sinkronisasi latar belakang</string>
+    <string name="card_battery_text">Izinkan SyncPipit berjalan di latar belakang agar sinkronisasi terjadwal tidak terlewat.</string>
+    <string name="card_notifications_title">Notifikasi nonaktif</string>
+    <string name="card_notifications_text">Anda tidak akan diberi tahu saat sinkronisasi gagal atau butuh jawaban.</string>
+
+    <!-- Manual sync on mobile data -->
+    <string name="mobile_title">Sinkronkan dengan data seluler?</string>
+    <string name="mobile_text">Anda tidak memakai Wi-Fi. Sinkronisasi sekarang bisa menghabiskan banyak kuota.</string>
+    <string name="mobile_dont_ask">Jangan tanya lagi</string>
+    <string name="mobile_sync">Sinkronkan sekarang</string>
+    <string name="mobile_wait">Jangan sekarang</string>
+
+    <!-- Totals of a run -->
+    <string name="count_uploaded">Diunggah</string>
+    <string name="count_downloaded">Diunduh</string>
+    <string name="count_deleted_device">Dihapus di perangkat</string>
+    <string name="count_deleted_remote">Dihapus di remote</string>
+    <string name="sum_nothing">Tidak ada perubahan</string>
+
+    <!-- Where a folder is -->
+    <string name="place_internal">Penyimpanan internal</string>
+    <string name="place_removable">Kartu SD atau drive USB</string>
+    <string name="place_other_app">Aplikasi lain</string>
+    <!-- The storage or account, then the folder on it -->
+    <string name="place_on_storage">%1$s: %2$s</string>
+    <string name="place_whole_account">semuanya</string>
+
+    <!-- Sync methods -->
+    <string name="method_two_way">Dua arah</string>
+    <string name="method_two_way_text">Kedua sisi menjadi sama. File yang Anda hapus di satu sisi juga dihapus di sisi lain.</string>
+    <string name="method_upload_only">Unggah</string>
+    <string name="method_upload_only_text">File baru dan yang berubah dikirim ke remote. Tidak ada yang dihapus di kedua sisi.</string>
+    <string name="method_upload_then_delete">Unggah, lalu hapus di sini</string>
+    <string name="method_upload_then_delete_text">File dikirim ke remote. Setelah salinannya dipastikan ada di sana, file dihapus dari perangkat ini.</string>
+    <string name="method_upload_mirror">Cerminkan ke remote</string>
+    <string name="method_upload_mirror_text">Menjadikan remote salinan persis perangkat ini. File yang hanya ada di remote dihapus di sana.</string>
+    <string name="method_download_only">Unduh</string>
+    <string name="method_download_only_text">File baru dan yang berubah dikirim ke perangkat ini. Tidak ada yang dihapus di kedua sisi.</string>
+    <string name="method_download_then_delete">Unduh, lalu hapus di sana</string>
+    <string name="method_download_then_delete_text">File dikirim ke perangkat ini. Setelah salinannya dipastikan ada di sini, file dihapus dari remote.</string>
+    <string name="method_download_mirror">Cerminkan ke perangkat</string>
+    <string name="method_download_mirror_text">Menjadikan perangkat ini salinan persis remote. File yang hanya ada di perangkat ini dihapus di sini.</string>
+    <string name="method_picker">Cara sinkronisasi</string>
+    <string name="method_group_both">Dua arah</string>
+    <string name="method_group_up">Dari perangkat ke remote</string>
+    <string name="method_group_down">Dari remote ke perangkat</string>
+    <string name="method_read_only">SyncPipit tidak bisa menulis ke folder perangkat yang dipilih, jadi metode yang mengubahnya tidak tersedia.</string>
+
+    <!-- Why a pair is not syncing by itself: short, then as a sentence -->
+    <string name="blocker_autosync_off">Sinkronisasi otomatis nonaktif</string>
+    <string name="blocker_autosync_off_text">Sinkronisasi otomatis dimatikan. Folder hanya disinkronkan saat Anda memulainya.</string>
+    <string name="blocker_pair_off">Dimatikan</string>
+    <string name="blocker_pair_off_text">Dimatikan. Aktifkan di tab Folder agar sinkron lagi.</string>
+    <string name="blocker_pair_autosync_off">Hanya manual</string>
+    <string name="blocker_pair_autosync_off_text">Sinkronisasi otomatis nonaktif untuk pasangan folder ini. Hanya sinkron saat Anda memulainya.</string>
+    <string name="blocker_needs_review">Perlu ditinjau</string>
+    <string name="blocker_needs_review_text">Menunggu Anda melihat apa yang akan dilakukan sinkronisasi berikutnya.</string>
+    <string name="blocker_storage_permission">Tanpa akses file</string>
+    <string name="blocker_storage_permission_text">SyncPipit belum diizinkan membaca file Anda.</string>
+    <string name="blocker_sign_in">Login lagi</string>
+    <string name="blocker_sign_in_text">Akun ini meminta Anda login lagi.</string>
+    <string name="blocker_no_internet">Tidak ada internet</string>
+    <string name="blocker_no_internet_text">Tidak ada koneksi internet. Sinkronisasi berlanjut setelah Anda online.</string>
+    <string name="blocker_waiting_for_wifi">Menunggu Wi-Fi</string>
+    <string name="blocker_waiting_for_wifi_text">Menunggu Wi-Fi. Data seluler tidak dipakai untuk sinkronisasi otomatis.</string>
+    <string name="blocker_metered_wifi">Wi-Fi berbayar</string>
+    <string name="blocker_metered_wifi_text">Wi-Fi ini dianggap berbayar. Sinkronisasi menunggu jaringan lain.</string>
+    <string name="blocker_wifi_not_allowed">Bukan di Wi-Fi ini</string>
+    <string name="blocker_wifi_not_allowed_text">Jaringan Wi-Fi ini tidak Anda izinkan untuk sinkronisasi.</string>
+    <string name="blocker_wifi_name_unknown">Nama Wi-Fi tidak diketahui</string>
+    <string name="blocker_wifi_name_unknown_text">SyncPipit tidak bisa melihat Wi-Fi mana ini. Aktifkan lokasi dan izinkan untuk aplikasi ini, atau hapus aturan jaringannya.</string>
+    <string name="blocker_roaming">Roaming</string>
+    <string name="blocker_roaming_text">Anda sedang roaming. Sinkronisasi menunggu sampai Anda kembali ke jaringan sendiri.</string>
+    <string name="blocker_slow_mobile">Koneksi lambat</string>
+    <string name="blocker_slow_mobile_text">Koneksi seluler lambat. Sinkronisasi menunggu koneksi yang lebih cepat.</string>
+    <string name="blocker_not_charging">Menunggu pengisi daya</string>
+    <string name="blocker_not_charging_text">Menunggu pengisi daya. Diatur agar sinkron hanya saat mengisi daya.</string>
+    <string name="blocker_battery_low">Baterai lemah</string>
+    <string name="blocker_battery_low_text">Baterai di bawah batas Anda. Sinkronisasi berlanjut setelah diisi.</string>
+    <string name="blocker_battery_saver">Penghemat Baterai aktif</string>
+    <string name="blocker_battery_saver_text">Penghemat Baterai aktif. Sinkronisasi berlanjut setelah dimatikan.</string>
+    <string name="blocker_account_wifi_only">Bukan di Wi-Fi akun</string>
+    <string name="blocker_account_wifi_only_text">Akun ini hanya dipakai di jaringan Wi-Fi tertentu, dan ini bukan salah satunya.</string>
+
+    <!-- Status of a pair -->
+    <string name="status_syncing">Menyinkronkan</string>
+    <string name="status_queued">Antrean berikutnya</string>
+    <string name="status_off">Nonaktif</string>
+    <string name="status_held">Penghapusan ditahan</string>
+    <string name="status_needs_review">Perlu ditinjau</string>
+    <string name="status_sign_in">Login lagi</string>
+    <string name="status_storage">Tanpa akses file</string>
+    <string name="status_failed">Sinkronisasi terakhir gagal</string>
+    <string name="status_never">Belum disinkronkan</string>
+    <string name="status_up_to_date">Sudah terbaru</string>
+    <string name="phase_idle">Menganggur</string>
+    <string name="phase_waking">Membangunkan server</string>
+    <string name="phase_scanning_device">Memeriksa folder perangkat</string>
+    <string name="phase_scanning_remote">Memeriksa folder remote</string>
+    <string name="phase_comparing">Membandingkan kedua sisi</string>
+    <string name="phase_transferring">Menyalin file</string>
+    <string name="phase_cleaning">Menyelesaikan</string>
+    <string name="phase_cancelling">Menghentikan</string>
+
+    <!-- Runs -->
+    <string name="run_title">Sinkronisasi</string>
+    <string name="run_running">Berjalan</string>
+    <string name="run_success">Selesai</string>
+    <string name="run_partial">Selesai sebagian</string>
+    <string name="run_failed">Gagal</string>
+    <string name="run_cancelled">Dihentikan</string>
+    <string name="run_held">Penghapusan ditahan</string>
+    <!-- How a run started, and when -->
+    <string name="run_how_when">%1$s · %2$s</string>
+    <string name="run_open">Buka sinkronisasi ini</string>
+    <string name="run_started">Dimulai</string>
+    <string name="run_duration">Durasi</string>
+    <string name="run_reason">Dimulai oleh</string>
+    <string name="run_sent">Terkirim</string>
+    <string name="run_received">Diterima</string>
+    <string name="run_skipped">File dilewati</string>
+    <string name="run_conflicts">Konflik</string>
+    <string name="run_failed_files">File gagal</string>
+    <string name="run_events">Yang terjadi</string>
+    <string name="run_gone">Sinkronisasi ini sudah tidak tersimpan</string>
+    <string name="run_gone_text">Riwayatnya dihapus atau lebih lama dari masa simpan yang Anda atur.</string>
+    <string name="trigger_manual">Anda</string>
+    <string name="trigger_schedule">Jadwal</string>
+    <string name="trigger_instant">File baru</string>
+    <string name="trigger_retry">Percobaan ulang</string>
+    <string name="trigger_automation">Otomatisasi</string>
+    <string name="trigger_preview">Pratinjau</string>
+
+    <!-- Activity -->
+    <string name="activity_all">Semua</string>
+    <string name="activity_all_folders">Semua folder</string>
+    <string name="activity_uploads">Unggahan</string>
+    <string name="activity_downloads">Unduhan</string>
+    <string name="activity_deletes">Penghapusan</string>
+    <string name="activity_conflicts">Konflik</string>
+    <string name="activity_problems">Masalah</string>
+    <string name="activity_search">Cari aktivitas</string>
+    <string name="activity_search_hint">Nama file atau folder</string>
+    <string name="activity_search_clear">Hapus pencarian</string>
+    <string name="activity_search_close">Tutup pencarian</string>
+    <string name="activity_hide_skipped">Sembunyikan file dilewati</string>
+    <string name="activity_show_skipped">Tampilkan file dilewati</string>
+    <string name="activity_clear">Hapus riwayat</string>
+    <string name="activity_clear_title">Hapus riwayat?</string>
+    <string name="activity_clear_text">Ini menghapus daftar sinkronisasi sebelumnya. File, pasangan folder, dan salinan sebelumnya tetap ada.</string>
+    <string name="activity_cleared">Riwayat dihapus</string>
+    <string name="activity_empty">Belum ada aktivitas</string>
+    <string name="activity_empty_text">Setelah sinkronisasi pertama, di sini Anda bisa melihat apa yang terjadi pada tiap file.</string>
+    <string name="activity_no_match">Tidak ada yang cocok</string>
+    <string name="activity_no_match_text">Tidak ada peristiwa yang sesuai dengan filter ini.</string>
+    <string name="activity_reset">Tampilkan semua</string>
+    <!-- %1$s is a file name -->
+    <string name="event_upload">%1$s diunggah</string>
+    <string name="event_download">%1$s diunduh</string>
+    <string name="event_uploading">Mengunggah</string>
+    <string name="event_downloading">Mengunduh</string>
+    <string name="event_delete_local">%1$s dihapus di perangkat ini</string>
+    <string name="event_delete_remote">%1$s dihapus di remote</string>
+    <string name="event_move_local">%1$s dipindahkan di perangkat ini</string>
+    <string name="event_move_remote">%1$s dipindahkan di remote</string>
+    <string name="event_mkdir_local">Folder %1$s dibuat di perangkat ini</string>
+    <string name="event_mkdir_remote">Folder %1$s dibuat di remote</string>
+    <string name="event_conflict">%1$s berubah di kedua sisi</string>
+    <string name="event_skipped">%1$s dilewati</string>
+    <string name="event_warning">Peringatan tentang %1$s</string>
+    <string name="event_warning_plain">Peringatan</string>
+    <string name="event_error">%1$s tidak bisa disinkronkan</string>
+    <string name="event_error_plain">Sinkronisasi mengalami masalah</string>
+    <string name="event_info">Catatan tentang %1$s</string>
+    <string name="event_info_plain">Catatan</string>
+    <string name="event_run_started">Sinkronisasi dimulai</string>
+    <string name="event_run_finished">Sinkronisasi selesai</string>
+    <string name="event_run_cancelled">Sinkronisasi dihentikan</string>
+    <string name="event_run_skipped">Sinkronisasi tidak dimulai</string>
+    <!-- The folder and size of a file -->
+    <string name="event_folder_size">%1$s · %2$s</string>
+    <string name="event_path">Jalur</string>
+    <string name="event_pair">Pasangan folder</string>
+    <string name="event_size">Ukuran</string>
+    <string name="event_time">Waktu</string>
+    <string name="event_show_detail">Tampilkan detail teknis</string>
+    <string name="event_hide_detail">Sembunyikan detail teknis</string>
+    <string name="event_open">Buka</string>
+    <string name="event_share">Bagikan</string>
+    <string name="event_fetch">Unduh lalu buka</string>
+    <string name="event_fetch_text">File ini tidak ada di perangkat ini. Salinannya akan diambil untuk dilihat.</string>
+    <string name="event_settle">Pilih versi yang ingin disimpan</string>
+    <string name="event_restore">Pulihkan salinan sebelumnya</string>
+    <string name="event_copy_path">Salin jalur</string>
+    <string name="event_copied">Disalin</string>
+    <string name="event_link">Dapatkan link publik</string>
+    <string name="event_link_title">Buat link publik?</string>
+    <string name="event_link_text">Siapa pun yang punya link ini bisa membuka %1$s tanpa login. Anda bisa menghapus link tersebut di aplikasi milik layanan.</string>
+    <string name="event_link_confirm">Buat dan salin</string>
+    <string name="event_link_none">Layanan ini tidak bisa membuat link publik.</string>
+    <string name="event_no_app">Tidak ada aplikasi di perangkat ini yang bisa membuka file ini.</string>
+
+    <!-- Files left out -->
+    <string name="skip_excluded">Dilewati karena pola atau aturan folder</string>
+    <string name="skip_hidden">File tersembunyi dilewati</string>
+    <string name="skip_not_included">Tidak cocok dengan pola yang disertakan</string>
+    <string name="skip_too_large">Lebih besar dari batas ukuran Anda</string>
+    <string name="skip_duplicate">Remote punya beberapa file dengan nama ini</string>
+    <string name="skip_case">File lain hanya berbeda huruf besar dan kecil</string>
+    <string name="skip_invalid_name">Sisi lain tidak menerima nama ini</string>
+    <string name="skip_unreadable">File tidak bisa dibaca</string>
+    <string name="skip_waiting_to_delete">Menunggu sebelum dihapus</string>
+    <string name="skip_changing">Masih sedang ditulis</string>
+    <string name="skip_conflict">Menunggu pilihan Anda di Konflik</string>
+    <string name="skip_symlink">Link ke tempat lain tidak diikuti</string>
+    <string name="skip_held">Ditahan sampai Anda memutuskan</string>
+
+    <!-- Folder pairs -->
+    <string name="folders_empty">Belum ada pasangan folder</string>
+    <string name="folders_empty_text">Pasangan folder menghubungkan folder di perangkat ini dengan folder di akun Anda dan menjaganya tetap sinkron.</string>
+    <string name="folders_test">Buat pasangan uji</string>
+    <string name="folders_test_text">Pasangan uji memakai dua folder baru yang kecil, jadi Anda bisa mencoba semuanya tanpa risiko.</string>
+    <string name="folders_test_made">Pasangan uji dibuat</string>
+    <string name="folders_test_where">Akun yang mana?</string>
+    <string name="folders_choose_one">Pilih pasangan folder untuk melihat detailnya.</string>
+    <string name="pair_new">Pasangan folder baru</string>
+    <string name="pair_create">Buat pasangan folder</string>
+    <string name="pair_edit">Edit pasangan folder</string>
+    <string name="pair_options">Opsi untuk %1$s</string>
+    <string name="pair_switch">Sinkronkan %1$s</string>
+    <string name="pair_sync">Sinkronkan pasangan ini</string>
+    <string name="pair_preview">Pratinjau perubahan</string>
+    <string name="pair_preview_short">Pratinjau</string>
+    <string name="pair_duplicate">Duplikatkan</string>
+    <string name="pair_copy_name">%1$s (salinan)</string>
+    <string name="pair_duplicated">Salinan dibuat. Tetap nonaktif sampai Anda memilih foldernya dan mengaktifkannya.</string>
+    <string name="pair_delete">Hapus</string>
+    <string name="pair_delete_confirm">Hapus pasangan</string>
+    <string name="pair_delete_title">Hapus pasangan folder %1$s?</string>
+    <string name="pair_delete_text">Hanya hubungannya yang dihapus. Semua file tetap di tempatnya, di perangkat ini dan di remote.</string>
+    <string name="pair_delete_text_encrypted">Hanya hubungannya yang dihapus. Semua file tetap di tempatnya. File terenkripsi di remote nanti hanya bisa dibaca dengan sandi Anda, jadi pastikan Anda masih menyimpannya.</string>
+    <string name="pair_deleted">%1$s dihapus. File-nya masih ada.</string>
+    <string name="pair_move_up">Naikkan</string>
+    <string name="pair_move_down">Turunkan</string>
+    <string name="pair_account_missing">Akun sudah dihapus</string>
+    <string name="pair_last">Terakhir disinkronkan %1$s</string>
+    <string name="pair_never">Belum pernah disinkronkan</string>
+    <string name="pair_manual_only">Hanya saat Anda memulainya</string>
+    <string name="pair_gone">Pasangan folder ini sudah tidak ada</string>
+    <string name="pair_gone_text">Sudah dihapus. File-nya masih di tempat semula.</string>
+    <string name="pair_what">Fungsinya</string>
+    <string name="pair_rules">Aturan</string>
+    <string name="pair_rule_schedule">Jadwal</string>
+    <string name="pair_rule_instant">Langsung unggah</string>
+    <string name="pair_rule_network">Jaringan</string>
+    <string name="pair_rule_power">Daya</string>
+    <string name="pair_rule_charging">Hanya saat mengisi daya</string>
+    <string name="pair_rule_dates">Folder tanggal</string>
+    <string name="pair_rule_filters">Pola</string>
+    <string name="pair_rule_encryption">Enkripsi</string>
+    <string name="pair_history">Riwayat</string>
+
+    <!-- Pair editor -->
+    <string name="editor_name">Nama</string>
+    <string name="editor_name_empty">Jika kosong: %1$s</string>
+    <string name="editor_where">Folder</string>
+    <string name="editor_device_folder">Folder perangkat</string>
+    <string name="editor_remote_folder">Folder remote</string>
+    <string name="editor_account">Akun</string>
+    <string name="editor_choose_folder">Pilih folder</string>
+    <string name="editor_choose_account">Pilih akun</string>
+    <string name="editor_add_account">Tambah akun</string>
+    <string name="editor_account_first">Pilih akun dulu</string>
+    <string name="editor_how">Metode</string>
+    <string name="editor_change_method">Ubah metode</string>
+    <string name="editor_conflicts">Jika file berubah di kedua sisi</string>
+    <string name="editor_empty_folders">Hapus folder yang menjadi kosong</string>
+    <string name="editor_empty_folders_text">Hanya folder yang file terakhirnya dihapus oleh sinkronisasi.</string>
+    <string name="editor_permanent">Hapus permanen</string>
+    <string name="editor_permanent_text">Melewati tempat sampah %1$s. File yang dihapus sinkronisasi di sana tidak bisa dikembalikan.</string>
+    <string name="editor_delay">Tunggu sebelum menghapus</string>
+    <string name="editor_delay_none">Hapus langsung setelah menyalin</string>
+    <string name="editor_delay_label">Hari</string>
+    <string name="editor_delay_range">0 hingga 365 hari</string>
+    <string name="editor_when">Kapan</string>
+    <string name="editor_enabled">Diaktifkan</string>
+    <string name="editor_enabled_text">Saat nonaktif, pasangan ini tidak disinkronkan sendiri.</string>
+    <string name="editor_instant">Langsung unggah file baru</string>
+    <string name="editor_instant_text">Memantau folder dan menampilkan notifikasi tetap. Memakai baterai sedikit lebih banyak.</string>
+    <string name="editor_global_schedule">Pakai jadwal untuk semua folder</string>
+    <string name="editor_more">Opsi lainnya</string>
+    <string name="editor_files">File yang dilewati</string>
+    <string name="editor_limits">Batas dan syarat</string>
+    <string name="editor_limits_default">Opsi default</string>
+    <string name="editor_limits_own">Opsi sendiri</string>
+    <string name="editor_default_options">Pakai opsi default</string>
+    <string name="editor_default_options_text">Batas jaringan, baterai, dan ukuran dari Setelan.</string>
+    <string name="editor_autosync">Sinkronkan otomatis</string>
+    <string name="editor_saved">Pasangan folder disimpan</string>
+    <string name="editor_discard_title">Buang perubahan?</string>
+    <string name="editor_discard_text">Perubahan pada pasangan folder ini belum disimpan.</string>
+    <string name="editor_discard">Buang</string>
+    <string name="editor_keep">Lanjutkan edit</string>
+    <string name="editor_fix_first">Belum siap disimpan</string>
+    <string name="editor_overlap_title">Folder tumpang tindih</string>
+    <string name="editor_save_anyway">Tetap simpan</string>
+    <string name="conflict_keep_both">Simpan kedua file</string>
+    <string name="conflict_newest">Yang lebih baru menang</string>
+    <string name="conflict_device">Perangkat menang</string>
+    <string name="conflict_remote">Remote menang</string>
+    <string name="conflict_ask">Tanya saya</string>
+
+    <!-- What is wrong with a pair that is being edited. %1$s is the name of another pair. -->
+    <string name="find_no_device_folder">Pilih folder perangkat.</string>
+    <string name="find_no_account">Pilih akun.</string>
+    <string name="find_no_remote_folder">Pilih folder remote.</string>
+    <string name="find_same_pair">%1$s sudah menyinkronkan kedua folder ini. Ubah salah satunya.</string>
+    <string name="find_read_only">SyncPipit tidak bisa menulis ke folder perangkat ini. Pilih folder lain atau metode yang hanya mengunggah.</string>
+    <string name="find_mirror_device">%1$s mengunduh ke folder perangkat yang sama. Pencerminan akan menghapus file-file itu lagi. Gunakan folder terpisah.</string>
+    <string name="find_mirror_remote">%1$s mengunggah ke folder remote yang sama. Pencerminan akan menghapus file-file itu lagi. Gunakan folder terpisah.</string>
+    <string name="find_password_different">Kedua sandi tidak sama.</string>
+    <string name="find_date_folder">Gunakan setidaknya satu bagian tanggal, misalnya {yyyy}, tanpa karakter khusus.</string>
+    <string name="find_shared_device">%1$s memakai folder perangkat yang sama. File yang dihapus satu pasangan bisa ikut dihapus oleh pasangan lain.</string>
+    <string name="find_shared_remote">%1$s memakai folder remote yang sama. File yang dihapus satu pasangan bisa ikut dihapus oleh pasangan lain.</string>
+
+    <!-- Which files -->
+    <string name="files_hidden">Lewati file tersembunyi</string>
+    <string name="files_hidden_text">File dan folder yang namanya diawali titik.</string>
+    <string name="files_hidden_out">File tersembunyi dilewati</string>
+    <string name="files_hidden_in">File tersembunyi disertakan</string>
+    <string name="files_subfolders">Lewati subfolder</string>
+    <string name="files_no_subfolders">Tanpa subfolder</string>
+    <string name="files_exclude">Lewati</string>
+    <string name="files_exclude_text">Contoh: *.tmp atau /Private</string>
+    <string name="files_include">Hanya sinkronkan</string>
+    <string name="files_include_text">Kosongkan untuk semua file. Contoh: *.{jpg,png}</string>
+    <string name="files_pattern">Tambah pola</string>
+    <string name="files_remove">Hapus %1$s</string>
+    <string name="files_test">Uji nama file</string>
+    <string name="files_test_hint">Trips/IMG_2041.jpg</string>
+    <string name="files_test_text">Ketik nama untuk melihat apakah akan disinkronkan.</string>
+    <string name="files_test_synced">Akan disinkronkan</string>
+    <string name="files_test_by">Dilewati karena %1$s</string>
+
+    <!-- Date folders -->
+    <string name="dates_title">Folder menurut tanggal</string>
+    <string name="dates_use">Susun unggahan ke folder tanggal</string>
+    <string name="dates_text">Remote mendapat satu folder per tahun, bulan, atau hari. Folder di perangkat tetap seperti semula.</string>
+    <string name="dates_template">Pola folder</string>
+    <string name="dates_tokens">Bagian tanggal: %1$s</string>
+    <string name="dates_example">Foto yang diambil sekarang masuk ke %1$s</string>
+
+    <!-- Encryption -->
+    <string name="encryption_title">Enkripsi</string>
+    <string name="encryption_use">Enkripsi file di remote</string>
+    <string name="encryption_text">File dienkripsi di perangkat ini sebelum diunggah. Layanan hanya melihat data yang tidak terbaca.</string>
+    <string name="encryption_warning_title">Sandi hilang berarti file hilang</string>
+    <string name="encryption_warning">Tidak ada yang bisa memulihkan sandi, kami pun tidak. Tanpa sandi, file di remote tidak akan pernah bisa dibaca lagi. Tuliskan di tempat yang aman.</string>
+    <string name="encryption_password">Sandi</string>
+    <string name="encryption_password_again">Ulangi sandi</string>
+    <string name="encryption_show">Tampilkan sandi</string>
+    <string name="encryption_hide">Sembunyikan sandi</string>
+    <string name="encryption_set">Sandi sudah diatur. Untuk memakai sandi lain, buat pasangan baru dengan folder remote kosong.</string>
+    <string name="encryption_again">Masukkan sandi yang dipakai untuk mengenkripsi file-file ini.</string>
+    <string name="encryption_names">Enkripsi juga nama file</string>
+    <string name="encryption_names_text">Menyembunyikan nama file dan folder. Hanya bisa dipilih saat pasangan dibuat.</string>
+    <string name="encryption_names_fixed">Dipilih saat pasangan dibuat.</string>
+    <string name="encryption_off_title">Matikan enkripsi?</string>
+    <string name="encryption_off_text">File baru diunggah dalam bentuk yang bisa dibaca layanan. File yang sudah terenkripsi tetap begitu dan tidak lagi dikenali, sehingga diunggah lagi.</string>
+    <string name="encryption_off">Matikan</string>
+    <string name="encryption_recovery">Simpan file pemulihan</string>
+    <string name="encryption_recovery_text">File teks berisi sandi dan kegunaannya. Simpan di tempat aman, bukan di folder ini.</string>
+    <string name="encryption_recovery_saved">File pemulihan disimpan</string>
+    <string name="recovery_name">SyncPipit recovery %1$s.txt</string>
+    <string name="recovery_file">File pemulihan SyncPipit\n\nPasangan folder: %1$s\nAkun: %2$s\nFolder remote: %3$s\nNama file dienkripsi: %4$s\nSandi: %5$s\n\nFile-file ini memakai format rclone crypt. SyncPipit bisa membacanya dengan sandi ini, begitu juga rclone di komputer. Siapa pun yang punya file ini juga bisa membacanya, jadi simpan dengan aman.\n</string>
+
+    <!-- Schedule -->
+    <string name="sched_kind">Jadwal</string>
+    <string name="sched_kind_every">Setiap beberapa menit atau jam</string>
+    <string name="sched_kind_weekly">Pada hari dan jam tertentu</string>
+    <string name="sched_manual">Hanya saat Anda memulainya</string>
+    <string name="sched_interval">Seberapa sering</string>
+    <string name="sched_custom">Lainnya</string>
+    <string name="sched_custom_title">Seberapa sering</string>
+    <string name="sched_custom_label">Menit</string>
+    <string name="sched_custom_range">5 hingga 43.200 menit</string>
+    <string name="sched_every_day">setiap hari</string>
+    <!-- Days and times: "Mon, Tue at 08:00" -->
+    <string name="sched_days_at">%1$s pukul %2$s</string>
+    <string name="sched_days">Hari</string>
+    <string name="sched_times">Waktu</string>
+    <string name="sched_add_time">Tambah waktu</string>
+    <string name="sched_remove_time">Hapus %1$s</string>
+
+    <!-- Limits and conditions -->
+    <string name="opts_network">Jaringan</string>
+    <string name="opts_wifi_only">Hanya Wi-Fi</string>
+    <string name="opts_any_network">Wi-Fi dan data seluler</string>
+    <string name="opts_metered">Izinkan Wi-Fi berbayar</string>
+    <string name="opts_metered_text">Misalnya hotspot ponsel.</string>
+    <string name="opts_roaming">Izinkan roaming</string>
+    <string name="opts_slow">Izinkan data seluler lambat</string>
+    <string name="opts_slow_text">2G dan sejenisnya.</string>
+    <string name="opts_allowed_wifi">Hanya di jaringan Wi-Fi ini</string>
+    <string name="opts_allowed_wifi_text">Kosongkan untuk jaringan apa pun.</string>
+    <string name="opts_blocked_wifi">Jangan pernah di jaringan Wi-Fi ini</string>
+    <string name="opts_blocked_wifi_text">Misalnya jaringan hotel atau kantor.</string>
+    <string name="opts_add_wifi">Tambah jaringan</string>
+    <string name="opts_add_current">Tambah %1$s</string>
+    <string name="opts_remove_wifi">Hapus %1$s</string>
+    <string name="opts_wifi_name">Nama jaringan</string>
+    <string name="opts_wifi_name_text">Huruf besar dan kecil berpengaruh.</string>
+    <string name="opts_charging">Hanya saat mengisi daya</string>
+    <string name="opts_battery">Level baterai</string>
+    <string name="opts_any_battery">Level berapa pun</string>
+    <string name="opts_battery_above">Di atas %1$s</string>
+    <string name="opts_saver">Jeda saat Penghemat Baterai aktif</string>
+    <string name="opts_max_upload">File terbesar untuk diunggah</string>
+    <string name="opts_max_download">File terbesar untuk diunduh</string>
+    <string name="opts_mobile_same">Batas yang sama pada data seluler</string>
+    <string name="opts_max_upload_mobile">Unggahan terbesar pada data seluler</string>
+    <string name="opts_max_download_mobile">Unduhan terbesar pada data seluler</string>
+    <string name="opts_no_limit">Tanpa batas</string>
+    <string name="opts_size_label">MB</string>
+    <string name="opts_size_range">1 hingga 1.000.000 MB</string>
+
+    <!-- Folder pickers -->
+    <string name="picker_device_title">Folder perangkat</string>
+    <string name="picker_remote_title">Folder remote</string>
+    <string name="picker_close">Tutup</string>
+    <string name="picker_storages">Penyimpanan</string>
+    <string name="picker_system">Pakai pemilih sistem</string>
+    <string name="picker_system_text">Untuk folder aplikasi lain, atau drive USB yang tidak tercantum.</string>
+    <string name="picker_new_folder">Folder baru</string>
+    <string name="picker_folder_name">Nama folder</string>
+    <string name="picker_bad_name">Nama ini berisi karakter yang tidak diizinkan.</string>
+    <string name="picker_empty">Tidak ada folder di sini.</string>
+    <string name="picker_locked">Android menutup folder ini</string>
+    <string name="picker_locked_text">Pilih folder lain, atau kembali ke Penyimpanan dan coba pemilih sistem.</string>
+    <string name="picker_use">Pakai %1$s</string>
+    <string name="picker_use_account">Pakai seluruh akun</string>
+
+    <!-- Preview -->
+    <string name="preview_title">Pratinjau</string>
+    <string name="preview_refresh">Periksa lagi</string>
+    <string name="preview_working">Membandingkan kedua sisi</string>
+    <string name="preview_working_text">Tidak ada yang diubah selama Anda melihat. Folder besar bisa memakan beberapa menit.</string>
+    <string name="preview_nothing">Tidak ada yang perlu dilakukan</string>
+    <string name="preview_nothing_text">Kedua sisi sudah sama.</string>
+    <string name="preview_up">%1$s akan diunggah</string>
+    <string name="preview_down">%1$s akan diunduh</string>
+    <!-- A kind of change and how many: "Upload 30" -->
+    <string name="preview_chip">%1$s %2$s</string>
+    <string name="preview_start">Sudah benar, mulai sinkron</string>
+    <string name="preview_not_now">Jangan sekarang</string>
+    <string name="preview_held_title">Penghapusan ini ditahan</string>
+    <string name="preview_delete">Hapus file-file ini</string>
+    <string name="preview_copy_back">Salin kembali</string>
+    <string name="preview_later">Putuskan nanti</string>
+    <string name="preview_delete_title">Hapus file-file ini?</string>
+    <string name="preview_delete_text">Di tempat yang menyimpan file terhapus, Anda bisa mengembalikannya dari Salinan sebelumnya selama beberapa waktu.</string>
+    <string name="plan_held">Ditahan</string>
+    <string name="plan_upload">Unggah</string>
+    <string name="plan_download">Unduh</string>
+    <string name="plan_replace">Ganti</string>
+    <string name="plan_delete_device">Hapus di perangkat</string>
+    <string name="plan_delete_remote">Hapus di remote</string>
+    <string name="plan_conflict">Konflik</string>
+    <string name="plan_move">Pindahkan</string>
+    <string name="plan_new_folder">Folder baru</string>
+    <string name="plan_skipped">Dilewati</string>
+    <string name="plan_from_device">Akan dihapus di perangkat ini</string>
+    <string name="plan_from_remote">Akan dihapus di remote</string>
+    <string name="plan_replaces_remote">Mengganti file di remote</string>
+    <string name="plan_replaces_device">Mengganti file di perangkat ini</string>
+    <string name="plan_keeps_both">Kedua versi disimpan</string>
+    <string name="plan_asks">Menunggu pilihan Anda</string>
+    <string name="plan_after_copy">Setelah salinannya dipastikan ada</string>
+    <string name="plan_empty_folder">Folder kosong</string>
+    <string name="plan_on_device">Di perangkat ini</string>
+    <string name="plan_on_remote">Di remote</string>
+    <string name="plan_goes_to">Masuk ke %1$s</string>
+    <string name="plan_was_at">Sebelumnya di %1$s</string>
+
+    <!-- Conflicts -->
+    <string name="conflicts_title">Konflik</string>
+    <string name="conflicts_text">File berikut berubah di kedua sisi sejak sinkronisasi terakhir. Versi yang tidak Anda simpan masuk ke sampah, jika layanan atau setelan Anda mengizinkan.</string>
+    <string name="conflicts_none">Tidak ada konflik</string>
+    <string name="conflicts_none_text">Saat file berubah di kedua sisi, Anda bisa memilih di sini versi mana yang disimpan.</string>
+    <string name="conflicts_device">Perangkat</string>
+    <string name="conflicts_remote">Remote</string>
+    <string name="conflicts_keep_device">Simpan perangkat</string>
+    <string name="conflicts_keep_remote">Simpan remote</string>
+    <string name="conflicts_keep_both">Simpan keduanya</string>
+    <!-- A time of day, for the newer of two versions -->
+    <string name="conflicts_newer">%1$s, lebih baru</string>
+    <string name="conflicts_no_time">Tanggal tidak diketahui</string>
+    <string name="conflicts_all">Selesaikan sekaligus</string>
+    <string name="conflicts_all_title">Satu jawaban untuk semua</string>
+    <string name="bulk_newer">Simpan yang lebih baru</string>
+    <string name="bulk_newer_text">Untuk tiap file, versi yang lebih baru menggantikan yang lama. Jika tidak jelas mana yang lebih baru, keduanya disimpan.</string>
+    <string name="bulk_device">Simpan versi perangkat</string>
+    <string name="bulk_device_text">Versi di perangkat ini menggantikan versi di remote.</string>
+    <string name="bulk_remote">Simpan versi remote</string>
+    <string name="bulk_remote_text">Versi di remote menggantikan versi di perangkat ini.</string>
+    <string name="bulk_both">Simpan keduanya</string>
+    <string name="bulk_both_text">Kedua versi disimpan. Versi perangkat mendapat nama baru.</string>
+
+    <!-- Previous copies -->
+    <string name="trash_title">Salinan sebelumnya</string>
+    <string name="trash_none">Belum ada salinan sebelumnya</string>
+    <string name="trash_none_text">File yang dihapus atau diganti oleh sinkronisasi disimpan di sini selama beberapa waktu, agar bisa Anda kembalikan.</string>
+    <string name="trash_deleted_device">Dihapus di perangkat ini</string>
+    <string name="trash_deleted_remote">Dihapus di remote</string>
+    <string name="trash_replaced_device">Diganti di perangkat ini</string>
+    <string name="trash_replaced_remote">Diganti di remote</string>
+    <!-- How long ago, then the size -->
+    <string name="trash_when_size">%1$s · %2$s</string>
+    <string name="trash_restore">Pulihkan %1$s</string>
+    <string name="trash_delete">Hapus %1$s selamanya</string>
+    <string name="trash_restored_one">%1$s dipulihkan</string>
+    <string name="trash_empty_action">Hapus semua</string>
+    <string name="trash_delete_text">Salinan ini dihapus selamanya. Tindakan ini tidak bisa diurungkan.</string>
+    <string name="trash_delete_confirm">Hapus selamanya</string>
+</resources>
