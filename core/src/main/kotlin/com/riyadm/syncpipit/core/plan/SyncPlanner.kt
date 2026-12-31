@@ -172,7 +172,10 @@ private class Planner(private val r: PlanRequest) {
 
     private enum class Match { SAME, DIFFERENT, ASK }
 
-    /** [strict] demands proof by hash wherever the service offers one: the answer decides whether a file is deleted. */
+    /**
+     * [strict] demands proof by hash wherever the service offers one: the answer decides whether a file is deleted, or a file
+     * is known to have been edited since the last sync, and an edit often keeps the size.
+     */
     private fun match(path: String, l: Entry, e: Entry, strict: Boolean = false): Match {
         r.compared[path]?.let { return if (it) Match.SAME else Match.DIFFERENT }
         if (e.size >= 0 && l.size != e.size) return Match.DIFFERENT
@@ -181,7 +184,7 @@ private class Planner(private val r: PlanRequest) {
         return when {
             timesAgree && !(strict && canHash) -> Match.SAME
             canHash || hasTimes -> Match.ASK
-            // No hashes and no times: size is all this service can offer. Never enough to delete a source on.
+            // No hashes and no times: size is all this service can offer. Enough for a first look only.
             else -> if (strict) Match.DIFFERENT else Match.SAME
         }.also { if (it == Match.ASK) compare += NeedsCompare(path, l, e) }
     }
@@ -232,7 +235,7 @@ private class Planner(private val r: PlanRequest) {
                 val deviceEdited = b == null || localChanged(l, b)
                 val remoteEdited = b == null || remoteChanged(e, b)
                 when {
-                    deviceEdited && remoteEdited -> when (match(path, l, e)) {
+                    deviceEdited && remoteEdited -> when (match(path, l, e, strict = b != null)) {
                         Match.SAME -> actions += Action.Adopt(path, l, e)
                         Match.DIFFERENT -> conflict(path, l, e)
                         Match.ASK -> Unit
@@ -302,7 +305,7 @@ private class Planner(private val r: PlanRequest) {
             }
             return
         }
-        when (if (e == null) Match.DIFFERENT else match(path, l, e, strict = moves)) {
+        when (if (e == null) Match.DIFFERENT else match(path, l, e, strict = moves || b != null)) {
             Match.SAME -> {
                 actions += Action.Adopt(path, l, e!!)
                 if (moves) deleteSourceWhenDue(path, r.now) { Action.DeleteLocal(path, l, afterMove = true) }
@@ -340,7 +343,7 @@ private class Planner(private val r: PlanRequest) {
         when {
             e == null -> upload(path, path, l, null)
             b != null && !localChanged(l, b) && !remoteChanged(e, b) -> if (b.remoteTime == null) actions += Action.Adopt(path, l, e)
-            else -> when (match(path, l, e)) {
+            else -> when (match(path, l, e, strict = b != null && localChanged(l, b))) {
                 Match.SAME -> actions += Action.Adopt(path, l, e)
                 Match.DIFFERENT -> upload(path, path, l, e)
                 Match.ASK -> Unit
@@ -369,7 +372,7 @@ private class Planner(private val r: PlanRequest) {
             }
             return
         }
-        when (if (l == null) Match.DIFFERENT else match(path, l, e, strict = moves)) {
+        when (if (l == null) Match.DIFFERENT else match(path, l, e, strict = moves || b != null)) {
             Match.SAME -> {
                 actions += Action.Adopt(path, l!!, e)
                 if (moves) deleteSourceWhenDue(path, r.now) { Action.DeleteRemote(path, e, afterMove = true) }
@@ -393,7 +396,7 @@ private class Planner(private val r: PlanRequest) {
         when {
             l == null -> download(path, e, null)
             b != null && !localChanged(l, b) && !remoteChanged(e, b) -> if (b.remoteTime == null) actions += Action.Adopt(path, l, e)
-            else -> when (match(path, l, e)) {
+            else -> when (match(path, l, e, strict = b != null && remoteChanged(e, b))) {
                 Match.SAME -> actions += Action.Adopt(path, l, e)
                 Match.DIFFERENT -> download(path, e, l)
                 Match.ASK -> Unit

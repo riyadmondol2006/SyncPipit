@@ -96,6 +96,18 @@ class SyncPlannerTest {
         assertEquals(1, plan(local = listOf(f("a")), remote = listOf(f("a", 11)), traits = dumb).conflicts.size)
     }
 
+    @Test fun `an edit that keeps the size is synced even without times and hashes`() {
+        val base = listOf(b("k"))
+        val old = listOf(f("k"))
+        val edited = listOf(f("k", 10, t0 + 60_000))
+        for (m in listOf(SyncMethod.TWO_WAY, SyncMethod.UPLOAD_ONLY, SyncMethod.UPLOAD_MIRROR)) expect(plan(method(m), edited, old, base, dumb), "up k")
+        for (m in listOf(SyncMethod.TWO_WAY, SyncMethod.DOWNLOAD_ONLY, SyncMethod.DOWNLOAD_MIRROR)) expect(plan(method(m), old, edited, base, dumb), "down k")
+        expect(plan(twoWay, edited, listOf(f("k", 10, t0 + 90_000)), base, dumb), "both k -> k (conflict, Pixel 6, 2023-11-24 22.13)")
+        // Before the first sync, and for a server that touches its files, the size has to do.
+        expect(plan(method(SyncMethod.UPLOAD_ONLY), edited, old, traits = dumb), "adopt k")
+        expect(plan(method(SyncMethod.UPLOAD_MIRROR), old, edited, base, dumb), "adopt k")
+    }
+
     @Test fun `both edited keeps both by default`() =
         expect(plan(local = listOf(f("d/a.txt", 11)), remote = listOf(f("d/a.txt", 12)), base = listOf(b("d/a.txt"))),
             "both d/a.txt -> d/a (conflict, Pixel 6, 2023-11-24 22.13).txt")
