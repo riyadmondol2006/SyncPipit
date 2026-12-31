@@ -9,6 +9,7 @@ package main
 import "C"
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"os"
@@ -16,11 +17,10 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/rclone/rclone/fs/config"
 	"github.com/rclone/rclone/fs/log"
-	_ "github.com/rclone/rclone/fs/operations"
-	_ "github.com/rclone/rclone/fs/sync"
 	"github.com/rclone/rclone/librclone/librclone"
+	_ "github.com/riyadmondol2006/SyncPipit/engine/backends"
+	"github.com/riyadmondol2006/SyncPipit/engine/internal/calls"
 )
 
 type initOptions struct {
@@ -49,14 +49,10 @@ func initialise(raw string) error {
 		if opt.MemoryLimitMB > 0 {
 			debug.SetMemoryLimit(opt.MemoryLimitMB << 20)
 		}
-		log.Handler.SetOutput(logs.write)
-		if initErr = config.SetConfigPath(opt.ConfigPath); initErr != nil {
+		log.Handler.SetOutput(calls.Log)
+		calls.Setup(context.Background())
+		if initErr = calls.OpenConfig(opt.ConfigPath, opt.ConfigPassword); initErr != nil {
 			return
-		}
-		if opt.ConfigPassword != "" {
-			if initErr = config.SetConfigPassword(opt.ConfigPassword); initErr != nil {
-				return
-			}
 		}
 		librclone.Initialize()
 	})

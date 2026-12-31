@@ -29,23 +29,39 @@ interface PairRepository {
     suspend fun all(): List<FolderPair>
     suspend fun get(id: String): FolderPair?
 
-    /** Clears the baseline and [FolderPair.reviewed] when a root, account, encryption or date template changed. */
+    /** Clears the baseline, the hold and [FolderPair.reviewed] when [baselineKey] changed. */
     suspend fun save(pair: FolderPair)
     suspend fun update(id: String, change: (FolderPair) -> FolderPair)
+
+    /**
+     * Forgets what was synced, as if the pair were new. For an account that now leads to another place. The new [baselineKey]
+     * clears the state, and it also keeps a run that is still busy with the old place from recording anything.
+     */
+    suspend fun startOver(id: String) = update(id) { it.copy(generation = it.generation + 1) }
     suspend fun delete(id: String)
     suspend fun reorder(ids: List<String>)
 }
 
-/** Last known state per pair. Excluded from every backup: it is only true for this installation. */
+/** Identifies what a baseline describes. Rows recorded under another key say nothing about the pair as it is now. */
+val FolderPair.baselineKey: String
+    get() = (listOf(localRoot, accountId, remoteRoot, encryption?.encryptNames, dateFolderTemplate, method.uploads, method.downloads) + listOfNotNull(generation.takeIf { it > 0 }))
+        .joinToString("\n")
+
+/**
+ * Last known state per pair. Excluded from every backup: it is only true for this installation.
+ *
+ * Writes take the pair as the run saw it. If its [baselineKey] changed meanwhile (the user edited the folders during a
+ * run) they throw a CANCELLED [com.riyadm.syncpipit.core.model.SyncException], so old rows never describe new folders.
+ */
 interface BaselineRepository {
     suspend fun load(pairId: String): Map<String, BaseEntry>
-    suspend fun put(pairId: String, entries: List<BaseEntry>)
-    suspend fun remove(pairId: String, paths: List<String>)
+    suspend fun put(pair: FolderPair, entries: List<BaseEntry>)
+    suspend fun remove(pair: FolderPair, paths: List<String>)
     suspend fun clear(pairId: String)
 
     /** Opaque change cursor of the remote at the last complete, clean run. */
     suspend fun cursor(pairId: String): String?
-    suspend fun setCursor(pairId: String, cursor: String?)
+    suspend fun setCursor(pair: FolderPair, cursor: String?)
 }
 
 data class EventFilter(
@@ -108,6 +124,11 @@ interface SecretStore {
     }
 }
 
+enum class BackupProblem { NOT_A_BACKUP, DAMAGED, NEWER_VERSION, WRONG_PASSWORD }
+
+/** Thrown by [BackupManager] when a file cannot be read; nothing has been changed then. */
+class BackupException(val problem: BackupProblem, message: String, cause: Throwable? = null) : Exception(message, cause)
+
 data class BackupSummary(val accounts: Int, val pairs: Int, val createdAt: Long, val includesSecrets: Boolean)
 
 interface BackupManager {
@@ -115,6 +136,9 @@ interface BackupManager {
     suspend fun export(out: OutputStream, password: String?)
     suspend fun inspect(input: InputStream): BackupSummary
 
-    /** Imported pairs come back unreviewed, with no baseline, and with autosync off. */
+    /**
+     * Imported pairs come back unreviewed, with no baseline, and with autosync off. Accounts and pairs that are not in the
+     * file are kept. A null [password] restores everything except sign-ins and secrets.
+     */
     suspend fun restore(input: InputStream, password: String?): BackupSummary
 }
