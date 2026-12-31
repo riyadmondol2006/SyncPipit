@@ -474,13 +474,8 @@ private class Planner(private val r: PlanRequest) {
     // --- Folders --------------------------------------------------------------------------------------------------
 
     private fun planFolders(base: Map<String, BaseEntry>) {
-        if (dateTemplate != null) {
-            if (pair.deleteEmptyFolders && method.movesSource) removeEmptied(local, Action::RemoveLocalDir)
-            return
-        }
-        if (method.movesSource) {
-            if (!pair.deleteEmptyFolders) return
-            if (method == SyncMethod.UPLOAD_THEN_DELETE) removeEmptied(local, Action::RemoveLocalDir) else removeEmptied(remote, Action::RemoveRemoteDir)
+        if (method.movesSource || dateTemplate != null) {
+            if (pair.deleteEmptyFolders && method.movesSource) removeEmptied()
             return
         }
         val dirs = sortedSetOf<String>()
@@ -532,17 +527,33 @@ private class Planner(private val r: PlanRequest) {
                 else -> actions += Action.Forget(path)
             }
         }
+        // The next run then finds the folder gone on one side and removes it on the other. A mirror would recreate it.
+        if (pair.deleteEmptyFolders && method == SyncMethod.TWO_WAY) removeEmptied()
     }
 
-    /** Folders with nothing left once this run's deletes are done. The executor still checks that they are empty. */
-    private fun removeEmptied(side: Map<String, Entry>, remove: (String) -> Action) {
-        val leaving = actions.mapNotNullTo(HashSet()) {
-            if (it is Action.DeleteLocal || it is Action.DeleteRemote) it.path else null
+    /** Folders that lose their last file to this run's deletes. The executor still checks that they are empty. */
+    private fun removeEmptied() {
+        val arriving = HashSet<String>()
+        actions.forEach {
+            when (it) {
+                is Action.Download, is Action.MoveLocal, is Action.KeepBoth -> arriving += RelPath.ancestors(it.path)
+                is Action.Upload -> arriving += RelPath.ancestors(it.remotePath)
+                is Action.MoveRemote -> arriving += RelPath.ancestors(it.path)
+                else -> Unit
+            }
         }
-        val occupied = HashSet<String>()
-        side.values.filter { !it.isDir && it.path !in leaving }.forEach { occupied += RelPath.ancestors(it.path) }
-        (frozen + skipped.keys).forEach { occupied += RelPath.ancestors(it) }
-        side.values.filter { it.isDir && it.path !in occupied && !isFrozen(it.path) }.forEach { actions += remove(it.path) }
+        val planned = actions.mapNotNullTo(HashSet()) { if (it is Action.RemoveLocalDir || it is Action.RemoveRemoteDir) it.path else null }
+        fun clear(side: Map<String, Entry>, leaving: Set<String>, remove: (String) -> Action) {
+            val occupied = HashSet<String>()
+            if (!method.movesSource) occupied += arriving
+            side.values.filter { !it.isDir && it.path !in leaving }.forEach { occupied += RelPath.ancestors(it.path) }
+            (frozen + skipped.keys).forEach { occupied += RelPath.ancestors(it) }
+            leaving.flatMapTo(sortedSetOf()) { RelPath.ancestors(it) }
+                .filter { it !in occupied && it !in planned && side[it]?.isDir == true && !isFrozen(it) }
+                .forEach { actions += remove(it) }
+        }
+        clear(local, actions.mapNotNullTo(HashSet()) { (it as? Action.DeleteLocal)?.path }, Action::RemoveLocalDir)
+        clear(remote, actions.mapNotNullTo(HashSet()) { (it as? Action.DeleteRemote)?.path }, Action::RemoveRemoteDir)
     }
 
     // --- Safety and order -----------------------------------------------------------------------------------------

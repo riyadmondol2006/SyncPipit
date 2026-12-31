@@ -282,6 +282,17 @@ class SyncPlannerTest {
         expect(plan(m, listOf(d("s"), f("s/a"), d("t"), f("t/x.bak"))), "up s/a", "del-local s/a", "rmdir-local s")
     }
 
+    @Test fun `two-way clears a folder that lost its last file, on both sides, over two runs`() {
+        val m = twoWay.copy(deleteEmptyFolders = true)
+        val base = listOf(bd("s"), bd("s/t"), b("s/t/a"), b("k"))
+        expect(plan(m, listOf(d("s"), d("s/t"), f("k")), listOf(d("s"), d("s/t"), f("s/t/a"), f("k")), base),
+            "del-remote s/t/a", "rmdir-remote s/t", "rmdir-remote s")
+        expect(plan(m, listOf(d("s"), d("s/t"), f("k")), listOf(f("k")), listOf(bd("s"), bd("s/t"), b("k"))), "rmdir-local s/t", "rmdir-local s")
+        expect(plan(m, listOf(d("s"), f("s/new", 11), f("k")), listOf(d("s"), f("s/a"), f("k")), listOf(bd("s"), b("s/a"), b("k"))),
+            "up s/new", "del-remote s/a")
+        expect(plan(twoWay, listOf(d("s"), f("k")), listOf(d("s"), f("s/a"), f("k")), listOf(bd("s"), b("s/a"), b("k"))), "del-remote s/a")
+    }
+
     // Safety
 
     @Test fun `mass delete is withheld while safe work continues`() {
