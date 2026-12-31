@@ -1,0 +1,1719 @@
+{
+ "alias": [
+  {
+   "name": "remote",
+   "required": true
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "b2": [
+  {
+   "name": "account",
+   "required": true
+  },
+  {
+   "name": "key",
+   "required": true
+  },
+  {
+   "name": "endpoint"
+  },
+  {
+   "name": "test_mode"
+  },
+  {
+   "name": "versions"
+  },
+  {
+   "name": "version_at"
+  },
+  {
+   "name": "hard_delete"
+  },
+  {
+   "name": "upload_cutoff"
+  },
+  {
+   "name": "copy_cutoff"
+  },
+  {
+   "name": "chunk_size"
+  },
+  {
+   "name": "upload_concurrency"
+  },
+  {
+   "name": "disable_checksum"
+  },
+  {
+   "name": "download_url"
+  },
+  {
+   "name": "download_auth_duration"
+  },
+  {
+   "name": "memory_pool_flush_time"
+  },
+  {
+   "name": "memory_pool_use_mmap"
+  },
+  {
+   "name": "lifecycle"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "sse_customer_algorithm"
+  },
+  {
+   "name": "sse_customer_key"
+  },
+  {
+   "name": "sse_customer_key_base64"
+  },
+  {
+   "name": "sse_customer_key_md5"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "box": [
+  {
+   "name": "client_id"
+  },
+  {
+   "name": "client_secret"
+  },
+  {
+   "name": "token"
+  },
+  {
+   "name": "auth_url"
+  },
+  {
+   "name": "token_url"
+  },
+  {
+   "name": "client_credentials"
+  },
+  {
+   "name": "root_folder_id"
+  },
+  {
+   "name": "box_config_file"
+  },
+  {
+   "name": "config_credentials"
+  },
+  {
+   "name": "access_token"
+  },
+  {
+   "name": "box_sub_type"
+  },
+  {
+   "name": "upload_cutoff"
+  },
+  {
+   "name": "commit_retries"
+  },
+  {
+   "name": "list_chunk"
+  },
+  {
+   "name": "owned_by"
+  },
+  {
+   "name": "impersonate"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "crypt": [
+  {
+   "name": "remote",
+   "required": true
+  },
+  {
+   "name": "filename_encryption"
+  },
+  {
+   "name": "directory_name_encryption"
+  },
+  {
+   "name": "password",
+   "password": true,
+   "required": true
+  },
+  {
+   "name": "password2",
+   "password": true
+  },
+  {
+   "name": "server_side_across_configs"
+  },
+  {
+   "name": "show_mapping"
+  },
+  {
+   "name": "no_data_encryption"
+  },
+  {
+   "name": "pass_bad_blocks"
+  },
+  {
+   "name": "strict_names"
+  },
+  {
+   "name": "filename_encoding"
+  },
+  {
+   "name": "suffix"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "drive": [
+  {
+   "name": "client_id"
+  },
+  {
+   "name": "client_secret"
+  },
+  {
+   "name": "token"
+  },
+  {
+   "name": "auth_url"
+  },
+  {
+   "name": "token_url"
+  },
+  {
+   "name": "client_credentials"
+  },
+  {
+   "name": "scope"
+  },
+  {
+   "name": "root_folder_id"
+  },
+  {
+   "name": "service_account_file"
+  },
+  {
+   "name": "service_account_credentials"
+  },
+  {
+   "name": "team_drive"
+  },
+  {
+   "name": "auth_owner_only"
+  },
+  {
+   "name": "use_trash"
+  },
+  {
+   "name": "copy_shortcut_content"
+  },
+  {
+   "name": "skip_gdocs"
+  },
+  {
+   "name": "show_all_gdocs"
+  },
+  {
+   "name": "skip_checksum_gphotos"
+  },
+  {
+   "name": "shared_with_me"
+  },
+  {
+   "name": "trashed_only"
+  },
+  {
+   "name": "starred_only"
+  },
+  {
+   "name": "formats"
+  },
+  {
+   "name": "export_formats"
+  },
+  {
+   "name": "import_formats"
+  },
+  {
+   "name": "allow_import_name_change"
+  },
+  {
+   "name": "use_created_date"
+  },
+  {
+   "name": "use_shared_date"
+  },
+  {
+   "name": "list_chunk"
+  },
+  {
+   "name": "impersonate"
+  },
+  {
+   "name": "alternate_export"
+  },
+  {
+   "name": "upload_cutoff"
+  },
+  {
+   "name": "chunk_size"
+  },
+  {
+   "name": "acknowledge_abuse"
+  },
+  {
+   "name": "keep_revision_forever"
+  },
+  {
+   "name": "size_as_quota"
+  },
+  {
+   "name": "v2_download_min_size"
+  },
+  {
+   "name": "pacer_min_sleep"
+  },
+  {
+   "name": "pacer_burst"
+  },
+  {
+   "name": "server_side_across_configs"
+  },
+  {
+   "name": "disable_http2"
+  },
+  {
+   "name": "stop_on_upload_limit"
+  },
+  {
+   "name": "stop_on_download_limit"
+  },
+  {
+   "name": "skip_shortcuts"
+  },
+  {
+   "name": "skip_dangling_shortcuts"
+  },
+  {
+   "name": "resource_key"
+  },
+  {
+   "name": "fast_list_bug_fix"
+  },
+  {
+   "name": "metadata_owner"
+  },
+  {
+   "name": "metadata_permissions"
+  },
+  {
+   "name": "metadata_labels"
+  },
+  {
+   "name": "metadata_enforce_expansive_access"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "env_auth"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "dropbox": [
+  {
+   "name": "client_id"
+  },
+  {
+   "name": "client_secret"
+  },
+  {
+   "name": "token"
+  },
+  {
+   "name": "auth_url"
+  },
+  {
+   "name": "token_url"
+  },
+  {
+   "name": "client_credentials"
+  },
+  {
+   "name": "chunk_size"
+  },
+  {
+   "name": "impersonate"
+  },
+  {
+   "name": "impersonate_admin"
+  },
+  {
+   "name": "shared_files"
+  },
+  {
+   "name": "shared_folders"
+  },
+  {
+   "name": "skip_shared_folders"
+  },
+  {
+   "name": "skip_unowned_folders"
+  },
+  {
+   "name": "pacer_min_sleep"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "root_namespace"
+  },
+  {
+   "name": "export_formats"
+  },
+  {
+   "name": "skip_exports"
+  },
+  {
+   "name": "show_all_exports"
+  },
+  {
+   "name": "batch_mode"
+  },
+  {
+   "name": "batch_size"
+  },
+  {
+   "name": "batch_timeout"
+  },
+  {
+   "name": "batch_commit_timeout"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "ftp": [
+  {
+   "name": "host",
+   "required": true
+  },
+  {
+   "name": "user"
+  },
+  {
+   "name": "port"
+  },
+  {
+   "name": "pass",
+   "password": true
+  },
+  {
+   "name": "tls"
+  },
+  {
+   "name": "explicit_tls"
+  },
+  {
+   "name": "concurrency"
+  },
+  {
+   "name": "no_check_certificate"
+  },
+  {
+   "name": "disable_epsv"
+  },
+  {
+   "name": "disable_mlsd"
+  },
+  {
+   "name": "disable_utf8"
+  },
+  {
+   "name": "writing_mdtm"
+  },
+  {
+   "name": "force_list_hidden"
+  },
+  {
+   "name": "trust_pasv_ip"
+  },
+  {
+   "name": "idle_timeout"
+  },
+  {
+   "name": "close_timeout"
+  },
+  {
+   "name": "tls_cache_size"
+  },
+  {
+   "name": "disable_tls13"
+  },
+  {
+   "name": "allow_insecure_tls_ciphers"
+  },
+  {
+   "name": "shut_timeout"
+  },
+  {
+   "name": "ask_password"
+  },
+  {
+   "name": "socks_proxy"
+  },
+  {
+   "name": "http_proxy"
+  },
+  {
+   "name": "no_check_upload"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "hidrive": [
+  {
+   "name": "client_id"
+  },
+  {
+   "name": "client_secret"
+  },
+  {
+   "name": "token"
+  },
+  {
+   "name": "auth_url"
+  },
+  {
+   "name": "token_url"
+  },
+  {
+   "name": "client_credentials"
+  },
+  {
+   "name": "scope_access"
+  },
+  {
+   "name": "scope_role"
+  },
+  {
+   "name": "root_prefix"
+  },
+  {
+   "name": "endpoint"
+  },
+  {
+   "name": "disable_fetching_member_count"
+  },
+  {
+   "name": "chunk_size"
+  },
+  {
+   "name": "upload_cutoff"
+  },
+  {
+   "name": "upload_concurrency"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "iclouddrive": [
+  {
+   "name": "service",
+   "required": true
+  },
+  {
+   "name": "apple_id",
+   "required": true
+  },
+  {
+   "name": "password",
+   "password": true,
+   "required": true
+  },
+  {
+   "name": "trust_token"
+  },
+  {
+   "name": "cookies"
+  },
+  {
+   "name": "_auth_session"
+  },
+  {
+   "name": "client_id"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "internxt": [
+  {
+   "name": "email",
+   "required": true
+  },
+  {
+   "name": "pass",
+   "password": true,
+   "required": true
+  },
+  {
+   "name": "mnemonic"
+  },
+  {
+   "name": "token"
+  },
+  {
+   "name": "skip_hash_validation"
+  },
+  {
+   "name": "upload_concurrency"
+  },
+  {
+   "name": "upload_cutoff"
+  },
+  {
+   "name": "chunk_size"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "2fa_code"
+  },
+  {
+   "name": "bucket"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "jottacloud": [
+  {
+   "name": "client_id"
+  },
+  {
+   "name": "client_secret"
+  },
+  {
+   "name": "token"
+  },
+  {
+   "name": "auth_url"
+  },
+  {
+   "name": "token_url"
+  },
+  {
+   "name": "client_credentials"
+  },
+  {
+   "name": "md5_memory_limit"
+  },
+  {
+   "name": "trashed_only"
+  },
+  {
+   "name": "hard_delete"
+  },
+  {
+   "name": "upload_resume_limit"
+  },
+  {
+   "name": "no_versions"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "device"
+  },
+  {
+   "name": "mountpoint"
+  },
+  {
+   "name": "configVersion"
+  },
+  {
+   "name": "tokenURL"
+  },
+  {
+   "name": "username"
+  },
+  {
+   "name": "password",
+   "password": true
+  },
+  {
+   "name": "auth_code"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "kdrive": [
+  {
+   "name": "client_id"
+  },
+  {
+   "name": "token"
+  },
+  {
+   "name": "auth_url"
+  },
+  {
+   "name": "token_url"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "root_folder_id"
+  },
+  {
+   "name": "drive_id"
+  },
+  {
+   "name": "chunk_size"
+  },
+  {
+   "name": "upload_concurrency"
+  },
+  {
+   "name": "endpoint"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "koofr": [
+  {
+   "name": "provider"
+  },
+  {
+   "name": "endpoint",
+   "required": true
+  },
+  {
+   "name": "mountid"
+  },
+  {
+   "name": "setmtime"
+  },
+  {
+   "name": "user",
+   "required": true
+  },
+  {
+   "name": "password",
+   "password": true,
+   "required": true
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "local": [
+  {
+   "name": "nounc"
+  },
+  {
+   "name": "copy_links"
+  },
+  {
+   "name": "links"
+  },
+  {
+   "name": "skip_links"
+  },
+  {
+   "name": "skip_specials"
+  },
+  {
+   "name": "zero_size_links"
+  },
+  {
+   "name": "unicode_normalization"
+  },
+  {
+   "name": "no_check_updated"
+  },
+  {
+   "name": "one_file_system"
+  },
+  {
+   "name": "case_sensitive"
+  },
+  {
+   "name": "case_insensitive"
+  },
+  {
+   "name": "no_clone"
+  },
+  {
+   "name": "no_preallocate"
+  },
+  {
+   "name": "no_sparse"
+  },
+  {
+   "name": "no_set_modtime"
+  },
+  {
+   "name": "metadata_restore_special_bits"
+  },
+  {
+   "name": "fatal_if_no_space"
+  },
+  {
+   "name": "time_type"
+  },
+  {
+   "name": "hashes"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "mailru": [
+  {
+   "name": "client_id"
+  },
+  {
+   "name": "client_secret"
+  },
+  {
+   "name": "token"
+  },
+  {
+   "name": "auth_url"
+  },
+  {
+   "name": "token_url"
+  },
+  {
+   "name": "client_credentials"
+  },
+  {
+   "name": "user",
+   "required": true
+  },
+  {
+   "name": "pass",
+   "password": true,
+   "required": true
+  },
+  {
+   "name": "speedup_enable"
+  },
+  {
+   "name": "speedup_file_patterns"
+  },
+  {
+   "name": "speedup_max_disk"
+  },
+  {
+   "name": "speedup_max_memory"
+  },
+  {
+   "name": "check_hash"
+  },
+  {
+   "name": "user_agent"
+  },
+  {
+   "name": "quirks"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "mega": [
+  {
+   "name": "user",
+   "required": true
+  },
+  {
+   "name": "pass",
+   "password": true,
+   "required": true
+  },
+  {
+   "name": "2fa"
+  },
+  {
+   "name": "session_id"
+  },
+  {
+   "name": "master_key"
+  },
+  {
+   "name": "debug"
+  },
+  {
+   "name": "hard_delete"
+  },
+  {
+   "name": "use_https"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "onedrive": [
+  {
+   "name": "client_id"
+  },
+  {
+   "name": "client_secret"
+  },
+  {
+   "name": "token"
+  },
+  {
+   "name": "auth_url"
+  },
+  {
+   "name": "token_url"
+  },
+  {
+   "name": "client_credentials"
+  },
+  {
+   "name": "region"
+  },
+  {
+   "name": "upload_cutoff"
+  },
+  {
+   "name": "tenant_url"
+  },
+  {
+   "name": "tenant_api_version"
+  },
+  {
+   "name": "chunk_size"
+  },
+  {
+   "name": "drive_id"
+  },
+  {
+   "name": "drive_type"
+  },
+  {
+   "name": "root_folder_id"
+  },
+  {
+   "name": "access_scopes"
+  },
+  {
+   "name": "tenant"
+  },
+  {
+   "name": "disable_site_permission"
+  },
+  {
+   "name": "expose_onenote_files"
+  },
+  {
+   "name": "server_side_across_configs"
+  },
+  {
+   "name": "list_chunk"
+  },
+  {
+   "name": "no_versions"
+  },
+  {
+   "name": "hard_delete"
+  },
+  {
+   "name": "link_scope"
+  },
+  {
+   "name": "link_type"
+  },
+  {
+   "name": "link_password"
+  },
+  {
+   "name": "hash_type"
+  },
+  {
+   "name": "av_override"
+  },
+  {
+   "name": "delta"
+  },
+  {
+   "name": "metadata_permissions"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "pcloud": [
+  {
+   "name": "client_id"
+  },
+  {
+   "name": "client_secret"
+  },
+  {
+   "name": "token"
+  },
+  {
+   "name": "auth_url"
+  },
+  {
+   "name": "token_url"
+  },
+  {
+   "name": "client_credentials"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "root_folder_id"
+  },
+  {
+   "name": "hostname"
+  },
+  {
+   "name": "username"
+  },
+  {
+   "name": "password",
+   "password": true
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "premiumizeme": [
+  {
+   "name": "client_id"
+  },
+  {
+   "name": "client_secret"
+  },
+  {
+   "name": "token"
+  },
+  {
+   "name": "auth_url"
+  },
+  {
+   "name": "token_url"
+  },
+  {
+   "name": "client_credentials"
+  },
+  {
+   "name": "api_key"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "protondrive": [
+  {
+   "name": "username",
+   "required": true
+  },
+  {
+   "name": "password",
+   "password": true,
+   "required": true
+  },
+  {
+   "name": "mailbox_password",
+   "password": true
+  },
+  {
+   "name": "2fa"
+  },
+  {
+   "name": "otp_secret_key",
+   "password": true
+  },
+  {
+   "name": "client_uid"
+  },
+  {
+   "name": "client_access_token"
+  },
+  {
+   "name": "client_refresh_token"
+  },
+  {
+   "name": "client_salted_key_pass"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "original_file_size"
+  },
+  {
+   "name": "app_version"
+  },
+  {
+   "name": "replace_existing_draft"
+  },
+  {
+   "name": "enable_caching"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "putio": [
+  {
+   "name": "client_id"
+  },
+  {
+   "name": "client_secret"
+  },
+  {
+   "name": "token"
+  },
+  {
+   "name": "auth_url"
+  },
+  {
+   "name": "token_url"
+  },
+  {
+   "name": "client_credentials"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "s3": [
+  {
+   "name": "provider"
+  },
+  {
+   "name": "env_auth"
+  },
+  {
+   "name": "access_key_id"
+  },
+  {
+   "name": "secret_access_key"
+  },
+  {
+   "name": "region"
+  },
+  {
+   "name": "endpoint"
+  },
+  {
+   "name": "location_constraint"
+  },
+  {
+   "name": "acl"
+  },
+  {
+   "name": "bucket_acl"
+  },
+  {
+   "name": "requester_pays"
+  },
+  {
+   "name": "server_side_encryption"
+  },
+  {
+   "name": "sse_customer_algorithm"
+  },
+  {
+   "name": "sse_kms_key_id"
+  },
+  {
+   "name": "sse_customer_key"
+  },
+  {
+   "name": "sse_customer_key_base64"
+  },
+  {
+   "name": "sse_customer_key_md5"
+  },
+  {
+   "name": "storage_class"
+  },
+  {
+   "name": "upload_cutoff"
+  },
+  {
+   "name": "chunk_size"
+  },
+  {
+   "name": "max_upload_parts"
+  },
+  {
+   "name": "copy_cutoff"
+  },
+  {
+   "name": "disable_checksum"
+  },
+  {
+   "name": "shared_credentials_file"
+  },
+  {
+   "name": "profile"
+  },
+  {
+   "name": "session_token"
+  },
+  {
+   "name": "role_arn"
+  },
+  {
+   "name": "role_session_name"
+  },
+  {
+   "name": "role_session_duration"
+  },
+  {
+   "name": "role_external_id"
+  },
+  {
+   "name": "upload_concurrency"
+  },
+  {
+   "name": "force_path_style"
+  },
+  {
+   "name": "v2_auth"
+  },
+  {
+   "name": "use_dual_stack"
+  },
+  {
+   "name": "use_accelerate_endpoint"
+  },
+  {
+   "name": "use_arn_region"
+  },
+  {
+   "name": "leave_parts_on_error"
+  },
+  {
+   "name": "list_chunk"
+  },
+  {
+   "name": "list_version"
+  },
+  {
+   "name": "list_url_encode"
+  },
+  {
+   "name": "no_check_bucket"
+  },
+  {
+   "name": "no_head"
+  },
+  {
+   "name": "no_head_object"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "memory_pool_flush_time"
+  },
+  {
+   "name": "memory_pool_use_mmap"
+  },
+  {
+   "name": "disable_http2"
+  },
+  {
+   "name": "download_url"
+  },
+  {
+   "name": "directory_markers"
+  },
+  {
+   "name": "use_multipart_etag"
+  },
+  {
+   "name": "use_unsigned_payload"
+  },
+  {
+   "name": "use_presigned_request"
+  },
+  {
+   "name": "use_data_integrity_protections"
+  },
+  {
+   "name": "versions"
+  },
+  {
+   "name": "version_at"
+  },
+  {
+   "name": "version_deleted"
+  },
+  {
+   "name": "decompress"
+  },
+  {
+   "name": "might_gzip"
+  },
+  {
+   "name": "use_accept_encoding_gzip"
+  },
+  {
+   "name": "no_system_metadata"
+  },
+  {
+   "name": "sts_endpoint"
+  },
+  {
+   "name": "use_already_exists"
+  },
+  {
+   "name": "use_multipart_uploads"
+  },
+  {
+   "name": "list_versions_oldest_first"
+  },
+  {
+   "name": "use_x_id"
+  },
+  {
+   "name": "sign_accept_encoding"
+  },
+  {
+   "name": "directory_bucket"
+  },
+  {
+   "name": "sdk_log_mode"
+  },
+  {
+   "name": "ibm_api_key"
+  },
+  {
+   "name": "ibm_resource_instance_id"
+  },
+  {
+   "name": "ibm_iam_endpoint"
+  },
+  {
+   "name": "object_lock_mode"
+  },
+  {
+   "name": "object_lock_retain_until_date"
+  },
+  {
+   "name": "object_lock_legal_hold_status"
+  },
+  {
+   "name": "bypass_governance_retention"
+  },
+  {
+   "name": "bucket_object_lock_enabled"
+  },
+  {
+   "name": "object_lock_set_after_upload"
+  },
+  {
+   "name": "object_lock_supported"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "sftp": [
+  {
+   "name": "host",
+   "required": true
+  },
+  {
+   "name": "user"
+  },
+  {
+   "name": "port"
+  },
+  {
+   "name": "pass",
+   "password": true
+  },
+  {
+   "name": "key_pem"
+  },
+  {
+   "name": "key_file"
+  },
+  {
+   "name": "key_file_pass",
+   "password": true
+  },
+  {
+   "name": "pubkey"
+  },
+  {
+   "name": "pubkey_file"
+  },
+  {
+   "name": "known_hosts_file"
+  },
+  {
+   "name": "pin_host_key"
+  },
+  {
+   "name": "host_keys"
+  },
+  {
+   "name": "key_use_agent"
+  },
+  {
+   "name": "use_insecure_cipher"
+  },
+  {
+   "name": "disable_hashcheck"
+  },
+  {
+   "name": "ask_password"
+  },
+  {
+   "name": "path_override"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "set_modtime"
+  },
+  {
+   "name": "shell_type"
+  },
+  {
+   "name": "hashes"
+  },
+  {
+   "name": "md5sum_command"
+  },
+  {
+   "name": "sha1sum_command"
+  },
+  {
+   "name": "crc32sum_command"
+  },
+  {
+   "name": "sha256sum_command"
+  },
+  {
+   "name": "blake3sum_command"
+  },
+  {
+   "name": "xxh3sum_command"
+  },
+  {
+   "name": "xxh128sum_command"
+  },
+  {
+   "name": "skip_links"
+  },
+  {
+   "name": "subsystem"
+  },
+  {
+   "name": "server_command"
+  },
+  {
+   "name": "use_fstat"
+  },
+  {
+   "name": "disable_concurrent_reads"
+  },
+  {
+   "name": "disable_concurrent_writes"
+  },
+  {
+   "name": "multithread_upload"
+  },
+  {
+   "name": "idle_timeout"
+  },
+  {
+   "name": "chunk_size"
+  },
+  {
+   "name": "concurrency"
+  },
+  {
+   "name": "connections"
+  },
+  {
+   "name": "set_env"
+  },
+  {
+   "name": "ciphers"
+  },
+  {
+   "name": "key_exchange"
+  },
+  {
+   "name": "macs"
+  },
+  {
+   "name": "host_key_algorithms"
+  },
+  {
+   "name": "ssh"
+  },
+  {
+   "name": "socks_proxy"
+  },
+  {
+   "name": "http_proxy"
+  },
+  {
+   "name": "copy_is_hardlink"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "smb": [
+  {
+   "name": "host",
+   "required": true
+  },
+  {
+   "name": "user"
+  },
+  {
+   "name": "port"
+  },
+  {
+   "name": "pass",
+   "password": true
+  },
+  {
+   "name": "domain"
+  },
+  {
+   "name": "spn"
+  },
+  {
+   "name": "workstation"
+  },
+  {
+   "name": "use_kerberos"
+  },
+  {
+   "name": "idle_timeout"
+  },
+  {
+   "name": "hide_special_share"
+  },
+  {
+   "name": "case_insensitive"
+  },
+  {
+   "name": "kerberos_ccache"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "webdav": [
+  {
+   "name": "url",
+   "required": true
+  },
+  {
+   "name": "vendor"
+  },
+  {
+   "name": "user"
+  },
+  {
+   "name": "pass",
+   "password": true
+  },
+  {
+   "name": "bearer_token"
+  },
+  {
+   "name": "bearer_token_command"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "headers"
+  },
+  {
+   "name": "pacer_min_sleep"
+  },
+  {
+   "name": "nextcloud_chunk_size"
+  },
+  {
+   "name": "owncloud_exclude_shares"
+  },
+  {
+   "name": "owncloud_exclude_mounts"
+  },
+  {
+   "name": "unix_socket"
+  },
+  {
+   "name": "auth_redirect"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "yandex": [
+  {
+   "name": "client_id"
+  },
+  {
+   "name": "client_secret"
+  },
+  {
+   "name": "token"
+  },
+  {
+   "name": "auth_url"
+  },
+  {
+   "name": "token_url"
+  },
+  {
+   "name": "client_credentials"
+  },
+  {
+   "name": "hard_delete"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "spoof_ua"
+  },
+  {
+   "name": "upload_wait"
+  },
+  {
+   "name": "app_folder"
+  },
+  {
+   "name": "description"
+  }
+ ],
+ "zoho": [
+  {
+   "name": "client_id"
+  },
+  {
+   "name": "client_secret"
+  },
+  {
+   "name": "token"
+  },
+  {
+   "name": "auth_url"
+  },
+  {
+   "name": "token_url"
+  },
+  {
+   "name": "client_credentials"
+  },
+  {
+   "name": "region"
+  },
+  {
+   "name": "root_folder_id"
+  },
+  {
+   "name": "upload_cutoff"
+  },
+  {
+   "name": "tpslimit"
+  },
+  {
+   "name": "tpslimit_burst"
+  },
+  {
+   "name": "list_folder_limit"
+  },
+  {
+   "name": "list_folder_window"
+  },
+  {
+   "name": "list_folder_burst"
+  },
+  {
+   "name": "encoding"
+  },
+  {
+   "name": "description"
+  }
+ ]
+}

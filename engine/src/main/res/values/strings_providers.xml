@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Labels of the connection forms in ProviderCatalog.kt. They are looked up by name at run time. -->
+<resources>
+    <!-- Fields -->
+    <string name="field_access_key">Access key ID</string>
+    <string name="field_app_password">App password</string>
+    <string name="field_apple_id">Apple Account e-mail</string>
+    <string name="field_application_key">Application key</string>
+    <string name="field_bucket">Bucket</string>
+    <string name="field_data_region">Data region</string>
+    <string name="field_domain">Domain or workgroup</string>
+    <string name="field_drive_id">Drive ID</string>
+    <string name="field_email">E-mail</string>
+    <string name="field_endpoint">Endpoint</string>
+    <string name="field_folder_path">Folder path</string>
+    <string name="field_ftp_security">Encryption</string>
+    <string name="field_insecure">Allow unencrypted http</string>
+    <string name="field_key_id">Key ID</string>
+    <string name="field_key_passphrase">Key passphrase</string>
+    <string name="field_login_token">Personal login token</string>
+    <string name="field_mailbox_password">Mailbox password</string>
+    <string name="field_microsoft_cloud">Microsoft cloud</string>
+    <string name="field_one_time_code">Two-factor code</string>
+    <string name="field_password">Password</string>
+    <string name="field_port">Port</string>
+    <string name="field_private_key">Private key</string>
+    <string name="field_private_key_file">Private key file</string>
+    <string name="field_region">Region</string>
+    <string name="field_secret_key">Secret access key</string>
+    <string name="field_server">Server name or IP address</string>
+    <string name="field_server_url">Server address</string>
+    <string name="field_service">Service</string>
+    <string name="field_share">Share and folder</string>
+    <string name="field_shared_drive">Use a shared drive</string>
+    <string name="field_sign_in_as">Sign in as</string>
+    <string name="field_sign_in_with">Sign in with</string>
+    <string name="field_site">Site address or name</string>
+    <string name="field_smb_encrypt">Require encryption</string>
+    <string name="field_start_folder">Start folder</string>
+    <string name="field_user">User name</string>
+
+    <!-- Help below a field -->
+    <string name="help_app_password">Create one in the security settings of your account. Your normal password may not work here.</string>
+    <string name="help_app_password_mailru">Mail.ru needs an app password with access to Mail, Cloud and Calendar. Create it in the security settings of your account.</string>
+    <string name="help_browser_login">The browser sign-in creates an app password for SyncPipit, so your own password never reaches the app.</string>
+    <string name="help_bucket">Leave empty to see all buckets. Keys that are limited to one bucket need its name.</string>
+    <string name="help_cloud_server_url">For example cloud.example.org</string>
+    <string name="help_domain">Leave empty unless your server is part of a Windows domain.</string>
+    <string name="help_drive_id_kdrive">The number after /drive/ in the address bar when you open kDrive in a browser.</string>
+    <string name="help_endpoint">For example s3.example.com, without the bucket name.</string>
+    <string name="help_ftp_port">Leave empty for the usual port: 21, or 990 with implicit TLS.</string>
+    <string name="help_ftp_security">Without TLS, your password and files cross the network unencrypted. Anyone on the way can read them. Use plain FTP only on a network you trust.</string>
+    <string name="help_ftp_user">Leave empty to sign in anonymously.</string>
+    <string name="help_insecure">Your password and files cross the network unencrypted. Use this only for a server on a network you trust.</string>
+    <string name="help_key_id_b2">Use the ID of an application key. The master key works too, but gives access to everything.</string>
+    <string name="help_key_passphrase">Leave empty if the key has none.</string>
+    <string name="help_login_token_jottacloud">Create one at jottacloud.com under Settings, Security. It works only once.</string>
+    <string name="help_mailbox_password">Only for accounts in two-password mode.</string>
+    <string name="help_one_time_code">Only if two-factor sign-in is on. Enter a fresh code.</string>
+    <string name="help_password_icloud">Your normal Apple password, not an app-specific one. Apple then sends a code to your devices. You need to sign in again about once a month.</string>
+    <string name="help_pcloud_region">Detected when you sign in. Change it only if sign-in fails.</string>
+    <string name="help_private_key">OpenSSH or PEM format. The key is stored encrypted on this device.</string>
+    <string name="help_region">For example eu-central-1. Leave empty if the service has none.</string>
+    <string name="help_share">For example photos or media/photos. Leave empty to see all shares.</string>
+    <string name="help_shared_drive">Connects one shared drive of your organisation instead of My Drive.</string>
+    <string name="help_site">For example https://example.sharepoint.com/sites/team, or part of the site name. Leave empty for the main site.</string>
+    <string name="help_smb_encrypt">Refuses to sync when the server does not encrypt the connection. Needs SMB 3 with encryption switched on at the server.</string>
+    <string name="help_smb_server">For example 192.168.1.20 or nas.local. SMB 2 or newer is required.</string>
+    <string name="help_start_folder">Leave empty for the home folder. Start with / for a path from the top.</string>
+    <string name="help_webdav_url">The full WebDAV address, for example https://example.org/dav</string>
+    <string name="help_zoho_region">The ending of the address you use for Zoho in the browser.</string>
+
+    <!-- Choices -->
+    <string name="choice_automatic">Automatic</string>
+    <string name="choice_browser">Browser</string>
+    <string name="choice_digistorage" translatable="false">Digi Storage</string>
+    <string name="choice_ftp_plain">None (plain FTP)</string>
+    <string name="choice_ftps_explicit">Explicit TLS</string>
+    <string name="choice_ftps_implicit">Implicit TLS</string>
+    <string name="choice_guest">Guest</string>
+    <string name="choice_home_folder">Home folder</string>
+    <string name="choice_key_file">Private key file</string>
+    <string name="choice_key_text">Private key text</string>
+    <string name="choice_koofr" translatable="false">Koofr</string>
+    <string name="choice_microsoft_us_government">US Government</string>
+    <string name="choice_other">Other</string>
+    <string name="choice_password">Password</string>
+    <string name="choice_region_australia">Australia</string>
+    <string name="choice_region_china">China</string>
+    <string name="choice_region_eu">Europe</string>
+    <string name="choice_region_global">Global</string>
+    <string name="choice_region_india">India</string>
+    <string name="choice_region_japan">Japan</string>
+    <string name="choice_region_us">United States</string>
+    <string name="choice_registered_user">Registered user</string>
+    <string name="choice_root_folder">Top of the server</string>
+    <string name="choice_s3_aws" translatable="false">Amazon S3</string>
+    <string name="choice_s3_cloudflare" translatable="false">Cloudflare R2</string>
+    <string name="choice_s3_digitalocean" translatable="false">DigitalOcean Spaces</string>
+    <string name="choice_s3_hetzner" translatable="false">Hetzner</string>
+    <string name="choice_s3_idrive" translatable="false">IDrive e2</string>
+    <string name="choice_s3_ionos" translatable="false">IONOS Cloud</string>
+    <string name="choice_s3_linode" translatable="false">Akamai (Linode)</string>
+    <string name="choice_s3_minio" translatable="false">MinIO</string>
+    <string name="choice_s3_ovhcloud" translatable="false">OVHcloud</string>
+    <string name="choice_s3_scaleway" translatable="false">Scaleway</string>
+    <string name="choice_s3_storj" translatable="false">Storj</string>
+    <string name="choice_s3_synology" translatable="false">Synology C2</string>
+    <string name="choice_s3_wasabi" translatable="false">Wasabi</string>
+    <string name="choice_user_and_app_password">User name and app password</string>
+</resources>

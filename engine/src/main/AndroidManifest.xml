@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 17 blocks servers on the local network without it. The app asks for it at run time. -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+
+    <!-- Needed to sign in to a Nextcloud that only speaks http. The connector refuses such an address
+         until the user switches on "Allow unencrypted http" for that account. -->
+    <application android:usesCleartextTraffic="true" />
+</manifest>
