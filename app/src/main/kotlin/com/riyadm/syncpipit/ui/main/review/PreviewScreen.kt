@@ -1,6 +1,7 @@
 package com.riyadm.syncpipit.ui.main.review
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -60,6 +61,7 @@ import com.riyadm.syncpipit.ui.components.fileText
 import com.riyadm.syncpipit.ui.components.pipitItem
 import com.riyadm.syncpipit.ui.components.rememberFormats
 import com.riyadm.syncpipit.ui.components.sentence
+import com.riyadm.syncpipit.ui.components.windowHeight
 import com.riyadm.syncpipit.ui.main.activity.rowShape
 import com.riyadm.syncpipit.ui.main.common.displayName
 import com.riyadm.syncpipit.ui.main.common.fixFor
@@ -195,32 +197,40 @@ private fun Decision(state: PreviewState.Ready, formats: Formats, nav: Navigator
     var deleting by rememberSaveable { mutableStateOf(false) }
 
     Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
-        Column(
+        Box(
             Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal)).padding(top = 12.dp, bottom = 8.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            Alignment.Center,
         ) {
             val tall = Modifier.heightIn(min = 52.dp)
             if (held) {
-                ButtonPair(
-                    Modifier.pipitItem(),
-                    { size ->
-                        Button({ deleting = true }, size, colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.error, MaterialTheme.colorScheme.onError)) {
-                            Text(stringResource(R.string.preview_delete), textAlign = TextAlign.Center)
-                        }
+                Choice(
+                    { width ->
+                        ButtonPair(
+                            width,
+                            { size ->
+                                Button({ deleting = true }, size, colors = ButtonDefaults.buttonColors(MaterialTheme.colorScheme.error, MaterialTheme.colorScheme.onError)) {
+                                    Text(stringResource(R.string.preview_delete), textAlign = TextAlign.Center)
+                                }
+                            },
+                            { size ->
+                                FilledTonalButton({ nav.back(); messages?.launch { app.sync.restoreMissing(pair.id) } }, size) {
+                                    Text(stringResource(R.string.preview_copy_back), textAlign = TextAlign.Center)
+                                }
+                            },
+                        )
                     },
-                    { size ->
-                        FilledTonalButton({ nav.back(); messages?.launch { app.sync.restoreMissing(pair.id) } }, size) {
-                            Text(stringResource(R.string.preview_copy_back), textAlign = TextAlign.Center)
-                        }
-                    },
+                    { TextButton(nav::back) { Text(stringResource(R.string.preview_later)) } },
                 )
-                TextButton(nav::back) { Text(stringResource(R.string.preview_later)) }
             } else if (!pair.reviewed || pair.hold != null) {
-                Button({ nav.back(); messages?.launch { app.sync.approve(pair.id) } }, tall.pipitItem()) { Text(stringResource(R.string.preview_start), textAlign = TextAlign.Center) }
-                TextButton(nav::back) { Text(stringResource(R.string.preview_not_now)) }
+                Choice(
+                    { width -> Button({ nav.back(); messages?.launch { app.sync.approve(pair.id) } }, width.then(tall)) { Text(stringResource(R.string.preview_start), textAlign = TextAlign.Center) } },
+                    { TextButton(nav::back) { Text(stringResource(R.string.preview_not_now)) } },
+                )
             } else if (state.groups.isNotEmpty()) {
-                Button({ nav.back(); syncNow(listOf(pair.id)) }, tall.pipitItem()) { Text(stringResource(R.string.home_sync_now)) }
-                TextButton(nav::back) { Text(stringResource(R.string.preview_not_now)) }
+                Choice(
+                    { width -> Button({ nav.back(); syncNow(listOf(pair.id)) }, width.then(tall)) { Text(stringResource(R.string.home_sync_now)) } },
+                    { TextButton(nav::back) { Text(stringResource(R.string.preview_not_now)) } },
+                )
             } else {
                 Button(nav::back, tall.pipitItem()) { Text(stringResource(R.string.main_close)) }
             }
@@ -240,5 +250,21 @@ private fun Decision(state: PreviewState.Ready, formats: Formats, nav: Navigator
             onDismiss = { deleting = false },
             destructive = true,
         )
+    }
+}
+
+/** The answer that does something, and the way out below it, or beside it where height is scarce. */
+@Composable
+private fun Choice(answer: @Composable (Modifier) -> Unit, later: @Composable () -> Unit) {
+    if (windowHeight() < 480.dp) {
+        Row(Modifier.pipitItem(), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
+            answer(Modifier.weight(1f))
+            later()
+        }
+    } else {
+        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+            answer(Modifier.pipitItem())
+            later()
+        }
     }
 }

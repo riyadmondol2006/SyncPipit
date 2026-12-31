@@ -27,6 +27,7 @@ import com.riyadm.syncpipit.R
 import com.riyadm.syncpipit.core.model.Schedule
 import com.riyadm.syncpipit.ui.components.Formats
 import com.riyadm.syncpipit.ui.components.StatusPill
+import com.riyadm.syncpipit.ui.components.isLargeText
 import com.riyadm.syncpipit.ui.main.common.DevicePlace
 import com.riyadm.syncpipit.ui.main.common.PairFacts
 import com.riyadm.syncpipit.ui.main.common.PairStatus
@@ -114,5 +115,5 @@ fun timing(facts: PairFacts, status: PairStatus, formats: Formats, now: Long): S
         next <= now -> stringResource(R.string.home_next_now)
         else -> stringResource(R.string.home_next, formats.until(next, now))
     }
-    return if (coming == null) last else "$last · $coming"
+    return if (coming == null) last else last + (if (isLargeText()) "\n" else " · ") + coming
 }

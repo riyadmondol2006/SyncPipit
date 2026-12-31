@@ -1,10 +1,11 @@
 package com.riyadm.syncpipit.nav
 
 import androidx.compose.animation.ContentTransform
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
@@ -16,10 +17,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.platform.LocalWindowInfo
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -32,12 +30,14 @@ import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.SinglePaneSceneStrategy
 import androidx.navigation3.ui.NavDisplay
+import androidx.navigationevent.NavigationEvent
 import com.riyadm.syncpipit.AppContainer
 import com.riyadm.syncpipit.LocalApp
 import com.riyadm.syncpipit.core.model.AppSettings
 import com.riyadm.syncpipit.ui.accounts.accountEntries
 import com.riyadm.syncpipit.ui.components.LocalMessages
 import com.riyadm.syncpipit.ui.components.Messages
+import com.riyadm.syncpipit.ui.components.windowWidth
 import com.riyadm.syncpipit.ui.main.mainEntries
 import com.riyadm.syncpipit.ui.main.shell.TabItems
 import com.riyadm.syncpipit.ui.main.shell.Tabs
@@ -91,7 +91,7 @@ fun AppNav(container: AppContainer, settings: AppSettings, requested: MutableSta
                 sceneStrategies = listOf(TwoPaneStrategy(enabled = width >= TwoPanesFrom && pairs.isNotEmpty()), SinglePaneSceneStrategy()),
                 transitionSpec = { push(forward) },
                 popTransitionSpec = { pop(forward) },
-                predictivePopTransitionSpec = { peek() },
+                predictivePopTransitionSpec = { edge -> peek(edge) },
                 entryProvider = { key ->
                     // The tabs share one entry, so changing tab keeps their scroll positions and is not a screen change.
                     if (key in Tabs.routes) {
@@ -107,13 +107,14 @@ fun AppNav(container: AppContainer, settings: AppSettings, requested: MutableSta
     }
 }
 
-@Composable
-private fun windowWidth(): Dp = with(LocalDensity.current) { LocalWindowInfo.current.containerSize.width.toDp() }
-
 private fun push(forward: Int): ContentTransform =
     slideInHorizontally(tween(220)) { forward * it / 12 } + fadeIn(tween(180)) togetherWith fadeOut(tween(120))
 
 private fun pop(forward: Int): ContentTransform =
     fadeIn(tween(180)) togetherWith slideOutHorizontally(tween(200)) { forward * it / 12 } + fadeOut(tween(150))
 
-private fun peek(): ContentTransform = fadeIn(tween(200)) togetherWith scaleOut(tween(200), targetScale = 0.9f) + fadeOut(tween(200))
+/** Follows the finger: the screen slides off its predecessor, which lies still below. A fade would show both at once. */
+private fun peek(edge: Int): ContentTransform {
+    val away = if (edge == NavigationEvent.EDGE_RIGHT) -1 else 1
+    return EnterTransition.None togetherWith slideOutHorizontally(tween(220, easing = LinearEasing)) { away * it }
+}

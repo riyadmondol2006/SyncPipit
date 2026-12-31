@@ -47,6 +47,7 @@ import com.riyadm.syncpipit.ui.components.isLargeText
 import com.riyadm.syncpipit.ui.components.pipitItem
 import com.riyadm.syncpipit.ui.components.rememberFormats
 import com.riyadm.syncpipit.ui.components.rememberNow
+import com.riyadm.syncpipit.ui.components.windowWidth
 import com.riyadm.syncpipit.ui.main.activity.rowShape
 import com.riyadm.syncpipit.ui.main.common.displayName
 
@@ -132,7 +133,7 @@ private fun TrashMenu(onDeleteAll: () -> Unit) {
 @Composable
 private fun TrashRow(item: TrashItem, formats: Formats, now: Long, onRestore: () -> Unit, onDelete: () -> Unit) {
     val name = fileText(RelPath.name(item.originalPath))
-    val large = isLargeText()
+    val below = isLargeText() || windowWidth() < 360.dp
     val buttons: @Composable () -> Unit = {
         Row {
             IconButton(onRestore) { Icon(painterResource(R.drawable.ic_restore), stringResource(R.string.trash_restore, name)) }
@@ -149,8 +150,8 @@ private fun TrashRow(item: TrashItem, formats: Formats, now: Long, onRestore: ()
                 },
             ) + "\n" + stringResource(R.string.trash_when_size, formats.ago(item.removedAt, now), formats.size(item.size)),
             icon = painterResource(if (item.onDevice) R.drawable.ic_smartphone else R.drawable.ic_cloud),
-            trailing = if (large) null else buttons,
+            trailing = if (below) null else buttons,
         )
-        if (large) buttons()
+        if (below) buttons()
     }
 }

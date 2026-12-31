@@ -60,6 +60,7 @@ import com.riyadm.syncpipit.ui.components.PipitScreen
 import com.riyadm.syncpipit.ui.components.Section
 import com.riyadm.syncpipit.ui.components.Tone
 import com.riyadm.syncpipit.ui.components.container
+import com.riyadm.syncpipit.ui.components.isLargeText
 import com.riyadm.syncpipit.ui.components.onContainer
 import com.riyadm.syncpipit.ui.components.pipitItem
 import com.riyadm.syncpipit.ui.components.rememberFormats
@@ -178,7 +179,8 @@ private fun statusLines(state: HomeState, formats: Formats, now: Long): List<Str
     val next = state.nextRun?.takeIf { state.headline !is Headline.Paused }?.let {
         if (it <= now) stringResource(R.string.home_next_now) else stringResource(R.string.home_next, formats.until(it, now))
     }
-    listOfNotNull(last, next).takeIf { it.isNotEmpty() }?.let { add(it.joinToString(" · ")) }
+    // Large text breaks the line anyway; better there than before a dot.
+    if (isLargeText()) addAll(listOfNotNull(last, next)) else listOfNotNull(last, next).takeIf { it.isNotEmpty() }?.let { add(it.joinToString(" · ")) }
 }
 
 @Composable

@@ -2,9 +2,12 @@ package com.riyadm.syncpipit.ui.main.review
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
@@ -131,7 +134,7 @@ private fun ConflictCard(conflict: Conflict, pair: String, formats: Formats, mod
                     overflow = TextOverflow.Ellipsis,
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.height(IntrinsicSize.Max), Arrangement.spacedBy(12.dp)) {
                 val newer = when { conflict.localTime <= 0 || conflict.remoteTime <= 0 -> 0; else -> conflict.localTime.compareTo(conflict.remoteTime) }
                 Side(R.string.conflicts_device, conflict.localSize, conflict.localTime, newer > 0, formats, R.string.conflicts_keep_device, Modifier.weight(1f)) { onChoose(ConflictChoice.KEEP_DEVICE) }
                 Side(R.string.conflicts_remote, conflict.remoteSize, conflict.remoteTime, newer < 0, formats, R.string.conflicts_keep_remote, Modifier.weight(1f)) { onChoose(ConflictChoice.KEEP_REMOTE) }
@@ -155,6 +158,8 @@ private fun Side(title: Int, size: Long, time: Long, newer: Boolean, formats: Fo
                 color = if (newer) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        // Pushes the button down, so both stay on one line when the texts above differ in height.
+        Spacer(Modifier.weight(1f))
         FilledTonalButton(onKeep, Modifier.fillMaxWidth().padding(top = 8.dp).heightIn(min = 48.dp)) { Text(stringResource(keep), textAlign = TextAlign.Center) }
     }
 }
