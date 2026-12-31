@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
@@ -43,6 +44,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -95,10 +97,13 @@ fun PipitScreen(
         snackbarHost = snackbarHost,
         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
     ) { insets ->
+        val bottom = insets.calculateBottomPadding()
+        // The list ends above the keyboard, not behind it: only then is a field scrolled into view when it gets the focus.
+        val typing = WindowInsets.ime.getBottom(LocalDensity.current) > 0
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(top = insets.calculateTopPadding() + 4.dp, bottom = insets.calculateBottomPadding() + 24.dp),
+            modifier = Modifier.fillMaxSize().padding(bottom = if (typing) bottom else 0.dp),
+            contentPadding = PaddingValues(top = insets.calculateTopPadding() + 4.dp, bottom = (if (typing) 0.dp else bottom) + 24.dp),
             verticalArrangement = Arrangement.spacedBy(spacing),
             horizontalAlignment = Alignment.CenterHorizontally,
             content = content,
