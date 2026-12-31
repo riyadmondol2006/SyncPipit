@@ -539,6 +539,7 @@ private class PairRun(
 
     /** Runs one step. A problem with one file is recorded and the run goes on; one that every file would have ends it. */
     private suspend fun attempt(action: Action, size: Long = 0, block: suspend () -> Unit): Boolean {
+        var othersToo = true
         val error = try {
             block()
             troubleInARow.set(0)
@@ -547,10 +548,13 @@ private class PairRun(
             retry.set(true)
             recorder.skipped(action.path, e.reason, size)
             return false
+        } catch (e: NoRoom) {
+            othersToo = false
+            SyncError(ErrorKind.DEVICE_FULL, e.detail)
         } catch (e: SyncException) {
             e.error
         }
-        if (error.kind.stopsRun) throw SyncException(error)
+        if (error.kind.stopsRun && othersToo) throw SyncException(error)
         if (error.kind == ErrorKind.FILE_CHANGED) {
             retry.set(true)
             recorder.skipped(action.path, SkipReason.CHANGING, size)
@@ -727,7 +731,9 @@ private class PairRun(
 
     private fun requireSpace(size: Long) {
         val free = fs.freeBytes() ?: return
-        if (size > 0 && free < size + SPACE_RESERVE) throw SyncException(ErrorKind.DEVICE_FULL, "$free bytes free, $size needed")
+        if (size <= 0 || free >= size + SPACE_RESERVE) return
+        val detail = "$free bytes free, $size needed"
+        throw if (free < SPACE_RESERVE) SyncException(ErrorKind.DEVICE_FULL, detail) else NoRoom(detail)
     }
 
     /** The device file about to be read or renamed must be the one the plan was made for. */

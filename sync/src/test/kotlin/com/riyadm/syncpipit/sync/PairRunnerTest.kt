@@ -53,11 +53,13 @@ class PairRunnerTest {
         use(FolderPair("p", "Docs", localRoot = device.path, accountId = "a", remoteRoot = "r"))
     }
 
+    private var openFs: (FolderPair) -> com.riyadm.syncpipit.sync.fs.LocalFs = { PathFs(File(it.localRoot)) { now } }
+
     private fun use(pair: FolderPair) {
         pairs = FakePairs(pair)
         baseline = FakeBaseline(pairs)
         runner = PairRunner(
-            RunnerDeps(remote, pairs, baseline, activity, conflicts, trash, { PathFs(File(it.localRoot)) { now } }, { provider }, now = { now }, zone = { ZoneOffset.UTC }),
+            RunnerDeps(remote, pairs, baseline, activity, conflicts, trash, openFs, { provider }, now = { now }, zone = { ZoneOffset.UTC }),
         )
     }
 
@@ -365,6 +367,20 @@ class PairRunnerTest {
         assertEquals(ErrorKind.QUOTA_FULL, report.run.error!!.kind)
         assertEquals(setOf("f0.txt"), baseline.rows.keys.toSet())
         assertEquals(2, remote.calls.count { it.startsWith("upload") })
+    }
+
+    @Test fun `a file that does not fit on the device keeps neither uploads nor smaller files from syncing`() {
+        openFs = { pair -> object : com.riyadm.syncpipit.sync.fs.LocalFs by PathFs(File(pair.localRoot), now = { now }) { override fun freeBytes() = 60L * 1024 * 1024 } }
+        use(pairs.get())
+        settings = settings.copy(parallelDownloads = false, parallelUploads = false)
+        java.io.RandomAccessFile(File(remote.dir, "a huge film.mp4"), "rw").use { it.setLength(100L * 1024 * 1024) }
+        write(remote.dir, "small.txt", "fits")
+        repeat(5) { write(device, "photo$it.jpg", "content $it") }
+        val report = sync()
+        assertEquals(RunResult.PARTIAL, report.run.result)
+        assertEquals(ErrorKind.DEVICE_FULL, report.problem!!.kind)
+        assertEquals(5, report.run.uploaded)
+        assertEquals("fits", File(device, "small.txt").readText())
     }
 
     @Test fun `a service that keeps timing out ends the run`() {
