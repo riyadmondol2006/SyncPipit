@@ -252,7 +252,8 @@ private class Planner(private val r: PlanRequest) {
     /** Upload only and upload then delete. */
     private fun sendUp(path: String, remotePath: String, l: Entry, e: Entry?, b: BaseEntry?) {
         val moves = method == SyncMethod.UPLOAD_THEN_DELETE
-        val alreadySent = b != null && !localChanged(l, b)
+        if (b?.moved == true && e != null) return reusedName(path, l, e, moves) { Action.DeleteLocal(path, l, afterMove = true) }
+        val alreadySent = b != null && !b.moved && !localChanged(l, b)
         if (alreadySent) {
             if (!moves) return
             when {
@@ -284,6 +285,20 @@ private class Planner(private val r: PlanRequest) {
         }
     }
 
+    /**
+     * The file recorded under this name was moved, so its only copy is on the other side. What lies at the source now is another
+     * file, or the same one brought back. Another one must neither replace that copy nor be deleted in its place.
+     */
+    private fun reusedName(path: String, l: Entry, e: Entry, moves: Boolean, delete: () -> Action) = when (match(path, l, e, strict = true)) {
+        Match.SAME -> {
+            actions += Action.Adopt(path, l, e)
+            if (moves) deleteSourceWhenDue(path, r.now, delete)
+            Unit
+        }
+        Match.DIFFERENT -> actions += Action.KeepBoth(path, conflictName(path), l, e)
+        Match.ASK -> Unit
+    }
+
     private fun mirrorUp(path: String, l: Entry?, e: Entry?, b: BaseEntry?) {
         if (l == null) {
             actions += Action.DeleteRemote(path, e!!)
@@ -303,7 +318,8 @@ private class Planner(private val r: PlanRequest) {
     /** Download only and download then delete. */
     private fun bringDown(path: String, l: Entry?, e: Entry, b: BaseEntry?) {
         val moves = method == SyncMethod.DOWNLOAD_THEN_DELETE
-        val alreadyHere = b != null && !remoteChanged(e, b)
+        if (b?.moved == true && l != null) return reusedName(path, l, e, moves) { Action.DeleteRemote(path, e, afterMove = true) }
+        val alreadyHere = b != null && !b.moved && !remoteChanged(e, b)
         if (alreadyHere) {
             if (!moves) {
                 if (b!!.remoteTime == null && l != null) actions += Action.Adopt(path, l, e)
@@ -386,11 +402,12 @@ private class Planner(private val r: PlanRequest) {
 
     private fun planDated(base: Map<String, BaseEntry>) {
         // Lower case, because several services treat "IMG.jpg" and "img.JPG" as one file.
-        val taken = base.values.mapNotNullTo(HashSet()) { it.remotePath?.lowercase(Locale.ROOT) }
+        val taken = base.values.filterNot { it.moved }.mapNotNullTo(HashSet()) { it.remotePath?.lowercase(Locale.ROOT) }
         val onRemote = remote.values.associateBy { it.path.lowercase(Locale.ROOT) }
         for (l in local.values.filterNot { it.isDir }.sortedBy { it.path }) {
             if (isFrozen(l.path)) continue
-            val b = base[l.path]
+            // Once its file was moved away, a name on the device stands for a new file with a place of its own.
+            val b = base[l.path]?.takeUnless { it.moved }
             val target = b?.remotePath ?: run {
                 val time = r.captureTimes[l.path] ?: l.time
                 val wanted = RelPath.join(DateFolders.format(dateTemplate!!, time, r.zone), RelPath.name(l.path))

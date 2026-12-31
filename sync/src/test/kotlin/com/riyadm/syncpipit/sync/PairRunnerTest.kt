@@ -593,6 +593,18 @@ class PairRunnerTest {
         assertEquals(sortedSetOf("a.jpg"), onDevice())
     }
 
+    @Test fun `a new file with the name of a moved one leaves the moved one alone`() {
+        method(SyncMethod.UPLOAD_THEN_DELETE)
+        write(device, "Voice 1.m4a", "first recording")
+        sync()
+        write(device, "Voice 1.m4a", "second")
+        sync(); sync()
+        assertTrue(onDevice().isEmpty())
+        assertEquals(setOf("first recording", "second"), remote.names().map { remote.file(it).readText() }.toSet())
+        assertEquals("first recording", remote.file("Voice 1.m4a").readText())
+        assertTrue("nothing was replaced", trash.items.value.isEmpty())
+    }
+
     // --- Conflicts ------------------------------------------------------------------------------------------------
 
     private fun conflicting() {

@@ -196,6 +196,34 @@ class SyncPlannerTest {
 
     // Filters
 
+    @Test fun `then delete does not take a new file for the one it moved`() {
+        val up = method(SyncMethod.UPLOAD_THEN_DELETE)
+        val down = method(SyncMethod.DOWNLOAD_THEN_DELETE)
+        val gone = listOf(b("Voice 1.m4a").copy(moved = true))
+        val both = "both Voice 1.m4a -> Voice 1 (conflict, Pixel 6, 2023-11-24 22.13).m4a"
+        val old = listOf(f("Voice 1.m4a"))
+        val other = listOf(f("Voice 1.m4a", 77, t0 + 99_000))
+        expect(plan(up, other, old, gone), both)
+        expect(plan(down, old, other, gone), both)
+        // Some storage reports no times. The same size alone says nothing.
+        val untimed = listOf(f("Voice 1.m4a", 10, 0))
+        val different = mapOf("Voice 1.m4a" to false)
+        expect(plan(up, untimed, old, gone, compared = different), both)
+        expect(plan(down, old, untimed, gone, compared = different), both)
+        expect(plan(up, untimed, emptyList(), gone), "up Voice 1.m4a", "del-local Voice 1.m4a")
+        // The very file, brought back.
+        expect(plan(up, old, old, gone, compared = mapOf("Voice 1.m4a" to true)), "adopt Voice 1.m4a", "del-local Voice 1.m4a")
+        expect(plan(down, emptyList(), other, gone), "down Voice 1.m4a", "del-remote Voice 1.m4a")
+    }
+
+    @Test fun `a reused name gets its own place in the date folders`() {
+        val m = method(SyncMethod.UPLOAD_THEN_DELETE).copy(dateFolderTemplate = "{yyyy}/{MM}")
+        val gone = listOf(b("IMG_1.jpg").copy(moved = true, remotePath = "2023/11/IMG_1.jpg"))
+        val archive = listOf(f("2023/11/IMG_1.jpg"))
+        expect(plan(m, listOf(f("IMG_1.jpg", 77, t0 + 99_000)), archive, gone), "up IMG_1.jpg -> 2023/11/IMG_1 (2).jpg", "del-local IMG_1.jpg")
+        expect(plan(m, listOf(f("IMG_1.jpg", 77, t0 + 40L * 86_400_000)), archive, gone), "up IMG_1.jpg -> 2023/12/IMG_1.jpg", "del-local IMG_1.jpg")
+    }
+
     @Test fun `excluded and hidden paths are invisible on both sides`() {
         val p = plan(twoWay.copy(excludePatterns = listOf("*.bak")), listOf(f("a.bak"), f(".h/x"), d(".h")), listOf(f("b.bak"), f(".cache")))
         expect(p)
