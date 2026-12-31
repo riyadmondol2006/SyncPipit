@@ -391,6 +391,9 @@ class RcloneConnector(
 
     private suspend fun deleteUnfinished() = deleteSections(sections().keys.filter { it.startsWith(TEMPORARY) })
 
+    override suspend fun formValues(account: Account): Map<String, String> =
+        ConnectForm.describe(provider(account.providerId), section(Remotes.account(account.id)))
+
     override suspend fun disconnect(account: Account) {
         val name = Remotes.account(account.id)
         val pairs = sections().filter { (key, value) -> key.startsWith("pair_") && value.text("remote").orEmpty().startsWith("$name:") }.keys

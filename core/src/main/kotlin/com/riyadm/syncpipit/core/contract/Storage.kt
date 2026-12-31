@@ -89,6 +89,12 @@ interface AccountConnector {
     /** Starts connecting (or reconnecting [existing]). Cancelling collection aborts and cleans up. */
     fun connect(spec: ProviderSpec, values: Map<String, String>, existing: Account? = null): Flow<ConnectStep>
     suspend fun answer(value: String)
+
+    /**
+     * What the form was filled in with when [account] was connected, by [com.riyadm.syncpipit.core.model.ProviderField.key] and
+     * without secrets, so that reconnecting does not silently change the server or start folder. Empty when unknown.
+     */
+    suspend fun formValues(account: Account): Map<String, String> = emptyMap()
     suspend fun disconnect(account: Account)
     suspend fun setPairPassword(pairId: String, account: Account, remoteRoot: String, password: String?, encryptNames: Boolean)
 
