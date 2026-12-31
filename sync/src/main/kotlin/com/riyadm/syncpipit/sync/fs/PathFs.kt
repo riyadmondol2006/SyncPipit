@@ -125,6 +125,8 @@ internal class PathFs(
     }
 
     override fun commit(staged: File, path: String, time: Long): Entry = local(path, writing = true) {
+        // Creating the parent would bring back a folder that was renamed meanwhile, with nothing in it.
+        requireRoot()
         val target = file(path)
         Files.createDirectories(target.toPath().parent)
         if (time > 0) setTime(staged.toPath(), time)
@@ -157,6 +159,7 @@ internal class PathFs(
     override fun move(from: String, to: String) = local(from, writing = true) {
         val source = file(from).toPath()
         val target = file(to).toPath()
+        requireRoot()
         Files.createDirectories(target.parent)
         if (Files.exists(target, LinkOption.NOFOLLOW_LINKS)) {
             // Shared storage ignores case: "a.jpg" exists because it is the file being renamed to "A.jpg".

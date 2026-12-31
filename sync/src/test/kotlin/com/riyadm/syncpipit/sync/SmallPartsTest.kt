@@ -203,6 +203,18 @@ class PathFsTest {
         assertEquals("b", File(root, "b").readText())
     }
 
+    @Test fun `a folder renamed during a run is not created again`() {
+        val root = temp.newFolder("root").also { File(it, "a.txt").writeText("x") }
+        val fs = PathFs(root)
+        val staged = fs.stage("Sub/b.txt").also { it.writeText("new") }
+        root.renameTo(File(temp.root, "renamed"))
+        // It would hold next to nothing, and the next run would take everything else for deleted.
+        for (step in listOf({ fs.commit(staged, "Sub/b.txt", 5_000); Unit }, { fs.move("a.txt", ".syncpipit-trash/a.txt") })) {
+            assertEquals(ErrorKind.LOCAL_FOLDER_MISSING, assertThrows(SyncException::class.java) { step() }.error.kind)
+            assertFalse(root.exists())
+        }
+    }
+
     @Test fun `a volume that goes away during the scan is an error`() {
         val root = temp.newFolder("root").also { File(it, "a.txt").writeText("x") }
         var checks = 0
