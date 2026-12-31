@@ -3,7 +3,12 @@
 <p align="center">Keeps folders on your Android device in sync with your own cloud storage or server.<br>No ads, no tracking, no paid tiers, no file size limits.</p>
 <p align="center"><a href="https://github.com/riyadmondol2006/SyncPipit/releases/latest"><b>Download the latest version</b></a> · Android 8.0 or later</p>
 
-<!-- screenshots -->
+<p align="center">
+<img src="docs/images/home.png" width="200" alt="Home screen while syncing, with progress and files">
+<img src="docs/images/folders.png" width="200" alt="Folder pairs with direction, status and next sync">
+<img src="docs/images/preview.png" width="200" alt="Preview that holds 214 deletes until the user decides">
+<img src="docs/images/activity-dark.png" width="200" alt="Activity list in the dark theme">
+</p>
 
 ## What it does
 
@@ -13,6 +18,7 @@
 - **Any folder:** internal storage, SD card, USB drive, and any number of folder pairs and accounts.
 - **Extras:** date folders for photos, encrypted remote folders, name patterns, Wake-on-LAN, home screen widgets, a Quick Settings tile,
   sharing files into a synced folder, app lock, and commands for automation apps.
+- **13 languages:** English, Arabic, Bengali, Chinese, French, German, Hindi, Indonesian, Italian, Portuguese, Russian, Spanish, Turkish.
 
 ### It is careful with your files
 
