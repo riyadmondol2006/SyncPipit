@@ -217,7 +217,7 @@
     <string name="trash_days">कितने समय तक रखें</string>
     <string name="trash_open">पिछली कॉपी दिखाएं</string>
     <string name="trash_open_summary">हटाई गई फ़ाइलें देखें और वापस लाएं</string>
-    <string name="trash_note">पिछली कॉपी आपकी फ़ाइलों के साथ .syncpipit-trash नाम के फ़ोल्डर में रहती हैं और वहां जगह लेती हैं। यह कभी सिंक नहीं होता।</string>
+    <string name="trash_note">पिछली कॉपी आपकी फ़ाइलों के साथ .syncpipit-trash नाम के फ़ोल्डर में रहती हैं और वहां जगह लेती हैं। यह फ़ोल्डर कभी सिंक नहीं होता।</string>
     <string name="history_title">गतिविधि</string>
     <string name="history_days">इतिहास कितने समय रखें</string>
 
