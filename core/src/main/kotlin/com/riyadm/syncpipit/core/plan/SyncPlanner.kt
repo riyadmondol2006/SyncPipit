@@ -403,6 +403,8 @@ private class Planner(private val r: PlanRequest) {
     private fun planDated(base: Map<String, BaseEntry>) {
         // Lower case, because several services treat "IMG.jpg" and "img.JPG" as one file.
         val taken = base.values.filterNot { it.moved }.mapNotNullTo(HashSet()) { it.remotePath?.lowercase(Locale.ROOT) }
+        // Two files under one name on the service: an upload to it would replace either of them.
+        frozen.mapTo(taken) { it.lowercase(Locale.ROOT) }
         val onRemote = remote.values.associateBy { it.path.lowercase(Locale.ROOT) }
         for (l in local.values.filterNot { it.isDir }.sortedBy { it.path }) {
             if (isFrozen(l.path)) continue
@@ -417,6 +419,7 @@ private class Planner(private val r: PlanRequest) {
                     key in taken || onRemote[key]?.let { it.isDir || match(l.path, l, it, strict = true) == Match.DIFFERENT } == true
                 }
             }
+            if (target in frozen) continue
             taken += target.lowercase(Locale.ROOT)
             sendUp(l.path, target, l, remote[target]?.takeUnless { it.isDir }, b)
         }

@@ -379,6 +379,14 @@ class SyncPlannerTest {
         expect(plan(m, listOf(f("x/a.jpg")), listOf(f("2020/01/a.jpg")), sent))
     }
 
+    @Test fun `date folders keep clear of names the service has twice`() {
+        val twice = listOf(f("2023/11/a.jpg", 1), f("2023/11/a.jpg", 2))
+        val m = method(SyncMethod.UPLOAD_THEN_DELETE).copy(dateFolderTemplate = "{yyyy}/{MM}")
+        expect(plan(m, listOf(f("a.jpg")), twice), "up a.jpg -> 2023/11/a (2).jpg", "del-local a.jpg")
+        // Nobody can tell which of the two is the copy of this one, so it is neither sent again nor deleted.
+        expect(plan(m, listOf(f("a.jpg")), twice, listOf(b("a.jpg").copy(remotePath = "2023/11/a.jpg"))))
+    }
+
     // Random histories: whatever happens, content is never lost and both sides converge.
 
     @Test fun `random two-way histories converge without losing content`() {
