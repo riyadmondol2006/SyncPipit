@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="fmt_minutes_ago">
+        <item quantity="one">vor %1$d Min.</item>
+        <item quantity="other">vor %1$d Min.</item>
+    </plurals>
+    <plurals name="fmt_hours_ago">
+        <item quantity="one">vor %1$d Stunde</item>
+        <item quantity="other">vor %1$d Stunden</item>
+    </plurals>
+    <plurals name="fmt_days_ago">
+        <item quantity="one">vor %1$d Tag</item>
+        <item quantity="other">vor %1$d Tagen</item>
+    </plurals>
+    <plurals name="fmt_in_minutes">
+        <item quantity="one">in %1$d Min.</item>
+        <item quantity="other">in %1$d Min.</item>
+    </plurals>
+    <plurals name="fmt_in_hours">
+        <item quantity="one">in %1$d Stunde</item>
+        <item quantity="other">in %1$d Stunden</item>
+    </plurals>
+    <plurals name="fmt_in_days">
+        <item quantity="one">in %1$d Tag</item>
+        <item quantity="other">in %1$d Tagen</item>
+    </plurals>
+    <plurals name="home_attention_text">
+        <item quantity="one">%1$d Sache braucht deine Antwort.</item>
+        <item quantity="other">%1$d Sachen brauchen deine Antwort.</item>
+    </plurals>
+    <!-- %2$s is the reason, for example "Waiting for Wi-Fi" -->
+    <plurals name="home_partly_waiting">
+        <item quantity="one">%1$d Ordnerpaar pausiert: %2$s</item>
+        <item quantity="other">%1$d Ordnerpaare pausieren: %2$s</item>
+    </plurals>
+    <plurals name="home_show_more">
+        <item quantity="one">%1$d weiteres anzeigen</item>
+        <item quantity="other">%1$d weitere anzeigen</item>
+    </plurals>
+    <!-- %1$s is a folder pair, %2$d how many come after it -->
+    <plurals name="home_then_more">
+        <item quantity="one">Danach: %1$s und %2$d weiteres</item>
+        <item quantity="other">Danach: %1$s und %2$d weitere</item>
+    </plurals>
+    <plurals name="card_conflicts_title">
+        <item quantity="one">%1$d Datei hat zwei Versionen</item>
+        <item quantity="other">%1$d Dateien haben zwei Versionen</item>
+    </plurals>
+    <plurals name="card_failed_files">
+        <item quantity="one">%1$d Datei konnte nicht synchronisiert werden.</item>
+        <item quantity="other">%1$d Dateien konnten nicht synchronisiert werden.</item>
+    </plurals>
+    <plurals name="held_mass_delete">
+        <item quantity="one">Die nächste Synchronisierung würde %1$d Datei löschen, mehr als üblich. Bis du entscheidest, wird nichts gelöscht.</item>
+        <item quantity="other">Die nächste Synchronisierung würde %1$d Dateien löschen, mehr als üblich. Bis du entscheidest, wird nichts gelöscht.</item>
+    </plurals>
+    <plurals name="held_source_empty">
+        <item quantity="one">Eine Seite wirkt plötzlich leer. Beim Synchronisieren würde %1$d Datei auf der anderen Seite gelöscht. Bis du entscheidest, wird nichts gelöscht.</item>
+        <item quantity="other">Eine Seite wirkt plötzlich leer. Beim Synchronisieren würden %1$d Dateien auf der anderen Seite gelöscht. Bis du entscheidest, wird nichts gelöscht.</item>
+    </plurals>
+    <plurals name="status_conflicts">
+        <item quantity="one">%1$d Konflikt</item>
+        <item quantity="other">%1$d Konflikte</item>
+    </plurals>
+    <plurals name="status_files_failed">
+        <item quantity="one">%1$d Datei fehlgeschlagen</item>
+        <item quantity="other">%1$d Dateien fehlgeschlagen</item>
+    </plurals>
+    <plurals name="sum_uploaded">
+        <item quantity="one">%1$d hochgeladen</item>
+        <item quantity="other">%1$d hochgeladen</item>
+    </plurals>
+    <plurals name="sum_downloaded">
+        <item quantity="one">%1$d heruntergeladen</item>
+        <item quantity="other">%1$d heruntergeladen</item>
+    </plurals>
+    <plurals name="sum_deleted">
+        <item quantity="one">%1$d gelöscht</item>
+        <item quantity="other">%1$d gelöscht</item>
+    </plurals>
+    <plurals name="editor_delay_days">
+        <item quantity="one">%1$d Tag warten</item>
+        <item quantity="other">%1$d Tage warten</item>
+    </plurals>
+    <plurals name="files_patterns">
+        <item quantity="one">%1$d Muster</item>
+        <item quantity="other">%1$d Muster</item>
+    </plurals>
+    <plurals name="find_password_short">
+        <item quantity="one">Das Passwort braucht mindestens %1$d Zeichen.</item>
+        <item quantity="other">Das Passwort braucht mindestens %1$d Zeichen.</item>
+    </plurals>
+    <plurals name="sched_every_minutes">
+        <item quantity="one">Jede %1$d Minute</item>
+        <item quantity="other">Alle %1$d Minuten</item>
+    </plurals>
+    <plurals name="sched_every_hours">
+        <item quantity="one">Jede Stunde</item>
+        <item quantity="other">Alle %1$d Stunden</item>
+    </plurals>
+    <plurals name="sched_every_days">
+        <item quantity="one">Jeden Tag</item>
+        <item quantity="other">Alle %1$d Tage</item>
+    </plurals>
+    <plurals name="preview_same">
+        <item quantity="one">%1$d Datei ist schon gleich</item>
+        <item quantity="other">%1$d Dateien sind schon gleich</item>
+    </plurals>
+    <plurals name="preview_delete_device">
+        <item quantity="one">%1$d Datei wird auf diesem Gerät gelöscht.</item>
+        <item quantity="other">%1$d Dateien werden auf diesem Gerät gelöscht.</item>
+    </plurals>
+    <plurals name="preview_delete_remote">
+        <item quantity="one">%1$d Datei wird auf der Gegenstelle gelöscht.</item>
+        <item quantity="other">%1$d Dateien werden auf der Gegenstelle gelöscht.</item>
+    </plurals>
+    <plurals name="conflicts_bulk_title">
+        <item quantity="one">%1$d Konflikt lösen?</item>
+        <item quantity="other">%1$d Konflikte lösen?</item>
+    </plurals>
+    <plurals name="trash_count">
+        <item quantity="one">%1$d Datei</item>
+        <item quantity="other">%1$d Dateien</item>
+    </plurals>
+    <plurals name="trash_text">
+        <item quantity="one">Dateien, die beim Synchronisieren gelöscht oder ersetzt wurden. Sie werden %1$d Tag aufbewahrt.</item>
+        <item quantity="other">Dateien, die beim Synchronisieren gelöscht oder ersetzt wurden. Sie werden %1$d Tage aufbewahrt.</item>
+    </plurals>
+    <plurals name="trash_delete_title">
+        <item quantity="one">%1$d Kopie löschen?</item>
+        <item quantity="other">%1$d Kopien löschen?</item>
+    </plurals>
+</resources>
