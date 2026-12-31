@@ -160,7 +160,18 @@ class SyncPlannerTest {
         val m = method(SyncMethod.UPLOAD_THEN_DELETE).copy(deleteDelayDays = 7)
         val old = listOf(b("a", synced = now - 30 * 86_400_000L))
         expect(plan(m, listOf(f("a")), emptyList(), old), "up a")
-        expect(plan(m, listOf(f("a")), listOf(f("a", 3)), old), "up a")
+        // Edited on the remote: overwriting would lose the edit, deleting would lose the original.
+        expect(plan(m, listOf(f("a")), listOf(f("a", 3)), old), "conflict a")
+        val down = method(SyncMethod.DOWNLOAD_THEN_DELETE).copy(deleteDelayDays = 7)
+        expect(plan(down, listOf(f("a", 3)), listOf(f("a")), old), "conflict a")
+        expect(plan(down, emptyList(), listOf(f("a")), old), "down a")
+    }
+
+    @Test fun `then delete accepts a remote copy whose time moved but whose content did not`() {
+        val m = method(SyncMethod.UPLOAD_THEN_DELETE)
+        val touched = listOf(f("a", 10, t0 + 900_000))
+        assertEquals(1, plan(m, listOf(f("a")), touched, listOf(b("a"))).compare.size)
+        expect(plan(m, listOf(f("a")), touched, listOf(b("a")), compared = mapOf("a" to true)), "adopt a")
     }
 
     @Test fun `then delete wants proof before deleting a file that was already there`() {
@@ -204,7 +215,7 @@ class SyncPlannerTest {
         expect(plan(twoWay.copy(excludeSubfolders = true), listOf(f("a"), d("s"), f("s/b"))), "up a")
 
     @Test fun `trash and unfinished files are never synced`() =
-        expect(plan(twoWay.copy(excludeHidden = false), listOf(f(".syncpipit-trash/2026/a"), f("m.mp4.syncpipit-part"), f("m.0a1b2c3d.partial")), listOf(d(".syncpipit-trash"))))
+        expect(plan(twoWay.copy(excludeHidden = false), listOf(f(".syncpipit-trash/2026/a"), f("Camera/.syncpipit-trash/2026/a"), f("m.mp4.syncpipit-part"), f("m.0a1b2c3d.partial")), listOf(d(".syncpipit-trash"))))
 
     @Test fun `mobile limits apply on mobile only`() {
         val s = AppSettings(syncOptions = SyncOptions(maxUploadMobile = 5))
@@ -306,6 +317,17 @@ class SyncPlannerTest {
         expect(p, "down theirs")
     }
 
+    @Test fun `an unreviewed one-way pair never replaces files it did not write`() {
+        val up = method(SyncMethod.UPLOAD_ONLY).copy(reviewed = false)
+        val p = plan(up, listOf(f("a", 5), f("new")), listOf(f("a", 6)))
+        assertEquals(HoldReason.NOT_REVIEWED, p.hold)
+        expect(p, "up new")
+        expect(plan(up, listOf(f("a", 5)), listOf(f("a")), listOf(b("a"))), "up a")
+        expect(plan(up, listOf(f("a", 5)), listOf(f("a", 6)), attended = true), "up a")
+        val down = method(SyncMethod.DOWNLOAD_ONLY).copy(reviewed = false)
+        expect(plan(down, listOf(f("a", 5)), listOf(f("a", 6), f("new"))), "down new")
+    }
+
     @Test fun `unattended first two-way sync never deletes`() {
         val p = plan(local = listOf(f("a"), f("c", 1)), remote = listOf(f("b"), f("c", 2)))
         assertTrue(p.localDeletes.isEmpty() && p.remoteDeletes.isEmpty())
@@ -317,6 +339,14 @@ class SyncPlannerTest {
         val m = method(SyncMethod.UPLOAD_ONLY).copy(dateFolderTemplate = "{yyyy}/{MM}")
         val p = plan(m, listOf(f("x/a.jpg"), f("y/a.jpg"), f("b.jpg")), capture = mapOf("b.jpg" to 0L))
         expect(p, "up b.jpg -> 1970/01/b.jpg", "up x/a.jpg -> 2023/11/a.jpg", "up y/a.jpg -> 2023/11/a (2).jpg")
+        // Another phone already uploaded a different photo under this name.
+        val other = listOf(f("2023/11/A.JPG", 99))
+        expect(plan(m, listOf(f("a.jpg")), other), "up a.jpg -> 2023/11/a (2).jpg")
+        // The same photo from before a reinstall is recognised, not sent twice.
+        val mine = listOf(f("2023/11/a.jpg"))
+        assertEquals(listOf("2023/11/a.jpg"), plan(m, listOf(f("a.jpg")), mine).compare.map { it.remote.path })
+        expect(plan(m, listOf(f("a.jpg")), mine, compared = mapOf("a.jpg" to true)), "adopt a.jpg")
+        expect(plan(m, listOf(f("a.jpg")), mine, compared = mapOf("a.jpg" to false)), "up a.jpg -> 2023/11/a (2).jpg")
         val sent = listOf(b("x/a.jpg").copy(remotePath = "2020/01/a.jpg"))
         expect(plan(m, listOf(f("x/a.jpg")), listOf(f("2020/01/a.jpg")), sent))
     }
