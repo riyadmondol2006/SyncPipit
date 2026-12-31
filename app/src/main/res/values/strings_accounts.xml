@@ -196,7 +196,7 @@
     <string name="onboarding_direct_text">Files travel only between this device and the storage you connect. There is no server of ours in between, and nothing is collected.</string>
     <string name="onboarding_safe">Careful with your files</string>
     <string name="onboarding_safe_text">You see a preview before anything can be deleted. Replaced and deleted files are kept for 30 days.</string>
-    <string name="onboarding_open">Free and open source</string>
+    <string name="onboarding_open">Free, with nothing locked</string>
     <string name="onboarding_open_text">No ads, no subscription, no locked features.</string>
     <string name="onboarding_permissions">What the app needs</string>
     <string name="onboarding_permissions_text">Android asks you to confirm each of these. You can change them at any time.</string>

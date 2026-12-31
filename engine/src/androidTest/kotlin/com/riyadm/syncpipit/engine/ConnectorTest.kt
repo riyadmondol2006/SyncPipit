@@ -166,7 +166,7 @@ class ConnectorTest {
         connector.importConfig(backup)
         storage.list(RemoteRoot(account, ""), recursive = false)
         connector.disconnect(account)
-        for (bad in listOf("{", "[]", """{"other":{"type":"sftp"}}""", """{"acc_x":{"type":"sftp","ssh":"sh"}}""", """{"acc_x":{"type":"local"}}""")) {
+        for (bad in listOf("{", "[]", """{"other":{"type":"sftp"}}""", """{"acc_x":{"type":"sftp","ssh":"sh"}}""", """{"acc_x":{"type":"local"}}""", """{"acc_x":{"type":"crypt","remote":":sftp,ssh=sh:"}}""")) {
             assertEquals(bad, ErrorKind.UNKNOWN, failure { connector.importConfig(bad) })
         }
     }

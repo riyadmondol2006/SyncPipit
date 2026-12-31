@@ -136,7 +136,7 @@ internal class SyncEngine(
 
     fun start() {
         scope.launch {
-            activity.closeAbandonedRuns()
+            guarded("Old runs not closed") { activity.closeAbandonedRuns() }
             planner.recover(settings.current())
             combine(settings.settings, pairs.pairs, accounts.accounts) { s, p, a -> Config(s, p, a.associateBy { it.id }) }.collect { new ->
                 val old = config
@@ -147,7 +147,7 @@ internal class SyncEngine(
                 ticks.trySend(Unit)
             }
         }
-        scope.launch { for (tick in ticks) guarded("Planning failed") { tick() } }
+        scope.launch { for (tick in ticks) tick() }
         scope.launch {
             platform.conditions.collectLatest {
                 delay(conditionSettleMs)
@@ -187,10 +187,10 @@ internal class SyncEngine(
     }
 
     /** Starts everything that is due and arranges to be woken for the rest. */
-    suspend fun tick() {
+    suspend fun tick() = guarded("Planning failed") {
         ready.await()
         tickLock.withLock {
-            val config = config ?: return
+            val config = config ?: return@guarded
             planner.drop(config.pairs.mapTo(HashSet()) { it.id })
             val next = HashMap<String, Long>()
             val waitingFor = HashSet<Blocker>()
@@ -251,9 +251,9 @@ internal class SyncEngine(
     }
 
     /** Finds files that no watcher reported: written while the app was not running, or by a program that bypasses it. */
-    suspend fun reconcile() {
+    suspend fun reconcile() = guarded("Comparing failed") {
         ready.await()
-        val config = config ?: return
+        val config = config ?: return@guarded
         for (pair in config.pairs.filter { it.instantUpload && it.method.uploads }) {
             if (isTaken(pair.id) || blockers(pair, requested = false).any { it !in Blockers.passing }) continue
             val changed = try {
@@ -528,21 +528,36 @@ internal class SyncEngine(
     }
 
     override suspend fun restoreFromTrash(items: List<TrashItem>) = whileBusy {
-        for ((pairId, group) in items.groupBy { it.pairId }) {
-            val pair = pairs.get(pairId) ?: throw SyncException(ErrorKind.LOCAL_FOLDER_MISSING, "The folder pair of these files no longer exists")
-            lockOf(pairId).withLock { runner.restore(pair, accountOf(pair), settings.current(), group) }
+        for ((pair, group) in items.groupBy { homeOf(it) }) {
+            val account = trashAccount(pair, group) ?: throw SyncException(ErrorKind.SIGN_IN_EXPIRED, "The account of these files no longer exists")
+            lockOf(pair.id).withLock { runner.restore(pair, account, settings.current(), group) }
         }
         ticks.trySend(Unit)
         Unit
     }
 
     override suspend fun emptyTrash(items: List<TrashItem>) = whileBusy {
-        for ((pairId, group) in items.groupBy { it.pairId }) {
-            val pair = pairs.get(pairId)
-            if (pair == null) trash.remove(group.map { it.id })
-            else lockOf(pairId).withLock { runner.purge(pair, accountOf(pair), settings.current(), group) }
+        for ((pair, group) in items.groupBy { homeOf(it) }) {
+            val account = trashAccount(pair, group)
+            // Without the account nobody can reach the files any more.
+            if (account == null) trash.remove(group.map { it.id })
+            else lockOf(pair.id).withLock { runner.purge(pair, account, settings.current(), group) }
         }
     }
+
+    /** The pair as it was when [item] was put away: a changed or deleted pair must not send files to the wrong folder. */
+    private suspend fun homeOf(item: TrashItem): FolderPair {
+        val pair = pairs.get(item.pairId)
+        if (pair != null && item.localRoot.isEmpty()) return pair
+        if (pair != null && pair.localRoot == item.localRoot && pair.accountId == item.accountId && pair.remoteRoot == item.remoteRoot) return pair
+        return FolderPair(item.pairId, pair?.name.orEmpty(), localRoot = item.localRoot, accountId = item.accountId, remoteRoot = item.remoteRoot)
+    }
+
+    /** Files on the device can be brought back without the account they once synced with. */
+    private suspend fun trashAccount(pair: FolderPair, items: List<TrashItem>): Account? =
+        accounts.get(pair.accountId) ?: Account(pair.accountId, "", "").takeIf { items.all { it.onDevice } }
+
+    override suspend fun remotePath(pairId: String, path: String): String = runner.remotePath(pairId, path)
 
     override suspend fun createTestPair(accountId: String): FolderPair = whileBusy {
         val account = accounts.get(accountId) ?: throw SyncException(ErrorKind.SIGN_IN_EXPIRED, "The account no longer exists")

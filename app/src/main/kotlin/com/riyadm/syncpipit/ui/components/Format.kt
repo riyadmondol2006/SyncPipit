@@ -21,6 +21,7 @@ import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.DecimalStyle
 import java.time.format.FormatStyle
 import java.time.temporal.ChronoUnit
 import java.util.Locale
@@ -85,11 +86,13 @@ fun timeLeft(bytesDone: Long, bytesTotal: Long, bytesPerSecond: Long): Long? {
 
 /** Turns numbers and times into text for the current language, region and 12/24-hour setting. */
 class Formats(private val res: Resources, private val locale: Locale, use24Hour: Boolean, private val zone: ZoneId = ZoneId.systemDefault()) {
-    private val clock = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, if (use24Hour) "Hm" else "hm"), locale)
+    /** The digits of the language, as in every other number on the screen; java.time uses 0-9 unless told otherwise. */
+    private val digits = DecimalStyle.of(locale)
+    private val clock = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, if (use24Hour) "Hm" else "hm"), locale).withDecimalStyle(digits)
     private val clockSeconds =
-        DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, if (use24Hour) "Hms" else "hms"), locale)
-    private val dayMonth = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale)
-    private val date = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale)
+        DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, if (use24Hour) "Hms" else "hms"), locale).withDecimalStyle(digits)
+    private val dayMonth = DateTimeFormatter.ofPattern(DateFormat.getBestDateTimePattern(locale, "EEEEdMMMM"), locale).withDecimalStyle(digits)
+    private val date = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale).withDecimalStyle(digits)
     private val number = NumberFormat.getIntegerInstance(locale)
     private val percent = NumberFormat.getPercentInstance(locale)
 

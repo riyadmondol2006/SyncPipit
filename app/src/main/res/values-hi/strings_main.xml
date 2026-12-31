@@ -1,0 +1,663 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="main_add">जोड़ें</string>
+    <string name="main_cancel">रद्द करें</string>
+    <string name="main_close">बंद करें</string>
+    <string name="main_collapsed">छोटा किया गया</string>
+    <string name="main_create">बनाएं</string>
+    <string name="main_expanded">बड़ा किया गया</string>
+    <string name="main_more_options">ज़्यादा विकल्प</string>
+    <string name="main_no">नहीं</string>
+    <string name="main_off">बंद</string>
+    <string name="main_ok">ठीक है</string>
+    <string name="main_on">चालू</string>
+    <string name="main_retry">फिर कोशिश करें</string>
+    <string name="main_save">सेव करें</string>
+    <string name="main_yes">हां</string>
+    <string name="tab_home">होम</string>
+    <string name="tab_activity">गतिविधि</string>
+    <string name="tab_folders">फ़ोल्डर</string>
+    <string name="tab_more">और</string>
+
+    <!-- Numbers and times. %1$s is a number that is already formatted for the language. -->
+    <string name="fmt_bytes">%1$s B</string>
+    <string name="fmt_kb">%1$s kB</string>
+    <string name="fmt_mb">%1$s MB</string>
+    <string name="fmt_gb">%1$s GB</string>
+    <string name="fmt_tb">%1$s TB</string>
+    <string name="fmt_pb">%1$s PB</string>
+    <string name="fmt_per_second">%1$s/s</string>
+    <string name="fmt_just_now">अभी-अभी</string>
+    <string name="fmt_in_a_moment">कुछ ही पल में</string>
+    <string name="fmt_today">आज</string>
+    <string name="fmt_yesterday">कल</string>
+    <string name="fmt_days_short">%1$s दिन</string>
+    <string name="fmt_hours_short">%1$s घं</string>
+    <string name="fmt_minutes_short">%1$s मि</string>
+    <string name="fmt_seconds_short">%1$s से</string>
+    <!-- Two parts of a duration: "1 h" and "12 min" -->
+    <string name="fmt_two_units">%1$s %2$s</string>
+    <string name="fmt_about_left">करीब %1$s बाकी</string>
+    <string name="fmt_under_a_minute_left">एक मिनट से भी कम बाकी</string>
+    <!-- A date and a time of day -->
+    <string name="fmt_date_time">%1$s, %2$s</string>
+
+    <!-- What went wrong -->
+    <string name="err_no_network">इंटरनेट कनेक्शन नहीं है।</string>
+    <string name="err_host_not_found">सर्वर नहीं मिला।</string>
+    <string name="err_timeout">सर्वर ने जवाब देने में बहुत समय लिया।</string>
+    <string name="err_sign_in_expired">साइन-इन की अवधि खत्म हो गई है।</string>
+    <string name="err_access_denied">ऐक्सेस नहीं दिया गया।</string>
+    <string name="err_quota_full">रिमोट स्टोरेज भर गया है।</string>
+    <string name="err_device_full">इस डिवाइस में जगह नहीं बची है।</string>
+    <string name="err_rate_limited">सेवा ने रफ़्तार धीमी करने को कहा है।</string>
+    <string name="err_local_folder_missing">डिवाइस वाला फ़ोल्डर नहीं मिल रहा।</string>
+    <string name="err_remote_folder_missing">रिमोट की फ़ाइल या फ़ोल्डर नहीं मिल रहा।</string>
+    <string name="err_local_not_writable">डिवाइस वाले फ़ोल्डर में कुछ लिखा नहीं जा सकता।</string>
+    <string name="err_file_changed">कॉपी होते समय फ़ाइल बदल गई।</string>
+    <string name="err_file_too_large">फ़ाइल इस सेवा के लिए बहुत बड़ी है।</string>
+    <string name="err_invalid_name">दूसरी तरफ़ यह फ़ाइल नाम स्वीकार नहीं होता।</string>
+    <string name="err_certificate">सर्वर के सर्टिफ़िकेट पर भरोसा नहीं किया जा सकता।</string>
+    <string name="err_host_key">सर्वर की पहचान बदल गई है।</string>
+    <string name="err_verify_failed">कॉपी मूल फ़ाइल से मेल नहीं खाई।</string>
+    <string name="err_storage_permission">SyncPipit को आपकी फ़ाइलें पढ़ने की अनुमति नहीं है।</string>
+    <string name="err_server_error">सर्वर ने एक समस्या बताई है।</string>
+    <string name="err_cancelled">सिंक रोक दिया गया।</string>
+    <string name="err_unknown">कोई अनपेक्षित गड़बड़ी हुई।</string>
+
+    <!-- What to do about it -->
+    <string name="fix_no_network">दोबारा ऑनलाइन होने पर सिंक अपने-आप जारी रहेगा।</string>
+    <string name="fix_host_not_found">सर्वर का पता जांचें, और देखें कि यह डिवाइस सही नेटवर्क पर है।</string>
+    <string name="fix_timeout">देखें कि सर्वर चल रहा है। सिंक बाद में फिर कोशिश करेगा।</string>
+    <string name="fix_sign_in_expired">सिंक जारी रखने के लिए खाता फिर से कनेक्ट करें।</string>
+    <string name="fix_access_denied">देखें कि इस खाते को फ़ोल्डर पढ़ने और बदलने की अनुमति है, और किसी दूसरे ऐप ने फ़ाइल खोल न रखी हो।</string>
+    <string name="fix_quota_full">रिमोट पर जगह खाली करें या और स्टोरेज लें। कुछ भी नहीं खोया है।</string>
+    <string name="fix_device_full">इस डिवाइस पर जगह खाली करें, फिर दोबारा सिंक करें।</string>
+    <string name="fix_rate_limited">आपको कुछ नहीं करना है। थोड़ा रुककर सिंक फिर कोशिश करेगा।</string>
+    <string name="fix_local_folder_missing">देखें कि SD कार्ड या USB ड्राइव लगी है, या कोई दूसरा फ़ोल्डर चुनें। रिमोट पर कुछ नहीं मिटाया गया।</string>
+    <string name="fix_remote_folder_missing">हो सकता है इसे हटाया या इसका नाम बदला गया हो। फ़ोल्डर फिर से चुनें। इस डिवाइस पर कुछ नहीं मिटाया गया।</string>
+    <string name="fix_local_not_writable">कोई दूसरा फ़ोल्डर चुनें, या ऐसा तरीका जो सिर्फ़ अपलोड करता हो।</string>
+    <string name="fix_file_changed">आपको कुछ नहीं करना है। यह अगले सिंक में कॉपी हो जाएगी।</string>
+    <string name="fix_file_too_large">फ़ोल्डर जोड़ी में आकार की सीमा या पैटर्न लगाकर इसे छोड़ दें।</string>
+    <string name="fix_invalid_name">फ़ाइल का नाम बदलें, या फ़ोल्डर जोड़ी में पैटर्न लगाकर इसे छोड़ दें।</string>
+    <string name="fix_certificate">अगर आपको इसकी उम्मीद नहीं थी, तो आगे न बढ़ें। वरना खाता फिर से कनेक्ट करें और सर्टिफ़िकेट जांचें।</string>
+    <string name="fix_host_key">अगर सर्वर दोबारा इंस्टॉल नहीं किया गया था, तो हो सकता है कोई कनेक्शन पर नज़र रख रहा हो। जांचने के लिए खाता फिर से कनेक्ट करें।</string>
+    <string name="fix_verify_failed">खराब कॉपी हटा दी गई। सिंक फिर कोशिश करेगा।</string>
+    <string name="fix_storage_permission">सिंक जारी रखने के लिए फ़ाइल ऐक्सेस की अनुमति दें।</string>
+    <string name="fix_server_error">आम तौर पर यह कुछ देर की दिक्कत होती है। सिंक बाद में फिर कोशिश करेगा।</string>
+    <string name="fix_cancelled">जो फ़ाइलें कॉपी हो चुकी हैं, वे वहीं रहेंगी। बाकी अगले सिंक में होंगी।</string>
+    <string name="fix_unknown">फिर कोशिश करें। अगर बार-बार ऐसा हो, तो नीचे दी जानकारी से कारण ढूंढने में मदद मिलेगी।</string>
+    <string name="fix_open_account">खाता खोलें</string>
+    <string name="fix_open_pair">फ़ोल्डर जोड़ी खोलें</string>
+    <string name="fix_open_permissions">अनुमतियां खोलें</string>
+
+    <!-- Home -->
+    <string name="home_ok">सब कुछ अप-टू-डेट है</string>
+    <string name="home_syncing">सिंक हो रहा है</string>
+    <string name="home_attention">ध्यान देने की ज़रूरत है</string>
+    <string name="home_paused">रुका हुआ</string>
+    <string name="home_first">सिंक के लिए तैयार</string>
+    <string name="home_first_text">अभी सभी फ़ोल्डर सिंक नहीं हुए हैं।</string>
+    <string name="home_nothing">अभी सिंक करने को कुछ नहीं है</string>
+    <string name="home_nothing_text">पहले कोई स्टोरेज सेवा कनेक्ट करें। फिर चुनें कि किन फ़ोल्डर को सिंक में रखना है।</string>
+    <string name="home_no_pairs_text">इस डिवाइस का एक फ़ोल्डर और अपने खाते का एक फ़ोल्डर चुनें, ताकि दोनों सिंक में रहें।</string>
+    <string name="home_last_sync">पिछला सिंक %1$s</string>
+    <string name="home_next">अगला %1$s</string>
+    <string name="home_next_now">अगला जल्द से जल्द</string>
+    <string name="home_sync_now">अभी सिंक करें</string>
+    <string name="home_stop">रोकें</string>
+    <string name="home_add_account">खाता जोड़ें</string>
+    <string name="home_files_of">%2$s में से %1$s फ़ाइलें</string>
+    <string name="home_then">इसके बाद: %1$s</string>
+    <string name="home_recent">पिछला सिंक</string>
+    <string name="home_accounts">खाते</string>
+    <string name="home_free_of">%2$s में से %1$s खाली</string>
+    <string name="home_free">%1$s खाली</string>
+    <string name="home_used">%1$s इस्तेमाल हुआ</string>
+    <string name="home_quota_unknown">यह सेवा अपने स्टोरेज की जानकारी नहीं देती।</string>
+
+    <!-- Cards on Home -->
+    <string name="card_allow">अनुमति दें</string>
+    <string name="card_review">जांचें</string>
+    <string name="card_reconnect">फिर कनेक्ट करें</string>
+    <string name="card_choose">चुनें</string>
+    <string name="card_details">जानकारी देखें</string>
+    <string name="card_see_why">कारण देखें</string>
+    <string name="card_storage_title">फ़ाइल ऐक्सेस बंद है</string>
+    <string name="card_storage_text">SyncPipit आपके फ़ोल्डर नहीं देख पा रहा, इसलिए कुछ भी सिंक नहीं हो रहा।</string>
+    <string name="card_sign_in_title">%1$s: फिर से साइन इन करें</string>
+    <string name="card_sign_in_text">साइन-इन की अवधि खत्म हो गई है। इस खाते के फ़ोल्डर सिंक नहीं हो रहे।</string>
+    <string name="card_held_title">%1$s: मिटाना रोका गया है</string>
+    <string name="card_review_title">%1$s: पहले सिंक से पहले जांचें</string>
+    <string name="card_review_text">यह तरीका फ़ाइलें हटा सकता है। पहले देखें कि यह क्या करेगा, फिर शुरू करें।</string>
+    <string name="card_conflicts_text">ये फ़ाइलें दोनों तरफ़ बदली हैं। चुनें कि कौन सा वर्शन रखना है।</string>
+    <string name="card_failed_title">%1$s: सब कुछ सिंक नहीं हुआ</string>
+    <string name="card_failed_text">पिछला सिंक पूरा नहीं हुआ।</string>
+    <string name="card_stale_title">%1$s काफ़ी समय से सिंक नहीं हुआ</string>
+    <string name="card_stale_text">पिछला सफल सिंक %1$s हुआ था।</string>
+    <string name="card_battery_title">Android बैकग्राउंड सिंक रोक सकता है</string>
+    <string name="card_battery_text">SyncPipit को बैकग्राउंड में चलने दें, ताकि तय समय वाले सिंक न छूटें।</string>
+    <string name="card_notifications_title">सूचनाएं बंद हैं</string>
+    <string name="card_notifications_text">सिंक फ़ेल होने या आपका जवाब चाहिए होने पर आपको बताया नहीं जाएगा।</string>
+
+    <!-- Manual sync on mobile data -->
+    <string name="mobile_title">मोबाइल डेटा पर सिंक करें?</string>
+    <string name="mobile_text">आप वाई-फ़ाई पर नहीं हैं। अभी सिंक करने से आपका काफ़ी डेटा खर्च हो सकता है।</string>
+    <string name="mobile_dont_ask">दोबारा न पूछें</string>
+    <string name="mobile_sync">अभी सिंक करें</string>
+    <string name="mobile_wait">अभी नहीं</string>
+
+    <!-- Totals of a run -->
+    <string name="count_uploaded">अपलोड हुईं</string>
+    <string name="count_downloaded">डाउनलोड हुईं</string>
+    <string name="count_deleted_device">डिवाइस पर मिटाई गईं</string>
+    <string name="count_deleted_remote">रिमोट पर मिटाई गईं</string>
+    <string name="sum_nothing">कोई बदलाव नहीं</string>
+
+    <!-- Where a folder is -->
+    <string name="place_internal">इंटरनल स्टोरेज</string>
+    <string name="place_removable">SD कार्ड या USB ड्राइव</string>
+    <string name="place_other_app">कोई दूसरा ऐप</string>
+    <!-- The storage or account, then the folder on it -->
+    <string name="place_on_storage">%1$s: %2$s</string>
+    <string name="place_whole_account">सब कुछ</string>
+
+    <!-- Sync methods -->
+    <string name="method_two_way">दोतरफ़ा</string>
+    <string name="method_two_way_text">दोनों तरफ़ एक जैसा रहता है। एक तरफ़ फ़ाइल मिटाने पर वह दूसरी तरफ़ भी मिट जाती है।</string>
+    <string name="method_upload_only">अपलोड</string>
+    <string name="method_upload_only_text">नई और बदली हुई फ़ाइलें रिमोट पर जाती हैं। किसी भी तरफ़ कुछ नहीं मिटता।</string>
+    <string name="method_upload_then_delete">अपलोड करें, फिर यहां से मिटाएं</string>
+    <string name="method_upload_then_delete_text">फ़ाइलें रिमोट पर जाती हैं। वहां कॉपी पहुंचने की पुष्टि होते ही फ़ाइल इस डिवाइस से मिटा दी जाती है।</string>
+    <string name="method_upload_mirror">रिमोट पर मिरर करें</string>
+    <string name="method_upload_mirror_text">रिमोट को इस डिवाइस की हूबहू कॉपी बनाता है। जो फ़ाइलें सिर्फ़ रिमोट पर हैं, वे वहां से मिटा दी जाती हैं।</string>
+    <string name="method_download_only">डाउनलोड</string>
+    <string name="method_download_only_text">नई और बदली हुई फ़ाइलें इस डिवाइस पर आती हैं। किसी भी तरफ़ कुछ नहीं मिटता।</string>
+    <string name="method_download_then_delete">डाउनलोड करें, फिर वहां से मिटाएं</string>
+    <string name="method_download_then_delete_text">फ़ाइलें इस डिवाइस पर आती हैं। यहां कॉपी पहुंचने की पुष्टि होते ही फ़ाइल रिमोट से मिटा दी जाती है।</string>
+    <string name="method_download_mirror">डिवाइस पर मिरर करें</string>
+    <string name="method_download_mirror_text">इस डिवाइस को रिमोट की हूबहू कॉपी बनाता है। जो फ़ाइलें सिर्फ़ इस डिवाइस पर हैं, वे यहां से मिटा दी जाती हैं।</string>
+    <string name="method_picker">सिंक का तरीका</string>
+    <string name="method_group_both">दोनों तरफ़</string>
+    <string name="method_group_up">डिवाइस से रिमोट</string>
+    <string name="method_group_down">रिमोट से डिवाइस</string>
+    <string name="method_read_only">SyncPipit चुने गए डिवाइस फ़ोल्डर में लिख नहीं सकता, इसलिए उसे बदलने वाले तरीके उपलब्ध नहीं हैं।</string>
+
+    <!-- Why a pair is not syncing by itself: short, then as a sentence -->
+    <string name="blocker_autosync_off">ऑटो-सिंक बंद है</string>
+    <string name="blocker_autosync_off_text">ऑटो-सिंक बंद है। फ़ोल्डर तभी सिंक होते हैं जब आप शुरू करें।</string>
+    <string name="blocker_pair_off">बंद किया हुआ</string>
+    <string name="blocker_pair_off_text">बंद किया हुआ है। दोबारा सिंक करने के लिए इसे फ़ोल्डर टैब में चालू करें।</string>
+    <string name="blocker_pair_autosync_off">सिर्फ़ मैन्युअल</string>
+    <string name="blocker_pair_autosync_off_text">इस फ़ोल्डर जोड़ी का ऑटो-सिंक बंद है। यह तभी सिंक होती है जब आप शुरू करें।</string>
+    <string name="blocker_needs_review">जांच ज़रूरी</string>
+    <string name="blocker_needs_review_text">इंतज़ार है कि आप देखें कि अगला सिंक क्या करेगा।</string>
+    <string name="blocker_storage_permission">फ़ाइल ऐक्सेस नहीं</string>
+    <string name="blocker_storage_permission_text">SyncPipit को अभी आपकी फ़ाइलें पढ़ने की अनुमति नहीं है।</string>
+    <string name="blocker_sign_in">फिर साइन इन करें</string>
+    <string name="blocker_sign_in_text">इस खाते में आपको फिर से साइन इन करना होगा।</string>
+    <string name="blocker_no_internet">इंटरनेट नहीं</string>
+    <string name="blocker_no_internet_text">इंटरनेट कनेक्शन नहीं है। ऑनलाइन होते ही सिंक जारी रहेगा।</string>
+    <string name="blocker_waiting_for_wifi">वाई-फ़ाई का इंतज़ार</string>
+    <string name="blocker_waiting_for_wifi_text">वाई-फ़ाई का इंतज़ार है। अपने-आप होने वाले सिंक में मोबाइल डेटा इस्तेमाल नहीं होता।</string>
+    <string name="blocker_metered_wifi">मीटर वाला वाई-फ़ाई</string>
+    <string name="blocker_metered_wifi_text">इस वाई-फ़ाई को मीटर वाला माना गया है। सिंक किसी दूसरे नेटवर्क का इंतज़ार करेगा।</string>
+    <string name="blocker_wifi_not_allowed">इस वाई-फ़ाई पर नहीं</string>
+    <string name="blocker_wifi_not_allowed_text">आपने इस वाई-फ़ाई नेटवर्क पर सिंक करने की अनुमति नहीं दी है।</string>
+    <string name="blocker_wifi_name_unknown">वाई-फ़ाई का नाम अज्ञात</string>
+    <string name="blocker_wifi_name_unknown_text">SyncPipit यह नहीं देख पा रहा कि यह कौन सा वाई-फ़ाई है। जगह की जानकारी चालू करके इस ऐप को अनुमति दें, या नेटवर्क वाला नियम हटाएं।</string>
+    <string name="blocker_roaming">रोमिंग</string>
+    <string name="blocker_roaming_text">आप रोमिंग में हैं। अपने नेटवर्क पर लौटने तक सिंक इंतज़ार करेगा।</string>
+    <string name="blocker_slow_mobile">धीमा कनेक्शन</string>
+    <string name="blocker_slow_mobile_text">मोबाइल कनेक्शन धीमा है। सिंक तेज़ कनेक्शन का इंतज़ार करेगा।</string>
+    <string name="blocker_not_charging">चार्जर का इंतज़ार</string>
+    <string name="blocker_not_charging_text">चार्जर का इंतज़ार है। इसे सिर्फ़ चार्जिंग के दौरान सिंक करने पर सेट किया गया है।</string>
+    <string name="blocker_battery_low">बैटरी कम है</string>
+    <string name="blocker_battery_low_text">बैटरी आपकी तय सीमा से कम है। चार्ज होने पर सिंक जारी रहेगा।</string>
+    <string name="blocker_battery_saver">बैटरी सेवर चालू है</string>
+    <string name="blocker_battery_saver_text">बैटरी सेवर चालू है। इसके बंद होने पर सिंक जारी रहेगा।</string>
+    <string name="blocker_account_wifi_only">खाते वाले वाई-फ़ाई पर नहीं</string>
+    <string name="blocker_account_wifi_only_text">यह खाता सिर्फ़ कुछ वाई-फ़ाई नेटवर्क पर इस्तेमाल होता है, और यह उनमें से नहीं है।</string>
+
+    <!-- Status of a pair -->
+    <string name="status_syncing">सिंक हो रहा है</string>
+    <string name="status_queued">अगला नंबर</string>
+    <string name="status_off">बंद</string>
+    <string name="status_held">मिटाना रोका गया</string>
+    <string name="status_needs_review">जांच ज़रूरी</string>
+    <string name="status_sign_in">फिर साइन इन करें</string>
+    <string name="status_storage">फ़ाइल ऐक्सेस नहीं</string>
+    <string name="status_failed">पिछला सिंक फ़ेल</string>
+    <string name="status_never">अभी सिंक नहीं हुआ</string>
+    <string name="status_up_to_date">अप-टू-डेट</string>
+    <string name="phase_idle">खाली</string>
+    <string name="phase_waking">सर्वर को जगाया जा रहा है</string>
+    <string name="phase_scanning_device">डिवाइस वाला फ़ोल्डर देखा जा रहा है</string>
+    <string name="phase_scanning_remote">रिमोट फ़ोल्डर देखा जा रहा है</string>
+    <string name="phase_comparing">दोनों तरफ़ का मिलान हो रहा है</string>
+    <string name="phase_transferring">फ़ाइलें कॉपी हो रही हैं</string>
+    <string name="phase_cleaning">आखिरी काम हो रहा है</string>
+    <string name="phase_cancelling">रोका जा रहा है</string>
+
+    <!-- Runs -->
+    <string name="run_title">सिंक</string>
+    <string name="run_running">चल रहा है</string>
+    <string name="run_success">पूरा हुआ</string>
+    <string name="run_partial">कुछ हिस्सा हुआ</string>
+    <string name="run_failed">फ़ेल</string>
+    <string name="run_cancelled">रोका गया</string>
+    <string name="run_held">मिटाना रोका गया</string>
+    <!-- How a run started, and when -->
+    <string name="run_how_when">%1$s · %2$s</string>
+    <string name="run_open">यह सिंक खोलें</string>
+    <string name="run_started">शुरू हुआ</string>
+    <string name="run_duration">लगा समय</string>
+    <string name="run_reason">किसने शुरू किया</string>
+    <string name="run_sent">भेजा गया</string>
+    <string name="run_received">मिला</string>
+    <string name="run_skipped">छोड़ी गई फ़ाइलें</string>
+    <string name="run_conflicts">टकराव</string>
+    <string name="run_failed_files">फ़ेल फ़ाइलें</string>
+    <string name="run_events">क्या हुआ</string>
+    <string name="run_gone">यह सिंक अब सेव नहीं है</string>
+    <string name="run_gone_text">इसका इतिहास मिटा दिया गया है, या यह आपकी तय अवधि से पुराना है।</string>
+    <string name="trigger_manual">आपने</string>
+    <string name="trigger_schedule">शेड्यूल</string>
+    <string name="trigger_instant">नई फ़ाइल</string>
+    <string name="trigger_retry">दोबारा कोशिश</string>
+    <string name="trigger_automation">ऑटोमेशन</string>
+    <string name="trigger_preview">प्रीव्यू</string>
+
+    <!-- Activity -->
+    <string name="activity_all">सभी</string>
+    <string name="activity_all_folders">सभी फ़ोल्डर</string>
+    <string name="activity_uploads">अपलोड</string>
+    <string name="activity_downloads">डाउनलोड</string>
+    <string name="activity_deletes">मिटाई गईं</string>
+    <string name="activity_conflicts">टकराव</string>
+    <string name="activity_problems">समस्याएं</string>
+    <string name="activity_search">गतिविधि खोजें</string>
+    <string name="activity_search_hint">फ़ाइल या फ़ोल्डर का नाम</string>
+    <string name="activity_search_clear">खोज हटाएं</string>
+    <string name="activity_search_close">खोज बंद करें</string>
+    <string name="activity_hide_skipped">छोड़ी गई फ़ाइलें छिपाएं</string>
+    <string name="activity_show_skipped">छोड़ी गई फ़ाइलें दिखाएं</string>
+    <string name="activity_clear">इतिहास मिटाएं</string>
+    <string name="activity_clear_title">इतिहास मिटाएं?</string>
+    <string name="activity_clear_text">इससे पिछले सिंक की सूची हट जाएगी। आपकी फ़ाइलें, फ़ोल्डर जोड़ियां और पिछली कॉपी बनी रहेंगी।</string>
+    <string name="activity_cleared">इतिहास मिटा दिया गया</string>
+    <string name="activity_empty">अभी कोई गतिविधि नहीं</string>
+    <string name="activity_empty_text">पहले सिंक के बाद आप यहां देख सकेंगे कि हर फ़ाइल के साथ क्या हुआ।</string>
+    <string name="activity_no_match">कुछ नहीं मिला</string>
+    <string name="activity_no_match_text">इस फ़िल्टर में कोई घटना नहीं है।</string>
+    <string name="activity_reset">सब दिखाएं</string>
+    <!-- %1$s is a file name -->
+    <string name="event_upload">%1$s अपलोड हुई</string>
+    <string name="event_download">%1$s डाउनलोड हुई</string>
+    <string name="event_uploading">अपलोड हो रही है</string>
+    <string name="event_downloading">डाउनलोड हो रही है</string>
+    <string name="event_delete_local">%1$s इस डिवाइस से मिटाई गई</string>
+    <string name="event_delete_remote">%1$s रिमोट से मिटाई गई</string>
+    <string name="event_move_local">%1$s इस डिवाइस पर दूसरी जगह ले जाई गई</string>
+    <string name="event_move_remote">%1$s रिमोट पर दूसरी जगह ले जाई गई</string>
+    <string name="event_mkdir_local">इस डिवाइस पर %1$s फ़ोल्डर बनाया गया</string>
+    <string name="event_mkdir_remote">रिमोट पर %1$s फ़ोल्डर बनाया गया</string>
+    <string name="event_conflict">%1$s दोनों तरफ़ बदली है</string>
+    <string name="event_skipped">%1$s छोड़ी गई</string>
+    <string name="event_warning">%1$s के बारे में चेतावनी</string>
+    <string name="event_warning_plain">चेतावनी</string>
+    <string name="event_error">%1$s सिंक नहीं हो सकी</string>
+    <string name="event_error_plain">सिंक में समस्या आई</string>
+    <string name="event_info">%1$s के बारे में नोट</string>
+    <string name="event_info_plain">नोट</string>
+    <string name="event_run_started">सिंक शुरू हुआ</string>
+    <string name="event_run_finished">सिंक पूरा हुआ</string>
+    <string name="event_run_cancelled">सिंक रोका गया</string>
+    <string name="event_run_skipped">सिंक शुरू नहीं हुआ</string>
+    <!-- The folder and size of a file -->
+    <string name="event_folder_size">%1$s · %2$s</string>
+    <string name="event_path">पाथ</string>
+    <string name="event_pair">फ़ोल्डर जोड़ी</string>
+    <string name="event_size">आकार</string>
+    <string name="event_time">समय</string>
+    <string name="event_show_detail">तकनीकी जानकारी दिखाएं</string>
+    <string name="event_hide_detail">तकनीकी जानकारी छिपाएं</string>
+    <string name="event_open">खोलें</string>
+    <string name="event_share">शेयर करें</string>
+    <string name="event_fetch">डाउनलोड करके खोलें</string>
+    <string name="event_fetch_text">फ़ाइल इस डिवाइस पर नहीं है। देखने के लिए इसकी एक कॉपी लाई जाएगी।</string>
+    <string name="event_settle">चुनें कि कौन सा वर्शन रखना है</string>
+    <string name="event_restore">पिछली कॉपी वापस लाएं</string>
+    <string name="event_copy_path">पाथ कॉपी करें</string>
+    <string name="event_copied">कॉपी हो गया</string>
+    <string name="event_link">सार्वजनिक लिंक पाएं</string>
+    <string name="event_link_title">सार्वजनिक लिंक बनाएं?</string>
+    <string name="event_link_text">जिसके पास भी लिंक होगा, वह बिना साइन इन किए %1$s खोल सकेगा। लिंक को सेवा के अपने ऐप में हटा सकते हैं।</string>
+    <string name="event_link_confirm">बनाकर कॉपी करें</string>
+    <string name="event_link_none">यह सेवा सार्वजनिक लिंक नहीं बना सकती।</string>
+    <string name="event_no_app">इस डिवाइस का कोई ऐप यह फ़ाइल नहीं खोल सकता।</string>
+
+    <!-- Files left out -->
+    <string name="skip_excluded">पैटर्न या फ़ोल्डर नियम से छोड़ी गई</string>
+    <string name="skip_hidden">छिपी फ़ाइलें छोड़ी जाती हैं</string>
+    <string name="skip_not_included">शामिल करने वाले पैटर्न से मेल नहीं खाती</string>
+    <string name="skip_too_large">आपकी आकार सीमा से बड़ी</string>
+    <string name="skip_duplicate">रिमोट पर इस नाम की कई फ़ाइलें हैं</string>
+    <string name="skip_case">एक और फ़ाइल के नाम में सिर्फ़ छोटे-बड़े अक्षरों का फ़र्क है</string>
+    <string name="skip_invalid_name">दूसरी तरफ़ यह नाम स्वीकार नहीं होता</string>
+    <string name="skip_unreadable">फ़ाइल पढ़ी नहीं जा सकी</string>
+    <string name="skip_waiting_to_delete">मिटाने से पहले इंतज़ार हो रहा है</string>
+    <string name="skip_changing">अभी लिखी जा रही है</string>
+    <string name="skip_conflict">टकराव में आपके फ़ैसले का इंतज़ार</string>
+    <string name="skip_symlink">दूसरी जगहों के लिंक फ़ॉलो नहीं किए जाते</string>
+    <string name="skip_held">आपके फ़ैसले तक रोकी गई</string>
+
+    <!-- Folder pairs -->
+    <string name="folders_empty">अभी कोई फ़ोल्डर जोड़ी नहीं</string>
+    <string name="folders_empty_text">फ़ोल्डर जोड़ी इस डिवाइस के एक फ़ोल्डर को आपके खाते के एक फ़ोल्डर से जोड़ती है और उन्हें सिंक में रखती है।</string>
+    <string name="folders_test">टेस्ट जोड़ी बनाएं</string>
+    <string name="folders_test_text">टेस्ट जोड़ी में दो नए, छोटे फ़ोल्डर होते हैं, ताकि आप बिना जोखिम सब कुछ आज़मा सकें।</string>
+    <string name="folders_test_made">टेस्ट जोड़ी बन गई</string>
+    <string name="folders_test_where">किस खाते में?</string>
+    <string name="folders_choose_one">जानकारी देखने के लिए कोई फ़ोल्डर जोड़ी चुनें।</string>
+    <string name="pair_new">नई फ़ोल्डर जोड़ी</string>
+    <string name="pair_create">फ़ोल्डर जोड़ी बनाएं</string>
+    <string name="pair_edit">फ़ोल्डर जोड़ी बदलें</string>
+    <string name="pair_options">%1$s के विकल्प</string>
+    <string name="pair_switch">%1$s सिंक करें</string>
+    <string name="pair_sync">यह जोड़ी सिंक करें</string>
+    <string name="pair_preview">बदलावों का प्रीव्यू</string>
+    <string name="pair_preview_short">प्रीव्यू</string>
+    <string name="pair_duplicate">डुप्लीकेट बनाएं</string>
+    <string name="pair_copy_name">%1$s (कॉपी)</string>
+    <string name="pair_duplicated">कॉपी बन गई। जब तक आप इसके फ़ोल्डर चुनकर इसे चालू नहीं करते, यह बंद रहेगी।</string>
+    <string name="pair_delete">मिटाएं</string>
+    <string name="pair_delete_confirm">जोड़ी मिटाएं</string>
+    <string name="pair_delete_title">फ़ोल्डर जोड़ी %1$s मिटाएं?</string>
+    <string name="pair_delete_text">सिर्फ़ कनेक्शन हटाया जाएगा। सारी फ़ाइलें इस डिवाइस और रिमोट पर जहां हैं, वहीं रहेंगी।</string>
+    <string name="pair_delete_text_encrypted">सिर्फ़ कनेक्शन हटाया जाएगा। सारी फ़ाइलें जहां हैं, वहीं रहेंगी। पर रिमोट की एन्क्रिप्ट की गई फ़ाइलें फिर सिर्फ़ आपके पासवर्ड से पढ़ी जा सकेंगी, इसलिए पक्का करें कि पासवर्ड आपके पास है।</string>
+    <string name="pair_deleted">%1$s मिटा दी गई। इसकी फ़ाइलें अब भी वहीं हैं।</string>
+    <string name="pair_move_up">ऊपर ले जाएं</string>
+    <string name="pair_move_down">नीचे ले जाएं</string>
+    <string name="pair_account_missing">खाता हटाया गया</string>
+    <string name="pair_last">पिछला सिंक %1$s</string>
+    <string name="pair_never">कभी सिंक नहीं हुई</string>
+    <string name="pair_manual_only">सिर्फ़ आपके शुरू करने पर</string>
+    <string name="pair_gone">यह फ़ोल्डर जोड़ी अब नहीं है</string>
+    <string name="pair_gone_text">इसे मिटा दिया गया। इसकी फ़ाइलें अब भी वहीं हैं।</string>
+    <string name="pair_what">यह क्या करती है</string>
+    <string name="pair_rules">नियम</string>
+    <string name="pair_rule_schedule">शेड्यूल</string>
+    <string name="pair_rule_instant">तुरंत अपलोड</string>
+    <string name="pair_rule_network">नेटवर्क</string>
+    <string name="pair_rule_power">पावर</string>
+    <string name="pair_rule_charging">सिर्फ़ चार्जिंग के दौरान</string>
+    <string name="pair_rule_dates">तारीख वाले फ़ोल्डर</string>
+    <string name="pair_rule_filters">पैटर्न</string>
+    <string name="pair_rule_encryption">एन्क्रिप्शन</string>
+    <string name="pair_history">इतिहास</string>
+
+    <!-- Pair editor -->
+    <string name="editor_name">नाम</string>
+    <string name="editor_name_empty">खाली छोड़ने पर: %1$s</string>
+    <string name="editor_where">फ़ोल्डर</string>
+    <string name="editor_device_folder">डिवाइस फ़ोल्डर</string>
+    <string name="editor_remote_folder">रिमोट फ़ोल्डर</string>
+    <string name="editor_account">खाता</string>
+    <string name="editor_choose_folder">फ़ोल्डर चुनें</string>
+    <string name="editor_choose_account">खाता चुनें</string>
+    <string name="editor_add_account">खाता जोड़ें</string>
+    <string name="editor_account_first">पहले कोई खाता चुनें</string>
+    <string name="editor_how">तरीका</string>
+    <string name="editor_change_method">तरीका बदलें</string>
+    <string name="editor_conflicts">अगर फ़ाइल दोनों तरफ़ बदली हो</string>
+    <string name="editor_empty_folders">खाली हो चुके फ़ोल्डर मिटाएं</string>
+    <string name="editor_empty_folders_text">सिर्फ़ वे फ़ोल्डर जिनकी आखिरी फ़ाइल सिंक ने मिटाई हो।</string>
+    <string name="editor_permanent">हमेशा के लिए मिटाएं</string>
+    <string name="editor_permanent_text">%1$s का रीसायकल बिन छोड़ दिया जाता है। वहां सिंक जो फ़ाइलें मिटाता है, वे वापस नहीं लाई जा सकतीं।</string>
+    <string name="editor_delay">मिटाने से पहले इंतज़ार</string>
+    <string name="editor_delay_none">कॉपी होते ही मिटाएं</string>
+    <string name="editor_delay_label">दिन</string>
+    <string name="editor_delay_range">0 से 365 दिन</string>
+    <string name="editor_when">कब</string>
+    <string name="editor_enabled">चालू है</string>
+    <string name="editor_enabled_text">बंद रहने पर यह जोड़ी अपने-आप सिंक नहीं होती।</string>
+    <string name="editor_instant">नई फ़ाइलें तुरंत अपलोड करें</string>
+    <string name="editor_instant_text">फ़ोल्डर पर नज़र रखता है और एक स्थायी सूचना दिखाता है। थोड़ी ज़्यादा बैटरी खर्च होती है।</string>
+    <string name="editor_global_schedule">सभी फ़ोल्डर वाला शेड्यूल इस्तेमाल करें</string>
+    <string name="editor_more">ज़्यादा विकल्प</string>
+    <string name="editor_files">छोड़ी जाने वाली फ़ाइलें</string>
+    <string name="editor_limits">सीमाएं और शर्तें</string>
+    <string name="editor_limits_default">डिफ़ॉल्ट विकल्प</string>
+    <string name="editor_limits_own">अपने विकल्प</string>
+    <string name="editor_default_options">डिफ़ॉल्ट विकल्प इस्तेमाल करें</string>
+    <string name="editor_default_options_text">सेटिंग वाली नेटवर्क, बैटरी और आकार की सीमाएं।</string>
+    <string name="editor_autosync">अपने-आप सिंक करें</string>
+    <string name="editor_saved">फ़ोल्डर जोड़ी सेव हो गई</string>
+    <string name="editor_discard_title">बदलाव खारिज करें?</string>
+    <string name="editor_discard_text">इस फ़ोल्डर जोड़ी के बदलाव सेव नहीं हुए हैं।</string>
+    <string name="editor_discard">खारिज करें</string>
+    <string name="editor_keep">बदलाव जारी रखें</string>
+    <string name="editor_fix_first">अभी सेव के लिए तैयार नहीं</string>
+    <string name="editor_overlap_title">फ़ोल्डर एक-दूसरे में आते हैं</string>
+    <string name="editor_save_anyway">फिर भी सेव करें</string>
+    <string name="conflict_keep_both">दोनों फ़ाइलें रखें</string>
+    <string name="conflict_newest">नई वाली रहेगी</string>
+    <string name="conflict_device">डिवाइस वाली रहेगी</string>
+    <string name="conflict_remote">रिमोट वाली रहेगी</string>
+    <string name="conflict_ask">मुझसे पूछें</string>
+
+    <!-- What is wrong with a pair that is being edited. %1$s is the name of another pair. -->
+    <string name="find_no_device_folder">डिवाइस फ़ोल्डर चुनें।</string>
+    <string name="find_no_account">खाता चुनें।</string>
+    <string name="find_no_remote_folder">रिमोट फ़ोल्डर चुनें।</string>
+    <string name="find_same_pair">%1$s पहले से इन्हीं दो फ़ोल्डर को सिंक करती है। इनमें से एक बदलें।</string>
+    <string name="find_read_only">SyncPipit इस डिवाइस फ़ोल्डर में लिख नहीं सकता। कोई दूसरा फ़ोल्डर चुनें, या ऐसा तरीका जो सिर्फ़ अपलोड करता हो।</string>
+    <string name="find_mirror_device">%1$s इसी डिवाइस फ़ोल्डर में डाउनलोड करती है। मिरर उन फ़ाइलों को फिर से मिटा देगा। अलग-अलग फ़ोल्डर इस्तेमाल करें।</string>
+    <string name="find_mirror_remote">%1$s इसी रिमोट फ़ोल्डर में अपलोड करती है। मिरर उन फ़ाइलों को फिर से मिटा देगा। अलग-अलग फ़ोल्डर इस्तेमाल करें।</string>
+    <string name="find_password_different">दोनों पासवर्ड एक जैसे नहीं हैं।</string>
+    <string name="find_date_folder">तारीख का कम से कम एक हिस्सा इस्तेमाल करें, जैसे {yyyy}, और कोई खास वर्ण नहीं।</string>
+    <string name="find_shared_device">%1$s इसी डिवाइस फ़ोल्डर का इस्तेमाल करती है। एक जोड़ी की मिटाई फ़ाइल दूसरी जोड़ी से भी मिट सकती है।</string>
+    <string name="find_shared_remote">%1$s इसी रिमोट फ़ोल्डर का इस्तेमाल करती है। एक जोड़ी की मिटाई फ़ाइल दूसरी जोड़ी से भी मिट सकती है।</string>
+
+    <!-- Which files -->
+    <string name="files_hidden">छिपी फ़ाइलें छोड़ें</string>
+    <string name="files_hidden_text">वे फ़ाइलें और फ़ोल्डर जिनका नाम बिंदु से शुरू होता है।</string>
+    <string name="files_hidden_out">छिपी फ़ाइलें छोड़ी गईं</string>
+    <string name="files_hidden_in">छिपी फ़ाइलें शामिल</string>
+    <string name="files_subfolders">सबफ़ोल्डर छोड़ें</string>
+    <string name="files_no_subfolders">बिना सबफ़ोल्डर</string>
+    <string name="files_exclude">ये छोड़ें</string>
+    <string name="files_exclude_text">उदाहरण: *.tmp या /Private</string>
+    <string name="files_include">सिर्फ़ ये सिंक करें</string>
+    <string name="files_include_text">सभी फ़ाइलों के लिए खाली छोड़ें। उदाहरण: *.{jpg,png}</string>
+    <string name="files_pattern">पैटर्न जोड़ें</string>
+    <string name="files_remove">%1$s हटाएं</string>
+    <string name="files_test">फ़ाइल का नाम जांचें</string>
+    <string name="files_test_hint">Trips/IMG_2041.jpg</string>
+    <string name="files_test_text">नाम लिखकर देखें कि वह सिंक होगी या नहीं।</string>
+    <string name="files_test_synced">सिंक होगी</string>
+    <string name="files_test_by">%1$s की वजह से छोड़ी गई</string>
+
+    <!-- Date folders -->
+    <string name="dates_title">तारीख के हिसाब से फ़ोल्डर</string>
+    <string name="dates_use">अपलोड को तारीख वाले फ़ोल्डर में रखें</string>
+    <string name="dates_text">रिमोट पर हर साल, महीने या दिन का एक फ़ोल्डर बनता है। डिवाइस वाला फ़ोल्डर जैसा है वैसा ही रहता है।</string>
+    <string name="dates_template">फ़ोल्डर पैटर्न</string>
+    <string name="dates_tokens">तारीख के हिस्से: %1$s</string>
+    <string name="dates_example">अभी ली गई फ़ोटो %1$s में जाएगी</string>
+
+    <!-- Encryption -->
+    <string name="encryption_title">एन्क्रिप्शन</string>
+    <string name="encryption_use">रिमोट की फ़ाइलें एन्क्रिप्ट करें</string>
+    <string name="encryption_text">अपलोड से पहले फ़ाइलें इसी डिवाइस पर एन्क्रिप्ट की जाती हैं। सेवा को सिर्फ़ न पढ़ा जा सकने वाला डेटा दिखता है।</string>
+    <string name="encryption_warning_title">पासवर्ड खोया तो फ़ाइलें गईं</string>
+    <string name="encryption_warning">पासवर्ड कोई वापस नहीं ला सकता, हम भी नहीं। इसके बिना रिमोट की फ़ाइलें कभी पढ़ी नहीं जा सकेंगी। इसे किसी सुरक्षित जगह लिख लें।</string>
+    <string name="encryption_password">पासवर्ड</string>
+    <string name="encryption_password_again">पासवर्ड दोबारा डालें</string>
+    <string name="encryption_show">पासवर्ड दिखाएं</string>
+    <string name="encryption_hide">पासवर्ड छिपाएं</string>
+    <string name="encryption_set">पासवर्ड सेट है। दूसरा पासवर्ड इस्तेमाल करने के लिए खाली रिमोट फ़ोल्डर के साथ नई जोड़ी बनाएं।</string>
+    <string name="encryption_again">वह पासवर्ड डालें जिससे ये फ़ाइलें एन्क्रिप्ट की गई थीं।</string>
+    <string name="encryption_names">फ़ाइल नाम भी एन्क्रिप्ट करें</string>
+    <string name="encryption_names_text">फ़ाइल और फ़ोल्डर के नाम छिपाता है। यह सिर्फ़ जोड़ी बनाते समय चुना जा सकता है।</string>
+    <string name="encryption_names_fixed">जोड़ी बनाते समय चुना गया था।</string>
+    <string name="encryption_off_title">एन्क्रिप्शन बंद करें?</string>
+    <string name="encryption_off_text">नई फ़ाइलें इस तरह अपलोड होंगी कि सेवा उन्हें पढ़ सके। पहले से एन्क्रिप्ट फ़ाइलें वैसी ही रहेंगी और अब पहचानी नहीं जाएंगी, इसलिए वे दोबारा अपलोड होंगी।</string>
+    <string name="encryption_off">बंद करें</string>
+    <string name="encryption_recovery">रिकवरी फ़ाइल सेव करें</string>
+    <string name="encryption_recovery_text">एक टेक्स्ट फ़ाइल जिसमें पासवर्ड और वह किस लिए है, लिखा होता है। इसे इस फ़ोल्डर में नहीं, किसी सुरक्षित जगह रखें।</string>
+    <string name="encryption_recovery_saved">रिकवरी फ़ाइल सेव हो गई</string>
+    <string name="recovery_name">SyncPipit recovery %1$s.txt</string>
+    <string name="recovery_file">SyncPipit रिकवरी फ़ाइल\n\nफ़ोल्डर जोड़ी: %1$s\nखाता: %2$s\nरिमोट फ़ोल्डर: %3$s\nफ़ाइल नाम एन्क्रिप्टेड: %4$s\nपासवर्ड: %5$s\n\nफ़ाइलें rclone crypt फ़ॉर्मैट में हैं। SyncPipit इस पासवर्ड से उन्हें पढ़ सकता है, और कंप्यूटर पर rclone भी। जिसके पास यह फ़ाइल होगी, वह भी उन्हें पढ़ सकेगा, इसलिए इसे सुरक्षित रखें।\n</string>
+
+    <!-- Schedule -->
+    <string name="sched_kind">शेड्यूल</string>
+    <string name="sched_kind_every">हर कुछ मिनट या घंटे में</string>
+    <string name="sched_kind_weekly">तय दिनों और समय पर</string>
+    <string name="sched_manual">सिर्फ़ आपके शुरू करने पर</string>
+    <string name="sched_interval">कितनी-कितनी देर में</string>
+    <string name="sched_custom">अन्य</string>
+    <string name="sched_custom_title">कितनी-कितनी देर में</string>
+    <string name="sched_custom_label">मिनट</string>
+    <string name="sched_custom_range">5 से 43,200 मिनट</string>
+    <string name="sched_every_day">हर दिन</string>
+    <!-- Days and times: "Mon, Tue at 08:00" -->
+    <string name="sched_days_at">%1$s, %2$s बजे</string>
+    <string name="sched_days">दिन</string>
+    <string name="sched_times">समय</string>
+    <string name="sched_add_time">समय जोड़ें</string>
+    <string name="sched_remove_time">%1$s हटाएं</string>
+
+    <!-- Limits and conditions -->
+    <string name="opts_network">नेटवर्क</string>
+    <string name="opts_wifi_only">सिर्फ़ वाई-फ़ाई</string>
+    <string name="opts_any_network">वाई-फ़ाई और मोबाइल डेटा</string>
+    <string name="opts_metered">मीटर वाले वाई-फ़ाई की अनुमति दें</string>
+    <string name="opts_metered_text">जैसे फ़ोन का हॉटस्पॉट।</string>
+    <string name="opts_roaming">रोमिंग में अनुमति दें</string>
+    <string name="opts_slow">धीमे मोबाइल डेटा की अनुमति दें</string>
+    <string name="opts_slow_text">2G और ऐसे ही कनेक्शन।</string>
+    <string name="opts_allowed_wifi">सिर्फ़ इन वाई-फ़ाई नेटवर्क पर</string>
+    <string name="opts_allowed_wifi_text">किसी भी नेटवर्क के लिए खाली छोड़ें।</string>
+    <string name="opts_blocked_wifi">इन वाई-फ़ाई नेटवर्क पर कभी नहीं</string>
+    <string name="opts_blocked_wifi_text">जैसे होटल या दफ़्तर का नेटवर्क।</string>
+    <string name="opts_add_wifi">नेटवर्क जोड़ें</string>
+    <string name="opts_add_current">%1$s जोड़ें</string>
+    <string name="opts_remove_wifi">%1$s हटाएं</string>
+    <string name="opts_wifi_name">नेटवर्क का नाम</string>
+    <string name="opts_wifi_name_text">छोटे-बड़े अक्षरों का फ़र्क पड़ता है।</string>
+    <string name="opts_charging">सिर्फ़ चार्जिंग के दौरान</string>
+    <string name="opts_battery">बैटरी का लेवल</string>
+    <string name="opts_any_battery">कोई भी लेवल</string>
+    <string name="opts_battery_above">%1$s से ज़्यादा</string>
+    <string name="opts_saver">बैटरी सेवर चालू होने पर रोकें</string>
+    <string name="opts_max_upload">अपलोड की सबसे बड़ी फ़ाइल</string>
+    <string name="opts_max_download">डाउनलोड की सबसे बड़ी फ़ाइल</string>
+    <string name="opts_mobile_same">मोबाइल डेटा पर भी यही सीमाएं</string>
+    <string name="opts_max_upload_mobile">मोबाइल डेटा पर सबसे बड़ा अपलोड</string>
+    <string name="opts_max_download_mobile">मोबाइल डेटा पर सबसे बड़ा डाउनलोड</string>
+    <string name="opts_no_limit">कोई सीमा नहीं</string>
+    <string name="opts_size_label">MB</string>
+    <string name="opts_size_range">1 से 1,000,000 MB</string>
+
+    <!-- Folder pickers -->
+    <string name="picker_device_title">डिवाइस फ़ोल्डर</string>
+    <string name="picker_remote_title">रिमोट फ़ोल्डर</string>
+    <string name="picker_close">बंद करें</string>
+    <string name="picker_storages">स्टोरेज</string>
+    <string name="picker_system">सिस्टम पिकर इस्तेमाल करें</string>
+    <string name="picker_system_text">दूसरे ऐप के फ़ोल्डर, या सूची में न दिखने वाली USB ड्राइव के लिए।</string>
+    <string name="picker_new_folder">नया फ़ोल्डर</string>
+    <string name="picker_folder_name">फ़ोल्डर का नाम</string>
+    <string name="picker_bad_name">इस नाम में ऐसे वर्ण हैं जिनकी अनुमति नहीं है।</string>
+    <string name="picker_empty">यहां कोई फ़ोल्डर नहीं है।</string>
+    <string name="picker_locked">Android यह फ़ोल्डर बंद रखता है</string>
+    <string name="picker_locked_text">कोई दूसरा फ़ोल्डर चुनें, या स्टोरेज पर लौटकर सिस्टम पिकर आज़माएं।</string>
+    <string name="picker_use">%1$s इस्तेमाल करें</string>
+    <string name="picker_use_account">पूरा खाता इस्तेमाल करें</string>
+
+    <!-- Preview -->
+    <string name="preview_title">प्रीव्यू</string>
+    <string name="preview_refresh">फिर जांचें</string>
+    <string name="preview_working">दोनों तरफ़ का मिलान हो रहा है</string>
+    <string name="preview_working_text">आपके देखने के दौरान कुछ भी नहीं बदलता। बड़े फ़ोल्डर में कुछ मिनट लग सकते हैं।</string>
+    <string name="preview_nothing">करने को कुछ नहीं</string>
+    <string name="preview_nothing_text">दोनों तरफ़ पहले से मेल खाते हैं।</string>
+    <string name="preview_up">%1$s अपलोड होना है</string>
+    <string name="preview_down">%1$s डाउनलोड होना है</string>
+    <!-- A kind of change and how many: "Upload 30" -->
+    <string name="preview_chip">%1$s %2$s</string>
+    <string name="preview_start">ठीक है, सिंक शुरू करें</string>
+    <string name="preview_not_now">अभी नहीं</string>
+    <string name="preview_held_title">ये मिटाने के काम रोके गए हैं</string>
+    <string name="preview_delete">ये फ़ाइलें मिटाएं</string>
+    <string name="preview_copy_back">वापस कॉपी करें</string>
+    <string name="preview_later">बाद में तय करें</string>
+    <string name="preview_delete_title">ये फ़ाइलें मिटाएं?</string>
+    <string name="preview_delete_text">जहां मिटाई गई फ़ाइलें रखी जाती हैं, वहां से आप कुछ समय तक “पिछली कॉपी” से उन्हें वापस ला सकते हैं।</string>
+    <string name="plan_held">रोका गया</string>
+    <string name="plan_upload">अपलोड</string>
+    <string name="plan_download">डाउनलोड</string>
+    <string name="plan_replace">बदलना</string>
+    <string name="plan_delete_device">डिवाइस पर मिटाना</string>
+    <string name="plan_delete_remote">रिमोट पर मिटाना</string>
+    <string name="plan_conflict">टकराव</string>
+    <string name="plan_move">जगह बदलना</string>
+    <string name="plan_new_folder">नए फ़ोल्डर</string>
+    <string name="plan_skipped">छोड़ा गया</string>
+    <string name="plan_from_device">इस डिवाइस से मिटाई जाएंगी</string>
+    <string name="plan_from_remote">रिमोट से मिटाई जाएंगी</string>
+    <string name="plan_replaces_remote">रिमोट की फ़ाइल को बदल देगी</string>
+    <string name="plan_replaces_device">इस डिवाइस की फ़ाइल को बदल देगी</string>
+    <string name="plan_keeps_both">दोनों वर्शन रखे जाएंगे</string>
+    <string name="plan_asks">आपके चुनाव का इंतज़ार</string>
+    <string name="plan_after_copy">कॉपी की पुष्टि के बाद</string>
+    <string name="plan_empty_folder">खाली फ़ोल्डर</string>
+    <string name="plan_on_device">इस डिवाइस पर</string>
+    <string name="plan_on_remote">रिमोट पर</string>
+    <string name="plan_goes_to">%1$s में जाएगी</string>
+    <string name="plan_was_at">पहले %1$s में थी</string>
+
+    <!-- Conflicts -->
+    <string name="conflicts_title">टकराव</string>
+    <string name="conflicts_text">पिछले सिंक के बाद ये फ़ाइलें दोनों तरफ़ बदली हैं। जो वर्शन आप नहीं रखते, वह ट्रैश में जाता है, अगर सेवा या आपकी सेटिंग इसकी अनुमति दें।</string>
+    <string name="conflicts_none">कोई टकराव नहीं</string>
+    <string name="conflicts_none_text">जब कोई फ़ाइल दोनों तरफ़ बदलती है, तो आप यहां चुन सकते हैं कि कौन सा वर्शन रखना है।</string>
+    <string name="conflicts_device">डिवाइस</string>
+    <string name="conflicts_remote">रिमोट</string>
+    <string name="conflicts_keep_device">डिवाइस वाली रखें</string>
+    <string name="conflicts_keep_remote">रिमोट वाली रखें</string>
+    <string name="conflicts_keep_both">दोनों रखें</string>
+    <!-- A time of day, for the newer of two versions -->
+    <string name="conflicts_newer">%1$s, नई</string>
+    <string name="conflicts_no_time">तारीख अज्ञात</string>
+    <string name="conflicts_all">सब एक साथ निपटाएं</string>
+    <string name="conflicts_all_title">सबके लिए एक जवाब</string>
+    <string name="bulk_newer">नई वाली रखें</string>
+    <string name="bulk_newer_text">हर फ़ाइल का नया वर्शन पुराने की जगह लेता है। अगर साफ़ न हो कि कौन सा नया है, तो दोनों रखे जाते हैं।</string>
+    <string name="bulk_device">डिवाइस वाले वर्शन रखें</string>
+    <string name="bulk_device_text">इस डिवाइस के वर्शन रिमोट वालों की जगह लेंगे।</string>
+    <string name="bulk_remote">रिमोट वाले वर्शन रखें</string>
+    <string name="bulk_remote_text">रिमोट के वर्शन इस डिवाइस वालों की जगह लेंगे।</string>
+    <string name="bulk_both">दोनों रखें</string>
+    <string name="bulk_both_text">दोनों वर्शन रखे जाते हैं। डिवाइस वाले वर्शन को नया नाम मिलता है।</string>
+
+    <!-- Previous copies -->
+    <string name="trash_title">पिछली कॉपी</string>
+    <string name="trash_none">कोई पिछली कॉपी नहीं</string>
+    <string name="trash_none_text">सिंक जो फ़ाइलें मिटाता या बदलता है, वे कुछ समय यहां रखी जाती हैं, ताकि आप उन्हें वापस ला सकें।</string>
+    <string name="trash_deleted_device">इस डिवाइस पर मिटाई गई</string>
+    <string name="trash_deleted_remote">रिमोट पर मिटाई गई</string>
+    <string name="trash_replaced_device">इस डिवाइस पर बदली गई</string>
+    <string name="trash_replaced_remote">रिमोट पर बदली गई</string>
+    <!-- How long ago, then the size -->
+    <string name="trash_when_size">%1$s · %2$s</string>
+    <string name="trash_restore">%1$s वापस लाएं</string>
+    <string name="trash_delete">%1$s हमेशा के लिए मिटाएं</string>
+    <string name="trash_restored_one">%1$s वापस लाई गई</string>
+    <string name="trash_empty_action">सब मिटाएं</string>
+    <string name="trash_delete_text">ये कॉपी हमेशा के लिए हट जाएंगी। इसे पहले जैसा नहीं किया जा सकता।</string>
+    <string name="trash_delete_confirm">हमेशा के लिए मिटाएं</string>
+</resources>

@@ -115,13 +115,30 @@ class RedactorTest {
         }
         assertTrue(r.text("ERROR : a b.txt: Failed to copy: permission denied").endsWith("Failed to copy: permission denied"))
     }
+
+    /** As they come out of the engine, with its time and ours in front. */
+    @Test fun `names in the lines of the engine are hidden`() {
+        val r = Redactor(true, pairs, accounts)
+        val time = "2026-12-31 10:00:00.123 INFO+2 2026/12/31 10:00:00"
+        for ((line, message) in listOf(
+            "NOTICE: Divorce papers.pdf: Duplicate object found" to "Duplicate object found",
+            "ERROR : My old diary: Failed to copy: permission denied" to "Failed to copy: permission denied",
+            "ERROR : My big divorce/the letter.pdf: Failed to copy: open /storage/emulated/0/My big divorce/the letter.pdf: permission denied" to "permission denied",
+            "ERROR : Encrypted drive 'acc_a:My old diary': error reading source" to "error reading source",
+        )) {
+            val text = r.text("$time $line")
+            for (name in listOf("ivorce", "papers", "letter", "diary", "old", "big")) assertFalse("$name in $text", text.contains(name))
+            assertTrue(text, text.endsWith(message))
+        }
+        assertEquals("[path]: Permission denied", r.text("My big divorce letter.pdf: Permission denied", about = "My big divorce letter.pdf"))
+    }
 }
 
 class LogExporterTest {
     @get:Rule val temp = TemporaryFolder()
 
     @Test fun `the exported file has no secrets and no names`() = runBlocking {
-        val settings = AppSettings(automation = AutomationSettings(true, "automation-secret"), oauthClientIds = mapOf("gdrive" to "client-id-1"), syncOptions = SyncOptions(allowedSsids = listOf("My Home")))
+        val settings = AppSettings(automation = AutomationSettings(true, "automation-secret"), oauthClientIds = mapOf("gdrive" to "client-id-1"), syncOptions = SyncOptions(allowedSsids = listOf("My Home")), excludePatterns = AppSettings.DEFAULT_EXCLUDES + "Lover*")
         val pair = FolderPair("p", "Taxes", localRoot = "/storage/emulated/0/Taxes", accountId = "a", remoteRoot = "Private")
         val activity = FakeActivity()
         activity.startRun(SyncRun(0, "p", "Taxes", Trigger.MANUAL, 1, 2, RunResult.FAILED, error = SyncError(ErrorKind.UNKNOWN, "open Private/plan.doc: token=abcdef")))
@@ -129,7 +146,7 @@ class LogExporterTest {
         val exporter = LogExporter(temp.newFolder(), temp.newFolder(), { "header" }) { 1_800_000_000_000L }
         val file = exporter.export(true, settings, listOf(pair), listOf(Account("a", "smb", "NAS", "maria", "nas.example.org")), DeviceConditions(ssid = "My Home"), activity, FakeRemote(temp.newFolder()))
         val text = file.readText()
-        for (secret in listOf("automation-secret", "client-id-1", "My Home", "Taxes", "Private", "plan", "maria", "nas.example", "abcdef")) assertFalse(secret, text.contains(secret))
+        for (secret in listOf("automation-secret", "client-id-1", "My Home", "Taxes", "Private", "plan", "maria", "nas.example", "abcdef", "Lover")) assertFalse(secret, text.contains(secret))
         assertTrue(text.contains("header") && text.contains("UPLOAD") && text.contains(".doc"))
     }
 }
@@ -195,12 +212,55 @@ class PathFsTest {
         assertTrue(scan(root, recursive = false).getValue("Sub").isDir)
     }
 
+    @Test fun `paths cannot lead out of the folder`() {
+        val root = temp.newFolder("root")
+        val outside = File(root.parentFile, "outside.txt").apply { writeText("x") }
+        val fs = PathFs(root)
+        for (path in listOf("../outside.txt", "a/../../outside.txt", "..")) {
+            for (step in listOf({ fs.delete(path) }, { fs.makeDir(path) }, { fs.stat(path); Unit }, { fs.commit(fs.stage("x").apply { writeText("y") }, path, 0); Unit })) {
+                assertEquals(ErrorKind.INVALID_NAME, assertThrows(SyncException::class.java) { step() }.error.kind)
+            }
+        }
+        assertEquals("x", outside.readText())
+    }
+
     @Test fun `nothing is ever overwritten by a move`() {
         val root = temp.newFolder("root")
         File(root, "a").writeText("a"); File(root, "b").writeText("b")
         val error = assertThrows(SyncException::class.java) { PathFs(root).move("a", "b") }
         assertEquals(ErrorKind.FILE_CHANGED, error.error.kind)
         assertEquals("b", File(root, "b").readText())
+        File(root, "A").writeText("other case")
+        assertEquals(ErrorKind.FILE_CHANGED, assertThrows(SyncException::class.java) { PathFs(root).move("a", "A") }.error.kind)
+        PathFs(root).move("b", "B")
+        assertEquals(setOf("a", "A", "B"), root.list()!!.toSet())
+        assertEquals("a" to "other case", File(root, "a").readText() to File(root, "A").readText())
+    }
+
+    @Test fun `two pairs on one folder do not touch each other's downloads`() {
+        val root = temp.newFolder("root")
+        val one = PathFs(root, staging = "incoming-1")
+        val other = PathFs(root, staging = "incoming-2")
+        val staged = one.stage("a.txt").also { it.writeText("for one") }
+        // Every run cleans up first, also the short one that settles a conflict.
+        other.cleanUp()
+        other.commit(other.stage("b.txt").also { it.writeText("for the other") }, "b.txt", 5_000)
+        one.commit(staged, "a.txt", 5_000)
+        assertEquals("for one" to "for the other", File(root, "a.txt").readText() to File(root, "b.txt").readText())
+        one.cleanUp(); other.cleanUp()
+        assertEquals(setOf("a.txt", "b.txt"), root.list()!!.toSet())
+    }
+
+    @Test fun `a folder renamed during a run is not created again`() {
+        val root = temp.newFolder("root").also { File(it, "a.txt").writeText("x") }
+        val fs = PathFs(root)
+        val staged = fs.stage("Sub/b.txt").also { it.writeText("new") }
+        root.renameTo(File(temp.root, "renamed"))
+        // It would hold next to nothing, and the next run would take everything else for deleted.
+        for (step in listOf({ fs.commit(staged, "Sub/b.txt", 5_000); Unit }, { fs.move("a.txt", ".syncpipit-trash/a.txt") })) {
+            assertEquals(ErrorKind.LOCAL_FOLDER_MISSING, assertThrows(SyncException::class.java) { step() }.error.kind)
+            assertFalse(root.exists())
+        }
     }
 
     @Test fun `a volume that goes away during the scan is an error`() {

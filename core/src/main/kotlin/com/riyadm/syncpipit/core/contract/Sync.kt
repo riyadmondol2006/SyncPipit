@@ -78,6 +78,9 @@ interface SyncController {
 
     /** Re-reads settings and pairs, re-arms alarms and folder watching. Call after any change. */
     fun reschedule()
+
+    /** Where the file at [path] on the device lives on the remote; differs from [path] in date folders. */
+    suspend fun remotePath(pairId: String, path: String): String
     suspend fun createTestPair(accountId: String): FolderPair
     suspend fun sendWakeOnLan(macAddress: String, broadcastAddress: String, port: Int)
 

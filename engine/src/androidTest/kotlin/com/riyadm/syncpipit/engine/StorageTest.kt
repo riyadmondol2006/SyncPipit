@@ -206,7 +206,7 @@ class StorageTest {
             val root = RemoteRoot(account, run)
             storage.makeDir(root, "")
             val seen = mutableListOf<TransferProgress>()
-            val upload = launch { storage.upload(root, big, "big.bin", seen::add) }
+            val upload = launch { storage.upload(root, big, "big.bin", onProgress = seen::add) }
             while (seen.none { it.bytes > 0 }) delay(20)
             upload.cancelAndJoin()
             assertEquals(big.length(), seen.last().total)

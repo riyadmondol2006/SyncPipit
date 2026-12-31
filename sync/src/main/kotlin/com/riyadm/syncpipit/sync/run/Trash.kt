@@ -4,6 +4,7 @@ import com.riyadm.syncpipit.core.contract.RemoteRoot
 import com.riyadm.syncpipit.core.contract.RemoteStorage
 import com.riyadm.syncpipit.core.contract.TrashRepository
 import com.riyadm.syncpipit.core.model.ErrorKind
+import com.riyadm.syncpipit.core.model.FolderPair
 import com.riyadm.syncpipit.core.model.ProviderSpec
 import com.riyadm.syncpipit.core.model.SafetySettings
 import com.riyadm.syncpipit.core.model.SyncException
@@ -19,13 +20,14 @@ import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Keeps what sync is about to delete or overwrite, in `.syncpipit-trash/<date>/<time>/<path>` on the same side.
  * Services with a recycle bin or version history of their own do this better, so they are left to it.
  */
 internal class Trash(
-    private val pairId: String,
+    private val pair: FolderPair,
     private val fs: LocalFs,
     private val remote: RemoteStorage,
     private val root: RemoteRoot,
@@ -37,6 +39,9 @@ internal class Trash(
 ) {
     /** One folder per run, so the same file can be replaced many times a day without any name clash. */
     private val folder = "${ReservedNames.TRASH_DIR}/" + STAMP.format(Instant.ofEpochMilli(now()).atZone(zone))
+
+    /** Restoring several versions of one file replaces it several times in the same run. */
+    private val used = ConcurrentHashMap.newKeySet<String>()
 
     /** Moves the file away, or returns null when it is not kept and the caller deletes or overwrites it. */
     suspend fun keepLocal(path: String, entry: Entry, replaced: Boolean): TrashItem? {
@@ -51,13 +56,20 @@ internal class Trash(
     }
 
     private suspend fun keep(path: String, entry: Entry, onDevice: Boolean, replaced: Boolean, move: suspend (String) -> Unit): TrashItem {
+        val place = generateSequence(1) { it + 1 }.map { if (it == 1) folder else "$folder-$it" }.first { used.add("$it/$path".lowercase(Locale.ROOT)) }
         val item = TrashItem(
-            pairId = pairId, onDevice = onDevice, originalPath = path, trashPath = "$folder/$path",
+            pairId = pair.id, onDevice = onDevice, originalPath = path, trashPath = "$place/$path",
             size = entry.size.coerceAtLeast(0), removedAt = now(), replaced = replaced,
+            localRoot = pair.localRoot, accountId = pair.accountId, remoteRoot = pair.remoteRoot,
         )
-        move(item.trashPath)
-        // Moved but not in the list would be a file the user cannot find any more.
+        // Listed first. Should the process end in between, a file missing from the list could never be found again.
         withContext(NonCancellable) { index.add(item) }
+        try {
+            move(item.trashPath)
+        } catch (e: Exception) {
+            withContext(NonCancellable) { unlist(item) }
+            throw e
+        }
         return item
     }
 
@@ -68,9 +80,12 @@ internal class Trash(
         } catch (_: SyncException) {
             return@withContext
         }
-        index.remove(index.items.first().filter { it.pairId == pairId && it.onDevice == item.onDevice && it.trashPath == item.trashPath }.map { it.id })
+        unlist(item)
         tidy(listOf(item))
     }
+
+    private suspend fun unlist(item: TrashItem) =
+        index.remove(index.items.first().filter { it.pairId == pair.id && it.onDevice == item.onDevice && it.trashPath == item.trashPath }.map { it.id })
 
     /** Brings [item] back; call [tidy] after the last one. A file that has taken its place meanwhile goes to the trash instead. */
     suspend fun restore(item: TrashItem) {

@@ -29,9 +29,9 @@ internal object ErrorClassifier {
     /** The first match wins, so the specific texts come before the general ones. */
     private val RULES: List<Pair<Regex, ErrorKind>> = listOf(
         "context canceled|authentication was cancelled" to ErrorKind.CANCELLED,
-        "remote server: access_denied|could be decrypted" to ErrorKind.ACCESS_DENIED, // refused in the browser; wrong pair password
+        "remote server: access_denied|could be decrypted|config file \\(\"pair_" to ErrorKind.ACCESS_DENIED, // refused in the browser; wrong or no pair password
         "looking for beginning of value|unexpected end of json" to ErrorKind.SERVER_ERROR, // a web page instead of data
-        "changed during the transfer|source file is being updated|removed while it was being listed|local file: object not found" to ErrorKind.FILE_CHANGED,
+        "changed during the transfer|another file appeared|source file is being updated|removed while it was being listed|local file: object not found" to ErrorKind.FILE_CHANGED,
         "host key mismatch|no key is pinned|knownhosts:|common algorithm for host key" to ErrorKind.HOST_KEY,
         "failed to parse private key|decryption password incorrect" to ErrorKind.SIGN_IN_EXPIRED, // may mention x509 as well
         "x509|certpath|trust anchor|sslhandshake|sslpeerunverified|failed to verify certificate|does not offer tls|first record does not look like a tls|tls: (handshake|protocol|internal|unsupported|no )|server gave http response to https" to ErrorKind.CERTIFICATE,

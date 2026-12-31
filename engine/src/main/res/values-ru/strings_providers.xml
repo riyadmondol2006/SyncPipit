@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Labels of the connection forms in ProviderCatalog.kt. They are looked up by name at run time. -->
+<resources>
+    <!-- Fields -->
+    <string name="field_access_key">Идентификатор ключа доступа</string>
+    <string name="field_app_password">Пароль приложения</string>
+    <string name="field_apple_id">Эл. почта Apple Account</string>
+    <string name="field_application_key">Application key</string>
+    <string name="field_bucket">Бакет</string>
+    <string name="field_data_region">Регион данных</string>
+    <string name="field_domain">Домен или рабочая группа</string>
+    <string name="field_drive_id">Идентификатор диска</string>
+    <string name="field_email">Эл. почта</string>
+    <string name="field_endpoint">Эндпоинт</string>
+    <string name="field_folder_path">Путь к папке</string>
+    <string name="field_ftp_security">Шифрование</string>
+    <string name="field_insecure">Разрешить незашифрованный http</string>
+    <string name="field_key_id">Идентификатор ключа</string>
+    <string name="field_key_passphrase">Парольная фраза ключа</string>
+    <string name="field_login_token">Личный токен входа</string>
+    <string name="field_mailbox_password">Пароль почтового ящика</string>
+    <string name="field_microsoft_cloud">Облако Microsoft</string>
+    <string name="field_one_time_code">Код двухфакторной аутентификации</string>
+    <string name="field_password">Пароль</string>
+    <string name="field_port">Порт</string>
+    <string name="field_private_key">Закрытый ключ</string>
+    <string name="field_private_key_file">Файл закрытого ключа</string>
+    <string name="field_region">Регион</string>
+    <string name="field_secret_key">Секретный ключ доступа</string>
+    <string name="field_server">Имя сервера или IP-адрес</string>
+    <string name="field_server_url">Адрес сервера</string>
+    <string name="field_service">Сервис</string>
+    <string name="field_share">Общий ресурс и папка</string>
+    <string name="field_shared_drive">Использовать общий диск</string>
+    <string name="field_sign_in_as">Войти как</string>
+    <string name="field_sign_in_with">Способ входа</string>
+    <string name="field_site">Адрес или название сайта</string>
+    <string name="field_smb_encrypt">Требовать шифрование</string>
+    <string name="field_start_folder">Начальная папка</string>
+    <string name="field_user">Имя пользователя</string>
+
+    <!-- Help below a field -->
+    <string name="help_app_password">Создайте его в настройках безопасности аккаунта. Обычный пароль здесь может не подойти.</string>
+    <string name="help_app_password_mailru">Для Mail.ru нужен пароль приложения с доступом к Почте, Облаку и Календарю. Создайте его в настройках безопасности аккаунта.</string>
+    <string name="help_browser_login">При входе через браузер создается пароль приложения для SyncPipit, поэтому ваш пароль в приложение не попадает.</string>
+    <string name="help_bucket">Оставьте пустым, чтобы видеть все бакеты. Ключам, ограниченным одним бакетом, нужно его имя.</string>
+    <string name="help_cloud_server_url">Например, cloud.example.org</string>
+    <string name="help_domain">Оставьте пустым, если сервер не входит в домен Windows.</string>
+    <string name="help_drive_id_kdrive">Число после /drive/ в адресной строке, когда kDrive открыт в браузере.</string>
+    <string name="help_endpoint">Например, s3.example.com, без имени бакета.</string>
+    <string name="help_ftp_port">Оставьте пустым для обычного порта: 21, или 990 с неявным TLS.</string>
+    <string name="help_ftp_security">Без TLS ваш пароль и файлы передаются по сети без шифрования. Любой на пути может их прочитать. Используйте обычный FTP только в сети, которой доверяете.</string>
+    <string name="help_ftp_user">Оставьте пустым для анонимного входа.</string>
+    <string name="help_insecure">Ваш пароль и файлы передаются по сети без шифрования. Используйте это только для сервера в сети, которой доверяете.</string>
+    <string name="help_key_id_b2">Укажите идентификатор application key. Главный ключ тоже подходит, но открывает доступ ко всему.</string>
+    <string name="help_key_passphrase">Оставьте пустым, если у ключа ее нет.</string>
+    <string name="help_login_token_jottacloud">Создайте его на jottacloud.com в разделе Settings, Security. Он действует только один раз.</string>
+    <string name="help_mailbox_password">Только для аккаунтов с двумя паролями.</string>
+    <string name="help_one_time_code">Только если включена двухфакторная аутентификация. Введите новый код.</string>
+    <string name="help_password_icloud">Ваш обычный пароль Apple, не пароль приложения. Затем Apple пришлет код на ваши устройства. Входить заново нужно примерно раз в месяц.</string>
+    <string name="help_pcloud_region">Определяется при входе. Меняйте, только если войти не удается.</string>
+    <string name="help_private_key">Формат OpenSSH или PEM. Ключ хранится на устройстве в зашифрованном виде.</string>
+    <string name="help_region">Например, eu-central-1. Оставьте пустым, если у сервиса регионов нет.</string>
+    <string name="help_share">Например, photos или media/photos. Оставьте пустым, чтобы видеть все общие ресурсы.</string>
+    <string name="help_shared_drive">Подключает один общий диск вашей организации вместо «Моего диска».</string>
+    <string name="help_site">Например, https://example.sharepoint.com/sites/team или часть названия сайта. Оставьте пустым для основного сайта.</string>
+    <string name="help_smb_encrypt">Синхронизация не выполняется, если сервер не шифрует соединение. Нужен SMB 3 с включенным на сервере шифрованием.</string>
+    <string name="help_smb_server">Например, 192.168.1.20 или nas.local. Требуется SMB 2 или новее.</string>
+    <string name="help_start_folder">Оставьте пустым для домашней папки. Начните с /, чтобы указать путь от корня.</string>
+    <string name="help_webdav_url">Полный адрес WebDAV, например https://example.org/dav</string>
+    <string name="help_zoho_region">Окончание адреса, по которому вы открываете Zoho в браузере.</string>
+
+    <!-- Choices -->
+    <string name="choice_automatic">Автоматически</string>
+    <string name="choice_browser">Браузер</string>
+    <string name="choice_ftp_plain">Нет (обычный FTP)</string>
+    <string name="choice_ftps_explicit">Явный TLS</string>
+    <string name="choice_ftps_implicit">Неявный TLS</string>
+    <string name="choice_guest">Гость</string>
+    <string name="choice_home_folder">Домашняя папка</string>
+    <string name="choice_key_file">Файл закрытого ключа</string>
+    <string name="choice_key_text">Текст закрытого ключа</string>
+    <string name="choice_microsoft_us_government">Правительство США</string>
+    <string name="choice_other">Другое</string>
+    <string name="choice_password">Пароль</string>
+    <string name="choice_region_australia">Австралия</string>
+    <string name="choice_region_china">Китай</string>
+    <string name="choice_region_eu">Европа</string>
+    <string name="choice_region_global">Глобальный</string>
+    <string name="choice_region_india">Индия</string>
+    <string name="choice_region_japan">Япония</string>
+    <string name="choice_region_us">США</string>
+    <string name="choice_registered_user">Зарегистрированный пользователь</string>
+    <string name="choice_root_folder">Корень сервера</string>
+    <string name="choice_user_and_app_password">Имя пользователя и пароль приложения</string>
+</resources>

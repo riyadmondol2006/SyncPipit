@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_channel_syncing">正在同步</string>
+    <string name="sync_channel_syncing_about">复制文件时的进度</string>
+    <string name="sync_channel_watching">监视中</string>
+    <string name="sync_channel_watching_about">监视文件夹中的新文件，或等待 WLAN、充电器时显示。此类通知可以关闭。</string>
+    <string name="sync_channel_results">同步结果</string>
+    <string name="sync_channel_results_about">已完成的同步改动了什么</string>
+    <string name="sync_channel_problems">问题</string>
+    <string name="sync_channel_problems_about">同步失败、冲突，以及等待您决定的删除操作</string>
+    <string name="sync_channel_updates">更新</string>
+    <string name="sync_channel_updates_about">SyncPipit 的新版本</string>
+
+    <string name="sync_syncing">正在同步</string>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_syncing_pair">正在同步“%1$s”</string>
+    <string name="sync_phase_starting">正在准备</string>
+    <string name="sync_phase_waking">正在唤醒服务器</string>
+    <string name="sync_phase_looking">正在查找更改</string>
+    <string name="sync_phase_stopping">正在停止</string>
+    <string name="sync_action_stop">停止</string>
+
+    <string name="sync_watching_text">新文件保存后立即上传</string>
+    <string name="sync_waiting_title">同步等待中</string>
+    <string name="sync_waiting_text">满足网络和电池条件后开始</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_held_title">“%1$s”需要您决定</string>
+    <string name="sync_held_empty">有一端突然变空了。尚未删除任何内容。请在同步继续前检查两个文件夹。</string>
+    <string name="sync_held_review">首次同步将删除或替换现有的文件。请在继续前查看列表。</string>
+    <string name="sync_conflicts_text">位于“%1$s”。没有任何版本丢失。打开应用查看。</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_done_title">“%1$s”同步完成</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_failed_title">“%1$s”同步失败</string>
+    <string name="sync_stale_title">“%1$s”很久没有同步了</string>
+
+    <string name="sync_error_no_network">没有网络连接。下次同步时会重试。</string>
+    <string name="sync_error_unreachable">服务器没有响应。请确认它已开机，且可从当前网络访问。</string>
+    <string name="sync_error_sign_in">登录已过期。重新连接账号即可继续同步。</string>
+    <string name="sync_error_denied">访问被拒绝。请检查文件夹和账号的权限。</string>
+    <string name="sync_error_quota">账号空间已满。请清理空间或更换套餐，然后重新同步。</string>
+    <string name="sync_error_device_full">本设备存储空间即将用完。请清理空间，然后重新同步。</string>
+    <string name="sync_error_rate">服务要求暂停片刻。下次同步时会重试。</string>
+    <string name="sync_error_local_missing">本设备上的文件夹不见了。如果它在 SD 卡或 U 盘上，请重新连接。没有删除任何内容。</string>
+    <string name="sync_error_remote_missing">远端文件夹不见了。请重新创建或另选一个。没有删除任何内容。</string>
+    <string name="sync_error_not_writable">无法写入本设备上的文件夹。</string>
+    <string name="sync_error_permission">SyncPipit 无权读取您的文件。请在设置中允许访问所有文件。</string>
+    <string name="sync_error_identity">无法确认服务器身份，或其身份已改变。请重新连接账号进行核实。</string>
+    <string name="sync_error_server">服务器报告了错误。下次同步时会重试。</string>
+    <string name="sync_error_other">打开应用查看发生了什么。</string>
+    <plurals name="sync_progress">
+        <item quantity="other">%1$d / %2$d 个文件</item>
+    </plurals>
+    <plurals name="sync_progress_speed">
+        <item quantity="other">%1$d / %2$d 个文件，每秒 %3$s</item>
+    </plurals>
+    <plurals name="sync_waiting_pairs">
+        <item quantity="other">另有 %1$d 个等待中</item>
+    </plurals>
+    <plurals name="sync_watching_folders">
+        <item quantity="other">正在监视 %1$d 个文件夹</item>
+    </plurals>
+    <plurals name="sync_held_deletes">
+        <item quantity="other">同步将删除 %1$d 个文件。尚未删除任何内容。请在继续前查看列表。</item>
+    </plurals>
+    <plurals name="sync_conflicts_title">
+        <item quantity="other">%1$d 个文件在两端都有改动</item>
+    </plurals>
+    <plurals name="sync_uploaded">
+        <item quantity="other">已上传 %1$d 个文件</item>
+    </plurals>
+    <plurals name="sync_downloaded">
+        <item quantity="other">已下载 %1$d 个文件</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="other">已删除 %1$d 个文件</item>
+    </plurals>
+    <plurals name="sync_partial_title">
+        <item quantity="other">“%2$s”中有 %1$d 个文件未能同步</item>
+    </plurals>
+    <plurals name="sync_stale_text">
+        <item quantity="other">上次完整同步是在 %1$d 天前。打开应用查看受阻原因。</item>
+    </plurals>
+</resources>

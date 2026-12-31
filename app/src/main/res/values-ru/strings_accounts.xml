@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accounts -->
+    <string name="accounts_title">Аккаунты</string>
+    <string name="accounts_add">Добавить аккаунт</string>
+    <string name="accounts_empty">Хранилище не подключено</string>
+    <string name="accounts_empty_text">Подключите облачный сервис, свой сервер или NAS, чтобы было с чем синхронизировать.</string>
+    <string name="account_connected">Подключен</string>
+    <string name="account_sign_in">Нужен вход</string>
+    <string name="account_unreachable">Недоступен</string>
+    <string name="account_reconnect">Подключить заново</string>
+    <string name="quota_used">Занято %1$s</string>
+    <string name="quota_used_of">Занято %1$s из %2$s</string>
+    <string name="quota_nearly_full">Почти заполнено: осталось %1$s из %2$s</string>
+    <string name="drag_to_sort">Перетащите, чтобы изменить порядок</string>
+    <string name="move_up">Переместить вверх</string>
+    <string name="move_down">Переместить вниз</string>
+
+    <!-- One account -->
+    <string name="account_title">Аккаунт</string>
+    <string name="account_sign_in_text">Срок входа истек, или вход отозван. Подключите аккаунт заново, чтобы продолжить синхронизацию. Пары папок останутся как есть.</string>
+    <string name="account_name">Название</string>
+    <string name="account_change_sign_in">Войти заново</string>
+    <string name="account_change_sign_in_summary">Новый пароль, другой пользователь или адрес сервера</string>
+    <string name="account_connection">Подключение</string>
+    <string name="account_wifi">Подключаться только в этих сетях Wi-Fi</string>
+    <string name="account_wifi_any">Где угодно</string>
+    <string name="smart_changes">Быстрая проверка изменений</string>
+    <string name="smart_changes_summary">Спрашивает сервис, что изменилось, вместо просмотра всех папок. Отключите, если изменения пропускаются.</string>
+    <string name="account_pairs">Пары папок</string>
+    <string name="account_whole">Все содержимое аккаунта</string>
+    <string name="account_new_pair">Новая пара папок</string>
+    <string name="account_remove">Удалить аккаунт</string>
+    <string name="account_remove_title">Удалить %1$s?</string>
+    <string name="account_remove_files">Файлы не удаляются ни на этом устройстве, ни в хранилище.</string>
+    <string name="account_remove_encrypted">Хотя бы одна из этих пар зашифрована. Без ее пароля файлы в хранилище не прочитать. Убедитесь, что он у вас записан.</string>
+    <string name="account_remove_action">Удалить</string>
+    <string name="account_remove_failed">Не удалось удалить данные входа, поэтому аккаунт сохранен. Повторите попытку.</string>
+
+    <!-- Wake-on-LAN -->
+    <string name="wake_title">Wake-on-LAN</string>
+    <string name="wake_switch">Будить сервер перед синхронизацией</string>
+    <string name="wake_summary">Для NAS или компьютера, уходящего в сон</string>
+    <string name="wake_mac">Аппаратный адрес (MAC)</string>
+    <string name="wake_mac_help">12 цифр и букв, например 00:1A:2B:3C:4D:5E</string>
+    <string name="wake_broadcast">Широковещательный адрес</string>
+    <string name="wake_broadcast_help">255.255.255.255 подходит для большинства домашних сетей. Для другой подсети укажите ее адрес, например 192.168.2.255.</string>
+    <string name="wake_wait">Ожидание после пробуждения</string>
+    <string name="wake_test">Проверить</string>
+    <string name="wake_sent">Пакет пробуждения отправлен</string>
+    <string name="wake_failed">Не удалось отправить. Вы подключены к Wi-Fi?</string>
+    <string name="wake_note">Wake-on-LAN нужно также включить в настройках самого сервера.</string>
+
+    <!-- Choosing a service -->
+    <string name="choose_title">Выберите сервис</string>
+    <string name="choose_search">Поиск сервисов</string>
+    <string name="choose_clear">Очистить поиск</string>
+    <string name="choose_none">По запросу «%1$s» ничего не найдено</string>
+    <string name="choose_none_text">Многие сервисы поддерживают и общие протоколы. Попробуйте WebDAV, SFTP или S3.</string>
+    <string name="group_cloud">Облачные сервисы</string>
+    <string name="group_self_hosted">Свое облако</string>
+    <string name="group_network">Серверы и NAS</string>
+    <string name="group_object">Объектные хранилища</string>
+    <string name="beta">Бета</string>
+
+    <!-- Connecting -->
+    <string name="connect_title">Подключение хранилища</string>
+    <string name="reconnect_title">Повторный вход</string>
+    <string name="connect_beta">У %1$s нет официального интерфейса для сторонних приложений. Подключение работает, но может перестать работать, если сервис что-то изменит. Храните еще одну копию важных файлов.</string>
+    <string name="connect_oauth_text">Вы входите на сайте самого сервиса. SyncPipit не видит ваш пароль.</string>
+    <string name="connect_advanced">Дополнительно</string>
+    <string name="connect_action">Подключить</string>
+    <string name="connect_continue_browser">Продолжить в браузере</string>
+    <string name="connect_check_fields">Проверьте отмеченные поля.</string>
+    <string name="connect_keep_secret">Оставьте пустым, чтобы сохранить прежнее значение.</string>
+    <string name="connect_working">Подключение\u2026</string>
+    <string name="connect_channel">Вход</string>
+    <string name="connect_channel_description">Показывается, пока вы входите в сервис в браузере</string>
+    <string name="connect_notification_title">Вход в %1$s</string>
+    <string name="connect_notification_text">Завершите в браузере и вернитесь.</string>
+    <string name="connect_finished_title">Получен ответ от %1$s</string>
+    <string name="connect_finished_text">Нажмите, чтобы продолжить в SyncPipit.</string>
+    <string name="problem_required">Обязательное поле.</string>
+    <string name="problem_port">Порт — это число от 1 до 65535.</string>
+    <string name="problem_host">Только имя или IP-адрес, без косых черт и пробелов.</string>
+    <string name="problem_url">Это не веб-адрес.</string>
+    <string name="problem_unencrypted">Этот адрес не зашифрован. Используйте https или разрешите незашифрованный http в разделе «Дополнительно».</string>
+    <string name="key_file_choose">Выбрать файл</string>
+    <string name="key_file_change">Сменить файл</string>
+
+    <!-- Sign-in steps -->
+    <string name="browser_title">Продолжите в браузере</string>
+    <string name="browser_text">Войдите в %1$s и разрешите доступ. После этого экран сменится сам.</string>
+    <string name="browser_again">Открыть еще раз</string>
+    <string name="browser_other">Вход не проходит? Скопируйте этот адрес в другой браузер на этом устройстве:</string>
+    <string name="browser_copy">Копировать адрес</string>
+    <string name="identity_ssh_title">Вы знаете этот сервер?</string>
+    <string name="identity_ssh_text">Вы впервые подключаетесь к %1$s. Сравните этот отпечаток с тем, что показывает ваш сервер. Если они совпадают, соединение никто не прослушивает.</string>
+    <string name="identity_cert_title">Неизвестный сертификат</string>
+    <string name="identity_cert_text">%1$s использует сертификат, не подтвержденный общедоступным центром сертификации. Для домашнего сервера это нормально. Сравните отпечаток с указанным в настройках сервера.</string>
+    <string name="identity_changed_title">Идентификатор сервера изменился</string>
+    <string name="identity_changed_text">Отпечаток %1$s отличается от прошлого раза.</string>
+    <string name="identity_changed_warning">Кто-то может выдавать себя за ваш сервер, чтобы получить ваш пароль и файлы. Продолжайте, только если знаете причину, например сервер переустановили или обновили сертификат.</string>
+    <string name="identity_changed_confirm">Я знаю, почему он изменился</string>
+    <string name="identity_fingerprint">Отпечаток</string>
+    <string name="identity_trust">Доверять и продолжить</string>
+    <string name="identity_trust_new">Доверять новому</string>
+    <string name="identity_reject">Не подключаться</string>
+    <string name="code_title">Еще один шаг</string>
+    <string name="code_text">Введите код из приложения-аутентификатора или из полученного сообщения.</string>
+    <string name="code_field">Код</string>
+    <string name="choose_drive">Выберите, что подключить</string>
+    <string name="done_title">%1$s подключен</string>
+    <string name="done_reconnected">%1$s снова подключен</string>
+    <string name="done_moved">Теперь этот аккаунт ведет в другое место. Его пары папок будут сравнены заново. Посмотрите их предпросмотр, прежде чем продолжится автосинхронизация.</string>
+    <string name="done_text">Теперь выберите папку, которую синхронизировать.</string>
+    <string name="done_create_pair">Создать пару папок</string>
+    <string name="done_continue_setup">Продолжить настройку</string>
+
+    <!-- Why connecting failed -->
+    <string name="failed_title">Не удалось подключиться</string>
+    <string name="failed_cancelled">Вход отменен</string>
+    <string name="failed_cancelled_text">Ничего не изменено. Можно начать снова в любой момент.</string>
+    <string name="failed_edit">Изменить данные</string>
+    <string name="failed_details">Технические сведения</string>
+    <string name="failed_offline">Устройство не в сети. Подключитесь к интернету и повторите.</string>
+    <string name="failed_host">Адрес не найден. Проверьте написание.</string>
+    <string name="failed_host_lan">Сервер не найден. Проверьте имя и то, что устройство в той же сети. Если имя не работает, попробуйте IP-адрес.</string>
+    <string name="failed_timeout">Сервис не отвечает. Возможно, он временно недоступен. Повторите позже.</string>
+    <string name="failed_timeout_lan">Сервер не отвечает. Проверьте, что он включен, что устройство в той же сети и что порт указан верно.</string>
+    <string name="failed_denied">Сервер отклонил вход. Проверьте имя пользователя и пароль. Некоторым сервисам при двухфакторной аутентификации нужен пароль приложения.</string>
+    <string name="failed_denied_oauth">Доступ не разрешен. Войдите снова и подтвердите все разрешения, которые запрашивает страница.</string>
+    <string name="failed_certificate">Сертификат сервера не принят, поэтому ничего не отправлено.</string>
+    <string name="failed_host_key">Идентификатор сервера не принят, поэтому ничего не отправлено.</string>
+    <string name="failed_rate_limited">%1$s отклоняет запросы: их было слишком много. Подождите несколько минут. Собственный идентификатор клиента позволяет этого избежать.</string>
+    <string name="failed_folder">Вход выполнен, но такой папки или общего ресурса нет. Проверьте название.</string>
+    <string name="failed_server">%1$s сообщил о собственной ошибке. Повторите позже.</string>
+    <string name="failed_unknown">Произошло что-то непредвиденное. Возможно, подробности есть в технических сведениях.</string>
+    <string name="failed_local_network">Android не разрешает SyncPipit обращаться к устройствам в вашей сети.</string>
+
+    <!-- Own OAuth client -->
+    <string name="own_client_title">Свой идентификатор клиента (необязательно)</string>
+    <string name="own_client_hint_google">Рекомендуется для больших папок, а с апреля 2027 года — всем</string>
+    <string name="own_client_active">Ваш идентификатор клиента</string>
+    <string name="own_client_why">Лимиты встроенного идентификатора клиента общие для всех его пользователей. Со своим учитываются только ваши запросы. Большинству он не нужен.</string>
+    <string name="own_client_why_google">Google считает запросы всех, кто использует один идентификатор клиента. С апреля 2027 года общий идентификатор будет сильно замедляться, и синхронизация может идти намного дольше или останавливаться на часы. Собственный идентификатор бесплатен, настраивается минут за десять, и учитываются только ваши запросы.</string>
+    <string name="own_client_id">Идентификатор клиента</string>
+    <string name="own_client_secret">Секрет клиента</string>
+    <string name="own_client_how">Как его получить</string>
+    <string name="own_client_open">Открыть %1$s</string>
+    <string name="own_client_redirect">Адрес перенаправления</string>
+    <string name="own_client_scopes">Разрешения</string>
+    <string name="own_client_steps_google">Откройте консоль Google Cloud и создайте проект. Название любое.\nВ разделе APIs &amp; Services, Library найдите Google Drive API и включите его.\nОткройте OAuth consent screen. Укажите название приложения и свой адрес электронной почты, в качестве аудитории выберите External.\nВ разделе Data access добавьте три разрешения из списка ниже.\nВ разделе Clients создайте OAuth-клиент типа Desktop app. Скопируйте его ID и секрет в поля выше.\nВ разделе Audience выберите Publish app. Иначе Google завершит вход через 7 дней.\nПродолжите отсюда в браузере. Google предупредит, что приложение не проверено. Это ваше приложение: выберите Advanced и продолжайте.</string>
+    <string name="own_client_steps_microsoft">Откройте App registrations на портале Azure и создайте новую регистрацию.\nВ типах аккаунтов выберите любую организацию и личные аккаунты Microsoft.\nВ качестве адреса перенаправления выберите Web и введите адрес ниже.\nВ разделе Certificates &amp; secrets создайте секрет клиента. Скопируйте его Value, а не ID. Он действует не более двух лет.\nВ разделе API permissions, Microsoft Graph, Delegated добавьте разрешения ниже.\nИдентификатор клиента — это Application ID на странице обзора.</string>
+    <string name="own_client_steps_dropbox">Создайте приложение в Dropbox App Console: Scoped access, Full Dropbox, любое свободное название.\nВ разделе Permissions отметьте пункты ниже и подтвердите.\nВ разделе Settings добавьте адрес перенаправления ниже.\nApp key — это идентификатор клиента, App secret — секрет клиента.</string>
+    <string name="own_client_steps_other">Найдите на сайте сервиса страницу для разработчиков или API и зарегистрируйте там приложение.\nЕсли потребуется адрес перенаправления, укажите адрес ниже.\nРазрешите чтение и запись файлов.\nСкопируйте идентификатор клиента и секрет клиента в поля выше.</string>
+
+    <!-- Permissions -->
+    <string name="perm_title">Разрешения</string>
+    <string name="perm_allowed">Разрешено</string>
+    <string name="perm_files">Файлы на устройстве</string>
+    <string name="perm_files_why">Чтобы читать выбранные вами папки и сохранять то, что приходит из хранилища. Другие файлы SyncPipit не трогает.</string>
+    <string name="perm_files_without">Без этого синхронизация невозможна.</string>
+    <string name="perm_notify">Уведомления</string>
+    <string name="perm_notify_why">Чтобы сообщить, когда нужно ваше участие, например истек вход или возник конфликт.</string>
+    <string name="perm_notify_without">Без этого о проблемах вы узнаете, только открыв приложение.</string>
+    <string name="perm_battery">Работа в фоновом режиме</string>
+    <string name="perm_battery_why">Android усыпляет приложения для экономии заряда. Это исключение позволяет SyncPipit синхронизировать вовремя при выключенном экране.</string>
+    <string name="perm_battery_without">Без этого синхронизация по расписанию может опаздывать на часы или не запускаться вовсе.</string>
+    <string name="perm_lan">Устройства в вашей сети</string>
+    <string name="perm_lan_why">Чтобы обращаться к NAS, домашнему серверу или компьютеру в той же сети Wi-Fi.</string>
+    <string name="perm_lan_without">Без этого работают только хранилища в интернете.</string>
+    <string name="perm_more">Также полезно знать</string>
+    <string name="perm_location">Названия сетей Wi-Fi</string>
+    <string name="perm_location_text">Доступ к геолокации запрашивается, только если вы ограничиваете синхронизацию определенными сетями Wi-Fi.</string>
+    <string name="perm_maker_text">Некоторые производители останавливают фоновые приложения строже, чем сам Android.</string>
+    <string name="perm_note">Любое разрешение можно отозвать в настройках Android.</string>
+
+    <!-- Introduction -->
+    <string name="onboarding_step">Шаг %1$d из %2$d</string>
+    <string name="onboarding_skip">Пропустить</string>
+    <string name="onboarding_start">Начать</string>
+    <string name="onboarding_later">Сделать позже</string>
+    <string name="onboarding_welcome">Синхронизируйте папки со своим хранилищем</string>
+    <string name="onboarding_welcome_text">SyncPipit копирует папки между этим устройством и выбранным облаком, сервером или NAS. В одну сторону или в обе, сам по себе.</string>
+    <string name="onboarding_direct">Напрямую в ваше хранилище</string>
+    <string name="onboarding_direct_text">Файлы передаются только между этим устройством и подключенным хранилищем. Нашего сервера посередине нет, и ничего не собирается.</string>
+    <string name="onboarding_safe">Бережно к вашим файлам</string>
+    <string name="onboarding_safe_text">Прежде чем что-то может быть удалено, вы увидите предпросмотр. Замененные и удаленные файлы хранятся 30 дней.</string>
+    <string name="onboarding_open">Бесплатно и без ограничений</string>
+    <string name="onboarding_open_text">Без рекламы, подписки и платных функций.</string>
+    <string name="onboarding_permissions">Что нужно приложению</string>
+    <string name="onboarding_permissions_text">Android попросит подтвердить каждый пункт. Изменить это можно в любой момент.</string>
+    <string name="onboarding_storage">Подключите хранилище</string>
+    <string name="onboarding_storage_text">Куда отправлять файлы? Позже можно добавить еще.</string>
+    <string name="onboarding_all_services">Все сервисы</string>
+    <string name="onboarding_all_services_text">Другие облака, SFTP, FTP, S3 и прочее</string>
+    <string name="onboarding_another">Подключить еще</string>
+    <string name="onboarding_what">Что будем синхронизировать?</string>
+    <string name="onboarding_what_text">Выберите, с чего начать. Остальное будет доступно позже.</string>
+    <string name="onboarding_no_account">Чтобы создавать пары папок, подключите хранилище на предыдущем шаге.</string>
+    <string name="onboarding_no_files">Сначала разрешите доступ к файлам. Без него ни одну папку не синхронизировать.</string>
+    <string name="onboarding_test">Попробовать на тестовой папке</string>
+    <string name="onboarding_test_text">Создаст «SyncPipit test» на устройстве и в хранилище. Положите файл в одну из папок, нажмите «Синхронизировать» и увидите его в другой. Затем удалите его и верните из прежних копий.</string>
+    <string name="onboarding_test_where">Где создать тестовую папку?</string>
+    <string name="onboarding_test_failed">Не удалось создать тестовую папку. Проверьте подключение и повторите.</string>
+    <string name="onboarding_own">Синхронизировать свою папку</string>
+    <string name="onboarding_own_text">Выберите папку здесь, папку там и направление.</string>
+    <string name="onboarding_restore">Восстановить из копии</string>
+    <string name="onboarding_restore_text">Переносит аккаунты, пары папок и настройки из другой установки.</string>
+    <string name="onboarding_look">Просто осмотреться</string>
+    <string name="onboarding_look_text">Настроить все позже.</string>
+    <plurals name="account_remove_pairs">
+        <item quantity="one">Вместе с ним удаляется пара папок: %1$s</item>
+        <item quantity="few">Вместе с ним удаляются пары папок: %1$s</item>
+        <item quantity="many">Вместе с ним удаляются пары папок: %1$s</item>
+        <item quantity="other">Вместе с ним удаляются пары папок: %1$s</item>
+    </plurals>
+    <plurals name="perm_missing">
+        <item quantity="one">Не хватает: %1$d</item>
+        <item quantity="few">Не хватает: %1$d</item>
+        <item quantity="many">Не хватает: %1$d</item>
+        <item quantity="other">Не хватает: %1$d</item>
+    </plurals>
+</resources>

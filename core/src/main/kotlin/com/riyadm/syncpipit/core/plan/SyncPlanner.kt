@@ -40,6 +40,9 @@ object SyncPlanner {
     /** FAT cards store times in 2-second steps. */
     const val LOCAL_TIME_TOLERANCE_MS = 2_000L
 
+    /** How long a file must have been left alone before a "then delete" method removes it. */
+    const val QUIET_BEFORE_DELETE_MS = 5 * 60_000L
+
     fun plan(request: PlanRequest): SyncPlan = Planner(request).plan()
 
     fun supportsDateFolders(method: SyncMethod) = method == SyncMethod.UPLOAD_ONLY || method == SyncMethod.UPLOAD_THEN_DELETE
@@ -72,7 +75,7 @@ private class Planner(private val r: PlanRequest) {
             // Without the row the file counts as new if the exclusion is lifted, instead of as deleted.
             if (excluded) actions += Action.Forget(row.path)
             !excluded
-        }
+        }.let { if (r.traits.caseInsensitive && dateTemplate == null) joinSpellings(it) else it }
         freezeTypeClashes()
 
         if (dateTemplate != null) planDated(base) else planFiles(base)
@@ -127,6 +130,25 @@ private class Planner(private val r: PlanRequest) {
         }
     }
 
+    /**
+     * To a service that ignores case, "a.jpg" and "A.jpg" are one file. Planned apart, one would be sent and the other deleted,
+     * and neither would be left. Both go by the device's spelling here; an [Entry] keeps the service's own.
+     */
+    private fun joinSpellings(base: Map<String, BaseEntry>): Map<String, BaseEntry> {
+        val names = HashMap<String, String>()
+        for (path in local.keys + frozen + remote.keys) names.putIfAbsent(path.lowercase(Locale.ROOT), path)
+        fun name(path: String) = if (path in local) path else names[path.lowercase(Locale.ROOT)] ?: path
+        for (path in remote.keys.toList()) {
+            val name = name(path)
+            if (name != path && name !in remote) remote[name] = remote.remove(path)!!
+        }
+        return base.values.groupBy { name(it.path) }.mapValues { (name, rows) ->
+            val latest = rows.maxBy { it.syncedAt }
+            rows.forEach { if (it !== latest) actions += Action.Forget(it.path) }
+            latest.copy(path = name)
+        }
+    }
+
     /** A file on one side and a folder of the same name on the other: nobody can say what was meant. */
     private fun freezeTypeClashes() {
         val clashes = local.values.filter { l -> remote[l.path]?.let { it.isDir != l.isDir } == true }.map { it.path }
@@ -153,7 +175,10 @@ private class Planner(private val r: PlanRequest) {
 
     private enum class Match { SAME, DIFFERENT, ASK }
 
-    /** [strict] demands proof by hash wherever the service offers one: the answer decides whether a file is deleted. */
+    /**
+     * [strict] demands proof by hash wherever the service offers one: the answer decides whether a file is deleted, or a file
+     * is known to have been edited since the last sync, and an edit often keeps the size.
+     */
     private fun match(path: String, l: Entry, e: Entry, strict: Boolean = false): Match {
         r.compared[path]?.let { return if (it) Match.SAME else Match.DIFFERENT }
         if (e.size >= 0 && l.size != e.size) return Match.DIFFERENT
@@ -162,7 +187,7 @@ private class Planner(private val r: PlanRequest) {
         return when {
             timesAgree && !(strict && canHash) -> Match.SAME
             canHash || hasTimes -> Match.ASK
-            // No hashes and no times: size is all this service can offer. Never enough to delete a source on.
+            // No hashes and no times: size is all this service can offer. Enough for a first look only.
             else -> if (strict) Match.DIFFERENT else Match.SAME
         }.also { if (it == Match.ASK) compare += NeedsCompare(path, l, e) }
     }
@@ -183,6 +208,7 @@ private class Planner(private val r: PlanRequest) {
                 if (b != null) actions += Action.Forget(path)
                 continue
             }
+            if (l != null && e != null && b != null && e.path != path && respell(path, l, e, b)) continue
             when (method) {
                 SyncMethod.TWO_WAY -> twoWay(path, l, e, b)
                 SyncMethod.UPLOAD_ONLY, SyncMethod.UPLOAD_THEN_DELETE -> if (l != null) sendUp(path, path, l, e, b)
@@ -193,13 +219,26 @@ private class Planner(private val r: PlanRequest) {
         }
     }
 
+    /** When nothing changed but the case of the name, the other side follows if it can. Folders keep their spelling, see [joinSpellings]. */
+    private fun respell(path: String, l: Entry, e: Entry, b: BaseEntry): Boolean {
+        if (b.moved || localChanged(l, b) || remoteChanged(e, b)) return false
+        val sameFolder = RelPath.parent(path) == RelPath.parent(e.path)
+        val follows = method == SyncMethod.TWO_WAY || method.isMirror
+        when {
+            path in r.base -> if (sameFolder && follows && method.downloads) actions += Action.MoveLocal(e.path, path, e) else return false
+            sameFolder && follows && method.uploads && r.traits.canServerSideMove && e.path in r.base -> actions += Action.MoveRemote(path, e.path, l)
+            else -> actions += Action.Adopt(path, l, e)
+        }
+        return true
+    }
+
     private fun twoWay(path: String, l: Entry?, e: Entry?, b: BaseEntry?) {
         when {
             l != null && e != null -> {
                 val deviceEdited = b == null || localChanged(l, b)
                 val remoteEdited = b == null || remoteChanged(e, b)
                 when {
-                    deviceEdited && remoteEdited -> when (match(path, l, e)) {
+                    deviceEdited && remoteEdited -> when (match(path, l, e, strict = b != null)) {
                         Match.SAME -> actions += Action.Adopt(path, l, e)
                         Match.DIFFERENT -> conflict(path, l, e)
                         Match.ASK -> Unit
@@ -252,7 +291,8 @@ private class Planner(private val r: PlanRequest) {
     /** Upload only and upload then delete. */
     private fun sendUp(path: String, remotePath: String, l: Entry, e: Entry?, b: BaseEntry?) {
         val moves = method == SyncMethod.UPLOAD_THEN_DELETE
-        val alreadySent = b != null && !localChanged(l, b)
+        if (b?.moved == true && e != null) return reusedName(path, l, e, moves) { Action.DeleteLocal(path, l, afterMove = true) }
+        val alreadySent = b != null && !b.moved && !localChanged(l, b)
         if (alreadySent) {
             if (!moves) return
             when {
@@ -264,14 +304,14 @@ private class Planner(private val r: PlanRequest) {
                     Match.DIFFERENT -> report(path, l, e)
                     Match.ASK -> Unit
                 }
-                else -> deleteSourceWhenDue(path, b.syncedAt) { Action.DeleteLocal(path, l, afterMove = true) }
+                else -> deleteSourceWhenDue(path, b.syncedAt, l) { Action.DeleteLocal(path, l, afterMove = true) }
             }
             return
         }
-        when (if (e == null) Match.DIFFERENT else match(path, l, e, strict = moves)) {
+        when (if (e == null) Match.DIFFERENT else match(path, l, e, strict = moves || b != null)) {
             Match.SAME -> {
                 actions += Action.Adopt(path, l, e!!)
-                if (moves) deleteSourceWhenDue(path, r.now) { Action.DeleteLocal(path, l, afterMove = true) }
+                if (moves) deleteSourceWhenDue(path, r.now, l) { Action.DeleteLocal(path, l, afterMove = true) }
             }
             Match.DIFFERENT -> sendAndMaybeDelete(path, remotePath, l, e, moves)
             Match.ASK -> Unit
@@ -280,8 +320,22 @@ private class Planner(private val r: PlanRequest) {
 
     private fun sendAndMaybeDelete(path: String, remotePath: String, l: Entry, e: Entry?, moves: Boolean) {
         if (upload(path, remotePath, l, e) && moves) {
-            deleteSourceWhenDue(path, r.now) { Action.DeleteLocal(path, l, afterMove = true) }
+            deleteSourceWhenDue(path, r.now, l) { Action.DeleteLocal(path, l, afterMove = true) }
         }
+    }
+
+    /**
+     * The file recorded under this name was moved, so its only copy is on the other side. What lies at the source now is another
+     * file, or the same one brought back. Another one must neither replace that copy nor be deleted in its place.
+     */
+    private fun reusedName(path: String, l: Entry, e: Entry, moves: Boolean, delete: () -> Action) = when (match(path, l, e, strict = true)) {
+        Match.SAME -> {
+            actions += Action.Adopt(path, l, e)
+            if (moves) deleteSourceWhenDue(path, r.now, if (method == SyncMethod.UPLOAD_THEN_DELETE) l else e, delete)
+            Unit
+        }
+        Match.DIFFERENT -> actions += Action.KeepBoth(path, conflictName(path), l, e)
+        Match.ASK -> Unit
     }
 
     private fun mirrorUp(path: String, l: Entry?, e: Entry?, b: BaseEntry?) {
@@ -292,7 +346,7 @@ private class Planner(private val r: PlanRequest) {
         when {
             e == null -> upload(path, path, l, null)
             b != null && !localChanged(l, b) && !remoteChanged(e, b) -> if (b.remoteTime == null) actions += Action.Adopt(path, l, e)
-            else -> when (match(path, l, e)) {
+            else -> when (match(path, l, e, strict = b != null && localChanged(l, b))) {
                 Match.SAME -> actions += Action.Adopt(path, l, e)
                 Match.DIFFERENT -> upload(path, path, l, e)
                 Match.ASK -> Unit
@@ -303,7 +357,8 @@ private class Planner(private val r: PlanRequest) {
     /** Download only and download then delete. */
     private fun bringDown(path: String, l: Entry?, e: Entry, b: BaseEntry?) {
         val moves = method == SyncMethod.DOWNLOAD_THEN_DELETE
-        val alreadyHere = b != null && !remoteChanged(e, b)
+        if (b?.moved == true && l != null) return reusedName(path, l, e, moves) { Action.DeleteRemote(path, e, afterMove = true) }
+        val alreadyHere = b != null && !b.moved && !remoteChanged(e, b)
         if (alreadyHere) {
             if (!moves) {
                 if (b!!.remoteTime == null && l != null) actions += Action.Adopt(path, l, e)
@@ -316,14 +371,14 @@ private class Planner(private val r: PlanRequest) {
                     Match.DIFFERENT -> report(path, l, e)
                     Match.ASK -> Unit
                 }
-                else -> deleteSourceWhenDue(path, b.syncedAt) { Action.DeleteRemote(path, e, afterMove = true) }
+                else -> deleteSourceWhenDue(path, b.syncedAt, e) { Action.DeleteRemote(path, e, afterMove = true) }
             }
             return
         }
-        when (if (l == null) Match.DIFFERENT else match(path, l, e, strict = moves)) {
+        when (if (l == null) Match.DIFFERENT else match(path, l, e, strict = moves || b != null)) {
             Match.SAME -> {
                 actions += Action.Adopt(path, l!!, e)
-                if (moves) deleteSourceWhenDue(path, r.now) { Action.DeleteRemote(path, e, afterMove = true) }
+                if (moves) deleteSourceWhenDue(path, r.now, e) { Action.DeleteRemote(path, e, afterMove = true) }
             }
             Match.DIFFERENT -> fetchAndMaybeDelete(path, e, l, moves)
             Match.ASK -> Unit
@@ -332,7 +387,7 @@ private class Planner(private val r: PlanRequest) {
 
     private fun fetchAndMaybeDelete(path: String, e: Entry, l: Entry?, moves: Boolean) {
         if (download(path, e, l) && moves) {
-            deleteSourceWhenDue(path, r.now) { Action.DeleteRemote(path, e, afterMove = true) }
+            deleteSourceWhenDue(path, r.now, e) { Action.DeleteRemote(path, e, afterMove = true) }
         }
     }
 
@@ -344,7 +399,7 @@ private class Planner(private val r: PlanRequest) {
         when {
             l == null -> download(path, e, null)
             b != null && !localChanged(l, b) && !remoteChanged(e, b) -> if (b.remoteTime == null) actions += Action.Adopt(path, l, e)
-            else -> when (match(path, l, e)) {
+            else -> when (match(path, l, e, strict = b != null && remoteChanged(e, b))) {
                 Match.SAME -> actions += Action.Adopt(path, l, e)
                 Match.DIFFERENT -> download(path, e, l)
                 Match.ASK -> Unit
@@ -352,9 +407,11 @@ private class Planner(private val r: PlanRequest) {
         }
     }
 
-    private inline fun deleteSourceWhenDue(path: String, copiedAt: Long, delete: () -> Action) {
-        val due = copiedAt + pair.deleteDelayDays * 86_400_000L
-        if (due <= r.now) actions += delete() else skipped[path] = Skipped(path, SkipReason.WAITING_TO_DELETE)
+    /** [source] is what gets deleted. A recording that is paused looks finished, so nothing goes that changed minutes ago. */
+    private inline fun deleteSourceWhenDue(path: String, copiedAt: Long, source: Entry, delete: () -> Action) {
+        val copied = copiedAt + pair.deleteDelayDays * 86_400_000L
+        val quiet = if (source.time in (r.now - SyncPlanner.QUIET_BEFORE_DELETE_MS + 1)..r.now) source.time + SyncPlanner.QUIET_BEFORE_DELETE_MS else 0
+        if (maxOf(copied, quiet) <= r.now) actions += delete() else skipped[path] = Skipped(path, SkipReason.WAITING_TO_DELETE)
     }
 
     private fun upload(path: String, remotePath: String, l: Entry, replaces: Entry?): Boolean {
@@ -386,12 +443,15 @@ private class Planner(private val r: PlanRequest) {
 
     private fun planDated(base: Map<String, BaseEntry>) {
         // Lower case, because several services treat "IMG.jpg" and "img.JPG" as one file.
-        val taken = base.values.mapNotNullTo(HashSet()) { it.remotePath?.lowercase(Locale.ROOT) }
+        val taken = base.values.filterNot { it.moved }.mapTo(HashSet()) { (it.remotePath ?: it.path).lowercase(Locale.ROOT) }
+        // Two files under one name on the service: an upload to it would replace either of them.
+        frozen.mapTo(taken) { it.lowercase(Locale.ROOT) }
         val onRemote = remote.values.associateBy { it.path.lowercase(Locale.ROOT) }
         for (l in local.values.filterNot { it.isDir }.sortedBy { it.path }) {
             if (isFrozen(l.path)) continue
-            val b = base[l.path]
-            val target = b?.remotePath ?: run {
+            // Once its file was moved away, a name on the device stands for a new file with a place of its own.
+            val b = base[l.path]?.takeUnless { it.moved }
+            val target = b?.let { it.remotePath ?: it.path } ?: run {
                 val time = r.captureTimes[l.path] ?: l.time
                 val wanted = RelPath.join(DateFolders.format(dateTemplate!!, time, r.zone), RelPath.name(l.path))
                 // Another folder, or another phone, may have put a different photo with this name there already.
@@ -400,6 +460,7 @@ private class Planner(private val r: PlanRequest) {
                     key in taken || onRemote[key]?.let { it.isDir || match(l.path, l, it, strict = true) == Match.DIFFERENT } == true
                 }
             }
+            if (target in frozen) continue
             taken += target.lowercase(Locale.ROOT)
             sendUp(l.path, target, l, remote[target]?.takeUnless { it.isDir }, b)
         }
@@ -583,6 +644,11 @@ private class Planner(private val r: PlanRequest) {
                 }
                 looksLikeMassDelete(propagated, base) -> {
                     hold = HoldReason.MASS_DELETE
+                    withheld = removals + folderRemovals
+                }
+                // The question is still open, also when fewer deletes are left than it took to ask.
+                propagated > 0 && pair.hold != null && pair.hold.reason != HoldReason.NOT_REVIEWED -> {
+                    hold = pair.hold.reason
                     withheld = removals + folderRemovals
                 }
             }

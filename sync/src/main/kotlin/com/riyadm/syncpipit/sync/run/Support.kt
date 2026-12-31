@@ -20,6 +20,9 @@ internal val ErrorKind.stopsRun: Boolean
 /** A file turned out different from what the plan was based on. The next run looks at it again. */
 internal class SkipFile(val reason: SkipReason) : Exception()
 
+/** This file does not fit on the device. Smaller ones may, and uploads need no room at all. */
+internal class NoRoom(val detail: String) : Exception(detail)
+
 internal val Action.isDelete get() = this is Action.DeleteLocal || this is Action.DeleteRemote
 
 /** Works through [items] in order, at most [width] at a time. The first exception stops all of them. */

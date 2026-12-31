@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Labels of the connection forms in ProviderCatalog.kt. They are looked up by name at run time. -->
+<resources>
+    <!-- Fields -->
+    <string name="field_access_key">Access key ID</string>
+    <string name="field_app_password">Sandi aplikasi</string>
+    <string name="field_apple_id">Email Akun Apple</string>
+    <string name="field_application_key">Application key</string>
+    <string name="field_bucket">Bucket</string>
+    <string name="field_data_region">Wilayah data</string>
+    <string name="field_domain">Domain atau workgroup</string>
+    <string name="field_drive_id">Drive ID</string>
+    <string name="field_email">Email</string>
+    <string name="field_endpoint">Endpoint</string>
+    <string name="field_folder_path">Jalur folder</string>
+    <string name="field_ftp_security">Enkripsi</string>
+    <string name="field_insecure">Izinkan http tanpa enkripsi</string>
+    <string name="field_key_id">Key ID</string>
+    <string name="field_key_passphrase">Frasa sandi kunci</string>
+    <string name="field_login_token">Token login pribadi</string>
+    <string name="field_mailbox_password">Sandi kotak surat</string>
+    <string name="field_microsoft_cloud">Cloud Microsoft</string>
+    <string name="field_one_time_code">Kode dua langkah</string>
+    <string name="field_password">Sandi</string>
+    <string name="field_port">Port</string>
+    <string name="field_private_key">Kunci pribadi</string>
+    <string name="field_private_key_file">File kunci pribadi</string>
+    <string name="field_region">Wilayah</string>
+    <string name="field_secret_key">Secret access key</string>
+    <string name="field_server">Nama server atau alamat IP</string>
+    <string name="field_server_url">Alamat server</string>
+    <string name="field_service">Layanan</string>
+    <string name="field_share">Share dan folder</string>
+    <string name="field_shared_drive">Pakai drive bersama</string>
+    <string name="field_sign_in_as">Login sebagai</string>
+    <string name="field_sign_in_with">Login dengan</string>
+    <string name="field_site">Alamat atau nama situs</string>
+    <string name="field_smb_encrypt">Wajibkan enkripsi</string>
+    <string name="field_start_folder">Folder awal</string>
+    <string name="field_user">Nama pengguna</string>
+
+    <!-- Help below a field -->
+    <string name="help_app_password">Buat di setelan keamanan akun Anda. Sandi biasa Anda mungkin tidak berfungsi di sini.</string>
+    <string name="help_app_password_mailru">Mail.ru memerlukan sandi aplikasi dengan akses ke Mail, Cloud, dan Calendar. Buat di setelan keamanan akun Anda.</string>
+    <string name="help_browser_login">Login lewat browser membuat sandi aplikasi untuk SyncPipit, sehingga sandi Anda sendiri tidak pernah sampai ke aplikasi.</string>
+    <string name="help_bucket">Kosongkan untuk melihat semua bucket. Kunci yang dibatasi ke satu bucket memerlukan namanya.</string>
+    <string name="help_cloud_server_url">Misalnya cloud.example.org</string>
+    <string name="help_domain">Kosongkan kecuali server Anda bagian dari domain Windows.</string>
+    <string name="help_drive_id_kdrive">Angka setelah /drive/ di bilah alamat saat Anda membuka kDrive di browser.</string>
+    <string name="help_endpoint">Misalnya s3.example.com, tanpa nama bucket.</string>
+    <string name="help_ftp_port">Kosongkan untuk port biasa: 21, atau 990 dengan implicit TLS.</string>
+    <string name="help_ftp_security">Tanpa TLS, sandi dan file Anda melintasi jaringan tanpa enkripsi. Siapa pun di jalurnya bisa membacanya. Pakai FTP biasa hanya di jaringan yang Anda percaya.</string>
+    <string name="help_ftp_user">Kosongkan untuk login anonim.</string>
+    <string name="help_insecure">Sandi dan file Anda melintasi jaringan tanpa enkripsi. Pakai ini hanya untuk server di jaringan yang Anda percaya.</string>
+    <string name="help_key_id_b2">Pakai ID application key. Master key juga bisa, tetapi memberi akses ke semuanya.</string>
+    <string name="help_key_passphrase">Kosongkan jika kunci tidak punya.</string>
+    <string name="help_login_token_jottacloud">Buat di jottacloud.com pada Settings, Security. Hanya berlaku sekali.</string>
+    <string name="help_mailbox_password">Hanya untuk akun dalam mode dua sandi.</string>
+    <string name="help_one_time_code">Hanya jika verifikasi dua langkah aktif. Masukkan kode baru.</string>
+    <string name="help_password_icloud">Sandi Apple biasa Anda, bukan sandi khusus aplikasi. Apple lalu mengirim kode ke perangkat Anda. Anda perlu login lagi sekitar sebulan sekali.</string>
+    <string name="help_pcloud_region">Terdeteksi saat Anda login. Ubah hanya jika login gagal.</string>
+    <string name="help_private_key">Format OpenSSH atau PEM. Kunci disimpan terenkripsi di perangkat ini.</string>
+    <string name="help_region">Misalnya eu-central-1. Kosongkan jika layanan tidak punya.</string>
+    <string name="help_share">Misalnya photos atau media/photos. Kosongkan untuk melihat semua share.</string>
+    <string name="help_shared_drive">Menghubungkan satu drive bersama milik organisasi Anda, bukan My Drive.</string>
+    <string name="help_site">Misalnya https://example.sharepoint.com/sites/team, atau sebagian nama situs. Kosongkan untuk situs utama.</string>
+    <string name="help_smb_encrypt">Menolak sinkronisasi jika server tidak mengenkripsi koneksi. Perlu SMB 3 dengan enkripsi diaktifkan di server.</string>
+    <string name="help_smb_server">Misalnya 192.168.1.20 atau nas.local. Wajib SMB 2 atau lebih baru.</string>
+    <string name="help_start_folder">Kosongkan untuk folder home. Awali dengan / untuk jalur dari tingkat teratas.</string>
+    <string name="help_webdav_url">Alamat WebDAV lengkap, misalnya https://example.org/dav</string>
+    <string name="help_zoho_region">Akhiran alamat yang Anda pakai untuk Zoho di browser.</string>
+
+    <!-- Choices -->
+    <string name="choice_automatic">Otomatis</string>
+    <string name="choice_browser">Browser</string>
+    <string name="choice_ftp_plain">Tanpa (FTP biasa)</string>
+    <string name="choice_ftps_explicit">Explicit TLS</string>
+    <string name="choice_ftps_implicit">Implicit TLS</string>
+    <string name="choice_guest">Tamu</string>
+    <string name="choice_home_folder">Folder home</string>
+    <string name="choice_key_file">File kunci pribadi</string>
+    <string name="choice_key_text">Teks kunci pribadi</string>
+    <string name="choice_microsoft_us_government">Pemerintah AS</string>
+    <string name="choice_other">Lainnya</string>
+    <string name="choice_password">Sandi</string>
+    <string name="choice_region_australia">Australia</string>
+    <string name="choice_region_china">Tiongkok</string>
+    <string name="choice_region_eu">Eropa</string>
+    <string name="choice_region_global">Global</string>
+    <string name="choice_region_india">India</string>
+    <string name="choice_region_japan">Jepang</string>
+    <string name="choice_region_us">Amerika Serikat</string>
+    <string name="choice_registered_user">Pengguna terdaftar</string>
+    <string name="choice_root_folder">Tingkat teratas server</string>
+    <string name="choice_user_and_app_password">Nama pengguna dan sandi aplikasi</string>
+</resources>

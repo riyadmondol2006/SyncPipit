@@ -19,14 +19,22 @@ class FakeRemote(val dir: File) : RemoteStorage {
     /** Called before every operation with its name and path; throw to make it fail. */
     var before: suspend (String, String) -> Unit = { _, _ -> }
 
-    /** Called after an upload or download is complete. */
+    /** Called after an upload, download or move is complete. */
     var after: suspend (String, String) -> Unit = { _, _ -> }
     var cursor: String? = null
 
     /** Files the service changes on arrival, as SharePoint does. */
     var rewrites: (String) -> Boolean = { false }
 
-    fun file(path: String) = File(dir, path)
+    /** Names a hostile server adds to its listing. */
+    var claims = emptyList<String>()
+
+    /** "a.txt" and "A.txt" are one file, which keeps the spelling it was created with. */
+    var ignoresCase = false
+
+    fun file(path: String): File = if (!ignoresCase) File(dir, path) else path.split('/').fold(dir) { parent, name ->
+        if (name.isEmpty()) parent else File(parent, parent.list()?.find { it.equals(name, ignoreCase = true) } ?: name)
+    }
     fun names() = dir.walkTopDown().filter { it.isFile }.map { it.relativeTo(dir).path }.filterNot { it.startsWith(".syncpipit-trash") }.toSortedSet()
     fun trash() = File(dir, ".syncpipit-trash").walkTopDown().filter { it.isFile }.map { it.name }.toSortedSet()
 
@@ -41,7 +49,7 @@ class FakeRemote(val dir: File) : RemoteStorage {
     override suspend fun traits(root: RemoteRoot) = traits
     override suspend fun list(root: RemoteRoot, recursive: Boolean, withHashes: Boolean): List<Entry> {
         call("list", "")
-        return dir.walkTopDown().maxDepth(if (recursive) Int.MAX_VALUE else 1).filter { it != dir }.map(::entry).toList()
+        return dir.walkTopDown().maxDepth(if (recursive) Int.MAX_VALUE else 1).filter { it != dir }.map(::entry).toList() + claims.map { entry(file(it)).copy(path = it) }
     }
     override suspend fun folders(account: Account, path: String) = emptyList<String>()
     override suspend fun stat(root: RemoteRoot, path: String): Entry? {
@@ -52,9 +60,10 @@ class FakeRemote(val dir: File) : RemoteStorage {
         call("compare", path)
         return if (traits.hashes.isEmpty()) null else file(path).readBytes().contentEquals(local.readBytes())
     }
-    override suspend fun upload(root: RemoteRoot, local: File, path: String, onProgress: (TransferProgress) -> Unit): Entry {
+    override suspend fun upload(root: RemoteRoot, local: File, path: String, isNew: Boolean, onProgress: (TransferProgress) -> Unit): Entry {
         call("upload", path)
         val target = file(path)
+        if (isNew && target.exists()) throw SyncException(ErrorKind.FILE_CHANGED, path)
         target.parentFile!!.mkdirs()
         local.copyTo(target, overwrite = true)
         if (traits.timePrecisionMs != null) target.setLastModified(local.lastModified())
@@ -78,9 +87,10 @@ class FakeRemote(val dir: File) : RemoteStorage {
     }
     override suspend fun move(root: RemoteRoot, from: String, to: String) {
         call("move", from)
-        val target = file(to)
+        val target = file(to).let { if (from.equals(to, ignoreCase = true)) File(it.parentFile, to.substringAfterLast('/')) else it }
         target.parentFile!!.mkdirs()
         check(file(from).renameTo(target)) { "$from -> $to" }
+        after("move", from)
     }
     override suspend fun delete(root: RemoteRoot, path: String) { call("delete", path); check(file(path).isFile && file(path).delete()) { path } }
     override suspend fun makeDir(root: RemoteRoot, path: String) { call("makeDir", path); file(path).mkdirs() }
@@ -146,7 +156,7 @@ class FakeActivity : ActivityRepository {
     override suspend fun log(events: List<SyncEvent>) { check(); this.events += events }
     override suspend fun clear() = events.clear()
     override suspend fun prune(olderThan: Long) = Unit
-    override suspend fun closeAbandonedRuns() = Unit
+    override suspend fun closeAbandonedRuns() = check()
 }
 
 class FakeConflicts : ConflictRepository {

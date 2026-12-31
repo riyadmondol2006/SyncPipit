@@ -101,10 +101,11 @@ class RcloneStorage internal constructor(private val rc: RcClient, private val l
             ?.jsonPrimitive?.booleanOrNull
     }
 
-    override suspend fun upload(root: RemoteRoot, local: File, path: String, onProgress: (TransferProgress) -> Unit): Entry {
+    override suspend fun upload(root: RemoteRoot, local: File, path: String, isNew: Boolean, onProgress: (TransferProgress) -> Unit): Entry {
         val input = objectOf(
             "local" to local.absolutePath, "fs" to fs(root), "remote" to root.remotePath(path),
             "lenient" to (root.account.providerId == "sharepoint" && root.encryptedPairId == null && rewrittenBySharePoint(path)),
+            "new" to isNew,
         )
         val stored = try {
             rc.run("syncpipit/upload", input, onProgress)

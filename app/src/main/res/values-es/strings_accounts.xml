@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accounts -->
+    <string name="accounts_title">Cuentas</string>
+    <string name="accounts_add">Añadir cuenta</string>
+    <string name="accounts_empty">Ningún almacenamiento conectado</string>
+    <string name="accounts_empty_text">Conecta un servicio en la nube, tu propio servidor o un NAS para tener dónde sincronizar.</string>
+    <string name="account_connected">Conectada</string>
+    <string name="account_sign_in">Falta iniciar sesión</string>
+    <string name="account_unreachable">No accesible</string>
+    <string name="account_reconnect">Reconectar</string>
+    <string name="quota_used">%1$s usados</string>
+    <string name="quota_used_of">%1$s de %2$s usados</string>
+    <string name="quota_nearly_full">Casi lleno: quedan %1$s de %2$s</string>
+    <string name="drag_to_sort">Arrastra para cambiar el orden</string>
+    <string name="move_up">Subir</string>
+    <string name="move_down">Bajar</string>
+
+    <!-- One account -->
+    <string name="account_title">Cuenta</string>
+    <string name="account_sign_in_text">El inicio de sesión ha caducado o se ha revocado. Vuelve a conectar para seguir sincronizando. Tus pares de carpetas se quedan como están.</string>
+    <string name="account_name">Nombre</string>
+    <string name="account_change_sign_in">Volver a iniciar sesión</string>
+    <string name="account_change_sign_in_summary">Nueva contraseña, otro usuario u otra dirección de servidor</string>
+    <string name="account_connection">Conexión</string>
+    <string name="account_wifi">Conectar solo en estas redes Wi-Fi</string>
+    <string name="account_wifi_any">En cualquier sitio</string>
+    <string name="smart_changes">Comprobación rápida de cambios</string>
+    <string name="smart_changes_summary">Pregunta al servicio qué ha cambiado en lugar de listar cada carpeta. Desactívalo si se pasan cambios por alto.</string>
+    <string name="account_pairs">Pares de carpetas</string>
+    <string name="account_whole">Toda la cuenta</string>
+    <string name="account_new_pair">Nuevo par de carpetas</string>
+    <string name="account_remove">Quitar cuenta</string>
+    <string name="account_remove_title">¿Quitar %1$s?</string>
+    <plurals name="account_remove_pairs">
+        <item quantity="one">Este par de carpetas se quita con ella: %1$s</item>
+        <item quantity="many">Estos pares de carpetas se quitan con ella: %1$s</item>
+        <item quantity="other">Estos pares de carpetas se quitan con ella: %1$s</item>
+    </plurals>
+    <string name="account_remove_files">No se elimina ningún archivo, ni en este dispositivo ni en el remoto.</string>
+    <string name="account_remove_encrypted">Al menos uno de estos pares está cifrado. Sin su contraseña no se pueden leer los archivos del remoto. Asegúrate de tenerla anotada.</string>
+    <string name="account_remove_action">Quitar</string>
+    <string name="account_remove_failed">No se ha podido eliminar el inicio de sesión, así que se ha conservado la cuenta. Vuelve a intentarlo.</string>
+
+    <!-- Wake-on-LAN -->
+    <string name="wake_title">Wake-on-LAN</string>
+    <string name="wake_switch">Despertar el servidor antes de sincronizar</string>
+    <string name="wake_summary">Para un NAS u ordenador que entra en reposo</string>
+    <string name="wake_mac">Dirección de hardware (MAC)</string>
+    <string name="wake_mac_help">12 cifras y letras, por ejemplo, 00:1A:2B:3C:4D:5E</string>
+    <string name="wake_broadcast">Dirección de difusión</string>
+    <string name="wake_broadcast_help">255.255.255.255 funciona en la mayoría de los hogares. Para otra subred, usa la suya, como 192.168.2.255.</string>
+    <string name="wake_wait">Espera tras despertar</string>
+    <string name="wake_test">Enviar una prueba</string>
+    <string name="wake_sent">Paquete de activación enviado</string>
+    <string name="wake_failed">No se ha podido enviar. ¿Estás conectado a una red Wi-Fi?</string>
+    <string name="wake_note">Wake-on-LAN también debe estar activado en los ajustes del propio servidor.</string>
+
+    <!-- Choosing a service -->
+    <string name="choose_title">Elegir un servicio</string>
+    <string name="choose_search">Buscar servicios</string>
+    <string name="choose_clear">Borrar búsqueda</string>
+    <string name="choose_none">No se ha encontrado nada para \u201c%1$s\u201d</string>
+    <string name="choose_none_text">Muchos servicios también usan un protocolo común. Prueba con WebDAV, SFTP o S3.</string>
+    <string name="group_cloud">Servicios en la nube</string>
+    <string name="group_self_hosted">Tu propia nube</string>
+    <string name="group_network">Servidores y NAS</string>
+    <string name="group_object">Almacenamiento de objetos</string>
+    <string name="beta">Beta</string>
+
+    <!-- Connecting -->
+    <string name="connect_title">Conectar almacenamiento</string>
+    <string name="reconnect_title">Volver a iniciar sesión</string>
+    <string name="connect_beta">%1$s no tiene una interfaz oficial para otras apps. Esta conexión funciona, pero puede dejar de hacerlo si el servicio cambia algo. Guarda otra copia de los archivos importantes.</string>
+    <string name="connect_oauth_text">Inicias sesión en la web del servicio. SyncPipit nunca ve tu contraseña.</string>
+    <string name="connect_advanced">Avanzado</string>
+    <string name="connect_action">Conectar</string>
+    <string name="connect_continue_browser">Continuar en el navegador</string>
+    <string name="connect_check_fields">Revisa los campos marcados.</string>
+    <string name="connect_keep_secret">Déjalo vacío para conservar el guardado.</string>
+    <string name="connect_working">Conectando\u2026</string>
+    <string name="connect_channel">Inicio de sesión</string>
+    <string name="connect_channel_description">Se muestra mientras inicias sesión en un servicio en el navegador</string>
+    <string name="connect_notification_title">Iniciando sesión en %1$s</string>
+    <string name="connect_notification_text">Termina en el navegador y vuelve.</string>
+    <string name="connect_finished_title">%1$s ha respondido</string>
+    <string name="connect_finished_text">Toca para continuar en SyncPipit.</string>
+    <string name="problem_required">Este dato es obligatorio.</string>
+    <string name="problem_port">El puerto es un número del 1 al 65535.</string>
+    <string name="problem_host">Solo el nombre o la dirección IP, sin barras ni espacios.</string>
+    <string name="problem_url">Esto no es una dirección web.</string>
+    <string name="problem_unencrypted">Esta dirección no está cifrada. Usa https o permite http sin cifrar en Avanzado.</string>
+    <string name="key_file_choose">Elegir archivo</string>
+    <string name="key_file_change">Cambiar archivo</string>
+
+    <!-- Sign-in steps -->
+    <string name="browser_title">Continúa en el navegador</string>
+    <string name="browser_text">Inicia sesión en %1$s y permite el acceso. Esta pantalla continuará sola después.</string>
+    <string name="browser_again">Abrir de nuevo</string>
+    <string name="browser_other">¿Se ha atascado el inicio de sesión? Copia esta dirección en otro navegador de este dispositivo:</string>
+    <string name="browser_copy">Copiar dirección</string>
+    <string name="identity_ssh_title">¿Conoces este servidor?</string>
+    <string name="identity_ssh_text">Te estás conectando a %1$s por primera vez. Compara esta huella digital con la que muestra tu servidor. Si coinciden, nadie está escuchando.</string>
+    <string name="identity_cert_title">Certificado desconocido</string>
+    <string name="identity_cert_text">%1$s usa un certificado que ninguna autoridad pública avala. Es normal en un servidor doméstico. Compara la huella con la que aparece en los ajustes del servidor.</string>
+    <string name="identity_changed_title">La identidad del servidor ha cambiado</string>
+    <string name="identity_changed_text">%1$s muestra una huella distinta a la de la última vez.</string>
+    <string name="identity_changed_warning">Alguien podría estar haciéndose pasar por tu servidor para leer tu contraseña y tus archivos. Continúa solo si conoces el motivo, por ejemplo, un servidor reinstalado o un certificado renovado.</string>
+    <string name="identity_changed_confirm">Sé por qué ha cambiado</string>
+    <string name="identity_fingerprint">Huella digital</string>
+    <string name="identity_trust">Confiar y continuar</string>
+    <string name="identity_trust_new">Confiar en la nueva identidad</string>
+    <string name="identity_reject">No conectar</string>
+    <string name="code_title">Un paso más</string>
+    <string name="code_text">Introduce el código de tu app de autenticación o del mensaje que has recibido.</string>
+    <string name="code_field">Código</string>
+    <string name="choose_drive">Elige qué conectar</string>
+    <string name="done_title">%1$s está conectado</string>
+    <string name="done_reconnected">%1$s vuelve a estar conectado</string>
+    <string name="done_moved">Esta cuenta ahora lleva a un lugar distinto que antes. Sus pares de carpetas se vuelven a comparar. Mira sus vistas previas antes de que continúe la sincronización automática.</string>
+    <string name="done_text">Ahora elige qué carpeta quieres mantener sincronizada con ella.</string>
+    <string name="done_create_pair">Crear un par de carpetas</string>
+    <string name="done_continue_setup">Seguir configurando</string>
+
+    <!-- Why connecting failed -->
+    <string name="failed_title">No se ha podido conectar</string>
+    <string name="failed_cancelled">Inicio de sesión cancelado</string>
+    <string name="failed_cancelled_text">No se ha cambiado nada. Puedes volver a empezar cuando quieras.</string>
+    <string name="failed_edit">Cambiar datos</string>
+    <string name="failed_details">Detalles técnicos</string>
+    <string name="failed_offline">Este dispositivo no tiene conexión. Conéctate a Internet y vuelve a intentarlo.</string>
+    <string name="failed_host">No se ha encontrado esta dirección. Revisa cómo está escrita.</string>
+    <string name="failed_host_lan">No se ha encontrado este servidor. Revisa el nombre y que este dispositivo esté en la misma red. Si el nombre no funciona, prueba con la dirección IP.</string>
+    <string name="failed_timeout">El servicio no responde. Puede que no esté disponible por un momento. Inténtalo más tarde.</string>
+    <string name="failed_timeout_lan">El servidor no responde. Comprueba que está encendido, que este dispositivo está en la misma red y que el puerto es correcto.</string>
+    <string name="failed_denied">El servidor ha rechazado el inicio de sesión. Revisa el usuario y la contraseña. Algunos servicios piden una contraseña de aplicación si la verificación en dos pasos está activada.</string>
+    <string name="failed_denied_oauth">No se ha permitido el acceso. Vuelve a iniciar sesión y confirma todos los permisos que pida la página.</string>
+    <string name="failed_certificate">No se ha aceptado el certificado del servidor, así que no se ha enviado nada.</string>
+    <string name="failed_host_key">No se ha aceptado la identidad del servidor, así que no se ha enviado nada.</string>
+    <string name="failed_rate_limited">%1$s está rechazando solicitudes porque ha habido demasiadas. Espera unos minutos. Con tu propio ID de cliente se evita.</string>
+    <string name="failed_folder">El inicio de sesión ha funcionado, pero la carpeta o el recurso compartido no existe. Revisa su nombre.</string>
+    <string name="failed_server">%1$s ha informado de un error propio. Inténtalo más tarde.</string>
+    <string name="failed_unknown">Ha ocurrido algo inesperado. Los detalles técnicos pueden aportar más información.</string>
+    <string name="failed_local_network">Android no permite que SyncPipit acceda a los dispositivos de tu red.</string>
+
+    <!-- Own OAuth client -->
+    <string name="own_client_title">Usa tu propio ID de cliente (opcional)</string>
+    <string name="own_client_hint_google">Recomendado para carpetas grandes, y para todo el mundo a partir de abril de 2027</string>
+    <string name="own_client_active">Tu propio ID de cliente</string>
+    <string name="own_client_why">Todos los usuarios del ID de cliente integrado comparten sus límites. Con el tuyo, solo cuentan tus solicitudes. La mayoría de la gente no lo necesita.</string>
+    <string name="own_client_why_google">Google cuenta las solicitudes de todos los que usan el mismo ID de cliente. A partir de abril de 2027 frenará mucho el compartido, así que sincronizar puede tardar mucho más o detenerse durante horas. Tu propio ID de cliente es gratis, se crea en unos diez minutos y solo cuentan tus solicitudes.</string>
+    <string name="own_client_id">ID de cliente</string>
+    <string name="own_client_secret">Secreto de cliente</string>
+    <string name="own_client_how">Cómo conseguirlo</string>
+    <string name="own_client_open">Abrir %1$s</string>
+    <string name="own_client_redirect">Dirección de redireccionamiento</string>
+    <string name="own_client_scopes">Permisos</string>
+    <string name="own_client_steps_google">Abre la consola de Google Cloud y crea un proyecto. Vale cualquier nombre.\nEn APIs y servicios, Biblioteca, busca Google Drive API y habilítala.\nAbre Pantalla de consentimiento de OAuth. Escribe un nombre de app y tu correo, y elige Usuarios externos como público.\nEn Acceso a los datos, añade los tres permisos que aparecen abajo.\nEn Clientes, crea un cliente de OAuth de tipo App de escritorio. Copia su ID y su secreto en los campos de arriba.\nEn Público, elige Publicar app. Si no, Google cierra la sesión a los 7 días.\nSigue en el navegador desde aquí. Google advierte de que la app no está verificada. Es la tuya: elige Configuración avanzada y continúa.</string>
+    <string name="own_client_steps_microsoft">Abre Registros de aplicaciones en el portal de Azure y crea un registro nuevo.\nEn los tipos de cuenta, elige cualquier organización y cuentas personales de Microsoft.\nComo dirección de redireccionamiento, elige Web e introduce la dirección de abajo.\nEn Certificados y secretos, crea un secreto de cliente. Copia su Valor, no su ID. Es válido dos años como máximo.\nEn Permisos de API, Microsoft Graph, Delegados, añade los permisos de abajo.\nEl ID de cliente es el Id. de aplicación de la página de información general.</string>
+    <string name="own_client_steps_dropbox">Crea una app en la Dropbox App Console: Scoped access, Full Dropbox y cualquier nombre libre.\nEn Permissions, marca las entradas de abajo y envía.\nEn Settings, añade la dirección de redireccionamiento de abajo.\nLa App key es el ID de cliente y el App secret es el secreto de cliente.</string>
+    <string name="own_client_steps_other">Busca la página para desarrolladores o de API del servicio y registra allí una app.\nSi pide una dirección de redireccionamiento, introduce la de abajo.\nPermite leer y escribir archivos.\nCopia el ID de cliente y el secreto de cliente en los campos de arriba.</string>
+
+    <!-- Permissions -->
+    <string name="perm_title">Permisos</string>
+    <string name="perm_allowed">Permitido</string>
+    <plurals name="perm_missing">
+        <item quantity="one">Falta %1$d</item>
+        <item quantity="many">Faltan %1$d</item>
+        <item quantity="other">Faltan %1$d</item>
+    </plurals>
+    <string name="perm_files">Archivos de este dispositivo</string>
+    <string name="perm_files_why">Para leer las carpetas que elijas y guardar lo que llega de tu almacenamiento. SyncPipit no toca otros archivos.</string>
+    <string name="perm_files_without">Sin él no se puede sincronizar nada.</string>
+    <string name="perm_notify">Notificaciones</string>
+    <string name="perm_notify_why">Para avisarte cuando algo te necesite, como una sesión caducada o un conflicto.</string>
+    <string name="perm_notify_without">Sin él, solo verás los problemas al abrir la app.</string>
+    <string name="perm_battery">Ejecutar en segundo plano</string>
+    <string name="perm_battery_why">Android suspende las apps para ahorrar energía. Esta excepción permite que SyncPipit sincronice a tiempo con la pantalla apagada.</string>
+    <string name="perm_battery_without">Sin él, las sincronizaciones programadas pueden llegar horas tarde o no llegar.</string>
+    <string name="perm_lan">Dispositivos de tu red</string>
+    <string name="perm_lan_why">Para acceder a un NAS, servidor doméstico u ordenador en la misma red Wi-Fi.</string>
+    <string name="perm_lan_without">Sin él, solo funciona el almacenamiento en Internet.</string>
+    <string name="perm_more">También conviene saber</string>
+    <string name="perm_location">Nombres de Wi-Fi</string>
+    <string name="perm_location_text">Solo se pide acceso a la ubicación si limitas la sincronización a ciertas redes Wi-Fi.</string>
+    <string name="perm_maker_text">Algunos fabricantes detienen las apps en segundo plano además de lo que hace Android.</string>
+    <string name="perm_note">Puedes retirar cualquier permiso en los ajustes de Android.</string>
+
+    <!-- Introduction -->
+    <string name="onboarding_step">Paso %1$d de %2$d</string>
+    <string name="onboarding_skip">Omitir</string>
+    <string name="onboarding_start">Empezar</string>
+    <string name="onboarding_later">Hacerlo luego</string>
+    <string name="onboarding_welcome">Mantén tus carpetas al día con tu propio almacenamiento</string>
+    <string name="onboarding_welcome_text">SyncPipit copia carpetas entre este dispositivo y la nube, el servidor o el NAS que elijas. En un sentido o en ambos, y solo.</string>
+    <string name="onboarding_direct">Directo a tu almacenamiento</string>
+    <string name="onboarding_direct_text">Los archivos viajan solo entre este dispositivo y el almacenamiento que conectes. No hay ningún servidor nuestro en medio y no se recopila nada.</string>
+    <string name="onboarding_safe">Cuidado con tus archivos</string>
+    <string name="onboarding_safe_text">Ves una vista previa antes de que se pueda eliminar nada. Los archivos reemplazados y eliminados se conservan 30 días.</string>
+    <string name="onboarding_open">Gratis y sin nada bloqueado</string>
+    <string name="onboarding_open_text">Sin anuncios, sin suscripción, sin funciones bloqueadas.</string>
+    <string name="onboarding_permissions">Lo que necesita la app</string>
+    <string name="onboarding_permissions_text">Android te pide que confirmes cada uno. Puedes cambiarlos cuando quieras.</string>
+    <string name="onboarding_storage">Conecta tu almacenamiento</string>
+    <string name="onboarding_storage_text">¿Dónde quieres guardar tus archivos? Puedes añadir más después.</string>
+    <string name="onboarding_all_services">Todos los servicios</string>
+    <string name="onboarding_all_services_text">Más nubes, SFTP, FTP, S3 y otros</string>
+    <string name="onboarding_another">Conectar otro</string>
+    <string name="onboarding_what">¿Qué quieres sincronizar?</string>
+    <string name="onboarding_what_text">Elige cómo empezar. Las demás opciones seguirán disponibles.</string>
+    <string name="onboarding_no_account">Conecta un almacenamiento en el paso anterior para crear pares de carpetas.</string>
+    <string name="onboarding_no_files">Primero permite el acceso a tus archivos. Sin él no se puede sincronizar ninguna carpeta.</string>
+    <string name="onboarding_test">Pruébalo con una carpeta de prueba</string>
+    <string name="onboarding_test_text">Crea \u201cSyncPipit test\u201d en este dispositivo y en tu almacenamiento. Pon un archivo en una, toca Sincronizar ahora y verás que llega a la otra. Después elimínalo y recupéralo desde Copias anteriores.</string>
+    <string name="onboarding_test_where">¿Dónde quieres la carpeta de prueba?</string>
+    <string name="onboarding_test_failed">No se ha podido crear la carpeta de prueba. Comprueba la conexión y vuelve a intentarlo.</string>
+    <string name="onboarding_own">Sincronizar mi propia carpeta</string>
+    <string name="onboarding_own_text">Elige una carpeta aquí, otra allí y la dirección.</string>
+    <string name="onboarding_restore">Restaurar una copia de seguridad</string>
+    <string name="onboarding_restore_text">Trae las cuentas, los pares de carpetas y los ajustes de otra instalación.</string>
+    <string name="onboarding_look">Solo echar un vistazo</string>
+    <string name="onboarding_look_text">Configúralo todo más tarde.</string>
+</resources>

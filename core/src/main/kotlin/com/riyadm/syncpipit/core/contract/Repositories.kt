@@ -44,7 +44,9 @@ interface PairRepository {
 
 /** Identifies what a baseline describes. Rows recorded under another key say nothing about the pair as it is now. */
 val FolderPair.baselineKey: String
-    get() = (listOf(localRoot, accountId, remoteRoot, encryption?.encryptNames, dateFolderTemplate, method.uploads, method.downloads) + listOfNotNull(generation.takeIf { it > 0 }))
+    get() = (listOf(localRoot, accountId, remoteRoot, encryption?.encryptNames, dateFolderTemplate, method.uploads, method.downloads) +
+        // Before a source may be deleted, its copy has to be proven more strictly than for the other methods.
+        listOfNotNull("moves".takeIf { method.movesSource }, generation.takeIf { it > 0 }))
         .joinToString("\n")
 
 /**
@@ -111,7 +113,9 @@ interface SettingsRepository {
 
 /** Small secrets, encrypted with an Android Keystore key. */
 interface SecretStore {
+    /** Null when there is none, and also while the Keystore does not answer; [has] tells the two apart. */
     suspend fun get(key: String): String?
+    suspend fun has(key: String): Boolean = get(key) != null
     suspend fun put(key: String, value: String?)
     suspend fun setPin(pin: String?)
     suspend fun checkPin(pin: String): Boolean

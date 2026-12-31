@@ -53,11 +53,13 @@ class PairRunnerTest {
         use(FolderPair("p", "Docs", localRoot = device.path, accountId = "a", remoteRoot = "r"))
     }
 
+    private var openFs: (FolderPair) -> com.riyadm.syncpipit.sync.fs.LocalFs = { PathFs(File(it.localRoot)) { now } }
+
     private fun use(pair: FolderPair) {
         pairs = FakePairs(pair)
         baseline = FakeBaseline(pairs)
         runner = PairRunner(
-            RunnerDeps(remote, pairs, baseline, activity, conflicts, trash, { PathFs(File(it.localRoot)) { now } }, { provider }, now = { now }, zone = { ZoneOffset.UTC }),
+            RunnerDeps(remote, pairs, baseline, activity, conflicts, trash, openFs, { provider }, now = { now }, zone = { ZoneOffset.UTC }),
         )
     }
 
@@ -81,6 +83,44 @@ class PairRunnerTest {
 
     private fun failOn(op: String, path: String? = null, kind: ErrorKind = ErrorKind.ACCESS_DENIED) {
         remote.before = { o, p -> if (o == op && (path == null || p == path)) throw SyncException(kind, "$o $p") }
+    }
+
+    // --- When a guess would be wrong, and when one side is full ----------------------------------------------------
+
+    @Test fun `files that only look like a rename are not mixed up`() {
+        write(device, "burst1.jpg", "AAAA", time = 1_700_000_000_000L)
+        sync()
+        File(device, "burst1.jpg").delete()
+        write(device, "burst2.jpg", "BBBB", time = 1_700_000_000_000L)
+        sync()
+        assertEquals("BBBB", File(remote.dir, "burst2.jpg").readText())
+        File(remote.dir, "burst2.jpg").delete()
+        write(remote.dir, "burst3.jpg", "CCCC", time = 1_700_000_000_000L)
+        sync()
+        assertEquals("CCCC", File(device, "burst3.jpg").readText())
+    }
+
+    @Test fun `a full account stops uploads but not downloads`() {
+        settings = settings.copy(parallelUploads = false)
+        repeat(5) { write(device, "up$it.txt", "content $it") }
+        repeat(5) { write(remote.dir, "down$it.txt", "other content $it") }
+        failOn("upload", kind = ErrorKind.QUOTA_FULL)
+        val report = sync()
+        assertEquals(RunResult.FAILED, report.run.result)
+        assertEquals(ErrorKind.QUOTA_FULL, report.problem!!.kind)
+        assertEquals(5, report.run.downloaded)
+        assertEquals("one attempt is enough to know", 1, remote.calls.count { it.startsWith("upload") })
+        remote.before = { _, _ -> }
+        assertEquals(5, sync().run.uploaded)
+    }
+
+    @Test fun `trash remembers the folder it came from`() {
+        write(remote.dir, "a.txt", "old")
+        sync()
+        write(remote.dir, "a.txt", "newer text")
+        sync()
+        val item = trash.items.value.single { it.onDevice }
+        assertEquals(listOf(device.path, "a", "r"), listOf(item.localRoot, item.accountId, item.remoteRoot))
     }
 
     // --- The basics -----------------------------------------------------------------------------------------------
@@ -136,6 +176,49 @@ class PairRunnerTest {
         sync()
         assertEquals(sortedSetOf("b.txt"), remote.names())
         assertEquals("content", remote.file("b.txt").readText())
+    }
+
+    private fun ignoringCase(canMove: Boolean = true) {
+        remote.ignoresCase = true
+        remote.traits = remote.traits.copy(caseInsensitive = true, canServerSideMove = canMove)
+    }
+
+    @Test fun `a folder that only changes its case loses nothing on a service that ignores case`() {
+        for (canMove in listOf(true, false)) {
+            ignoringCase(canMove)
+            // Alike in size and time, so a move cannot tell which is which.
+            repeat(3) { write(device, "Photos/$it.jpg", "content $it", time = 1_700_000_000_000L) }
+            sync()
+            File(device, "Photos").renameTo(File(device, "photos"))
+            repeat(4) { sync() }
+            assertEquals(sortedSetOf("photos/0.jpg", "photos/1.jpg", "photos/2.jpg"), onDevice())
+            assertEquals(listOf("content 0", "content 1", "content 2"), remote.names().map { remote.file(it).readText() })
+            assertTrue("nothing went to the trash", trash.items.value.isEmpty())
+            remote.calls.clear()
+            sync()
+            assertEquals("and it stays quiet", listOf("list "), remote.calls)
+            device.listFiles()!!.forEach { it.deleteRecursively() }
+            remote.dir.listFiles()!!.forEach { it.deleteRecursively() }
+            baseline.rows.clear()
+        }
+    }
+
+    @Test fun `an edited file with another case replaces its old version on a service that ignores case`() {
+        for (method in listOf(SyncMethod.TWO_WAY, SyncMethod.UPLOAD_ONLY, SyncMethod.UPLOAD_MIRROR)) {
+            method(method)
+            ignoringCase()
+            write(device, "a.txt", "one")
+            sync()
+            File(device, "a.txt").delete()
+            write(device, "A.txt", "two!")
+            repeat(3) { sync() }
+            assertEquals(method.name, "two!", remote.file("a.txt").readText())
+            assertEquals(method.name, "two!", device.listFiles()!!.single { it.isFile }.readText())
+            assertEquals(method.name, listOf("one"), trash.items.value.map { remote.file(it.trashPath).readText() })
+            device.listFiles()!!.forEach { it.deleteRecursively() }
+            remote.dir.listFiles()!!.forEach { it.deleteRecursively() }
+            trash.items.value = emptyList()
+        }
     }
 
     // --- Losing a listing must not lose files ---------------------------------------------------------------------
@@ -275,6 +358,17 @@ class PairRunnerTest {
         assertEquals(onDevice(), remote.names())
     }
 
+    @Test fun `two phones that create the same file at once keep both`() {
+        write(device, "notes.txt", "this phone")
+        remote.before = { op, _ -> if (op == "upload") write(remote.dir, "notes.txt", "the other phone") }
+        assertTrue(sync().retry)
+        remote.before = { _, _ -> }
+        assertEquals("the other phone", remote.file("notes.txt").readText())
+        sync()
+        assertEquals(setOf("this phone", "the other phone"), remote.names().map { remote.file(it).readText() }.toSet())
+        assertEquals(onDevice(), remote.names())
+    }
+
     @Test fun `a device file edited while its new version downloads is not overwritten`() {
         write(device, "a.txt", "one")
         sync()
@@ -313,7 +407,7 @@ class PairRunnerTest {
         assertEquals("f2.txt", activity.events.single { it.type == EventType.ERROR }.path)
     }
 
-    @Test fun `a full account stops the run`() {
+    @Test fun `a full account stops the uploads and is named as the reason`() {
         settings = settings.copy(parallelUploads = false)
         repeat(5) { write(device, "f$it.txt", "content $it") }
         failOn("upload", "f1.txt", ErrorKind.QUOTA_FULL)
@@ -322,6 +416,20 @@ class PairRunnerTest {
         assertEquals(ErrorKind.QUOTA_FULL, report.run.error!!.kind)
         assertEquals(setOf("f0.txt"), baseline.rows.keys.toSet())
         assertEquals(2, remote.calls.count { it.startsWith("upload") })
+    }
+
+    @Test fun `a file that does not fit on the device keeps neither uploads nor smaller files from syncing`() {
+        openFs = { pair -> object : com.riyadm.syncpipit.sync.fs.LocalFs by PathFs(File(pair.localRoot), now = { now }) { override fun freeBytes() = 60L * 1024 * 1024 } }
+        use(pairs.get())
+        settings = settings.copy(parallelDownloads = false, parallelUploads = false)
+        java.io.RandomAccessFile(File(remote.dir, "a huge film.mp4"), "rw").use { it.setLength(100L * 1024 * 1024) }
+        write(remote.dir, "small.txt", "fits")
+        repeat(5) { write(device, "photo$it.jpg", "content $it") }
+        val report = sync()
+        assertEquals(RunResult.PARTIAL, report.run.result)
+        assertEquals(ErrorKind.DEVICE_FULL, report.problem!!.kind)
+        assertEquals(5, report.run.uploaded)
+        assertEquals("fits", File(device, "small.txt").readText())
     }
 
     @Test fun `a service that keeps timing out ends the run`() {
@@ -428,6 +536,39 @@ class PairRunnerTest {
         assertEquals(30, remote.names().size)
     }
 
+    @Test fun `copying back never leaves the folder`() {
+        device = File(temp.newFolder("phone"), "device").apply { mkdirs() }
+        method(SyncMethod.UPLOAD_MIRROR) { it.copy(excludeHidden = false) }
+        write(temp.root, "planted.txt", "hostile")
+        write(remote.dir, "missing.txt", "fine")
+        remote.claims = listOf("../planted.txt")
+        assertEquals(HoldReason.SOURCE_EMPTY, sync().newHold!!.reason)
+        val report = sync(mode = RunMode.RestoreMissing)
+        assertEquals(sortedSetOf("missing.txt"), onDevice())
+        assertFalse(File(device.parentFile, "planted.txt").exists())
+        assertEquals(1, report.run.skipped)
+    }
+
+    @Test fun `rejecting stays in force when copying back is interrupted`() {
+        for (kind in listOf(ErrorKind.FILE_CHANGED, ErrorKind.NO_NETWORK)) {
+            method(SyncMethod.UPLOAD_MIRROR)
+            wipeHalf()
+            sync(Trigger.SCHEDULE)
+            val all = remote.names()
+            // Few enough are left then to pass the guard.
+            failOn("download", "f7.txt", kind)
+            assertTrue(sync(mode = RunMode.RestoreMissing).retry)
+            remote.before = { _, _ -> }
+            assertFalse(File(device, "f7.txt").exists())
+            sync(Trigger.RETRY)
+            assertEquals("the user has not agreed to any delete", all, remote.names())
+            assertNotNull(pairs.get().hold)
+            sync(mode = RunMode.RestoreMissing)
+            assertEquals(all, onDevice())
+            assertNull(pairs.get().hold)
+        }
+    }
+
     @Test fun `an unreviewed mirror only adds`() {
         method(SyncMethod.UPLOAD_MIRROR) { it.copy(reviewed = false) }
         write(device, "a.txt", "mine")
@@ -490,6 +631,37 @@ class PairRunnerTest {
         assertEquals(sortedSetOf("Sub/edited.txt", "deleted-here.txt", "deleted-remotely.txt"), onDevice())
         assertEquals(onDevice(), remote.names())
         assertEquals("old text", remote.file("Sub/edited.txt").readText())
+    }
+
+    @Test fun `what is moved to the trash is in the list even if the app is killed right then`() {
+        write(device, "a.txt", "old")
+        sync()
+        write(device, "a.txt", "newer")
+        remote.after = { op, _ -> if (op == "move") throw Error("killed") }
+        assertTrue(runCatching { sync() }.isFailure)
+        assertEquals("old", remote.file(trash.items.value.single().trashPath).readText())
+        remote.after = { _, _ -> }
+        sync()
+        assertEquals("newer", remote.file("a.txt").readText())
+        // A move that was refused leaves no entry behind.
+        write(device, "a.txt", "newest!")
+        failOn("move")
+        sync()
+        assertEquals(1, trash.items.value.size)
+    }
+
+    @Test fun `restoring several versions of one file loses none of them`() = runBlocking {
+        for (version in listOf("one", "two!", "three")) {
+            write(device, "a.txt", version)
+            sync()
+        }
+        assertEquals(2, trash.items.value.size)
+        now += 60_000
+        runner.restore(pairs.get(), account, settings, trash.items.value)
+        val left = remote.dir.walkTopDown().filter { it.isFile }.map { it.readText() }.toList()
+        assertEquals(listOf("one", "three", "two!"), left.sorted())
+        assertEquals(trash.items.value.size, trash.items.value.map { it.trashPath }.toSet().size)
+        assertTrue(trash.items.value.all { remote.file(it.trashPath).exists() })
     }
 
     @Test fun `purging removes the files and their folders`() = runBlocking {
@@ -591,6 +763,18 @@ class PairRunnerTest {
         assertTrue(remote.names().isEmpty())
         sync()
         assertEquals(sortedSetOf("a.jpg"), onDevice())
+    }
+
+    @Test fun `a new file with the name of a moved one leaves the moved one alone`() {
+        method(SyncMethod.UPLOAD_THEN_DELETE)
+        write(device, "Voice 1.m4a", "first recording")
+        sync()
+        write(device, "Voice 1.m4a", "second")
+        sync(); sync()
+        assertTrue(onDevice().isEmpty())
+        assertEquals(setOf("first recording", "second"), remote.names().map { remote.file(it).readText() }.toSet())
+        assertEquals("first recording", remote.file("Voice 1.m4a").readText())
+        assertTrue("nothing was replaced", trash.items.value.isEmpty())
     }
 
     // --- Conflicts ------------------------------------------------------------------------------------------------
@@ -750,6 +934,15 @@ class PairRunnerTest {
         assertEquals("abc" to "xyz", File(device, "a.txt").readText() to remote.file("a.txt").readText())
         assertEquals(1, onDevice().size)
         assertNotNull(activity.events.find { it.skip == SkipReason.UNREADABLE })
+    }
+
+    @Test fun `a file that goes away while it is compared does not end the run`() {
+        write(device, "a.txt", "abc")
+        write(remote.dir, "a.txt", "xyz")
+        write(device, "b.txt", "new")
+        failOn("compare", "a.txt", ErrorKind.FILE_CHANGED)
+        assertEquals(RunResult.SUCCESS, sync().run.result)
+        assertEquals("new", remote.file("b.txt").readText())
     }
 
     private fun FakePairs.get() = pairs.value.single()

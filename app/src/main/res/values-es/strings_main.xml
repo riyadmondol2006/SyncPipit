@@ -1,0 +1,663 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="main_add">Añadir</string>
+    <string name="main_cancel">Cancelar</string>
+    <string name="main_close">Cerrar</string>
+    <string name="main_collapsed">Contraído</string>
+    <string name="main_create">Crear</string>
+    <string name="main_expanded">Expandido</string>
+    <string name="main_more_options">Más opciones</string>
+    <string name="main_no">No</string>
+    <string name="main_off">Desactivado</string>
+    <string name="main_ok">Aceptar</string>
+    <string name="main_on">Activado</string>
+    <string name="main_retry">Reintentar</string>
+    <string name="main_save">Guardar</string>
+    <string name="main_yes">Sí</string>
+    <string name="tab_home">Inicio</string>
+    <string name="tab_activity">Actividad</string>
+    <string name="tab_folders">Carpetas</string>
+    <string name="tab_more">Más</string>
+
+    <!-- Numbers and times. %1$s is a number that is already formatted for the language. -->
+    <string name="fmt_bytes">%1$s B</string>
+    <string name="fmt_kb">%1$s kB</string>
+    <string name="fmt_mb">%1$s MB</string>
+    <string name="fmt_gb">%1$s GB</string>
+    <string name="fmt_tb">%1$s TB</string>
+    <string name="fmt_pb">%1$s PB</string>
+    <string name="fmt_per_second">%1$s/s</string>
+    <string name="fmt_just_now">ahora mismo</string>
+    <string name="fmt_in_a_moment">en un momento</string>
+    <string name="fmt_today">Hoy</string>
+    <string name="fmt_yesterday">Ayer</string>
+    <string name="fmt_days_short">%1$s d</string>
+    <string name="fmt_hours_short">%1$s h</string>
+    <string name="fmt_minutes_short">%1$s min</string>
+    <string name="fmt_seconds_short">%1$s s</string>
+    <!-- Two parts of a duration: "1 h" and "12 min" -->
+    <string name="fmt_two_units">%1$s %2$s</string>
+    <string name="fmt_about_left">quedan unos %1$s</string>
+    <string name="fmt_under_a_minute_left">queda menos de un minuto</string>
+    <!-- A date and a time of day -->
+    <string name="fmt_date_time">%1$s, %2$s</string>
+
+    <!-- What went wrong -->
+    <string name="err_no_network">No hay conexión a Internet.</string>
+    <string name="err_host_not_found">No se ha encontrado el servidor.</string>
+    <string name="err_timeout">El servidor ha tardado demasiado en responder.</string>
+    <string name="err_sign_in_expired">El inicio de sesión ha caducado.</string>
+    <string name="err_access_denied">Se ha denegado el acceso.</string>
+    <string name="err_quota_full">El almacenamiento remoto está lleno.</string>
+    <string name="err_device_full">Este dispositivo no tiene espacio.</string>
+    <string name="err_rate_limited">El servicio nos ha pedido que vayamos más despacio.</string>
+    <string name="err_local_folder_missing">Falta la carpeta del dispositivo.</string>
+    <string name="err_remote_folder_missing">Falta el archivo o la carpeta en el remoto.</string>
+    <string name="err_local_not_writable">No se puede escribir en la carpeta del dispositivo.</string>
+    <string name="err_file_changed">El archivo cambió mientras se copiaba.</string>
+    <string name="err_file_too_large">El archivo es demasiado grande para el servicio.</string>
+    <string name="err_invalid_name">El otro lado no acepta este nombre de archivo.</string>
+    <string name="err_certificate">El certificado del servidor no es de confianza.</string>
+    <string name="err_host_key">La identidad del servidor ha cambiado.</string>
+    <string name="err_verify_failed">La copia no coincidía con el original.</string>
+    <string name="err_storage_permission">SyncPipit no tiene permiso para leer tus archivos.</string>
+    <string name="err_server_error">El servidor ha informado de un problema.</string>
+    <string name="err_cancelled">Se ha detenido la sincronización.</string>
+    <string name="err_unknown">Ha ocurrido un error inesperado.</string>
+
+    <!-- What to do about it -->
+    <string name="fix_no_network">La sincronización continuará sola cuando vuelvas a tener conexión.</string>
+    <string name="fix_host_not_found">Comprueba la dirección del servidor y que este dispositivo está en la red correcta.</string>
+    <string name="fix_timeout">Comprueba que el servidor está en marcha. Se volverá a intentar más tarde.</string>
+    <string name="fix_sign_in_expired">Vuelve a conectar la cuenta para seguir sincronizando.</string>
+    <string name="fix_access_denied">Comprueba que esta cuenta puede leer y modificar la carpeta, y que ninguna otra app tiene el archivo abierto.</string>
+    <string name="fix_quota_full">Libera espacio en el remoto o amplía el almacenamiento. No se ha perdido nada.</string>
+    <string name="fix_device_full">Libera espacio en este dispositivo y vuelve a sincronizar.</string>
+    <string name="fix_rate_limited">No tienes que hacer nada. Se volverá a intentar tras una pausa.</string>
+    <string name="fix_local_folder_missing">Comprueba que la tarjeta SD o la unidad USB está conectada, o elige otra carpeta. No se ha eliminado nada en el remoto.</string>
+    <string name="fix_remote_folder_missing">Puede que se haya movido o cambiado de nombre. Vuelve a elegir la carpeta. No se ha eliminado nada en este dispositivo.</string>
+    <string name="fix_local_not_writable">Elige otra carpeta o un método que solo suba archivos.</string>
+    <string name="fix_file_changed">No tienes que hacer nada. Se copiará en la próxima sincronización.</string>
+    <string name="fix_file_too_large">Exclúyelo con un límite de tamaño o un patrón en el par de carpetas.</string>
+    <string name="fix_invalid_name">Cambia el nombre del archivo o exclúyelo con un patrón en el par de carpetas.</string>
+    <string name="fix_certificate">Si no esperabas esto, no continúes. Si lo esperabas, vuelve a conectar la cuenta y revisa el certificado.</string>
+    <string name="fix_host_key">Si no se ha reinstalado el servidor, es posible que alguien esté interceptando la conexión. Vuelve a conectar la cuenta para comprobarlo.</string>
+    <string name="fix_verify_failed">Se ha descartado la copia dañada. Se volverá a intentar.</string>
+    <string name="fix_storage_permission">Permite el acceso a los archivos para que la sincronización continúe.</string>
+    <string name="fix_server_error">Suele ser algo temporal. Se volverá a intentar más tarde.</string>
+    <string name="fix_cancelled">Los archivos ya copiados se quedan donde están. La próxima sincronización continuará con el resto.</string>
+    <string name="fix_unknown">Vuelve a intentarlo. Si sigue ocurriendo, los detalles de abajo ayudan a encontrar la causa.</string>
+    <string name="fix_open_account">Abrir cuenta</string>
+    <string name="fix_open_pair">Abrir par de carpetas</string>
+    <string name="fix_open_permissions">Abrir permisos</string>
+
+    <!-- Home -->
+    <string name="home_ok">Todo al día</string>
+    <string name="home_syncing">Sincronizando</string>
+    <string name="home_attention">Requiere atención</string>
+    <string name="home_paused">En pausa</string>
+    <string name="home_first">Listo para sincronizar</string>
+    <string name="home_first_text">Aún no se han sincronizado todas las carpetas.</string>
+    <string name="home_nothing">Aún no hay nada que sincronizar</string>
+    <string name="home_nothing_text">Primero conecta un servicio de almacenamiento. Después elige qué carpetas quieres mantener sincronizadas.</string>
+    <string name="home_no_pairs_text">Elige una carpeta de este dispositivo y otra de tu cuenta para mantenerlas sincronizadas.</string>
+    <string name="home_last_sync">Última sincronización: %1$s</string>
+    <string name="home_next">Próxima: %1$s</string>
+    <string name="home_next_now">Próxima lo antes posible</string>
+    <string name="home_sync_now">Sincronizar ahora</string>
+    <string name="home_stop">Detener</string>
+    <string name="home_add_account">Añadir una cuenta</string>
+    <string name="home_files_of">%1$s de %2$s archivos</string>
+    <string name="home_then">Después: %1$s</string>
+    <string name="home_recent">Última sincronización</string>
+    <string name="home_accounts">Cuentas</string>
+    <string name="home_free_of">%1$s libres de %2$s</string>
+    <string name="home_free">%1$s libres</string>
+    <string name="home_used">%1$s usados</string>
+    <string name="home_quota_unknown">Este servicio no informa de su espacio de almacenamiento.</string>
+
+    <!-- Cards on Home -->
+    <string name="card_allow">Permitir</string>
+    <string name="card_review">Revisar</string>
+    <string name="card_reconnect">Reconectar</string>
+    <string name="card_choose">Elegir</string>
+    <string name="card_details">Ver detalles</string>
+    <string name="card_see_why">Ver por qué</string>
+    <string name="card_storage_title">Acceso a archivos desactivado</string>
+    <string name="card_storage_text">SyncPipit no puede ver tus carpetas, así que no se está sincronizando nada.</string>
+    <string name="card_sign_in_title">%1$s: vuelve a iniciar sesión</string>
+    <string name="card_sign_in_text">El inicio de sesión ha caducado. Las carpetas de esta cuenta no se están sincronizando.</string>
+    <string name="card_held_title">%1$s: eliminaciones en espera</string>
+    <string name="card_review_title">%1$s: revisa antes de la primera sincronización</string>
+    <string name="card_review_text">Este método puede eliminar archivos. Mira qué haría y después iníciala.</string>
+    <string name="card_conflicts_text">Estos archivos han cambiado en ambos lados. Elige qué versión conservar.</string>
+    <string name="card_failed_title">%1$s: no se ha sincronizado todo</string>
+    <string name="card_failed_text">La última sincronización no terminó.</string>
+    <string name="card_stale_title">%1$s lleva tiempo sin sincronizarse</string>
+    <string name="card_stale_text">La última sincronización correcta fue %1$s.</string>
+    <string name="card_battery_title">Android puede detener la sincronización en segundo plano</string>
+    <string name="card_battery_text">Permite que SyncPipit se ejecute en segundo plano para que no se salten las sincronizaciones programadas.</string>
+    <string name="card_notifications_title">Las notificaciones están desactivadas</string>
+    <string name="card_notifications_text">No se te avisará cuando una sincronización falle o necesite una respuesta.</string>
+
+    <!-- Manual sync on mobile data -->
+    <string name="mobile_title">¿Sincronizar con datos móviles?</string>
+    <string name="mobile_text">No estás conectado a una red Wi-Fi. Sincronizar ahora puede gastar muchos datos de tu plan.</string>
+    <string name="mobile_dont_ask">No volver a preguntar</string>
+    <string name="mobile_sync">Sincronizar ahora</string>
+    <string name="mobile_wait">Ahora no</string>
+
+    <!-- Totals of a run -->
+    <string name="count_uploaded">Subidos</string>
+    <string name="count_downloaded">Descargados</string>
+    <string name="count_deleted_device">Eliminados del dispositivo</string>
+    <string name="count_deleted_remote">Eliminados del remoto</string>
+    <string name="sum_nothing">Sin cambios</string>
+
+    <!-- Where a folder is -->
+    <string name="place_internal">Almacenamiento interno</string>
+    <string name="place_removable">Tarjeta SD o unidad USB</string>
+    <string name="place_other_app">Otra app</string>
+    <!-- The storage or account, then the folder on it -->
+    <string name="place_on_storage">%1$s: %2$s</string>
+    <string name="place_whole_account">todo</string>
+
+    <!-- Sync methods -->
+    <string name="method_two_way">Bidireccional</string>
+    <string name="method_two_way_text">Los dos lados quedan iguales. Un archivo que elimines en un lado también se elimina en el otro.</string>
+    <string name="method_upload_only">Subir</string>
+    <string name="method_upload_only_text">Los archivos nuevos y modificados van al remoto. No se elimina nada en ningún lado.</string>
+    <string name="method_upload_then_delete">Subir y eliminar aquí</string>
+    <string name="method_upload_then_delete_text">Los archivos van al remoto. Cuando se confirma la copia allí, el archivo se elimina de este dispositivo.</string>
+    <string name="method_upload_mirror">Espejo en el remoto</string>
+    <string name="method_upload_mirror_text">Convierte el remoto en una copia exacta de este dispositivo. Los archivos que solo están en el remoto se eliminan de allí.</string>
+    <string name="method_download_only">Descargar</string>
+    <string name="method_download_only_text">Los archivos nuevos y modificados llegan a este dispositivo. No se elimina nada en ningún lado.</string>
+    <string name="method_download_then_delete">Descargar y eliminar allí</string>
+    <string name="method_download_then_delete_text">Los archivos llegan a este dispositivo. Cuando se confirma la copia aquí, el archivo se elimina del remoto.</string>
+    <string name="method_download_mirror">Espejo en el dispositivo</string>
+    <string name="method_download_mirror_text">Convierte este dispositivo en una copia exacta del remoto. Los archivos que solo están en este dispositivo se eliminan de aquí.</string>
+    <string name="method_picker">Cómo sincronizar</string>
+    <string name="method_group_both">En ambos sentidos</string>
+    <string name="method_group_up">Del dispositivo al remoto</string>
+    <string name="method_group_down">Del remoto al dispositivo</string>
+    <string name="method_read_only">SyncPipit no puede escribir en la carpeta elegida del dispositivo, así que los métodos que la modifican no están disponibles.</string>
+
+    <!-- Why a pair is not syncing by itself: short, then as a sentence -->
+    <string name="blocker_autosync_off">Autosincronización desactivada</string>
+    <string name="blocker_autosync_off_text">La autosincronización está desactivada. Las carpetas solo se sincronizan cuando la inicias tú.</string>
+    <string name="blocker_pair_off">Desactivado</string>
+    <string name="blocker_pair_off_text">Desactivado. Actívalo en Carpetas para volver a sincronizar.</string>
+    <string name="blocker_pair_autosync_off">Solo manual</string>
+    <string name="blocker_pair_autosync_off_text">La autosincronización está desactivada en este par de carpetas. Solo se sincroniza cuando la inicias tú.</string>
+    <string name="blocker_needs_review">Por revisar</string>
+    <string name="blocker_needs_review_text">Esperando a que mires qué haría la próxima sincronización.</string>
+    <string name="blocker_storage_permission">Sin acceso a archivos</string>
+    <string name="blocker_storage_permission_text">SyncPipit aún no tiene permiso para leer tus archivos.</string>
+    <string name="blocker_sign_in">Vuelve a iniciar sesión</string>
+    <string name="blocker_sign_in_text">La cuenta necesita que vuelvas a iniciar sesión.</string>
+    <string name="blocker_no_internet">Sin Internet</string>
+    <string name="blocker_no_internet_text">No hay conexión a Internet. La sincronización continuará cuando te conectes.</string>
+    <string name="blocker_waiting_for_wifi">Esperando Wi-Fi</string>
+    <string name="blocker_waiting_for_wifi_text">Esperando Wi-Fi. No se usan datos móviles en las sincronizaciones automáticas.</string>
+    <string name="blocker_metered_wifi">Wi-Fi de uso medido</string>
+    <string name="blocker_metered_wifi_text">Esta red Wi-Fi es de uso medido. La sincronización espera a otra red.</string>
+    <string name="blocker_wifi_not_allowed">No en esta red Wi-Fi</string>
+    <string name="blocker_wifi_not_allowed_text">Esta red Wi-Fi no está entre las que permites para sincronizar.</string>
+    <string name="blocker_wifi_name_unknown">Nombre de Wi-Fi desconocido</string>
+    <string name="blocker_wifi_name_unknown_text">SyncPipit no puede saber qué red Wi-Fi es esta. Activa la ubicación y permítela para esta app, o quita la regla de red.</string>
+    <string name="blocker_roaming">Itinerancia</string>
+    <string name="blocker_roaming_text">Estás en itinerancia. La sincronización espera a que vuelvas a tu red.</string>
+    <string name="blocker_slow_mobile">Conexión lenta</string>
+    <string name="blocker_slow_mobile_text">La conexión móvil es lenta. La sincronización espera a una más rápida.</string>
+    <string name="blocker_not_charging">Esperando al cargador</string>
+    <string name="blocker_not_charging_text">Esperando al cargador. Está configurado para sincronizar solo durante la carga.</string>
+    <string name="blocker_battery_low">Batería baja</string>
+    <string name="blocker_battery_low_text">La batería está por debajo de tu límite. La sincronización continuará cuando se cargue la batería.</string>
+    <string name="blocker_battery_saver">Ahorro de batería activado</string>
+    <string name="blocker_battery_saver_text">El ahorro de batería está activado. La sincronización continuará cuando se desactive.</string>
+    <string name="blocker_account_wifi_only">Fuera del Wi-Fi de la cuenta</string>
+    <string name="blocker_account_wifi_only_text">Esta cuenta solo se usa en ciertas redes Wi-Fi, y esta no es una de ellas.</string>
+
+    <!-- Status of a pair -->
+    <string name="status_syncing">Sincronizando</string>
+    <string name="status_queued">Siguiente en la cola</string>
+    <string name="status_off">Desactivado</string>
+    <string name="status_held">Eliminaciones en espera</string>
+    <string name="status_needs_review">Por revisar</string>
+    <string name="status_sign_in">Vuelve a iniciar sesión</string>
+    <string name="status_storage">Sin acceso a archivos</string>
+    <string name="status_failed">Falló la última sincronización</string>
+    <string name="status_never">Aún sin sincronizar</string>
+    <string name="status_up_to_date">Al día</string>
+    <string name="phase_idle">Inactivo</string>
+    <string name="phase_waking">Despertando el servidor</string>
+    <string name="phase_scanning_device">Revisando la carpeta del dispositivo</string>
+    <string name="phase_scanning_remote">Revisando la carpeta remota</string>
+    <string name="phase_comparing">Comparando ambos lados</string>
+    <string name="phase_transferring">Copiando archivos</string>
+    <string name="phase_cleaning">Terminando</string>
+    <string name="phase_cancelling">Deteniendo</string>
+
+    <!-- Runs -->
+    <string name="run_title">Sincronización</string>
+    <string name="run_running">En curso</string>
+    <string name="run_success">Completada</string>
+    <string name="run_partial">Incompleta</string>
+    <string name="run_failed">Con error</string>
+    <string name="run_cancelled">Detenida</string>
+    <string name="run_held">Eliminaciones en espera</string>
+    <!-- How a run started, and when -->
+    <string name="run_how_when">%1$s · %2$s</string>
+    <string name="run_open">Abrir esta sincronización</string>
+    <string name="run_started">Inicio</string>
+    <string name="run_duration">Duración</string>
+    <string name="run_reason">Iniciada por</string>
+    <string name="run_sent">Enviado</string>
+    <string name="run_received">Recibido</string>
+    <string name="run_skipped">Archivos omitidos</string>
+    <string name="run_conflicts">Conflictos</string>
+    <string name="run_failed_files">Archivos con error</string>
+    <string name="run_events">Qué ha pasado</string>
+    <string name="run_gone">Esta sincronización ya no está guardada</string>
+    <string name="run_gone_text">Se borró su historial o es más antigua que el tiempo que lo conservas.</string>
+    <string name="trigger_manual">Tú</string>
+    <string name="trigger_schedule">Programación</string>
+    <string name="trigger_instant">Un archivo nuevo</string>
+    <string name="trigger_retry">Reintento</string>
+    <string name="trigger_automation">Automatización</string>
+    <string name="trigger_preview">Vista previa</string>
+
+    <!-- Activity -->
+    <string name="activity_all">Todo</string>
+    <string name="activity_all_folders">Todas las carpetas</string>
+    <string name="activity_uploads">Subidas</string>
+    <string name="activity_downloads">Descargas</string>
+    <string name="activity_deletes">Eliminaciones</string>
+    <string name="activity_conflicts">Conflictos</string>
+    <string name="activity_problems">Problemas</string>
+    <string name="activity_search">Buscar en la actividad</string>
+    <string name="activity_search_hint">Nombre de archivo o carpeta</string>
+    <string name="activity_search_clear">Borrar búsqueda</string>
+    <string name="activity_search_close">Cerrar búsqueda</string>
+    <string name="activity_hide_skipped">Ocultar archivos omitidos</string>
+    <string name="activity_show_skipped">Mostrar archivos omitidos</string>
+    <string name="activity_clear">Borrar historial</string>
+    <string name="activity_clear_title">¿Borrar el historial?</string>
+    <string name="activity_clear_text">Se borra la lista de sincronizaciones anteriores. Tus archivos, pares de carpetas y copias anteriores se conservan.</string>
+    <string name="activity_cleared">Historial borrado</string>
+    <string name="activity_empty">Aún no hay actividad</string>
+    <string name="activity_empty_text">Después de la primera sincronización, aquí verás qué ha pasado con cada archivo.</string>
+    <string name="activity_no_match">No hay coincidencias</string>
+    <string name="activity_no_match_text">Ningún evento coincide con este filtro.</string>
+    <string name="activity_reset">Mostrar todo</string>
+    <!-- %1$s is a file name -->
+    <string name="event_upload">Se ha subido %1$s</string>
+    <string name="event_download">Se ha descargado %1$s</string>
+    <string name="event_uploading">Subiendo</string>
+    <string name="event_downloading">Descargando</string>
+    <string name="event_delete_local">Se ha eliminado %1$s de este dispositivo</string>
+    <string name="event_delete_remote">Se ha eliminado %1$s del remoto</string>
+    <string name="event_move_local">Se ha movido %1$s en este dispositivo</string>
+    <string name="event_move_remote">Se ha movido %1$s en el remoto</string>
+    <string name="event_mkdir_local">Se ha creado la carpeta %1$s en este dispositivo</string>
+    <string name="event_mkdir_remote">Se ha creado la carpeta %1$s en el remoto</string>
+    <string name="event_conflict">%1$s ha cambiado en ambos lados</string>
+    <string name="event_skipped">Se ha omitido %1$s</string>
+    <string name="event_warning">Advertencia sobre %1$s</string>
+    <string name="event_warning_plain">Advertencia</string>
+    <string name="event_error">No se ha podido sincronizar %1$s</string>
+    <string name="event_error_plain">La sincronización ha tenido un problema</string>
+    <string name="event_info">Nota sobre %1$s</string>
+    <string name="event_info_plain">Nota</string>
+    <string name="event_run_started">Sincronización iniciada</string>
+    <string name="event_run_finished">Sincronización finalizada</string>
+    <string name="event_run_cancelled">Sincronización detenida</string>
+    <string name="event_run_skipped">La sincronización no se inició</string>
+    <!-- The folder and size of a file -->
+    <string name="event_folder_size">%1$s · %2$s</string>
+    <string name="event_path">Ruta</string>
+    <string name="event_pair">Par de carpetas</string>
+    <string name="event_size">Tamaño</string>
+    <string name="event_time">Hora</string>
+    <string name="event_show_detail">Mostrar detalles técnicos</string>
+    <string name="event_hide_detail">Ocultar detalles técnicos</string>
+    <string name="event_open">Abrir</string>
+    <string name="event_share">Compartir</string>
+    <string name="event_fetch">Descargar y abrir</string>
+    <string name="event_fetch_text">El archivo no está en este dispositivo. Se obtendrá una copia para verlo.</string>
+    <string name="event_settle">Elegir qué versión conservar</string>
+    <string name="event_restore">Restaurar la copia anterior</string>
+    <string name="event_copy_path">Copiar ruta</string>
+    <string name="event_copied">Copiado</string>
+    <string name="event_link">Obtener enlace público</string>
+    <string name="event_link_title">¿Crear un enlace público?</string>
+    <string name="event_link_text">Cualquiera que tenga el enlace podrá abrir %1$s sin iniciar sesión. Puedes eliminar el enlace en la app del propio servicio.</string>
+    <string name="event_link_confirm">Crear y copiar</string>
+    <string name="event_link_none">Este servicio no puede crear enlaces públicos.</string>
+    <string name="event_no_app">Ninguna app de este dispositivo puede abrir este archivo.</string>
+
+    <!-- Files left out -->
+    <string name="skip_excluded">Excluido por un patrón o una regla de carpeta</string>
+    <string name="skip_hidden">Los archivos ocultos se excluyen</string>
+    <string name="skip_not_included">No coincide con los patrones que se incluyen</string>
+    <string name="skip_too_large">Supera tu límite de tamaño</string>
+    <string name="skip_duplicate">El remoto tiene varios archivos con este nombre</string>
+    <string name="skip_case">Otro archivo solo se diferencia en mayúsculas y minúsculas</string>
+    <string name="skip_invalid_name">El otro lado no acepta este nombre</string>
+    <string name="skip_unreadable">No se ha podido leer el archivo</string>
+    <string name="skip_waiting_to_delete">Esperando antes de eliminarlo</string>
+    <string name="skip_changing">Todavía se está escribiendo</string>
+    <string name="skip_conflict">Esperando tu elección en Conflictos</string>
+    <string name="skip_symlink">No se siguen los enlaces a otros lugares</string>
+    <string name="skip_held">En espera hasta que decidas</string>
+
+    <!-- Folder pairs -->
+    <string name="folders_empty">Aún no hay pares de carpetas</string>
+    <string name="folders_empty_text">Un par de carpetas une una carpeta de este dispositivo con otra de tu cuenta y las mantiene sincronizadas.</string>
+    <string name="folders_test">Crear par de prueba</string>
+    <string name="folders_test_text">Un par de prueba usa dos carpetas nuevas y pequeñas, para que puedas probarlo todo sin riesgos.</string>
+    <string name="folders_test_made">Par de prueba creado</string>
+    <string name="folders_test_where">¿En qué cuenta?</string>
+    <string name="folders_choose_one">Elige un par de carpetas para ver sus detalles.</string>
+    <string name="pair_new">Nuevo par de carpetas</string>
+    <string name="pair_create">Crear par de carpetas</string>
+    <string name="pair_edit">Editar par de carpetas</string>
+    <string name="pair_options">Opciones de %1$s</string>
+    <string name="pair_switch">Sincronizar %1$s</string>
+    <string name="pair_sync">Sincronizar este par</string>
+    <string name="pair_preview">Vista previa de los cambios</string>
+    <string name="pair_preview_short">Vista previa</string>
+    <string name="pair_duplicate">Duplicar</string>
+    <string name="pair_copy_name">%1$s (copia)</string>
+    <string name="pair_duplicated">Copia creada. Seguirá desactivada hasta que elijas sus carpetas y la actives.</string>
+    <string name="pair_delete">Eliminar</string>
+    <string name="pair_delete_confirm">Eliminar par</string>
+    <string name="pair_delete_title">¿Eliminar el par de carpetas %1$s?</string>
+    <string name="pair_delete_text">Solo se elimina la conexión. Todos los archivos se quedan donde están, en este dispositivo y en el remoto.</string>
+    <string name="pair_delete_text_encrypted">Solo se elimina la conexión. Todos los archivos se quedan donde están. Los archivos cifrados del remoto solo se podrán leer después con tu contraseña, así que asegúrate de conservarla.</string>
+    <string name="pair_deleted">Se ha eliminado %1$s. Sus archivos siguen ahí.</string>
+    <string name="pair_move_up">Subir</string>
+    <string name="pair_move_down">Bajar</string>
+    <string name="pair_account_missing">Cuenta eliminada</string>
+    <string name="pair_last">Última sincronización: %1$s</string>
+    <string name="pair_never">Nunca sincronizado</string>
+    <string name="pair_manual_only">Solo cuando la inicias tú</string>
+    <string name="pair_gone">Este par de carpetas ya no existe</string>
+    <string name="pair_gone_text">Se ha eliminado. Sus archivos siguen donde estaban.</string>
+    <string name="pair_what">Qué hace</string>
+    <string name="pair_rules">Reglas</string>
+    <string name="pair_rule_schedule">Programación</string>
+    <string name="pair_rule_instant">Subir al instante</string>
+    <string name="pair_rule_network">Red</string>
+    <string name="pair_rule_power">Energía</string>
+    <string name="pair_rule_charging">Solo durante la carga</string>
+    <string name="pair_rule_dates">Carpetas por fecha</string>
+    <string name="pair_rule_filters">Patrones</string>
+    <string name="pair_rule_encryption">Cifrado</string>
+    <string name="pair_history">Historial</string>
+
+    <!-- Pair editor -->
+    <string name="editor_name">Nombre</string>
+    <string name="editor_name_empty">Si se deja vacío: %1$s</string>
+    <string name="editor_where">Carpetas</string>
+    <string name="editor_device_folder">Carpeta del dispositivo</string>
+    <string name="editor_remote_folder">Carpeta remota</string>
+    <string name="editor_account">Cuenta</string>
+    <string name="editor_choose_folder">Elegir carpeta</string>
+    <string name="editor_choose_account">Elegir cuenta</string>
+    <string name="editor_add_account">Añadir una cuenta</string>
+    <string name="editor_account_first">Elige primero una cuenta</string>
+    <string name="editor_how">Método</string>
+    <string name="editor_change_method">Cambiar método</string>
+    <string name="editor_conflicts">Si un archivo cambia en ambos lados</string>
+    <string name="editor_empty_folders">Eliminar las carpetas que queden vacías</string>
+    <string name="editor_empty_folders_text">Solo las carpetas en las que la sincronización haya eliminado el último archivo.</string>
+    <string name="editor_permanent">Eliminar permanentemente</string>
+    <string name="editor_permanent_text">Omite la papelera de %1$s. Los archivos que la sincronización elimine allí no se pueden recuperar.</string>
+    <string name="editor_delay">Esperar antes de eliminar</string>
+    <string name="editor_delay_none">Eliminar justo después de copiar</string>
+    <string name="editor_delay_label">Días</string>
+    <string name="editor_delay_range">De 0 a 365 días</string>
+    <string name="editor_when">Cuándo</string>
+    <string name="editor_enabled">Activado</string>
+    <string name="editor_enabled_text">Mientras esté desactivado, este par no se sincroniza solo.</string>
+    <string name="editor_instant">Subir archivos nuevos al instante</string>
+    <string name="editor_instant_text">Vigila la carpeta y muestra una notificación permanente. Gasta un poco más de batería.</string>
+    <string name="editor_global_schedule">Usar la programación de todas las carpetas</string>
+    <string name="editor_more">Más opciones</string>
+    <string name="editor_files">Archivos que excluir</string>
+    <string name="editor_limits">Límites y condiciones</string>
+    <string name="editor_limits_default">Opciones predeterminadas</string>
+    <string name="editor_limits_own">Opciones propias</string>
+    <string name="editor_default_options">Usar opciones predeterminadas</string>
+    <string name="editor_default_options_text">Límites de red, batería y tamaño de Ajustes.</string>
+    <string name="editor_autosync">Sincronizar automáticamente</string>
+    <string name="editor_saved">Par de carpetas guardado</string>
+    <string name="editor_discard_title">¿Descartar los cambios?</string>
+    <string name="editor_discard_text">No se han guardado los cambios de este par de carpetas.</string>
+    <string name="editor_discard">Descartar</string>
+    <string name="editor_keep">Seguir editando</string>
+    <string name="editor_fix_first">Aún no se puede guardar</string>
+    <string name="editor_overlap_title">Las carpetas se solapan</string>
+    <string name="editor_save_anyway">Guardar de todos modos</string>
+    <string name="conflict_keep_both">Conservar ambos archivos</string>
+    <string name="conflict_newest">Gana el más reciente</string>
+    <string name="conflict_device">Gana el dispositivo</string>
+    <string name="conflict_remote">Gana el remoto</string>
+    <string name="conflict_ask">Preguntarme</string>
+
+    <!-- What is wrong with a pair that is being edited. %1$s is the name of another pair. -->
+    <string name="find_no_device_folder">Elige una carpeta del dispositivo.</string>
+    <string name="find_no_account">Elige una cuenta.</string>
+    <string name="find_no_remote_folder">Elige una carpeta remota.</string>
+    <string name="find_same_pair">%1$s ya sincroniza estas dos carpetas. Cambia una de ellas.</string>
+    <string name="find_read_only">SyncPipit no puede escribir en esta carpeta del dispositivo. Elige otra carpeta o un método que solo suba archivos.</string>
+    <string name="find_mirror_device">%1$s descarga en la misma carpeta del dispositivo. El espejo volvería a eliminar esos archivos. Usa carpetas distintas.</string>
+    <string name="find_mirror_remote">%1$s sube a la misma carpeta remota. El espejo volvería a eliminar esos archivos. Usa carpetas distintas.</string>
+    <string name="find_password_different">Las dos contraseñas no coinciden.</string>
+    <string name="find_date_folder">Usa al menos una de las partes de fecha, por ejemplo {yyyy}, sin caracteres especiales.</string>
+    <string name="find_shared_device">%1$s usa la misma carpeta del dispositivo. Un archivo que elimine un par también puede eliminarlo el otro.</string>
+    <string name="find_shared_remote">%1$s usa la misma carpeta remota. Un archivo que elimine un par también puede eliminarlo el otro.</string>
+
+    <!-- Which files -->
+    <string name="files_hidden">Excluir archivos ocultos</string>
+    <string name="files_hidden_text">Archivos y carpetas cuyo nombre empieza por un punto.</string>
+    <string name="files_hidden_out">Archivos ocultos excluidos</string>
+    <string name="files_hidden_in">Archivos ocultos incluidos</string>
+    <string name="files_subfolders">Excluir subcarpetas</string>
+    <string name="files_no_subfolders">Sin subcarpetas</string>
+    <string name="files_exclude">Excluir</string>
+    <string name="files_exclude_text">Ejemplo: *.tmp o /Private</string>
+    <string name="files_include">Sincronizar solo</string>
+    <string name="files_include_text">Déjalo vacío para incluir todos los archivos. Ejemplo: *.{jpg,png}</string>
+    <string name="files_pattern">Añadir un patrón</string>
+    <string name="files_remove">Quitar %1$s</string>
+    <string name="files_test">Probar un nombre de archivo</string>
+    <string name="files_test_hint">Viajes/IMG_2041.jpg</string>
+    <string name="files_test_text">Escribe un nombre para ver si se sincronizaría.</string>
+    <string name="files_test_synced">Se sincronizaría</string>
+    <string name="files_test_by">Excluido por %1$s</string>
+
+    <!-- Date folders -->
+    <string name="dates_title">Carpetas por fecha</string>
+    <string name="dates_use">Ordenar las subidas en carpetas por fecha</string>
+    <string name="dates_text">En el remoto se crea una carpeta por año, mes o día. La carpeta del dispositivo se queda como está.</string>
+    <string name="dates_template">Patrón de carpetas</string>
+    <string name="dates_tokens">Partes de fecha: %1$s</string>
+    <string name="dates_example">Una foto hecha ahora iría a %1$s</string>
+
+    <!-- Encryption -->
+    <string name="encryption_title">Cifrado</string>
+    <string name="encryption_use">Cifrar los archivos en el remoto</string>
+    <string name="encryption_text">Los archivos se cifran en este dispositivo antes de subirse. El servicio solo ve datos ilegibles.</string>
+    <string name="encryption_warning_title">Si pierdes la contraseña, pierdes los archivos</string>
+    <string name="encryption_warning">Nadie puede recuperar la contraseña, ni siquiera nosotros. Sin ella, los archivos del remoto no se podrán volver a leer nunca. Anótala en un lugar seguro.</string>
+    <string name="encryption_password">Contraseña</string>
+    <string name="encryption_password_again">Repite la contraseña</string>
+    <string name="encryption_show">Mostrar contraseña</string>
+    <string name="encryption_hide">Ocultar contraseña</string>
+    <string name="encryption_set">La contraseña está establecida. Para usar otra, crea un par nuevo con una carpeta remota vacía.</string>
+    <string name="encryption_again">Introduce la contraseña con la que se cifraron estos archivos.</string>
+    <string name="encryption_names">Cifrar también los nombres de archivo</string>
+    <string name="encryption_names_text">Oculta los nombres de archivos y carpetas. Solo se puede elegir al crear el par.</string>
+    <string name="encryption_names_fixed">Se eligió al crear el par.</string>
+    <string name="encryption_off_title">¿Desactivar el cifrado?</string>
+    <string name="encryption_off_text">Los archivos nuevos se suben de forma que el servicio puede leerlos. Los archivos ya cifrados se quedan así y dejan de reconocerse, por lo que se vuelven a subir.</string>
+    <string name="encryption_off">Desactivar</string>
+    <string name="encryption_recovery">Guardar archivo de recuperación</string>
+    <string name="encryption_recovery_text">Un archivo de texto con la contraseña y para qué sirve. Guárdalo en un lugar seguro, no en esta carpeta.</string>
+    <string name="encryption_recovery_saved">Archivo de recuperación guardado</string>
+    <string name="recovery_name">Recuperación de SyncPipit %1$s.txt</string>
+    <string name="recovery_file">Archivo de recuperación de SyncPipit\n\nPar de carpetas: %1$s\nCuenta: %2$s\nCarpeta remota: %3$s\nNombres de archivo cifrados: %4$s\nContraseña: %5$s\n\nLos archivos usan el formato rclone crypt. SyncPipit puede leerlos con esta contraseña, y rclone en un ordenador también. Cualquiera que tenga este archivo puede leerlos, así que guárdalo bien.\n</string>
+
+    <!-- Schedule -->
+    <string name="sched_kind">Programación</string>
+    <string name="sched_kind_every">Cada pocos minutos u horas</string>
+    <string name="sched_kind_weekly">Ciertos días y horas</string>
+    <string name="sched_manual">Solo cuando la inicias tú</string>
+    <string name="sched_interval">Frecuencia</string>
+    <string name="sched_custom">Otra</string>
+    <string name="sched_custom_title">Frecuencia</string>
+    <string name="sched_custom_label">Minutos</string>
+    <string name="sched_custom_range">De 5 a 43.200 minutos</string>
+    <string name="sched_every_day">todos los días</string>
+    <!-- Days and times: "Mon, Tue at 08:00" -->
+    <string name="sched_days_at">%1$s a las %2$s</string>
+    <string name="sched_days">Días</string>
+    <string name="sched_times">Horas</string>
+    <string name="sched_add_time">Añadir hora</string>
+    <string name="sched_remove_time">Quitar %1$s</string>
+
+    <!-- Limits and conditions -->
+    <string name="opts_network">Red</string>
+    <string name="opts_wifi_only">Solo Wi-Fi</string>
+    <string name="opts_any_network">Wi-Fi y datos móviles</string>
+    <string name="opts_metered">Permitir Wi-Fi de uso medido</string>
+    <string name="opts_metered_text">Por ejemplo, el punto de acceso de un teléfono.</string>
+    <string name="opts_roaming">Permitir en itinerancia</string>
+    <string name="opts_slow">Permitir datos móviles lentos</string>
+    <string name="opts_slow_text">2G y similares.</string>
+    <string name="opts_allowed_wifi">Solo en estas redes Wi-Fi</string>
+    <string name="opts_allowed_wifi_text">Déjalo vacío para permitir cualquier red.</string>
+    <string name="opts_blocked_wifi">Nunca en estas redes Wi-Fi</string>
+    <string name="opts_blocked_wifi_text">Por ejemplo, la red de un hotel o del trabajo.</string>
+    <string name="opts_add_wifi">Añadir red</string>
+    <string name="opts_add_current">Añadir %1$s</string>
+    <string name="opts_remove_wifi">Quitar %1$s</string>
+    <string name="opts_wifi_name">Nombre de la red</string>
+    <string name="opts_wifi_name_text">Se distingue entre mayúsculas y minúsculas.</string>
+    <string name="opts_charging">Solo durante la carga</string>
+    <string name="opts_battery">Nivel de batería</string>
+    <string name="opts_any_battery">Cualquier nivel</string>
+    <string name="opts_battery_above">Más del %1$s</string>
+    <string name="opts_saver">Pausar con el ahorro de batería activado</string>
+    <string name="opts_max_upload">Tamaño máximo para subir</string>
+    <string name="opts_max_download">Tamaño máximo para descargar</string>
+    <string name="opts_mobile_same">Mismos límites con datos móviles</string>
+    <string name="opts_max_upload_mobile">Subida máxima con datos móviles</string>
+    <string name="opts_max_download_mobile">Descarga máxima con datos móviles</string>
+    <string name="opts_no_limit">Sin límite</string>
+    <string name="opts_size_label">MB</string>
+    <string name="opts_size_range">De 1 a 1.000.000 MB</string>
+
+    <!-- Folder pickers -->
+    <string name="picker_device_title">Carpeta del dispositivo</string>
+    <string name="picker_remote_title">Carpeta remota</string>
+    <string name="picker_close">Cerrar</string>
+    <string name="picker_storages">Almacenamiento</string>
+    <string name="picker_system">Usar el selector del sistema</string>
+    <string name="picker_system_text">Para carpetas de otras apps o una unidad USB que no aparezca en la lista.</string>
+    <string name="picker_new_folder">Nueva carpeta</string>
+    <string name="picker_folder_name">Nombre de la carpeta</string>
+    <string name="picker_bad_name">Este nombre contiene caracteres no permitidos.</string>
+    <string name="picker_empty">Aquí no hay carpetas.</string>
+    <string name="picker_locked">Android mantiene cerrada esta carpeta</string>
+    <string name="picker_locked_text">Elige otra carpeta o vuelve a Almacenamiento y prueba con el selector del sistema.</string>
+    <string name="picker_use">Usar %1$s</string>
+    <string name="picker_use_account">Usar toda la cuenta</string>
+
+    <!-- Preview -->
+    <string name="preview_title">Vista previa</string>
+    <string name="preview_refresh">Comprobar de nuevo</string>
+    <string name="preview_working">Comparando ambos lados</string>
+    <string name="preview_working_text">No se cambia nada mientras miras. Las carpetas grandes pueden tardar unos minutos.</string>
+    <string name="preview_nothing">No hay nada que hacer</string>
+    <string name="preview_nothing_text">Los dos lados ya coinciden.</string>
+    <string name="preview_up">%1$s por subir</string>
+    <string name="preview_down">%1$s por descargar</string>
+    <!-- A kind of change and how many: "Upload 30" -->
+    <string name="preview_chip">%1$s %2$s</string>
+    <string name="preview_start">Está bien, sincronizar</string>
+    <string name="preview_not_now">Ahora no</string>
+    <string name="preview_held_title">Estas eliminaciones están en espera</string>
+    <string name="preview_delete">Eliminar estos archivos</string>
+    <string name="preview_copy_back">Volver a copiarlos</string>
+    <string name="preview_later">Decidir luego</string>
+    <string name="preview_delete_title">¿Eliminar estos archivos?</string>
+    <string name="preview_delete_text">Donde se conservan los archivos eliminados, puedes recuperarlos desde Copias anteriores durante un tiempo.</string>
+    <string name="plan_held">En espera</string>
+    <string name="plan_upload">Subir</string>
+    <string name="plan_download">Descargar</string>
+    <string name="plan_replace">Reemplazar</string>
+    <string name="plan_delete_device">Eliminar del dispositivo</string>
+    <string name="plan_delete_remote">Eliminar del remoto</string>
+    <string name="plan_conflict">Conflictos</string>
+    <string name="plan_move">Mover</string>
+    <string name="plan_new_folder">Carpetas nuevas</string>
+    <string name="plan_skipped">Omitidos</string>
+    <string name="plan_from_device">Se eliminaría de este dispositivo</string>
+    <string name="plan_from_remote">Se eliminaría del remoto</string>
+    <string name="plan_replaces_remote">Reemplaza el archivo del remoto</string>
+    <string name="plan_replaces_device">Reemplaza el archivo de este dispositivo</string>
+    <string name="plan_keeps_both">Se conservan ambas versiones</string>
+    <string name="plan_asks">Espera a que elijas</string>
+    <string name="plan_after_copy">Cuando se confirme su copia</string>
+    <string name="plan_empty_folder">Carpeta vacía</string>
+    <string name="plan_on_device">En este dispositivo</string>
+    <string name="plan_on_remote">En el remoto</string>
+    <string name="plan_goes_to">Va a %1$s</string>
+    <string name="plan_was_at">Estaba en %1$s</string>
+
+    <!-- Conflicts -->
+    <string name="conflicts_title">Conflictos</string>
+    <string name="conflicts_text">Estos archivos han cambiado en ambos lados desde la última sincronización. La versión que no conserves va a la papelera, cuando el servicio o tus ajustes lo permiten.</string>
+    <string name="conflicts_none">Sin conflictos</string>
+    <string name="conflicts_none_text">Cuando un archivo cambie en ambos lados, aquí podrás elegir qué versión conservar.</string>
+    <string name="conflicts_device">Dispositivo</string>
+    <string name="conflicts_remote">Remoto</string>
+    <string name="conflicts_keep_device">La del dispositivo</string>
+    <string name="conflicts_keep_remote">La del remoto</string>
+    <string name="conflicts_keep_both">Conservar ambas</string>
+    <!-- A time of day, for the newer of two versions -->
+    <string name="conflicts_newer">%1$s, más reciente</string>
+    <string name="conflicts_no_time">Fecha desconocida</string>
+    <string name="conflicts_all">Resolver todos a la vez</string>
+    <string name="conflicts_all_title">Una respuesta para todos</string>
+    <string name="bulk_newer">Conservar la más reciente</string>
+    <string name="bulk_newer_text">En cada archivo, la versión más reciente reemplaza a la antigua. Si no está claro cuál es más reciente, se conservan las dos.</string>
+    <string name="bulk_device">Conservar las del dispositivo</string>
+    <string name="bulk_device_text">Las versiones de este dispositivo reemplazan a las del remoto.</string>
+    <string name="bulk_remote">Conservar las del remoto</string>
+    <string name="bulk_remote_text">Las versiones del remoto reemplazan a las de este dispositivo.</string>
+    <string name="bulk_both">Conservar ambas</string>
+    <string name="bulk_both_text">Se conservan las dos versiones. La del dispositivo recibe un nombre nuevo.</string>
+
+    <!-- Previous copies -->
+    <string name="trash_title">Copias anteriores</string>
+    <string name="trash_none">No hay copias anteriores</string>
+    <string name="trash_none_text">Los archivos que la sincronización elimina o reemplaza se conservan aquí un tiempo para que puedas recuperarlos.</string>
+    <string name="trash_deleted_device">Eliminado de este dispositivo</string>
+    <string name="trash_deleted_remote">Eliminado del remoto</string>
+    <string name="trash_replaced_device">Reemplazado en este dispositivo</string>
+    <string name="trash_replaced_remote">Reemplazado en el remoto</string>
+    <!-- How long ago, then the size -->
+    <string name="trash_when_size">%1$s · %2$s</string>
+    <string name="trash_restore">Restaurar %1$s</string>
+    <string name="trash_delete">Eliminar %1$s definitivamente</string>
+    <string name="trash_restored_one">Se ha restaurado %1$s</string>
+    <string name="trash_empty_action">Eliminar todo</string>
+    <string name="trash_delete_text">Estas copias se eliminan definitivamente. Esta acción no se puede deshacer.</string>
+    <string name="trash_delete_confirm">Eliminar definitivamente</string>
+</resources>

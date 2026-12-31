@@ -58,10 +58,16 @@ class DeviceStorageTest {
     }
 
     @Test fun onlyTheCaseOfANameCanChange() {
-        commit("photo.JPG", "x", 1_600_000_000_000)
-        fs.move("photo.JPG", "Photo.jpg")
-        assertEquals(listOf("Photo.jpg"), root.list()!!.filter { it.contains("photo", true) })
-        assertEquals("x", File(root, "Photo.jpg").readText())
+        // Many times: Android ignored the rename in one case out of six, depending on what it remembered.
+        repeat(100) {
+            commit("$it/photo.JPG", "x", 1_600_000_000_000)
+            fs.move("$it/photo.JPG", "$it/Photo.jpg")
+            assertEquals("time $it", listOf("Photo.jpg"), File(root, "$it").list()!!.toList())
+            assertEquals("x", File(root, "$it/Photo.jpg").readText())
+        }
+        commit("Folder/a.txt", "x", 1_600_000_000_000)
+        fs.move("Folder/a.txt", "folder/a.txt")
+        assertEquals("the folder keeps its spelling", "x", File(root, "Folder/a.txt").readText())
     }
 
     @Test fun namesTheStorageRefusesAreReportedAsSuch() {

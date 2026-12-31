@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the connection steps and of the page the browser shows after a sign-in. -->
+<resources>
+    <string name="engine_code_needed">请输入您账号的两步验证码。</string>
+    <string name="engine_code_apple">请输入 Apple 设备上显示的验证码，或输入 sms 通过短信接收。</string>
+    <string name="engine_code_sms">请输入短信中的验证码。</string>
+    <string name="engine_choose_library">选择资料库</string>
+    <string name="engine_choose_site">选择网站</string>
+    <string name="engine_choose_shared_drive">选择共享云端硬盘</string>
+    <string name="engine_choose_team">选择团队</string>
+    <string name="engine_choose_workspace">选择工作区</string>
+    <string name="engine_choose_phone">将验证码发送至</string>
+    <string name="engine_choose_other">请选择一项</string>
+    <string name="engine_no_browser_login">该服务器不支持浏览器登录。请改用用户名和应用专用密码登录。</string>
+    <string name="engine_page_done_title">您已登录</string>
+    <string name="engine_page_done_text">您可以返回 SyncPipit。此标签页可以关闭。</string>
+    <string name="engine_page_done_button">返回 SyncPipit</string>
+    <string name="engine_page_failed_title">登录未成功</string>
+    <string name="engine_page_failed_text">请返回 SyncPipit 重试。</string>
+</resources>

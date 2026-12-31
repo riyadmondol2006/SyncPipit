@@ -1,0 +1,578 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Words used on many screens -->
+    <string name="action_allow">अनुमति दें</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_continue">जारी रखें</string>
+    <string name="action_copy">कॉपी करें</string>
+    <string name="action_done">हो गया</string>
+    <string name="action_later">बाद में</string>
+    <string name="action_save">सेव करें</string>
+    <string name="action_try_again">फिर कोशिश करें</string>
+    <string name="copied">कॉपी हो गया</string>
+    <string name="no_browser">कोई ब्राउज़र नहीं मिला। पता कॉपी कर लिया गया है।</string>
+    <string name="expanded">बड़ा किया गया</string>
+    <string name="collapsed">छोटा किया गया</string>
+    <string name="settings_other_value">कोई और मान</string>
+    <string name="password_show">पासवर्ड दिखाएं</string>
+    <string name="password_hide">पासवर्ड छिपाएं</string>
+    <string name="password_mismatch">दोनों मेल नहीं खाते।</string>
+    <plurals name="password_min">
+        <item quantity="one">कम से कम %1$d वर्ण</item>
+        <item quantity="other">कम से कम %1$d वर्ण</item>
+    </plurals>
+    <string name="limit_none">कोई सीमा नहीं</string>
+    <string name="limit_unlimited">असीमित</string>
+    <string name="size_mb">%1$d MB</string>
+    <string name="size_gb">%1$d GB</string>
+    <string name="speed_kb">%1$d KB/s</string>
+    <string name="speed_mb">%1$d MB/s</string>
+    <string name="today_at">आज, %1$s</string>
+    <string name="tomorrow_at">कल, %1$s</string>
+    <string name="yesterday_at">बीता कल, %1$s</string>
+    <string name="version_number">वर्शन %1$s</string>
+    <plurals name="seconds">
+        <item quantity="one">%1$d सेकंड</item>
+        <item quantity="other">%1$d सेकंड</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="one">%1$d मिनट</item>
+        <item quantity="other">%1$d मिनट</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="one">%1$d दिन</item>
+        <item quantity="other">%1$d दिन</item>
+    </plurals>
+    <plurals name="tries">
+        <item quantity="one">%1$d बार</item>
+        <item quantity="other">%1$d बार</item>
+    </plurals>
+    <plurals name="accounts">
+        <item quantity="one">%1$d खाता</item>
+        <item quantity="other">%1$d खाते</item>
+    </plurals>
+    <plurals name="pairs">
+        <item quantity="one">%1$d फ़ोल्डर जोड़ी</item>
+        <item quantity="other">%1$d फ़ोल्डर जोड़ियां</item>
+    </plurals>
+
+    <!-- More -->
+    <string name="more_title">और</string>
+    <string name="more_storage">स्टोरेज</string>
+    <string name="more_accounts_none">अपना पहला स्टोरेज कनेक्ट करें</string>
+    <plurals name="accounts_connected">
+        <item quantity="one">%1$d कनेक्ट है</item>
+        <item quantity="other">%1$d कनेक्ट हैं</item>
+    </plurals>
+    <plurals name="accounts_need_sign_in">
+        <item quantity="one">%1$d में साइन इन ज़रूरी</item>
+        <item quantity="other">%1$d में साइन इन ज़रूरी</item>
+    </plurals>
+    <string name="more_permissions_ok">सारी अनुमतियां मिली हुई हैं</string>
+    <string name="more_permissions_summary">फ़ाइलें, सूचनाएं, बैकग्राउंड</string>
+    <string name="more_sync">सिंक</string>
+    <string name="more_while_charging">चार्जिंग के दौरान</string>
+    <string name="more_battery_above">बैटरी %1$d%% से ज़्यादा</string>
+    <string name="more_safety_trash">हटाई गई फ़ाइलें %1$s तक रखता है</string>
+    <string name="more_safety_guard">बड़े पैमाने पर मिटाने से सुरक्षा चालू</string>
+    <string name="more_safety_off">कोई सुरक्षा नहीं</string>
+    <string name="more_app">ऐप</string>
+    <string name="more_notify_changes">बदलाव</string>
+    <string name="more_notify_errors">समस्याएं</string>
+    <string name="more_notify_stale">बहुत देर से अटके सिंक</string>
+    <string name="more_notify_none">कुछ नहीं</string>
+    <string name="more_lock_off">ऐप लॉक नहीं है</string>
+    <string name="more_lock_on">ऐप लॉक चालू</string>
+    <string name="more_lock_settings">सेटिंग लॉक हैं</string>
+    <string name="more_automation_on">विजेट, दूसरे ऐप को अनुमति</string>
+    <string name="more_automation_off">विजेट, शॉर्टकट, दूसरे ऐप</string>
+    <string name="more_care">देखभाल और मदद</string>
+    <string name="more_backup">अपना सेटअप सेव करें या वापस लाएं</string>
+    <string name="more_support">गाइड, सवाल, समस्या की रिपोर्ट</string>
+    <string name="more_about">निजता, सोर्स कोड, लाइसेंस</string>
+
+    <!-- Sync settings -->
+    <string name="sync_title">सिंक की शर्तें</string>
+    <string name="autosync">अपने-आप सिंक करें</string>
+    <string name="autosync_summary">नीचे की शर्तें पूरी होते ही शेड्यूल के हिसाब से और फ़ाइलें बदलने पर चलता है। “अभी सिंक करें” कभी भी काम करता है।</string>
+    <string name="autosync_off">ऑटोमैटिक सिंक बंद है</string>
+    <string name="internet_title">इंटरनेट</string>
+    <string name="network_wifi_only">सिर्फ़ वाई-फ़ाई</string>
+    <string name="network_any">वाई-फ़ाई और मोबाइल डेटा</string>
+    <string name="metered_wifi">सीमित डेटा वाला वाई-फ़ाई</string>
+    <string name="metered_wifi_summary">हॉटस्पॉट और वे नेटवर्क जिन्हें आपने Android में मीटर वाला चिह्नित किया है</string>
+    <string name="slow_mobile">धीमे मोबाइल नेटवर्क</string>
+    <string name="slow_mobile_summary">2G और 3G कनेक्शन</string>
+    <string name="roaming">रोमिंग के दौरान</string>
+    <string name="roaming_summary">विदेश में महंगा पड़ सकता है</string>
+    <string name="wifi_allowed">सिर्फ़ इन वाई-फ़ाई नेटवर्क पर</string>
+    <string name="wifi_allowed_any">हर नेटवर्क</string>
+    <string name="wifi_blocked">इन वाई-फ़ाई नेटवर्क पर कभी नहीं</string>
+    <string name="wifi_blocked_none">कोई नहीं</string>
+    <string name="power_title">पावर</string>
+    <string name="charging_only">सिर्फ़ चार्जिंग के दौरान</string>
+    <string name="min_battery">बैटरी का लेवल</string>
+    <string name="min_battery_any">कोई भी लेवल</string>
+    <string name="min_battery_above">%1$d%% से ज़्यादा</string>
+    <string name="battery_saver">बैटरी सेवर चालू होने पर रोकें</string>
+    <string name="battery_saver_summary">Android का अपना पावर बचाने वाला मोड</string>
+    <string name="size_title">सबसे बड़ी फ़ाइल</string>
+    <string name="size_unit">आकार (MB में)</string>
+    <string name="size_upload_wifi">वाई-फ़ाई पर अपलोड</string>
+    <string name="size_download_wifi">वाई-फ़ाई पर डाउनलोड</string>
+    <string name="size_same">मोबाइल डेटा पर भी यही सीमाएं</string>
+    <string name="size_upload_mobile">मोबाइल डेटा पर अपलोड</string>
+    <string name="size_download_mobile">मोबाइल डेटा पर डाउनलोड</string>
+    <string name="size_note">बड़ी फ़ाइलें छोड़ दी जाती हैं और गतिविधि में दिखती हैं। इस वजह से उन्हें कभी मिटाया नहीं जाता।</string>
+    <string name="transfers">ट्रांसफ़र</string>
+    <string name="parallel_uploads">एक साथ कई अपलोड</string>
+    <string name="parallel_uploads_summary">बहुत सी छोटी फ़ाइलों के लिए तेज़। धीमे कनेक्शन पर बंद रखें।</string>
+    <string name="parallel_downloads">एक साथ कई डाउनलोड</string>
+    <string name="bandwidth_wifi">वाई-फ़ाई पर रफ़्तार सीमा</string>
+    <string name="bandwidth_mobile">मोबाइल डेटा पर रफ़्तार सीमा</string>
+    <string name="speed_unit">रफ़्तार (KB/s में)</string>
+    <string name="retry_title">सिंक फ़ेल होने के बाद</string>
+    <string name="retry_mode">फिर कोशिश करें</string>
+    <string name="retry_always">हमेशा</string>
+    <string name="retry_autosync">सिर्फ़ ऑटोमैटिक सिंक</string>
+    <string name="retry_never">कभी नहीं</string>
+    <string name="retry_wait">कोशिश से पहले इंतज़ार</string>
+    <string name="retry_max">ज़्यादा से ज़्यादा कोशिशें</string>
+    <string name="retry_note">सिर्फ़ कुछ देर की दिक्कतों के लिए, जैसे कनेक्शन टूटना। गलत पासवर्ड की सूचना तुरंत दी जाती है।</string>
+    <string name="manual_sync">“अभी सिंक करें”</string>
+    <string name="warn_mobile">मोबाइल डेटा इस्तेमाल से पहले पूछें</string>
+    <string name="warn_mobile_summary">जब आप वाई-फ़ाई के बिना खुद सिंक शुरू करें</string>
+
+    <!-- Wi-Fi picker -->
+    <string name="wifi_name">नेटवर्क का नाम</string>
+    <string name="wifi_name_help">ठीक वैसा जैसा Android की वाई-फ़ाई सेटिंग में दिखता है</string>
+    <string name="wifi_add">नेटवर्क जोड़ें</string>
+    <string name="wifi_connected">अभी कनेक्ट है</string>
+    <string name="wifi_location_title">आस-पास के नेटवर्क दिखाएं</string>
+    <string name="wifi_location_text">Android वाई-फ़ाई नेटवर्क के नाम को जगह की जानकारी मानता है। जगह की जानकारी का ऐक्सेस मिलने पर SyncPipit यहां नेटवर्क की सूची दिखा सकता है और बता सकता है कि आप किस पर हैं। यह आपकी जगह न पढ़ता है, न सेव करता है। आप नाम खुद भी लिख सकते हैं, पर नेटवर्क पहचानने के लिए ऐप को यह ऐक्सेस चाहिए।</string>
+    <string name="wifi_location_allow">जगह की अनुमति दें</string>
+    <string name="wifi_location_off">इस डिवाइस पर लोकेशन बंद है, इसलिए Android वाई-फ़ाई नेटवर्क के नाम छिपाता है।</string>
+    <string name="wifi_location_switch_on">चालू करें</string>
+    <string name="wifi_background_title">एक और अनुमति</string>
+    <string name="wifi_background_text">सिंक तब भी चलते हैं जब ऐप बंद हो। तब नेटवर्क पहचानने के लिए अगले पेज पर “हर समय अनुमति दें” चुनें। तब तक कुछ नेटवर्क तक सीमित सिंक इंतज़ार करेंगे।</string>
+
+    <!-- Schedule -->
+    <string name="schedule_title">शेड्यूल</string>
+    <string name="schedule_when">कब सिंक करें</string>
+    <string name="schedule_interval">तय अंतराल पर</string>
+    <string name="schedule_weekly">तय दिनों और समय पर</string>
+    <string name="schedule_manual">सिर्फ़ मेरे शुरू करने पर</string>
+    <string name="schedule_manual_summary">जो जोड़ियां नई फ़ाइलें तुरंत अपलोड करती हैं, वे ऐसा करती रहेंगी</string>
+    <string name="schedule_how_often">कितनी-कितनी देर में</string>
+    <string name="schedule_days">दिन</string>
+    <string name="schedule_times">समय</string>
+    <string name="schedule_add_time">समय जोड़ें</string>
+    <string name="schedule_remove_time">%1$s हटाएं</string>
+    <string name="schedule_days_at">%1$s, %2$s बजे</string>
+    <string name="schedule_every_day">हर दिन</string>
+    <string name="schedule_no_time">कोई समय नहीं चुना</string>
+    <string name="schedule_next">अगला ऑटोमैटिक सिंक</string>
+    <string name="schedule_next_never">कुछ तय नहीं</string>
+    <string name="schedule_next_soon">शर्तें पूरी होते ही</string>
+    <string name="schedule_autosync_off">ऑटोमैटिक सिंक बंद है, इसलिए यह शेड्यूल कुछ नहीं करता।</string>
+    <string name="schedule_open_sync">सिंक की शर्तें</string>
+    <string name="schedule_note">पावर बचाने के लिए Android किसी सिंक को कुछ मिनट आगे-पीछे कर सकता है। अगर उस समय वाई-फ़ाई या पावर न हो, तो उनके मिलते ही सिंक चलेगा।</string>
+    <string name="schedule_note_short">कम अंतराल में बैटरी ज़्यादा खर्च होती है और “बैकग्राउंड में चलने” की अनुमति चाहिए। फ़ोटो के लिए नई फ़ाइलें तुरंत अपलोड करना तेज़ और हल्का है। यह विकल्प फ़ोल्डर जोड़ी में मिलता है।</string>
+    <string name="schedule_exact">Android सिंक कुछ मिनट देर से शुरू कर सकता है। सटीक समय के लिए अलार्म और रिमाइंडर की अनुमति दें।</string>
+    <plurals name="schedule_own">
+        <item quantity="one">%1$d फ़ोल्डर जोड़ी का अपना शेड्यूल है और वह इसे नहीं मानती।</item>
+        <item quantity="other">%1$d फ़ोल्डर जोड़ियों का अपना शेड्यूल है और वे इसे नहीं मानतीं।</item>
+    </plurals>
+    <plurals name="every_minutes">
+        <item quantity="one">हर %1$d मिनट में</item>
+        <item quantity="other">हर %1$d मिनट में</item>
+    </plurals>
+    <plurals name="every_hours">
+        <item quantity="one">हर %1$d घंटे में</item>
+        <item quantity="other">हर %1$d घंटे में</item>
+    </plurals>
+
+    <!-- Safety -->
+    <string name="safety_title">सुरक्षा कवच</string>
+    <string name="guard_title">बड़े पैमाने पर मिटाने से सुरक्षा</string>
+    <string name="guard_switch">बहुत कुछ मिटाने वाले सिंक रोकें</string>
+    <string name="guard_switch_summary">खाली हुए फ़ोल्डर, बदले हुए मेमोरी कार्ड या गलती से हुए टैप से बचाता है</string>
+    <string name="guard_min">फ़ाइलों की संख्या</string>
+    <string name="guard_percent">फ़ोल्डर जोड़ी का हिस्सा</string>
+    <string name="at_least_percent">कम से कम %1$d%%</string>
+    <plurals name="at_least_files">
+        <item quantity="one">कम से कम %1$d फ़ाइल</item>
+        <item quantity="other">कम से कम %1$d फ़ाइलें</item>
+    </plurals>
+    <plurals name="guard_note">
+        <item quantity="one">जो सिंक कम से कम %1$d फ़ाइल और फ़ोल्डर जोड़ी का %2$d%% मिटाने वाला हो, वह आपके फ़ैसले का इंतज़ार करता है। बाकी सब सिंक होता रहता है।</item>
+        <item quantity="other">जो सिंक कम से कम %1$d फ़ाइलें और फ़ोल्डर जोड़ी का %2$d%% मिटाने वाला हो, वह आपके फ़ैसले का इंतज़ार करता है। बाकी सब सिंक होता रहता है।</item>
+    </plurals>
+    <string name="guard_note_off">सुरक्षा के बिना, गलती से खाली हुए फ़ोल्डर के कारण दूसरी तरफ़ भी खाली हो जाती है।</string>
+    <string name="safety_trash_title">पिछली कॉपी</string>
+    <string name="trash_device">इस डिवाइस से हटाई गई फ़ाइलें रखें</string>
+    <string name="trash_device_summary">वे फ़ाइलें जिन्हें सिंक यहां मिटाता या बदलता है</string>
+    <string name="trash_remote">रिमोट से हटाई गई फ़ाइलें रखें</string>
+    <string name="trash_remote_summary">जहां सेवा का अपना रीसायकल बिन नहीं है</string>
+    <string name="trash_days">कितने समय तक रखें</string>
+    <string name="trash_open">पिछली कॉपी दिखाएं</string>
+    <string name="trash_open_summary">हटाई गई फ़ाइलें देखें और वापस लाएं</string>
+    <string name="trash_note">पिछली कॉपी आपकी फ़ाइलों के साथ .syncpipit-trash नाम के फ़ोल्डर में रहती हैं और वहां जगह लेती हैं। यह फ़ोल्डर कभी सिंक नहीं होता।</string>
+    <string name="history_title">गतिविधि</string>
+    <string name="history_days">इतिहास कितने समय रखें</string>
+
+    <!-- Name patterns -->
+    <string name="patterns_title">नाम के पैटर्न</string>
+    <plurals name="patterns_count">
+        <item quantity="one">%1$d पैटर्न छोड़ा जाता है</item>
+        <item quantity="other">%1$d पैटर्न छोड़े जाते हैं</item>
+    </plurals>
+    <string name="patterns_intro">इन पैटर्न से मेल खाने वाली फ़ाइलें और फ़ोल्डर हर फ़ोल्डर जोड़ी में, दोनों तरफ़, छोड़े जाते हैं। इस वजह से उन्हें कभी मिटाया नहीं जाता। किसी फ़ोल्डर जोड़ी के अपने और पैटर्न भी हो सकते हैं।</string>
+    <string name="patterns_list">छोड़े जाते हैं</string>
+    <string name="patterns_empty">कुछ भी नहीं छोड़ा जाता।</string>
+    <string name="patterns_add">पैटर्न जोड़ें</string>
+    <string name="patterns_edit">पैटर्न बदलें</string>
+    <string name="patterns_edit_named">%1$s बदलें</string>
+    <string name="patterns_remove_named">%1$s हटाएं</string>
+    <string name="patterns_reset">डिफ़ॉल्ट वापस लाएं</string>
+    <string name="patterns_reset_title">डिफ़ॉल्ट सूची वापस लाएं?</string>
+    <string name="patterns_reset_text">आपके अपने पैटर्न सूची से हट जाएंगे।</string>
+    <string name="patterns_field">पैटर्न</string>
+    <string name="patterns_field_help">जैसे *.tmp या Cache</string>
+    <string name="patterns_test">आज़माकर देखें</string>
+    <string name="patterns_test_path">जोड़ी की फ़ाइल या फ़ोल्डर</string>
+    <string name="patterns_skipped_by">%1$s की वजह से छोड़ी गई</string>
+    <string name="patterns_synced">सिंक होगी</string>
+    <string name="patterns_syntax">पैटर्न कैसे काम करते हैं</string>
+    <string name="syntax_star">हर फ़ोल्डर में .tmp पर खत्म होने वाला कोई भी नाम। * का मतलब है / को छोड़कर कोई भी वर्ण।</string>
+    <string name="syntax_question">\? का मतलब है ठीक एक वर्ण।</string>
+    <string name="syntax_braces">कई एक्सटेंशन में से कोई एक।</string>
+    <string name="syntax_range">1 से 80 के बीच की कोई पूर्ण संख्या।</string>
+    <string name="syntax_class">a, b या c से शुरू।</string>
+    <string name="syntax_not_class">किसी अंक से शुरू नहीं होता।</string>
+    <string name="syntax_folder">इस नाम की हर फ़ाइल या फ़ोल्डर, और उसके अंदर का सब कुछ।</string>
+    <string name="syntax_anchor">आगे / होने की वजह से सिर्फ़ फ़ोल्डर जोड़ी के सबसे ऊपरी स्तर पर।</string>
+    <string name="syntax_deep">** फ़ोल्डर के पार भी जाता है: Work के अंदर किसी भी गहराई पर कोई भी draft।</string>
+    <string name="syntax_escape">\\ अगले वर्ण को जैसा है वैसा लेता है: [old] से शुरू होने वाले नाम।</string>
+    <string name="syntax_case">छोटे-बड़े अक्षरों का कोई फ़र्क नहीं।</string>
+
+    <!-- Appearance -->
+    <string name="appearance_title">दिखावट</string>
+    <string name="theme_title">थीम</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">हल्की</string>
+    <string name="theme_dark">गहरी</string>
+    <string name="theme_black">काली</string>
+    <string name="dynamic_color">आपके वॉलपेपर के रंग</string>
+    <string name="dynamic_color_summary">इंक और एप्रिकॉट की जगह Android के अपने रंग</string>
+    <string name="language_title">भाषा</string>
+    <string name="language_app">ऐप की भाषा</string>
+    <string name="language_system">डिवाइस जैसी</string>
+    <string name="language_more">यहां और भाषाएं देखने के लिए GitHub पर SyncPipit का अनुवाद करने में मदद करें।</string>
+    <string name="behaviour_title">व्यवहार</string>
+    <string name="swipe_tabs">टैब के बीच स्वाइप करें</string>
+    <string name="swipe_tabs_summary">बगल में स्वाइप करके टैब बदलें</string>
+    <string name="hide_skipped">गतिविधि में छोड़ी गई फ़ाइलें छिपाएं</string>
+    <string name="hide_skipped_summary">पैटर्न या आकार सीमा की वजह से छोड़ी गई फ़ाइलें</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">सूचनाएं</string>
+    <string name="notify_blocked">Android, SyncPipit की सूचनाओं की अनुमति नहीं देता।</string>
+    <string name="notify_when">इनके बारे में बताएं</string>
+    <string name="notify_changes">सिंक हुई फ़ाइलें</string>
+    <string name="notify_changes_summary">कुछ कॉपी या मिटाने वाले ऑटोमैटिक सिंक के बाद</string>
+    <string name="notify_errors">समस्याएं</string>
+    <string name="notify_errors_summary">फ़ेल सिंक, टकराव, खत्म हो चुके साइन-इन</string>
+    <string name="notify_stale">बहुत देर से अटके सिंक</string>
+    <string name="notify_stale_off">बंद</string>
+    <string name="notify_stale_after">%1$s तक सफलता न मिलने पर</string>
+    <string name="notify_stale_text">अगर कोई फ़ोल्डर जोड़ी इतने समय से सफलतापूर्वक सिंक न हुई हो, तो आपको चेतावनी देता है।</string>
+    <string name="notify_always">आपके फ़ैसले का इंतज़ार करने वाले सिंक की सूचना हमेशा मिलती है।</string>
+    <string name="notify_system">Android सेटिंग</string>
+    <string name="notify_system_all">सभी सूचनाएं</string>
+    <string name="notify_system_all_summary">आवाज़, बैज और लॉक स्क्रीन</string>
+    <string name="notify_channel_off">Android में बंद है</string>
+
+    <!-- Security -->
+    <string name="security_title">ऐप लॉक</string>
+    <string name="lock_switch">PIN से लॉक करें</string>
+    <string name="lock_switch_summary">ऐप खोलने पर PIN मांगता है</string>
+    <string name="lock_change_pin">PIN बदलें</string>
+    <string name="lock_biometrics">फ़िंगरप्रिंट या चेहरा</string>
+    <string name="lock_biometrics_summary">PIN भी काम करता रहेगा</string>
+    <string name="lock_biometrics_none">पहले Android में फ़िंगरप्रिंट या चेहरा सेट करें</string>
+    <string name="lock_biometric_confirm">पुष्टि करें कि आप ही हैं</string>
+    <string name="lock_behaviour">कब लॉक करें</string>
+    <string name="lock_timeout">ऐप से बाहर जाने के बाद लॉक करें</string>
+    <plurals name="lock_after_seconds">
+        <item quantity="one">%1$d सेकंड बाद</item>
+        <item quantity="other">%1$d सेकंड बाद</item>
+    </plurals>
+    <plurals name="lock_after_minutes">
+        <item quantity="one">%1$d मिनट बाद</item>
+        <item quantity="other">%1$d मिनट बाद</item>
+    </plurals>
+    <string name="lock_settings_only">सिर्फ़ सेटिंग सुरक्षित रखें</string>
+    <string name="lock_settings_only_summary">स्थिति और “अभी सिंक करें” बिना PIN के इस्तेमाल हो सकते हैं</string>
+    <string name="lock_forgotten">भूला हुआ PIN वापस पाने का कोई तरीका नहीं है। आपको Android में ऐप का डेटा मिटाकर सब कुछ दोबारा सेट करना होगा। आपकी फ़ाइलों पर असर नहीं पड़ता। ऐप लॉक होने पर भी सिंक चलता रहता है।</string>
+    <string name="lock_title">SyncPipit लॉक है</string>
+    <string name="lock_title_settings">सेटिंग लॉक हैं</string>
+    <string name="lock_enter_pin">अपना PIN डालें</string>
+    <string name="lock_unlock">अनलॉक करें</string>
+    <string name="lock_use_pin">PIN इस्तेमाल करें</string>
+    <string name="lock_use_biometrics">फ़िंगरप्रिंट या चेहरा इस्तेमाल करें</string>
+    <string name="lock_delete_digit">आखिरी अंक मिटाएं</string>
+    <string name="lock_wrong_pin">यह PIN सही नहीं है।</string>
+    <string name="lock_wait">बहुत बार कोशिश हुई। %1$s इंतज़ार करें।</string>
+    <plurals name="lock_digits_entered">
+        <item quantity="one">%1$d अंक डाला गया</item>
+        <item quantity="other">%1$d अंक डाले गए</item>
+    </plurals>
+    <string name="lock_enter_current">अपना मौजूदा PIN डालें</string>
+    <string name="lock_enter_current_text">ताकि पक्का हो कि आप ही हैं</string>
+    <string name="lock_choose_pin">एक PIN चुनें</string>
+    <string name="lock_choose_text">4 से 12 अंक</string>
+    <string name="lock_repeat_pin">दोबारा डालें</string>
+    <string name="lock_save_pin">PIN सेव करें</string>
+    <string name="lock_turn_off">ऐप लॉक बंद करें</string>
+    <string name="lock_mismatch">दोनों PIN अलग थे। फिर से चुनें।</string>
+
+    <!-- Widgets, shortcuts and automation -->
+    <string name="automation_title">ऑटोमेशन</string>
+    <string name="quick_title">झटपट ऐक्सेस</string>
+    <string name="quick_status_widget">स्थिति विजेट</string>
+    <string name="quick_pairs_widget">फ़ोल्डर जोड़ी विजेट</string>
+    <string name="quick_tile">क्विक सेटिंग टाइल</string>
+    <string name="quick_tile_summary">नोटिफ़िकेशन शेड से सिंक शुरू या बंद करें</string>
+    <string name="quick_tile_manual">दो बार नीचे स्वाइप करें, टाइल बदलें और “अभी सिंक करें” को खींचकर लगाएं</string>
+    <string name="quick_shortcut">फ़ोल्डर जोड़ी का शॉर्टकट</string>
+    <string name="quick_shortcut_summary">होम स्क्रीन पर एक आइकॉन जो सिर्फ़ यही जोड़ी सिंक करता है</string>
+    <string name="quick_shortcut_choose">यह कौन सी फ़ोल्डर जोड़ी सिंक करे?</string>
+    <string name="automation_apps">दूसरे ऐप से कंट्रोल</string>
+    <string name="automation_switch">ऑटोमेशन ऐप को अनुमति दें</string>
+    <string name="automation_switch_summary">Tasker, MacroDroid, Home Assistant या adb सिंक शुरू और बंद कर सकते हैं</string>
+    <string name="automation_secret">सीक्रेट</string>
+    <string name="automation_secret_text">हर कमांड में यह सीक्रेट होना ज़रूरी है। इसे सिर्फ़ भरोसेमंद ऐप को दें।</string>
+    <string name="automation_copy_secret">सीक्रेट कॉपी करें</string>
+    <string name="automation_renew">नया सीक्रेट</string>
+    <string name="automation_renew_title">नया सीक्रेट बनाएं?</string>
+    <string name="automation_renew_text">पुराने सीक्रेट वाली कमांड तब तक काम नहीं करेंगी जब तक आप उन्हें बदल न दें।</string>
+    <string name="automation_tasker">Tasker और ऐसे ही ऐप में</string>
+    <string name="automation_tasker_text">“Send Intent” ऐक्शन जोड़ें। नीचे का कोई ऐक्शन, package, class और extra भरें, और target में Broadcast Receiver चुनें।</string>
+    <string name="automation_package">Package</string>
+    <string name="automation_class">Class</string>
+    <string name="automation_extras">Extra</string>
+    <string name="automation_names">फ़ोल्डर जोड़ियां चुनना</string>
+    <string name="automation_names_text">फ़ोल्डर जोड़ियों के नाम कॉमा से अलग करके एक दूसरा extra जोड़ें। * का मतलब कोई भी वर्ण है।</string>
+    <string name="automation_actions">ऐक्शन</string>
+    <string name="automation_sync">अभी सिंक करें</string>
+    <string name="automation_sync_text">नाम न देने पर सभी चालू फ़ोल्डर जोड़ियां। नाम देने पर ठीक वही, चाहे वे बंद हों।</string>
+    <string name="automation_stop">चल रहा सिंक रोकें</string>
+    <string name="automation_stop_text">जो फ़ाइलें कॉपी हो चुकी हैं, वे बनी रहती हैं।</string>
+    <string name="automation_on">ऑटोमैटिक सिंक चालू करें</string>
+    <string name="automation_on_text">नाम न देने पर पूरे ऐप के लिए, नाम देने पर सिर्फ़ उन जोड़ियों के लिए।</string>
+    <string name="automation_off">ऑटोमैटिक सिंक बंद करें</string>
+    <string name="automation_off_text">नाम न देने पर पूरे ऐप के लिए, नाम देने पर सिर्फ़ उन जोड़ियों के लिए।</string>
+    <string name="automation_pair_on">फ़ोल्डर जोड़ियां चालू करें</string>
+    <string name="automation_pair_on_text">कम से कम एक नाम चाहिए।</string>
+    <string name="automation_pair_off">फ़ोल्डर जोड़ियां बंद करें</string>
+    <string name="automation_pair_off_text">कम से कम एक नाम चाहिए।</string>
+    <string name="automation_optional">folderPairs वाला हिस्सा वैकल्पिक है।</string>
+    <string name="automation_answer">जवाब</string>
+    <string name="automation_answer_text">adb नतीजा दिखाता है: ok, अस्वीकार (ऑटोमेशन बंद या गलत सीक्रेट), इस नाम की कोई फ़ोल्डर जोड़ी नहीं, folderPairs ज़रूरी है, या अज्ञात ऐक्शन।</string>
+    <string name="automation_finished">सिंक पूरा होने पर</string>
+    <string name="automation_finished_text">ऑटोमेशन की अनुमति होने पर SyncPipit हर पूरे हुए सिंक की घोषणा इस broadcast से करता है। इसके extra हैं folderPair, result, uploaded, downloaded, deleted और failed।</string>
+    <string name="automation_example_pair">कैमरा</string>
+    <string name="automation_copy_action">ऐक्शन कॉपी करें</string>
+    <string name="automation_copy_command">कमांड कॉपी करें</string>
+
+    <!-- Status in widgets, tile and shortcuts -->
+    <string name="overview_ok">अप-टू-डेट</string>
+    <string name="overview_syncing">सिंक हो रहा है</string>
+    <string name="overview_syncing_pair">%1$s सिंक हो रही है</string>
+    <string name="overview_stopping">रोका जा रहा है…</string>
+    <string name="overview_held">आपका फ़ैसला चाहिए</string>
+    <string name="overview_sign_in">साइन इन ज़रूरी</string>
+    <string name="overview_failed">पिछले सिंक में समस्या</string>
+    <string name="overview_paused">रुका हुआ</string>
+    <string name="overview_never">अभी सिंक नहीं हुआ</string>
+    <string name="overview_no_pairs">कोई फ़ोल्डर जोड़ी नहीं</string>
+    <string name="tile_sync">अभी सिंक करें</string>
+    <string name="tile_stop">सिंक रोकें</string>
+    <string name="tile_description">%1$s। %2$s</string>
+    <string name="widget_status_name">सिंक की स्थिति</string>
+    <string name="widget_status_description">स्थिति और सब कुछ सिंक करने का बटन</string>
+    <string name="widget_pairs_name">फ़ोल्डर जोड़ियां</string>
+    <string name="widget_pairs_description">हर फ़ोल्डर जोड़ी, अपने बटन के साथ</string>
+    <string name="widget_last_sync">पिछला सिंक %1$s</string>
+    <string name="widget_synced_at">सिंक हुआ %1$s</string>
+    <string name="widget_empty">यहां देखने के लिए ऐप में फ़ोल्डर जोड़ी बनाएं।</string>
+    <string name="widget_preview_pair_1">कैमरा</string>
+    <string name="widget_preview_pair_2">दस्तावेज़</string>
+    <string name="shortcut_sync_all">अभी सिंक करें</string>
+    <string name="shortcut_sync_all_long">सभी फ़ोल्डर जोड़ियां अभी सिंक करें</string>
+    <string name="shortcut_sync_pair">%1$s सिंक करें</string>
+    <string name="shortcut_syncing_pair">%1$s सिंक हो रही है</string>
+    <string name="shortcut_syncing_all">सिंक हो रहा है</string>
+    <string name="shortcut_pair_gone">यह फ़ोल्डर जोड़ी अब नहीं है।</string>
+    <string name="shortcut_nothing_to_sync">सिंक करने के लिए कोई फ़ोल्डर जोड़ी नहीं है।</string>
+
+    <!-- Sharing files to the app -->
+    <string name="share_target">सिंक फ़ोल्डर में अपलोड करें</string>
+    <plurals name="share_title">
+        <item quantity="one">%1$d फ़ाइल अपलोड करें</item>
+        <item quantity="other">%1$d फ़ाइलें अपलोड करें</item>
+    </plurals>
+    <string name="share_pairs">फ़ोल्डर जोड़ियां</string>
+    <string name="share_pairs_note">जोड़ी के फ़ोल्डर में जाती है, और वहां से दूसरी तरफ़।</string>
+    <string name="share_accounts">कोई दूसरा फ़ोल्डर</string>
+    <string name="share_here">यहां अपलोड करें</string>
+    <string name="share_no_folders">यहां कोई फ़ोल्डर नहीं है।</string>
+    <string name="share_list_failed">फ़ोल्डर लोड नहीं हो सके।</string>
+    <string name="share_no_account">पहले SyncPipit खोलकर कोई स्टोरेज कनेक्ट करें।</string>
+    <string name="share_copying">फ़ाइलें पढ़ी जा रही हैं, %2$d में से %1$d</string>
+    <string name="share_read_failed">एक फ़ाइल पढ़ी नहीं जा सकी। कुछ भी अपलोड नहीं हुआ।</string>
+    <string name="share_nothing">अपलोड करने के लिए कोई फ़ाइल नहीं है।</string>
+    <string name="share_text_name">शेयर किया गया टेक्स्ट</string>
+    <string name="share_started">%1$s पर अपलोड हो रहा है</string>
+    <string name="share_channel">शेयर की गई फ़ाइलें</string>
+    <string name="share_channel_description">शेयर मेन्यू से अपलोड की गई फ़ाइलों की प्रगति</string>
+    <plurals name="share_uploading">
+        <item quantity="one">%1$d फ़ाइल %2$s पर अपलोड हो रही है</item>
+        <item quantity="other">%1$d फ़ाइलें %2$s पर अपलोड हो रही हैं</item>
+    </plurals>
+    <plurals name="share_done">
+        <item quantity="one">%1$d फ़ाइल %2$s में है</item>
+        <item quantity="other">%1$d फ़ाइलें %2$s में हैं</item>
+    </plurals>
+    <plurals name="share_failed">
+        <item quantity="one">%1$d फ़ाइल %2$s पर अपलोड नहीं हो सकी</item>
+        <item quantity="other">%1$d फ़ाइलें %2$s पर अपलोड नहीं हो सकीं</item>
+    </plurals>
+
+    <!-- Backup -->
+    <string name="backup_title">बैकअप और वापस लाना</string>
+    <string name="backup_create">बैकअप बनाएं</string>
+    <string name="backup_create_summary">आपका सेटअप एक फ़ाइल में सेव करता है। आपकी सिंक की गई फ़ाइलें इसमें नहीं होतीं।</string>
+    <string name="backup_restore">बैकअप वापस लाएं</string>
+    <string name="backup_restore_summary">कुछ बदलने से पहले दिखाता है कि अंदर क्या है</string>
+    <string name="backup_contents">बैकअप में क्या होता है</string>
+    <string name="backup_in_always">हमेशा</string>
+    <string name="backup_in_always_summary">खाते, फ़ोल्डर जोड़ियां और सेटिंग</string>
+    <string name="backup_in_password">सिर्फ़ पासवर्ड के साथ</string>
+    <string name="backup_in_password_summary">साइन-इन, एन्क्रिप्शन पासवर्ड और आपके अपने client secret। फ़ाइल का यह हिस्सा एन्क्रिप्ट होता है।</string>
+    <string name="backup_in_never">कभी नहीं</string>
+    <string name="backup_in_never_summary">आपकी फ़ाइलें, ऐप लॉक का PIN, और अब तक क्या सिंक हुआ। वापस लाई गई जोड़ी दोनों तरफ़ का नए सिरे से मिलान करती है।</string>
+    <string name="backup_with">साइन-इन के साथ</string>
+    <string name="backup_with_summary">पासवर्ड से सुरक्षित। वापस लाने के बाद सब कुछ फिर से कनेक्ट हो जाता है।</string>
+    <string name="backup_without">साइन-इन के बिना</string>
+    <string name="backup_without_summary">पासवर्ड नहीं। वापस लाने के बाद हर खाते में फिर से साइन इन करना होगा।</string>
+    <string name="backup_password">बैकअप पासवर्ड</string>
+    <string name="backup_password_repeat">पासवर्ड दोबारा डालें</string>
+    <string name="backup_choose_place">जगह चुनें</string>
+    <string name="backup_working">एक पल…</string>
+    <string name="backup_saved">बैकअप सेव हो गया</string>
+    <string name="backup_saved_with">पासवर्ड याद रखें: इसके बिना साइन-इन वापस नहीं लाए जा सकते।</string>
+    <string name="backup_saved_without">इसमें कोई साइन-इन नहीं है। फ़ोल्डर के नाम और सर्वर के पते इसमें पढ़े जा सकते हैं।</string>
+    <string name="backup_restore_question">यह बैकअप वापस लाएं?</string>
+    <string name="backup_found">बनाया गया: %1$s\nइसमें %2$s और %3$s हैं।</string>
+    <string name="backup_restore_effect">सेटिंग बदल दी जाएंगी। बैकअप के खाते और फ़ोल्डर जोड़ियां जोड़ी जाएंगी, या जिनसे वे सेव की गई थीं उनकी जगह लेंगी। बाकी जोड़ियां बनी रहेंगी।\n\nजब तक आप हर जोड़ी जांच न लें, वापस लाई गई जोड़ियों का ऑटोमैटिक सिंक बंद रहेगा।</string>
+    <string name="backup_restore_action">वापस लाएं</string>
+    <string name="backup_skip_password">साइन-इन के बिना वापस लाएं</string>
+    <string name="backup_use_password">साइन-इन के साथ वापस लाएं</string>
+    <string name="backup_restored">बैकअप वापस आ गया</string>
+    <string name="backup_restored_with">हर फ़ोल्डर जोड़ी खोलें, प्रीव्यू देखें और ऑटोमैटिक सिंक चालू करें।</string>
+    <string name="backup_restored_without">पहले अपने खातों में साइन इन करें। फिर हर फ़ोल्डर जोड़ी खोलें, प्रीव्यू देखें और ऑटोमैटिक सिंक चालू करें।</string>
+    <string name="backup_open_accounts">खाते</string>
+    <string name="backup_open_pairs">फ़ोल्डर जोड़ियां</string>
+    <string name="backup_error_file">फ़ाइल पढ़ी या लिखी नहीं जा सकी। कोई दूसरी जगह चुनकर फिर कोशिश करें।</string>
+    <string name="backup_error_other">यह फ़ाइल SyncPipit का बैकअप नहीं है।</string>
+    <string name="backup_error_damaged">बैकअप खराब या अधूरा है। कुछ भी नहीं बदला गया।</string>
+    <string name="backup_error_newer">यह बैकअप SyncPipit के नए वर्शन का है। पहले ऐप अपडेट करें।</string>
+    <string name="backup_error_password">यह पासवर्ड सही नहीं है।</string>
+
+    <!-- Help -->
+    <string name="support_title">मदद</string>
+    <string name="guide_title">गाइड</string>
+    <string name="guide_pairs">फ़ोल्डर जोड़ियां</string>
+    <string name="guide_pairs_text">फ़ोल्डर जोड़ी इस डिवाइस के एक फ़ोल्डर को रिमोट, यानी आपके कनेक्ट किए स्टोरेज, के एक फ़ोल्डर से जोड़ती है। अंदर का सब कुछ सिंक होता है, सबफ़ोल्डर भी।\nआप जितनी चाहें जोड़ियां रख सकते हैं, अलग-अलग रिमोट के साथ भी। दो जोड़ियों में एक ही फ़ोल्डर नहीं होना चाहिए।</string>
+    <string name="guide_methods">सिंक के तरीके</string>
+    <string name="guide_methods_text">दोतरफ़ा: दोनों तरफ़ एक जैसी हो जाती हैं। नई, बदली और मिटाई गई फ़ाइलें दोनों दिशाओं में जाती हैं।\nअपलोड: नई और बदली फ़ाइलें रिमोट पर जाती हैं। किसी भी तरफ़ कुछ नहीं मिटता।\nअपलोड करें, फिर यहां से मिटाएं: फ़ाइलें सुरक्षित पहुंचने के बाद डिवाइस से हटा दी जाती हैं, तुरंत या कुछ दिन बाद।\nरिमोट पर मिरर करें: रिमोट डिवाइस फ़ोल्डर की हूबहू कॉपी बन जाता है। जो सिर्फ़ रिमोट पर है, वह वहां से मिटा दिया जाता है।\nडाउनलोड के तीन तरीके उलटी दिशा में यही करते हैं।</string>
+    <string name="guide_first">पहला सिंक</string>
+    <string name="guide_first_text">पहला ऑटोमैटिक सिंक सिर्फ़ फ़ाइलें जोड़ता है, कुछ नहीं मिटाता। दोनों तरफ़ की एक जैसी फ़ाइलें पहचान ली जाती हैं और दोबारा कॉपी नहीं होतीं।\nमिटा सकने वाले तरीके तभी शुरू होते हैं जब आप प्रीव्यू देखकर सहमति दें।</string>
+    <string name="guide_conflicts">टकराव</string>
+    <string name="guide_conflicts_text">टकराव तब होता है जब पिछले सिंक के बाद कोई फ़ाइल दोनों तरफ़ बदली हो। आम तौर पर दोनों वर्शन रखे जाते हैं: इस डिवाइस वाले को नया नाम मिलता है।\nफ़ोल्डर जोड़ी में आप इसके बजाय चुन सकते हैं कि नया वाला, डिवाइस वाला या रिमोट वाला रहे, या हर बार आपसे पूछा जाए।</string>
+    <string name="guide_trash">मिटाई और बदली गई फ़ाइलें</string>
+    <string name="guide_trash_text">सिंक जो फ़ाइलें मिटाता या बदलता है, वे कुछ समय पिछली कॉपी के रूप में रखी जाती हैं। वे “और” में “सुरक्षा कवच” के अंदर मिलती हैं, और वहां से वापस लाई जा सकती हैं।\nअगर सेवा का अपना रीसायकल बिन है, तो रिमोट पर मिटाई गई फ़ाइलें वहां जाती हैं।</string>
+    <string name="guide_when">सिंक कब चलते हैं</string>
+    <string name="guide_when_text">शेड्यूल के हिसाब से, जब भी आप “अभी सिंक करें” पर टैप करें, और अगर जोड़ी नई फ़ाइलें तुरंत अपलोड करती है तो फ़ाइल बदलते ही।\nऑटोमैटिक सिंक आपकी शर्तों का इंतज़ार करते हैं, जैसे वाई-फ़ाई या काफ़ी बैटरी। फ़ोल्डर जोड़ी बताती है कि किसका इंतज़ार है।</string>
+    <string name="guide_encryption">एन्क्रिप्टेड फ़ोल्डर</string>
+    <string name="guide_encryption_text">फ़ोल्डर जोड़ी फ़ाइलों को डिवाइस से बाहर जाने से पहले एन्क्रिप्ट कर सकती है। तब रिमोट को सिर्फ़ न पढ़ा जा सकने वाला डेटा दिखता है, और चाहें तो नाम भी।\nपासवर्ड के बिना फ़ाइलें कोई वापस नहीं ला सकता। कंप्यूटर पर rclone उन्हें उसी पासवर्ड से खोल सकता है।</string>
+    <string name="guide_new_phone">नए फ़ोन पर जाना</string>
+    <string name="guide_new_phone_text">पुराने फ़ोन पर साइन-इन के साथ बैकअप बनाएं और नए पर वापस लाएं। फिर ऑटोमैटिक सिंक चालू करने से पहले हर फ़ोल्डर जोड़ी का प्रीव्यू देखें।\nपुराने फ़ोन पर ऑटोमैटिक सिंक बंद कर दें, वरना दोनों उन्हीं फ़ोल्डर पर काम करेंगे।</string>
+    <string name="faq_title">अक्सर पूछे जाने वाले सवाल</string>
+    <string name="faq_not_syncing">कोई जोड़ी अपने-आप सिंक क्यों नहीं होती?</string>
+    <string name="faq_not_syncing_text">जोड़ी खोलें: वह बताती है कि क्या कमी है, जैसे वाई-फ़ाई, पावर या साइन-इन।\nअगर कोई कमी नहीं है फिर भी सिंक देर से होते हैं, तो SyncPipit को बैकग्राउंड में चलने दें, और नीचे अपने फ़ोन के लिए सुझाव देखें।</string>
+    <string name="faq_held">सिंक मेरे फ़ैसले का इंतज़ार क्यों करता है?</string>
+    <string name="faq_held_text">इससे असामान्य रूप से बहुत सी फ़ाइलें मिट जातीं। बाकी सब सिंक हो गया। सूची देखने के लिए जोड़ी खोलें, फिर या तो फ़ाइलें मिटाएं या उन्हें वापस कॉपी करवाएं।</string>
+    <string name="faq_skipped">दूसरी तरफ़ कोई फ़ाइल क्यों नहीं है?</string>
+    <string name="faq_skipped_text">गतिविधि में जाकर छोड़ी गई फ़ाइलें दिखाएं। कारण साथ में लिखा होता है: बहुत बड़ी, पैटर्न से छोड़ी गई, छिपी, या ऐसा नाम जिसकी वहां अनुमति नहीं।</string>
+    <string name="faq_battery">क्या यह बहुत बैटरी खर्च करता है?</string>
+    <string name="faq_battery_text">सिंक के बीच के समय में लगभग नहीं। ज़्यादातर पावर ट्रांसफ़र में लगती है। लंबे अंतराल, सिर्फ़ वाई-फ़ाई और चार्जिंग के दौरान सिंक से सबसे ज़्यादा बचत होती है। नई फ़ाइलें तुरंत अपलोड करना, कम अंतराल से हल्का है।</string>
+    <string name="faq_slow">सिंक धीमा क्यों है?</string>
+    <string name="faq_slow_text">कई छोटी फ़ाइलें कुछ बड़ी फ़ाइलों से ज़्यादा समय लेती हैं, क्योंकि सेवा हर एक को अलग संभालती है। कुछ सेवाएं बार-बार अनुरोध करने वाले ऐप को धीमा भी करती हैं। “सिंक की शर्तें” में रफ़्तार सीमाएं देखें।</string>
+    <string name="faq_drive">Google Drive कहता है कि अनुरोध बहुत ज़्यादा हैं</string>
+    <string name="faq_drive_text">Google एक ही client ID के सभी उपयोगकर्ताओं के अनुरोध साथ गिनता है। अपनी ID बनाएं: खाता खोलें, “फिर साइन इन करें” चुनें, और “अपनी client ID इस्तेमाल करें” के चरण अपनाएं।</string>
+    <string name="faq_sd">क्या मैं मेमोरी कार्ड या USB ड्राइव सिंक कर सकता हूं?</string>
+    <string name="faq_sd_text">हां। निकालने पर उसकी जोड़ियां रुक जाती हैं। कार्ड न होना कभी फ़ाइलें मिटाना नहीं माना जाता।</string>
+    <string name="faq_android_data">मैं Android/data क्यों नहीं चुन सकता?</string>
+    <string name="faq_android_data_text">Android दूसरे ऐप के फ़ोल्डर हर ऐप के लिए बंद रखता है। कई ऐप अपनी फ़ाइलें कहीं और रख या एक्सपोर्ट कर सकते हैं, जैसे Documents में।</string>
+    <string name="faq_photos">क्या मैं फ़ोन से फ़ोटो मिटाकर उन्हें क्लाउड में रख सकता हूं?</string>
+    <string name="faq_photos_text">हां, “अपलोड” या “अपलोड करें, फिर यहां से मिटाएं” से। दोतरफ़ा या मिरर में एक तरफ़ मिटाई गई फ़ोटो दूसरी तरफ़ भी मिट जाती है।</string>
+    <string name="faq_uninstall">ऐप अनइंस्टॉल करने पर क्या होता है?</string>
+    <string name="faq_uninstall_text">आपकी फ़ाइलें दोनों तरफ़ रहती हैं। खाते, फ़ोल्डर जोड़ियां और सेटिंग चली जाती हैं, इसलिए पहले बैकअप बना लें।</string>
+    <string name="problem_title">कुछ काम नहीं कर रहा</string>
+    <string name="logging">विस्तृत लॉग</string>
+    <string name="logging_summary">चालू करें, गड़बड़ी दोहराएं, फिर लॉग शेयर करें। यह इसी डिवाइस पर रहता है।</string>
+    <string name="share_log">लॉग शेयर करें</string>
+    <string name="share_log_summary">ईमेल, मैसेंजर या रिपोर्ट के साथ</string>
+    <string name="share_log_text">पासवर्ड, टोकन और सीक्रेट लॉग में कभी नहीं होते।</string>
+    <string name="share_log_redact">फ़ाइल और फ़ोल्डर के नाम छिपाएं</string>
+    <string name="share_log_redact_summary">उनकी जगह छोटे कोड लिखता है</string>
+    <string name="share_log_action">शेयर करें</string>
+    <string name="share_log_failed">लॉग नहीं लिखा जा सका। क्या स्टोरेज भर गया है?</string>
+    <string name="report">समस्या की रिपोर्ट करें</string>
+    <string name="report_summary">ऐप वर्शन, Android वर्शन और फ़ोन मॉडल भरकर GitHub खोलता है। भेजने से पहले आप देख सकते हैं।</string>
+    <string name="maker_title">आपके फ़ोन के लिए बैकग्राउंड सुझाव</string>
+    <string name="maker_intro">कुछ फ़ोन निर्माता, Android की अनुमति के बावजूद, बैकग्राउंड में ऐप बंद कर देते हैं। अलग वर्शन में मेन्यू के नाम थोड़े अलग हो सकते हैं।</string>
+    <string name="maker_intro_known">%1$s के फ़ोन, Android की अनुमति के बावजूद, बैकग्राउंड में ऐप बंद कर देते हैं। अलग वर्शन में मेन्यू के नाम थोड़े अलग हो सकते हैं।</string>
+    <string name="maker_app_settings">ऐप सेटिंग</string>
+    <string name="maker_samsung">सेटिंग, ऐप, SyncPipit, बैटरी खोलें और “बिना पाबंदी” (Unrestricted) चुनें।\nसेटिंग, बैटरी, बैकग्राउंड इस्तेमाल की सीमाएं (Background usage limits) खोलें।\nSyncPipit को “कभी ऑटो स्लीप न होने वाले ऐप” (Never auto sleeping apps) में जोड़ें।</string>
+    <string name="maker_xiaomi">सेटिंग, ऐप, ऐप मैनेज करें, SyncPipit खोलें।\nबैकग्राउंड ऑटोस्टार्ट (Background autostart) चालू करें।\nबैटरी सेवर में “कोई पाबंदी नहीं” (No restrictions) चुनें।\nहाल के ऐप खोलें, SyncPipit को दबाकर रखें और लॉक पर टैप करें।</string>
+    <string name="maker_oneplus">सेटिंग, ऐप, ऐप प्रबंधन, SyncPipit, बैटरी इस्तेमाल खोलें।\n“बैकग्राउंड गतिविधि की अनुमति दें” (Allow background activity) और “ऑटो लॉन्च की अनुमति दें” (Allow auto launch) चालू करें।\nहाल के ऐप खोलें, SyncPipit के मेन्यू पर टैप करें और “लॉक” (Lock) चुनें।</string>
+    <string name="maker_oppo">सेटिंग, ऐप, ऐप प्रबंधन, SyncPipit, बैटरी इस्तेमाल खोलें।\n“बैकग्राउंड गतिविधि की अनुमति दें” (Allow background activity) और “ऑटो लॉन्च की अनुमति दें” (Allow auto launch) चालू करें।\nहाल के ऐप खोलें, SyncPipit के मेन्यू पर टैप करें और “लॉक” (Lock) चुनें।</string>
+    <string name="maker_huawei">सेटिंग, बैटरी, ऐप लॉन्च (App launch) खोलें।\nSyncPipit ढूंढें और “अपने-आप मैनेज करें” (Manage automatically) बंद करें।\nखुलने वाली विंडो में ऑटो-लॉन्च, सेकेंडरी लॉन्च और बैकग्राउंड में चलने की अनुमति दें।</string>
+    <string name="maker_vivo">सेटिंग, बैटरी, बैकग्राउंड पावर खपत प्रबंधन (Background power consumption management) खोलें।\nSyncPipit चुनें और बैकग्राउंड में ज़्यादा पावर इस्तेमाल की अनुमति दें।\nसेटिंग, ऐप, ऑटोस्टार्ट (Autostart) खोलें और SyncPipit चालू करें।</string>
+
+    <!-- About -->
+    <string name="about_title">ऐप के बारे में</string>
+    <string name="about_text">इस डिवाइस के फ़ोल्डर को आपके चुने स्टोरेज से मिलाकर रखता है। मुफ़्त, बिना विज्ञापन, और सोर्स कोड सबके लिए उपलब्ध।</string>
+    <string name="about_source">सोर्स कोड</string>
+    <string name="about_licenses_summary">वे सॉफ़्टवेयर जिन पर यह ऐप बना है</string>
+    <string name="about_trademarks">सेवाओं के नाम उनके मालिकों के हैं। SyncPipit का इनमें से किसी से कोई संबंध नहीं है।</string>
+    <string name="privacy_title">निजता, आसान शब्दों में</string>
+    <string name="privacy_files">आपकी फ़ाइलें वहीं जाती हैं जहां आप भेजें: इस डिवाइस से सीधे आपके कनेक्ट किए स्टोरेज में, और वापस।</string>
+    <string name="privacy_no_tracking">ऐप में कोई एनालिटिक्स, विज्ञापन या उपयोगकर्ता खाते नहीं हैं। डेवलपर को आपके या आपकी फ़ाइलों के बारे में कुछ नहीं मिलता।</string>
+    <string name="privacy_contacts">यह आपकी सेट की हुई स्टोरेज सेवाओं से, और अपडेट देखने के लिए GitHub से संपर्क करता है। तब GitHub को आपका IP पता दिखता है, जैसे किसी भी वेबसाइट को। आप अपडेट की जांच बंद कर सकते हैं।</string>
+    <string name="privacy_secrets">साइन-इन इस डिवाइस पर Android के Keystore की कुंजी से एन्क्रिप्ट करके रखे जाते हैं। वे सिर्फ़ पासवर्ड से सुरक्षित बैकअप में ही बाहर जाते हैं।</string>
+    <string name="privacy_location">अगर आप जगह की जानकारी का ऐक्सेस देते हैं, तो वह सिर्फ़ मौजूदा वाई-फ़ाई नेटवर्क का नाम पढ़ने के काम आता है।</string>
+    <string name="privacy_delete">ऐप के पास की सारी जानकारी मिटाने के लिए अपने खाते हटाएं या ऐप अनइंस्टॉल करें।</string>
+    <string name="licenses_title">लाइसेंस</string>
+    <string name="licenses_intro">SyncPipit इन प्रोजेक्ट का इस्तेमाल करता है। लाइसेंस पढ़ने के लिए किसी पर टैप करें।</string>
+    <string name="licenses_app">ऐप</string>
+    <string name="licenses_engine">ट्रांसफ़र इंजन</string>
+    <plurals name="licenses_count">
+        <item quantity="one">%1$d प्रोजेक्ट</item>
+        <item quantity="other">%1$d प्रोजेक्ट</item>
+    </plurals>
+</resources>

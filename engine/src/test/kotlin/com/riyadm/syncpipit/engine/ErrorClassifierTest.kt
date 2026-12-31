@@ -49,6 +49,8 @@ class ErrorClassifierTest {
         ACCESS_DENIED to "api error AccessDenied: Access Denied",
         ACCESS_DENIED to "HTTP error 403 (403 Forbidden) returned body: \"\"",
         ACCESS_DENIED to "config failed to refresh token: Error: Auth Error\nCode: \"\"\nDescription: No code returned by remote server: access_denied",
+        // Not the account's sign-in: its other pairs must go on.
+        ACCESS_DENIED to "didn't find section in config file (\"pair_1\")",
         ACCESS_DENIED to "no name in this folder could be decrypted: wrong password, or the folder holds unencrypted files",
 
         // Limits
@@ -75,6 +77,7 @@ class ErrorClassifierTest {
         FILE_TOO_LARGE to "api error EntityTooLarge: Your proposed upload exceeds the maximum allowed object size.",
 
         // Files and folders
+        FILE_CHANGED to "another file appeared under this name",
         REMOTE_FOLDER_MISSING to "directory not found",
         REMOTE_FOLDER_MISSING to "object not found",
         REMOTE_FOLDER_MISSING to "couldn't initialize SMB: response error: {Network Name Not Found} The specified share name cannot be found on the remote server.",

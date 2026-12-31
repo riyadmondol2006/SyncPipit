@@ -17,12 +17,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.syncpipit.core.model.ThemeMode
 import com.riyadm.syncpipit.nav.AppNav
 import com.riyadm.syncpipit.nav.Route
+import com.riyadm.syncpipit.nav.requestedRoute
 import com.riyadm.syncpipit.sync.service.SyncNotifications
 import com.riyadm.syncpipit.ui.lock.LockGate
 import com.riyadm.syncpipit.ui.theme.SyncPipitTheme
 import com.riyadm.syncpipit.ui.theme.isDark
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 
 class MainActivity : AppCompatActivity() {
@@ -37,7 +37,7 @@ class MainActivity : AppCompatActivity() {
         app.onLaunch(intent)
         val container = app.container
         // After a restore the back stack already holds the requested screen.
-        if (savedInstanceState == null) requested.value = routeIn(intent)
+        if (savedInstanceState == null) requested.value = routeIn(intent, container)
 
         var ready = false
         splash.setKeepOnScreenCondition { !ready }
@@ -67,7 +67,7 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        routeIn(intent)?.let { requested.value = it }
+        routeIn(intent, (application as SyncPipitApp).container)?.let { requested.value = it }
     }
 
     /** Android draws the splash screen before any of our code runs; this tells it which colours to use next time. */
@@ -94,17 +94,8 @@ class MainActivity : AppCompatActivity() {
             .setAction(Intent.ACTION_VIEW)
             .putExtra(EXTRA_ROUTE, Json.encodeToString(Route.serializer(), route))
 
-        /** The activity is exported, so the extra can hold anything; what is not one of our routes is ignored. */
-        private fun routeIn(intent: Intent): Route? {
-            // Notifications about a sync only know its pair.
-            val route = intent.getStringExtra(EXTRA_ROUTE) ?: return intent.getStringExtra(SyncNotifications.EXTRA_PAIR_ID)?.let(Route::PairDetail)
-            return try {
-                Json.decodeFromString(Route.serializer(), route)
-            } catch (_: SerializationException) {
-                null
-            } catch (_: IllegalArgumentException) {
-                null
-            }
-        }
+        /** Notifications about a sync only name its pair. */
+        private fun routeIn(intent: Intent, app: AppContainer): Route? =
+            requestedRoute(intent.getStringExtra(EXTRA_ROUTE), app.connector.providers.map { it.id }) ?: intent.getStringExtra(SyncNotifications.EXTRA_PAIR_ID)?.let(Route::PairDetail)
     }
 }

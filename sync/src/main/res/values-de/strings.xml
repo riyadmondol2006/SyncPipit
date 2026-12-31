@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_channel_syncing">Synchronisierung</string>
+    <string name="sync_channel_syncing_about">Fortschritt beim Kopieren von Dateien</string>
+    <string name="sync_channel_watching">Überwachung</string>
+    <string name="sync_channel_watching_about">Wird angezeigt, während Ordner auf neue Dateien überwacht werden oder die Synchronisierung auf WLAN oder Ladegerät wartet. Du kannst sie ausschalten.</string>
+    <string name="sync_channel_results">Ergebnisse</string>
+    <string name="sync_channel_results_about">Was eine beendete Synchronisierung geändert hat</string>
+    <string name="sync_channel_problems">Probleme</string>
+    <string name="sync_channel_problems_about">Fehlschläge, Konflikte und Löschungen, die auf deine Entscheidung warten</string>
+    <string name="sync_channel_updates">Updates</string>
+    <string name="sync_channel_updates_about">Neue Versionen von SyncPipit</string>
+    <string name="sync_syncing">Synchronisierung läuft</string>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_syncing_pair">%1$s wird synchronisiert</string>
+    <string name="sync_phase_starting">Vorbereitung</string>
+    <string name="sync_phase_waking">Server wird geweckt</string>
+    <string name="sync_phase_looking">Suche nach Änderungen</string>
+    <string name="sync_phase_stopping">Wird gestoppt</string>
+    <!-- The quantity is the total. -->
+    <plurals name="sync_progress">
+        <item quantity="one">%1$d von %2$d Datei</item>
+        <item quantity="other">%1$d von %2$d Dateien</item>
+    </plurals>
+    <!-- %3$s: amount of data, e.g. 3.4 MB -->
+    <plurals name="sync_progress_speed">
+        <item quantity="one">%1$d von %2$d Datei, %3$s pro Sekunde</item>
+        <item quantity="other">%1$d von %2$d Dateien, %3$s pro Sekunde</item>
+    </plurals>
+    <string name="sync_action_stop">Stoppen</string>
+    <plurals name="sync_waiting_pairs">
+        <item quantity="one">%1$d weiteres wartet</item>
+        <item quantity="other">%1$d weitere warten</item>
+    </plurals>
+    <plurals name="sync_watching_folders">
+        <item quantity="one">%1$d Ordner wird überwacht</item>
+        <item quantity="other">%1$d Ordner werden überwacht</item>
+    </plurals>
+    <string name="sync_watching_text">Neue Dateien werden hochgeladen, sobald sie gespeichert sind</string>
+    <string name="sync_waiting_title">Synchronisierung wartet</string>
+    <string name="sync_waiting_text">Sie startet, sobald Netzwerk- und Akkubedingungen erfüllt sind</string>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_held_title">%1$s braucht deine Entscheidung</string>
+    <plurals name="sync_held_deletes">
+        <item quantity="one">Die Synchronisierung würde %1$d Datei löschen. Es wurde nichts gelöscht. Prüfe die Liste, bevor es weitergeht.</item>
+        <item quantity="other">Die Synchronisierung würde %1$d Dateien löschen. Es wurde nichts gelöscht. Prüfe die Liste, bevor es weitergeht.</item>
+    </plurals>
+    <string name="sync_held_empty">Eine Seite ist plötzlich leer. Es wurde nichts gelöscht. Prüfe beide Ordner, bevor die Synchronisierung weitergeht.</string>
+    <string name="sync_held_review">Die erste Synchronisierung würde jetzt vorhandene Dateien löschen oder ersetzen. Prüfe die Liste, bevor es weitergeht.</string>
+    <plurals name="sync_conflicts_title">
+        <item quantity="one">%1$d Datei wurde auf beiden Seiten geändert</item>
+        <item quantity="other">%1$d Dateien wurden auf beiden Seiten geändert</item>
+    </plurals>
+    <string name="sync_conflicts_text">In %1$s. Keine Version ging verloren. Öffne die App, um sie zu sehen.</string>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_done_title">%1$s synchronisiert</string>
+    <plurals name="sync_uploaded">
+        <item quantity="one">%1$d Datei hochgeladen</item>
+        <item quantity="other">%1$d Dateien hochgeladen</item>
+    </plurals>
+    <plurals name="sync_downloaded">
+        <item quantity="one">%1$d Datei heruntergeladen</item>
+        <item quantity="other">%1$d Dateien heruntergeladen</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">%1$d Datei gelöscht</item>
+        <item quantity="other">%1$d Dateien gelöscht</item>
+    </plurals>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_failed_title">%1$s konnte nicht synchronisiert werden</string>
+    <!-- %2$s: name of a folder pair -->
+    <plurals name="sync_partial_title">
+        <item quantity="one">%1$d Datei in %2$s nicht synchronisiert</item>
+        <item quantity="other">%1$d Dateien in %2$s nicht synchronisiert</item>
+    </plurals>
+    <string name="sync_stale_title">%1$s wurde länger nicht synchronisiert</string>
+    <plurals name="sync_stale_text">
+        <item quantity="one">Die letzte vollständige Synchronisierung war vor %1$d Tag. Öffne die App, um zu sehen, was sie aufhält.</item>
+        <item quantity="other">Die letzte vollständige Synchronisierung war vor %1$d Tagen. Öffne die App, um zu sehen, was sie aufhält.</item>
+    </plurals>
+    <string name="sync_error_no_network">Es gab keine Netzwerkverbindung. Die nächste Synchronisierung versucht es erneut.</string>
+    <string name="sync_error_unreachable">Der Server hat nicht geantwortet. Prüfe, ob er an ist und von diesem Netzwerk erreichbar ist.</string>
+    <string name="sync_error_sign_in">Die Anmeldung ist abgelaufen. Verbinde das Konto neu, um weiter zu synchronisieren.</string>
+    <string name="sync_error_denied">Zugriff verweigert. Prüfe die Berechtigungen des Ordners und des Kontos.</string>
+    <string name="sync_error_quota">Das Konto ist voll. Schaffe dort Platz oder ändere den Tarif und synchronisiere dann erneut.</string>
+    <string name="sync_error_device_full">Dieses Gerät ist fast voll. Schaffe Platz und synchronisiere dann erneut.</string>
+    <string name="sync_error_rate">Der Dienst hat um eine Pause gebeten. Die nächste Synchronisierung versucht es erneut.</string>
+    <string name="sync_error_local_missing">Der Ordner auf diesem Gerät fehlt. Liegt er auf einer SD-Karte oder einem USB-Laufwerk, schließ sie wieder an. Es wurde nichts gelöscht.</string>
+    <string name="sync_error_remote_missing">Der Remote-Ordner fehlt. Erstelle ihn neu oder wähle einen anderen. Es wurde nichts gelöscht.</string>
+    <string name="sync_error_not_writable">In den Ordner auf diesem Gerät kann nicht geschrieben werden.</string>
+    <string name="sync_error_permission">SyncPipit darf deine Dateien nicht lesen. Erlaube in den Einstellungen den Zugriff auf alle Dateien.</string>
+    <string name="sync_error_identity">Die Identität des Servers konnte nicht bestätigt werden oder hat sich geändert. Verbinde das Konto neu, um sie zu prüfen.</string>
+    <string name="sync_error_server">Der Server hat einen Fehler gemeldet. Die nächste Synchronisierung versucht es erneut.</string>
+    <string name="sync_error_other">Öffne die App, um zu sehen, was passiert ist.</string>
+</resources>

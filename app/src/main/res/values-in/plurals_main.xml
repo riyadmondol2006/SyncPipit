@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="fmt_minutes_ago">
+        <item quantity="other">%1$d mnt lalu</item>
+    </plurals>
+    <plurals name="fmt_hours_ago">
+        <item quantity="other">%1$d jam lalu</item>
+    </plurals>
+    <plurals name="fmt_days_ago">
+        <item quantity="other">%1$d hari lalu</item>
+    </plurals>
+    <plurals name="fmt_in_minutes">
+        <item quantity="other">dalam %1$d mnt</item>
+    </plurals>
+    <plurals name="fmt_in_hours">
+        <item quantity="other">dalam %1$d jam</item>
+    </plurals>
+    <plurals name="fmt_in_days">
+        <item quantity="other">dalam %1$d hari</item>
+    </plurals>
+    <plurals name="home_attention_text">
+        <item quantity="other">%1$d hal perlu jawaban Anda.</item>
+    </plurals>
+    <!-- %2$s is the reason, for example "Waiting for Wi-Fi" -->
+    <plurals name="home_partly_waiting">
+        <item quantity="other">%1$d pasangan folder dijeda: %2$s</item>
+    </plurals>
+    <plurals name="home_show_more">
+        <item quantity="other">Tampilkan %1$d lagi</item>
+    </plurals>
+    <!-- %1$s is a folder pair, %2$d how many come after it -->
+    <plurals name="home_then_more">
+        <item quantity="other">Lalu: %1$s dan %2$d lainnya</item>
+    </plurals>
+    <plurals name="card_conflicts_title">
+        <item quantity="other">%1$d file punya dua versi</item>
+    </plurals>
+    <plurals name="card_failed_files">
+        <item quantity="other">%1$d file tidak bisa disinkronkan.</item>
+    </plurals>
+    <plurals name="held_mass_delete">
+        <item quantity="other">Sinkronisasi berikutnya akan menghapus %1$d file, lebih banyak dari biasanya. Tidak ada yang dihapus sampai Anda memutuskan.</item>
+    </plurals>
+    <plurals name="held_source_empty">
+        <item quantity="other">Satu sisi tiba-tiba terlihat kosong. Sinkronisasi akan menghapus %1$d file di sisi lain. Tidak ada yang dihapus sampai Anda memutuskan.</item>
+    </plurals>
+    <plurals name="status_conflicts">
+        <item quantity="other">%1$d konflik</item>
+    </plurals>
+    <plurals name="status_files_failed">
+        <item quantity="other">%1$d file gagal</item>
+    </plurals>
+    <plurals name="sum_uploaded">
+        <item quantity="other">%1$d diunggah</item>
+    </plurals>
+    <plurals name="sum_downloaded">
+        <item quantity="other">%1$d diunduh</item>
+    </plurals>
+    <plurals name="sum_deleted">
+        <item quantity="other">%1$d dihapus</item>
+    </plurals>
+    <plurals name="editor_delay_days">
+        <item quantity="other">Tunggu %1$d hari</item>
+    </plurals>
+    <plurals name="files_patterns">
+        <item quantity="other">%1$d pola</item>
+    </plurals>
+    <plurals name="find_password_short">
+        <item quantity="other">Gunakan minimal %1$d karakter untuk sandi.</item>
+    </plurals>
+    <plurals name="sched_every_minutes">
+        <item quantity="other">Setiap %1$d menit</item>
+    </plurals>
+    <plurals name="sched_every_hours">
+        <item quantity="other">Setiap %1$d jam</item>
+    </plurals>
+    <plurals name="sched_every_days">
+        <item quantity="other">Setiap %1$d hari</item>
+    </plurals>
+    <plurals name="preview_same">
+        <item quantity="other">%1$d file sudah sama</item>
+    </plurals>
+    <plurals name="preview_delete_device">
+        <item quantity="other">%1$d file akan dihapus di perangkat ini.</item>
+    </plurals>
+    <plurals name="preview_delete_remote">
+        <item quantity="other">%1$d file akan dihapus di remote.</item>
+    </plurals>
+    <plurals name="conflicts_bulk_title">
+        <item quantity="other">Selesaikan %1$d konflik?</item>
+    </plurals>
+    <plurals name="trash_count">
+        <item quantity="other">%1$d file</item>
+    </plurals>
+    <plurals name="trash_text">
+        <item quantity="other">File yang dihapus atau diganti oleh sinkronisasi. Disimpan selama %1$d hari.</item>
+    </plurals>
+    <plurals name="trash_delete_title">
+        <item quantity="other">Hapus %1$d salinan?</item>
+    </plurals>
+</resources>

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="fmt_minutes_ago">
+        <item quantity="one">%1$d মিনিট আগে</item>
+        <item quantity="other">%1$d মিনিট আগে</item>
+    </plurals>
+    <plurals name="fmt_hours_ago">
+        <item quantity="one">%1$d ঘণ্টা আগে</item>
+        <item quantity="other">%1$d ঘণ্টা আগে</item>
+    </plurals>
+    <plurals name="fmt_days_ago">
+        <item quantity="one">%1$d দিন আগে</item>
+        <item quantity="other">%1$d দিন আগে</item>
+    </plurals>
+    <plurals name="fmt_in_minutes">
+        <item quantity="one">%1$d মিনিট পর</item>
+        <item quantity="other">%1$d মিনিট পর</item>
+    </plurals>
+    <plurals name="fmt_in_hours">
+        <item quantity="one">%1$d ঘণ্টা পর</item>
+        <item quantity="other">%1$d ঘণ্টা পর</item>
+    </plurals>
+    <plurals name="fmt_in_days">
+        <item quantity="one">%1$d দিন পর</item>
+        <item quantity="other">%1$d দিন পর</item>
+    </plurals>
+    <plurals name="home_attention_text">
+        <item quantity="one">%1$dটি বিষয়ে আপনার সিদ্ধান্ত দরকার।</item>
+        <item quantity="other">%1$dটি বিষয়ে আপনার সিদ্ধান্ত দরকার।</item>
+    </plurals>
+    <!-- %2$s is the reason, for example "Waiting for Wi-Fi" -->
+    <plurals name="home_partly_waiting">
+        <item quantity="one">%1$dটি ফোল্ডার জোড়া বিরতিতে: %2$s</item>
+        <item quantity="other">%1$dটি ফোল্ডার জোড়া বিরতিতে: %2$s</item>
+    </plurals>
+    <plurals name="home_show_more">
+        <item quantity="one">আরও %1$dটি দেখান</item>
+        <item quantity="other">আরও %1$dটি দেখান</item>
+    </plurals>
+    <!-- %1$s is a folder pair, %2$d how many come after it -->
+    <plurals name="home_then_more">
+        <item quantity="one">এরপর: %1$s এবং আরও %2$dটি</item>
+        <item quantity="other">এরপর: %1$s এবং আরও %2$dটি</item>
+    </plurals>
+    <plurals name="card_conflicts_title">
+        <item quantity="one">%1$dটি ফাইলের দুটি ভার্সন আছে</item>
+        <item quantity="other">%1$dটি ফাইলের দুটি করে ভার্সন আছে</item>
+    </plurals>
+    <plurals name="card_failed_files">
+        <item quantity="one">%1$dটি ফাইল সিঙ্ক করা যায়নি।</item>
+        <item quantity="other">%1$dটি ফাইল সিঙ্ক করা যায়নি।</item>
+    </plurals>
+    <plurals name="held_mass_delete">
+        <item quantity="one">পরের সিঙ্ক %1$dটি ফাইল মুছবে, যা স্বাভাবিকের চেয়ে বেশি। আপনি সিদ্ধান্ত না দেওয়া পর্যন্ত কিছুই মোছা হবে না।</item>
+        <item quantity="other">পরের সিঙ্ক %1$dটি ফাইল মুছবে, যা স্বাভাবিকের চেয়ে বেশি। আপনি সিদ্ধান্ত না দেওয়া পর্যন্ত কিছুই মোছা হবে না।</item>
+    </plurals>
+    <plurals name="held_source_empty">
+        <item quantity="one">হঠাৎ এক পাশ খালি দেখাচ্ছে। সিঙ্ক করলে অন্য পাশের %1$dটি ফাইল মুছে যাবে। আপনি সিদ্ধান্ত না দেওয়া পর্যন্ত কিছুই মোছা হবে না।</item>
+        <item quantity="other">হঠাৎ এক পাশ খালি দেখাচ্ছে। সিঙ্ক করলে অন্য পাশের %1$dটি ফাইল মুছে যাবে। আপনি সিদ্ধান্ত না দেওয়া পর্যন্ত কিছুই মোছা হবে না।</item>
+    </plurals>
+    <plurals name="status_conflicts">
+        <item quantity="one">%1$dটি কনফ্লিক্ট</item>
+        <item quantity="other">%1$dটি কনফ্লিক্ট</item>
+    </plurals>
+    <plurals name="status_files_failed">
+        <item quantity="one">%1$dটি ফাইল ব্যর্থ</item>
+        <item quantity="other">%1$dটি ফাইল ব্যর্থ</item>
+    </plurals>
+    <plurals name="sum_uploaded">
+        <item quantity="one">%1$dটি আপলোড</item>
+        <item quantity="other">%1$dটি আপলোড</item>
+    </plurals>
+    <plurals name="sum_downloaded">
+        <item quantity="one">%1$dটি ডাউনলোড</item>
+        <item quantity="other">%1$dটি ডাউনলোড</item>
+    </plurals>
+    <plurals name="sum_deleted">
+        <item quantity="one">%1$dটি মোছা</item>
+        <item quantity="other">%1$dটি মোছা</item>
+    </plurals>
+    <plurals name="editor_delay_days">
+        <item quantity="one">%1$d দিন অপেক্ষা</item>
+        <item quantity="other">%1$d দিন অপেক্ষা</item>
+    </plurals>
+    <plurals name="files_patterns">
+        <item quantity="one">%1$dটি প্যাটার্ন</item>
+        <item quantity="other">%1$dটি প্যাটার্ন</item>
+    </plurals>
+    <plurals name="find_password_short">
+        <item quantity="one">পাসওয়ার্ডে অন্তত %1$dটি অক্ষর ব্যবহার করুন।</item>
+        <item quantity="other">পাসওয়ার্ডে অন্তত %1$dটি অক্ষর ব্যবহার করুন।</item>
+    </plurals>
+    <plurals name="sched_every_minutes">
+        <item quantity="one">প্রতি %1$d মিনিটে</item>
+        <item quantity="other">প্রতি %1$d মিনিটে</item>
+    </plurals>
+    <plurals name="sched_every_hours">
+        <item quantity="one">প্রতি %1$d ঘণ্টায়</item>
+        <item quantity="other">প্রতি %1$d ঘণ্টায়</item>
+    </plurals>
+    <plurals name="sched_every_days">
+        <item quantity="one">প্রতি %1$d দিনে</item>
+        <item quantity="other">প্রতি %1$d দিনে</item>
+    </plurals>
+    <plurals name="preview_same">
+        <item quantity="one">%1$dটি ফাইল আগে থেকেই একই</item>
+        <item quantity="other">%1$dটি ফাইল আগে থেকেই একই</item>
+    </plurals>
+    <plurals name="preview_delete_device">
+        <item quantity="one">এই ডিভাইস থেকে %1$dটি ফাইল মোছা হবে।</item>
+        <item quantity="other">এই ডিভাইস থেকে %1$dটি ফাইল মোছা হবে।</item>
+    </plurals>
+    <plurals name="preview_delete_remote">
+        <item quantity="one">রিমোট থেকে %1$dটি ফাইল মোছা হবে।</item>
+        <item quantity="other">রিমোট থেকে %1$dটি ফাইল মোছা হবে।</item>
+    </plurals>
+    <plurals name="conflicts_bulk_title">
+        <item quantity="one">%1$dটি কনফ্লিক্ট মীমাংসা করবেন?</item>
+        <item quantity="other">%1$dটি কনফ্লিক্ট মীমাংসা করবেন?</item>
+    </plurals>
+    <plurals name="trash_count">
+        <item quantity="one">%1$dটি ফাইল</item>
+        <item quantity="other">%1$dটি ফাইল</item>
+    </plurals>
+    <plurals name="trash_text">
+        <item quantity="one">সিঙ্ক যেসব ফাইল মুছেছে বা প্রতিস্থাপন করেছে। এগুলো %1$d দিন রাখা হয়।</item>
+        <item quantity="other">সিঙ্ক যেসব ফাইল মুছেছে বা প্রতিস্থাপন করেছে। এগুলো %1$d দিন রাখা হয়।</item>
+    </plurals>
+    <plurals name="trash_delete_title">
+        <item quantity="one">%1$dটি কপি মুছবেন?</item>
+        <item quantity="other">%1$dটি কপি মুছবেন?</item>
+    </plurals>
+</resources>

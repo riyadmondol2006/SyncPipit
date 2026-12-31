@@ -2,7 +2,7 @@
   "formatVersion": 1,
   "database": {
     "version": 1,
-    "identityHash": "973738480e3a6e5f9376c2a0030eef4a",
+    "identityHash": "9c41b43f798046c64201153373ab596e",
     "entities": [
       {
         "tableName": "accounts",
@@ -503,7 +503,7 @@
       },
       {
         "tableName": "trash",
-        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `pairId` TEXT NOT NULL, `onDevice` INTEGER NOT NULL, `originalPath` TEXT NOT NULL, `trashPath` TEXT NOT NULL, `size` INTEGER NOT NULL, `removedAt` INTEGER NOT NULL, `replaced` INTEGER NOT NULL)",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `pairId` TEXT NOT NULL, `onDevice` INTEGER NOT NULL, `originalPath` TEXT NOT NULL, `trashPath` TEXT NOT NULL, `size` INTEGER NOT NULL, `removedAt` INTEGER NOT NULL, `replaced` INTEGER NOT NULL, `localRoot` TEXT NOT NULL, `accountId` TEXT NOT NULL, `remoteRoot` TEXT NOT NULL)",
         "fields": [
           {
             "fieldPath": "id",
@@ -552,6 +552,24 @@
             "columnName": "replaced",
             "affinity": "INTEGER",
             "notNull": true
+          },
+          {
+            "fieldPath": "localRoot",
+            "columnName": "localRoot",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "accountId",
+            "columnName": "accountId",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "remoteRoot",
+            "columnName": "remoteRoot",
+            "affinity": "TEXT",
+            "notNull": true
           }
         ],
         "primaryKey": {
@@ -584,7 +602,7 @@
     ],
     "setupQueries": [
       "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
-      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '973738480e3a6e5f9376c2a0030eef4a')"
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '9c41b43f798046c64201153373ab596e')"
     ]
   }
 }

@@ -2,15 +2,19 @@ package com.riyadm.syncpipit.data
 
 import androidx.room.withTransaction
 import com.riyadm.syncpipit.core.contract.AccountConnector
+import com.riyadm.syncpipit.core.contract.BackupException
 import com.riyadm.syncpipit.core.contract.BackupManager
+import com.riyadm.syncpipit.core.contract.BackupProblem
 import com.riyadm.syncpipit.core.contract.BackupSummary
 import com.riyadm.syncpipit.core.contract.SecretStore
 import com.riyadm.syncpipit.core.contract.SettingsRepository
 import com.riyadm.syncpipit.core.model.AccountStatus
 import com.riyadm.syncpipit.core.model.LockSettings
+import com.riyadm.syncpipit.core.model.SyncException
 import com.riyadm.syncpipit.data.db.SyncDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
 
@@ -21,6 +25,7 @@ class JsonBackupManager internal constructor(
     private val settings: SettingsRepository,
     private val secrets: SecretStore,
     private val connector: AccountConnector,
+    private val appFolder: File,
     private val now: () -> Long = System::currentTimeMillis,
 ) : BackupManager {
 
@@ -44,15 +49,19 @@ class JsonBackupManager internal constructor(
         out.flush()
     }
 
-    override suspend fun inspect(input: InputStream) = withContext(Dispatchers.IO) { BackupFile.read(input).summary() }
+    override suspend fun inspect(input: InputStream) = withContext(Dispatchers.IO) { read(input).summary() }
 
     override suspend fun restore(input: InputStream, password: String?) = withContext(Dispatchers.IO) {
         // Everything is read and decrypted before anything is changed.
-        val file = BackupFile.read(input)
+        val file = read(input)
         val sealed = if (password != null && file.sealed != null) file.unseal(password) else null
         if (sealed != null) {
-            connector.importConfig(sealed.engineConfig)
-            sealed.secrets.forEach { (name, value) -> secrets.put(name, value) }
+            try {
+                connector.importConfig(sealed.engineConfig)
+            } catch (e: SyncException) {
+                throw BackupException(BackupProblem.DAMAGED, e.message.orEmpty(), e)
+            }
+            file.secretsToRestore(sealed).forEach { (name, value) -> secrets.put(name, value) }
         }
         db.withTransaction {
             file.accounts.forEach { account ->
@@ -62,6 +71,12 @@ class JsonBackupManager internal constructor(
             file.pairs.forEach { pair ->
                 val options = (pair.options ?: file.settings.syncOptions).copy(autosync = false)
                 pairs.replace(pair.copy(reviewed = false, hold = null, options = options))
+            }
+            if (sealed != null) {
+                // Their account signs in as it did at the time of the backup, which may be to another place than now.
+                val accountIds = file.accounts.mapTo(HashSet()) { it.id }
+                val pairIds = file.pairs.mapTo(HashSet()) { it.id }
+                pairs.all().filter { it.accountId in accountIds && it.id !in pairIds }.forEach { pairs.startOver(it.id) }
             }
         }
         settings.update { current ->
@@ -73,6 +88,10 @@ class JsonBackupManager internal constructor(
             )
         }
         file.summary()
+    }
+
+    private fun read(input: InputStream) = BackupFile.read(input, connector.providers.map { it.id }).also {
+        if (it.syncs(appFolder)) throw BackupException(BackupProblem.DAMAGED, "A folder pair of this backup leads into the app's own folder")
     }
 
     private fun BackupFile.summary() = BackupSummary(accounts.size, pairs.size, createdAt, sealed != null)

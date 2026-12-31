@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accounts -->
+    <string name="accounts_title">खाते</string>
+    <string name="accounts_add">खाता जोड़ें</string>
+    <string name="accounts_empty">कोई स्टोरेज कनेक्ट नहीं</string>
+    <string name="accounts_empty_text">सिंक की जगह के लिए कोई क्लाउड सेवा, अपना सर्वर या NAS कनेक्ट करें।</string>
+    <string name="account_connected">कनेक्ट है</string>
+    <string name="account_sign_in">साइन इन ज़रूरी</string>
+    <string name="account_unreachable">पहुंच नहीं हो रही</string>
+    <string name="account_reconnect">फिर कनेक्ट करें</string>
+    <string name="quota_used">%1$s इस्तेमाल हुआ</string>
+    <string name="quota_used_of">%2$s में से %1$s इस्तेमाल</string>
+    <string name="quota_nearly_full">लगभग भर गया: %2$s में से %1$s बचा</string>
+    <string name="drag_to_sort">क्रम बदलने के लिए खींचें</string>
+    <string name="move_up">ऊपर ले जाएं</string>
+    <string name="move_down">नीचे ले जाएं</string>
+
+    <!-- One account -->
+    <string name="account_title">खाता</string>
+    <string name="account_sign_in_text">साइन-इन की अवधि खत्म हो गई है या उसे वापस ले लिया गया है। सिंक जारी रखने के लिए फिर कनेक्ट करें। आपकी फ़ोल्डर जोड़ियां वैसी ही रहेंगी।</string>
+    <string name="account_name">नाम</string>
+    <string name="account_change_sign_in">फिर साइन इन करें</string>
+    <string name="account_change_sign_in_summary">नया पासवर्ड, दूसरा उपयोगकर्ता या दूसरा सर्वर पता</string>
+    <string name="account_connection">कनेक्शन</string>
+    <string name="account_wifi">सिर्फ़ इन वाई-फ़ाई नेटवर्क पर कनेक्ट करें</string>
+    <string name="account_wifi_any">कहीं भी</string>
+    <string name="smart_changes">बदलावों की झटपट जांच</string>
+    <string name="smart_changes_summary">हर फ़ोल्डर की सूची बनाने के बजाय सेवा से पूछता है कि क्या बदला। अगर बदलाव छूट रहे हों, तो इसे बंद करें।</string>
+    <string name="account_pairs">फ़ोल्डर जोड़ियां</string>
+    <string name="account_whole">खाते का सब कुछ</string>
+    <string name="account_new_pair">नई फ़ोल्डर जोड़ी</string>
+    <string name="account_remove">खाता हटाएं</string>
+    <string name="account_remove_title">%1$s हटाएं?</string>
+    <plurals name="account_remove_pairs">
+        <item quantity="one">इसके साथ यह फ़ोल्डर जोड़ी भी हटेगी: %1$s</item>
+        <item quantity="other">इसके साथ ये फ़ोल्डर जोड़ियां भी हटेंगी: %1$s</item>
+    </plurals>
+    <string name="account_remove_files">कोई फ़ाइल नहीं मिटाई जाती, न इस डिवाइस पर, न रिमोट पर।</string>
+    <string name="account_remove_encrypted">इनमें से कम से कम एक जोड़ी एन्क्रिप्टेड है। उसके पासवर्ड के बिना रिमोट की फ़ाइलें पढ़ी नहीं जा सकतीं। पक्का करें कि आपने पासवर्ड लिख रखा है।</string>
+    <string name="account_remove_action">हटाएं</string>
+    <string name="account_remove_failed">साइन-इन की जानकारी मिटाई नहीं जा सकी, इसलिए खाता रखा गया है। फिर कोशिश करें।</string>
+
+    <!-- Wake-on-LAN -->
+    <string name="wake_title">Wake-on-LAN</string>
+    <string name="wake_switch">सिंक से पहले सर्वर को जगाएं</string>
+    <string name="wake_summary">सोने वाले NAS या कंप्यूटर के लिए</string>
+    <string name="wake_mac">हार्डवेयर (MAC) पता</string>
+    <string name="wake_mac_help">12 अंक और अक्षर, जैसे 00:1A:2B:3C:4D:5E</string>
+    <string name="wake_broadcast">ब्रॉडकास्ट पता</string>
+    <string name="wake_broadcast_help">ज़्यादातर घरों में 255.255.255.255 काम करता है। दूसरे सबनेट के लिए उसका अपना पता डालें, जैसे 192.168.2.255।</string>
+    <string name="wake_wait">जगाने के बाद इंतज़ार</string>
+    <string name="wake_test">टेस्ट भेजें</string>
+    <string name="wake_sent">वेक-अप पैकेट भेजा गया</string>
+    <string name="wake_failed">भेजा नहीं जा सका। क्या आप वाई-फ़ाई पर हैं?</string>
+    <string name="wake_note">सर्वर की अपनी सेटिंग में भी Wake-on-LAN चालू होना चाहिए।</string>
+
+    <!-- Choosing a service -->
+    <string name="choose_title">सेवा चुनें</string>
+    <string name="choose_search">सेवाएं खोजें</string>
+    <string name="choose_clear">खोज हटाएं</string>
+    <string name="choose_none">“%1$s” के लिए कुछ नहीं मिला</string>
+    <string name="choose_none_text">कई सेवाएं आम प्रोटोकॉल भी इस्तेमाल करती हैं। WebDAV, SFTP या S3 आज़माएं।</string>
+    <string name="group_cloud">क्लाउड सेवाएं</string>
+    <string name="group_self_hosted">आपका अपना क्लाउड</string>
+    <string name="group_network">सर्वर और NAS</string>
+    <string name="group_object">ऑब्जेक्ट स्टोरेज</string>
+    <string name="beta">बीटा</string>
+
+    <!-- Connecting -->
+    <string name="connect_title">स्टोरेज कनेक्ट करें</string>
+    <string name="reconnect_title">फिर साइन इन करें</string>
+    <string name="connect_beta">%1$s के पास दूसरे ऐप के लिए कोई आधिकारिक इंटरफ़ेस नहीं है। यह कनेक्शन काम करता है, पर सेवा में कुछ बदलने पर बंद हो सकता है। ज़रूरी फ़ाइलों की एक और कॉपी रखें।</string>
+    <string name="connect_oauth_text">आप सेवा की वेबसाइट पर साइन इन करते हैं। SyncPipit आपका पासवर्ड कभी नहीं देखता।</string>
+    <string name="connect_advanced">उन्नत</string>
+    <string name="connect_action">कनेक्ट करें</string>
+    <string name="connect_continue_browser">ब्राउज़र में जारी रखें</string>
+    <string name="connect_check_fields">चिह्नित फ़ील्ड जांचें।</string>
+    <string name="connect_keep_secret">सेव किया हुआ रखने के लिए खाली छोड़ें।</string>
+    <string name="connect_working">कनेक्ट हो रहा है…</string>
+    <string name="connect_channel">साइन-इन</string>
+    <string name="connect_channel_description">ब्राउज़र में किसी सेवा में साइन इन करते समय दिखती है</string>
+    <string name="connect_notification_title">%1$s में साइन इन हो रहा है</string>
+    <string name="connect_notification_text">ब्राउज़र में पूरा करके वापस आएं।</string>
+    <string name="connect_finished_title">%1$s से जवाब मिला</string>
+    <string name="connect_finished_text">SyncPipit में आगे बढ़ने के लिए टैप करें।</string>
+    <string name="problem_required">यह ज़रूरी है।</string>
+    <string name="problem_port">पोर्ट 1 से 65535 के बीच की संख्या होती है।</string>
+    <string name="problem_host">सिर्फ़ नाम या IP पता, बिना स्लैश या खाली जगह के।</string>
+    <string name="problem_url">यह वेब पता नहीं है।</string>
+    <string name="problem_unencrypted">यह पता एन्क्रिप्टेड नहीं है। https इस्तेमाल करें, या “उन्नत” में बिना एन्क्रिप्शन वाले http की अनुमति दें।</string>
+    <string name="key_file_choose">फ़ाइल चुनें</string>
+    <string name="key_file_change">फ़ाइल बदलें</string>
+
+    <!-- Sign-in steps -->
+    <string name="browser_title">ब्राउज़र में जारी रखें</string>
+    <string name="browser_text">%1$s में साइन इन करें और ऐक्सेस की अनुमति दें। इसके बाद यह स्क्रीन अपने-आप आगे बढ़ेगी।</string>
+    <string name="browser_again">फिर खोलें</string>
+    <string name="browser_other">क्या साइन-इन अटक गया है? यह पता इस डिवाइस के किसी दूसरे ब्राउज़र में कॉपी करें:</string>
+    <string name="browser_copy">पता कॉपी करें</string>
+    <string name="identity_ssh_title">क्या आप इस सर्वर को जानते हैं?</string>
+    <string name="identity_ssh_text">आप पहली बार %1$s से कनेक्ट कर रहे हैं। इस फ़िंगरप्रिंट का मिलान अपने सर्वर पर दिखने वाले फ़िंगरप्रिंट से करें। अगर दोनों मेल खाते हैं, तो कोई बीच में नहीं सुन रहा।</string>
+    <string name="identity_cert_title">अनजान सर्टिफ़िकेट</string>
+    <string name="identity_cert_text">%1$s ऐसा सर्टिफ़िकेट इस्तेमाल करता है जिसकी कोई सार्वजनिक संस्था पुष्टि नहीं करती। घरेलू सर्वर के लिए यह आम है। फ़िंगरप्रिंट का मिलान सर्वर की सेटिंग वाले फ़िंगरप्रिंट से करें।</string>
+    <string name="identity_changed_title">सर्वर की पहचान बदल गई है</string>
+    <string name="identity_changed_text">%1$s पिछली बार से अलग फ़िंगरप्रिंट दिखा रहा है।</string>
+    <string name="identity_changed_warning">कोई आपका पासवर्ड और फ़ाइलें पढ़ने के लिए आपके सर्वर का रूप धर सकता है। आगे तभी बढ़ें जब आपको कारण पता हो, जैसे सर्वर दोबारा इंस्टॉल हुआ हो या सर्टिफ़िकेट नया हुआ हो।</string>
+    <string name="identity_changed_confirm">मुझे पता है कि यह क्यों बदला</string>
+    <string name="identity_fingerprint">फ़िंगरप्रिंट</string>
+    <string name="identity_trust">भरोसा करें और आगे बढ़ें</string>
+    <string name="identity_trust_new">नई पहचान पर भरोसा करें</string>
+    <string name="identity_reject">कनेक्ट न करें</string>
+    <string name="code_title">एक और चरण</string>
+    <string name="code_text">अपने ऑथेंटिकेटर ऐप या मिले संदेश वाला कोड डालें।</string>
+    <string name="code_field">कोड</string>
+    <string name="choose_drive">चुनें कि क्या कनेक्ट करना है</string>
+    <string name="done_title">%1$s कनेक्ट हो गया</string>
+    <string name="done_reconnected">%1$s फिर से कनेक्ट हो गया</string>
+    <string name="done_moved">यह खाता अब पहले से अलग जगह पर जाता है। इसकी फ़ोल्डर जोड़ियों का नए सिरे से मिलान होगा। ऑटोमैटिक सिंक आगे बढ़ने से पहले उनके प्रीव्यू देखें।</string>
+    <string name="done_text">अब चुनें कि किस फ़ोल्डर को इसके साथ सिंक में रखना है।</string>
+    <string name="done_create_pair">फ़ोल्डर जोड़ी बनाएं</string>
+    <string name="done_continue_setup">सेटअप जारी रखें</string>
+
+    <!-- Why connecting failed -->
+    <string name="failed_title">कनेक्ट नहीं हो सका</string>
+    <string name="failed_cancelled">साइन-इन रद्द किया गया</string>
+    <string name="failed_cancelled_text">कुछ नहीं बदला। आप कभी भी फिर से शुरू कर सकते हैं।</string>
+    <string name="failed_edit">जानकारी बदलें</string>
+    <string name="failed_details">तकनीकी जानकारी</string>
+    <string name="failed_offline">यह डिवाइस ऑफ़लाइन है। इंटरनेट से कनेक्ट करके फिर कोशिश करें।</string>
+    <string name="failed_host">यह पता नहीं मिला। वर्तनी जांचें।</string>
+    <string name="failed_host_lan">यह सर्वर नहीं मिला। नाम जांचें, और देखें कि यह डिवाइस उसी नेटवर्क पर है। नाम काम न करे तो IP पता आज़माएं।</string>
+    <string name="failed_timeout">सेवा जवाब नहीं दे रही। हो सकता है वह कुछ देर के लिए बंद हो। बाद में फिर कोशिश करें।</string>
+    <string name="failed_timeout_lan">सर्वर जवाब नहीं दे रहा। देखें कि वह चालू है, यह डिवाइस उसी नेटवर्क पर है, और पोर्ट सही है।</string>
+    <string name="failed_denied">सर्वर ने साइन-इन अस्वीकार कर दिया। उपयोगकर्ता नाम और पासवर्ड जांचें। दो-चरणों वाला साइन-इन चालू हो तो कुछ सेवाओं को ऐप पासवर्ड चाहिए।</string>
+    <string name="failed_denied_oauth">ऐक्सेस की अनुमति नहीं मिली। फिर साइन इन करें और पेज पर मांगी गई हर अनुमति की पुष्टि करें।</string>
+    <string name="failed_certificate">सर्वर का सर्टिफ़िकेट स्वीकार नहीं किया गया, इसलिए कुछ नहीं भेजा गया।</string>
+    <string name="failed_host_key">सर्वर की पहचान स्वीकार नहीं की गई, इसलिए कुछ नहीं भेजा गया।</string>
+    <string name="failed_rate_limited">बहुत ज़्यादा अनुरोधों के कारण %1$s उन्हें लौटा रहा है। कुछ मिनट इंतज़ार करें। अपनी client ID से ऐसा नहीं होता।</string>
+    <string name="failed_folder">साइन-इन हो गया, पर फ़ोल्डर या शेयर मौजूद नहीं है। उसका नाम जांचें।</string>
+    <string name="failed_server">%1$s ने अपनी तरफ़ की गड़बड़ी बताई है। बाद में फिर कोशिश करें।</string>
+    <string name="failed_unknown">कुछ अनपेक्षित हुआ। तकनीकी जानकारी में ज़्यादा पता चल सकता है।</string>
+    <string name="failed_local_network">Android, SyncPipit को आपके नेटवर्क के डिवाइस तक पहुंचने नहीं देता।</string>
+
+    <!-- Own OAuth client -->
+    <string name="own_client_title">अपनी client ID इस्तेमाल करें (वैकल्पिक)</string>
+    <string name="own_client_hint_google">बड़े फ़ोल्डर के लिए, और अप्रैल 2027 से सभी के लिए, इसकी सलाह दी जाती है</string>
+    <string name="own_client_active">आपकी अपनी client ID</string>
+    <string name="own_client_why">ऐप में पहले से मौजूद client ID के सभी उपयोगकर्ता उसकी सीमाएं आपस में बांटते हैं। अपनी ID पर सिर्फ़ आपके अनुरोध गिने जाते हैं। ज़्यादातर लोगों को इसकी ज़रूरत नहीं होती।</string>
+    <string name="own_client_why_google">Google एक ही client ID इस्तेमाल करने वाले सभी के अनुरोध गिनता है। अप्रैल 2027 से वह साझा ID की रफ़्तार बहुत घटा देगा, इसलिए सिंक में बहुत ज़्यादा समय लग सकता है या वह घंटों रुक सकता है। आपकी अपनी client ID मुफ़्त है, करीब दस मिनट लगते हैं, और सिर्फ़ आपके अनुरोध गिने जाते हैं।</string>
+    <string name="own_client_id">Client ID</string>
+    <string name="own_client_secret">Client secret</string>
+    <string name="own_client_how">कैसे पाएं</string>
+    <string name="own_client_open">%1$s खोलें</string>
+    <string name="own_client_redirect">Redirect पता</string>
+    <string name="own_client_scopes">अनुमतियां</string>
+    <string name="own_client_steps_google">Google Cloud console खोलें और एक project बनाएं। कोई भी नाम चलेगा।\nAPIs &amp; Services, Library में Google Drive API खोजें और उसे Enable करें।\nOAuth consent screen खोलें। ऐप का नाम और अपना ईमेल पता डालें, और audience में External चुनें।\nData access में नीचे दी गई तीन अनुमतियां जोड़ें।\nClients में Desktop app प्रकार का OAuth client बनाएं। उसकी ID और secret ऊपर के फ़ील्ड में कॉपी करें।\nAudience में Publish app चुनें। वरना Google 7 दिन बाद साइन-इन खत्म कर देता है।\nयहां से ब्राउज़र में आगे बढ़ें। Google चेतावनी देगा कि ऐप verified नहीं है। यह आपका अपना है: Advanced चुनें, फिर आगे बढ़ें।</string>
+    <string name="own_client_steps_microsoft">Azure portal में App registrations खोलें और नया registration बनाएं।\nखाते के प्रकार में कोई भी संगठन और निजी Microsoft खाते चुनें।\nRedirect address के लिए Web चुनें और नीचे दिया पता डालें।\nCertificates &amp; secrets में एक client secret बनाएं। उसका Value कॉपी करें, ID नहीं। यह ज़्यादा से ज़्यादा दो साल तक मान्य रहता है।\nAPI permissions, Microsoft Graph, Delegated में नीचे दी गई अनुमतियां जोड़ें।\nOverview पेज का Application ID ही client ID है।</string>
+    <string name="own_client_steps_dropbox">Dropbox App Console में एक ऐप बनाएं: Scoped access, Full Dropbox, कोई भी उपलब्ध नाम।\nPermissions में नीचे की प्रविष्टियों पर टिक लगाएं और Submit करें।\nSettings में नीचे दिया redirect address जोड़ें।\nApp key ही client ID है, और App secret ही client secret।</string>
+    <string name="own_client_steps_other">सेवा का developer या API पेज खोजें और वहां एक ऐप रजिस्टर करें।\nअगर redirect address मांगा जाए, तो नीचे वाला डालें।\nफ़ाइलें पढ़ने और लिखने की अनुमति दें।\nclient ID और client secret ऊपर के फ़ील्ड में कॉपी करें।</string>
+
+    <!-- Permissions -->
+    <string name="perm_title">अनुमतियां</string>
+    <string name="perm_allowed">अनुमति है</string>
+    <plurals name="perm_missing">
+        <item quantity="one">%1$d बाकी</item>
+        <item quantity="other">%1$d बाकी</item>
+    </plurals>
+    <string name="perm_files">इस डिवाइस की फ़ाइलें</string>
+    <string name="perm_files_why">आपके चुने फ़ोल्डर पढ़ने के लिए, और आपके स्टोरेज से आई फ़ाइलें सेव करने के लिए। SyncPipit कोई और फ़ाइल नहीं छूता।</string>
+    <string name="perm_files_without">इसके बिना कुछ भी सिंक नहीं हो सकता।</string>
+    <string name="perm_notify">सूचनाएं</string>
+    <string name="perm_notify_why">ताकि आपको बता सकें जब आपकी ज़रूरत हो, जैसे साइन-इन खत्म होना या टकराव।</string>
+    <string name="perm_notify_without">इसके बिना समस्याएं सिर्फ़ ऐप खोलने पर दिखती हैं।</string>
+    <string name="perm_battery">बैकग्राउंड में चलना</string>
+    <string name="perm_battery_why">पावर बचाने के लिए Android ऐप को सुला देता है। यह छूट मिलने पर SyncPipit स्क्रीन बंद होने पर भी समय पर सिंक कर पाता है।</string>
+    <string name="perm_battery_without">इसके बिना तय समय वाले सिंक घंटों देर से हो सकते हैं या बिल्कुल नहीं।</string>
+    <string name="perm_lan">आपके नेटवर्क के डिवाइस</string>
+    <string name="perm_lan_why">उसी वाई-फ़ाई पर NAS, होम सर्वर या कंप्यूटर तक पहुंचने के लिए।</string>
+    <string name="perm_lan_without">इसके बिना सिर्फ़ इंटरनेट वाला स्टोरेज काम करता है।</string>
+    <string name="perm_more">यह भी जान लें</string>
+    <string name="perm_location">वाई-फ़ाई के नाम</string>
+    <string name="perm_location_text">जगह की जानकारी का ऐक्सेस तभी मांगा जाता है जब आप सिंक को कुछ वाई-फ़ाई नेटवर्क तक सीमित करें।</string>
+    <string name="perm_maker_text">कुछ फ़ोन निर्माता Android के अलावा भी बैकग्राउंड ऐप बंद करते हैं।</string>
+    <string name="perm_note">आप हर अनुमति Android की सेटिंग में वापस ले सकते हैं।</string>
+
+    <!-- Introduction -->
+    <string name="onboarding_step">चरण %1$d/%2$d</string>
+    <string name="onboarding_skip">छोड़ें</string>
+    <string name="onboarding_start">शुरू करें</string>
+    <string name="onboarding_later">बाद में करें</string>
+    <string name="onboarding_welcome">अपने फ़ोल्डर अपने स्टोरेज से मिलाकर रखें</string>
+    <string name="onboarding_welcome_text">SyncPipit इस डिवाइस और आपके चुने क्लाउड, सर्वर या NAS के बीच फ़ोल्डर कॉपी करता है। एक दिशा में या दोनों में, अपने-आप।</string>
+    <string name="onboarding_direct">सीधे आपके स्टोरेज तक</string>
+    <string name="onboarding_direct_text">फ़ाइलें सिर्फ़ इस डिवाइस और आपके कनेक्ट किए स्टोरेज के बीच चलती हैं। बीच में हमारा कोई सर्वर नहीं, और कुछ भी इकट्ठा नहीं किया जाता।</string>
+    <string name="onboarding_safe">आपकी फ़ाइलों का पूरा ध्यान</string>
+    <string name="onboarding_safe_text">कुछ भी मिटने से पहले आप प्रीव्यू देखते हैं। बदली और मिटाई गई फ़ाइलें 30 दिन रखी जाती हैं।</string>
+    <string name="onboarding_open">मुफ़्त, कुछ भी लॉक नहीं</string>
+    <string name="onboarding_open_text">न विज्ञापन, न सदस्यता, न कोई लॉक फ़ीचर।</string>
+    <string name="onboarding_permissions">ऐप को क्या चाहिए</string>
+    <string name="onboarding_permissions_text">Android इनमें से हर एक की पुष्टि आपसे करवाता है। आप कभी भी बदल सकते हैं।</string>
+    <string name="onboarding_storage">अपना स्टोरेज कनेक्ट करें</string>
+    <string name="onboarding_storage_text">आपकी फ़ाइलें कहां जानी चाहिए? बाद में और भी जोड़ सकते हैं।</string>
+    <string name="onboarding_all_services">सभी सेवाएं</string>
+    <string name="onboarding_all_services_text">और क्लाउड, SFTP, FTP, S3 वगैरह</string>
+    <string name="onboarding_another">एक और कनेक्ट करें</string>
+    <string name="onboarding_what">आप क्या सिंक करना चाहेंगे?</string>
+    <string name="onboarding_what_text">शुरू करने का कोई तरीका चुनें। बाकी बाद में भी मिलेंगे।</string>
+    <string name="onboarding_no_account">फ़ोल्डर जोड़ी बनाने के लिए पिछले चरण में स्टोरेज कनेक्ट करें।</string>
+    <string name="onboarding_no_files">पहले अपनी फ़ाइलों का ऐक्सेस दें। इसके बिना कोई फ़ोल्डर सिंक नहीं हो सकता।</string>
+    <string name="onboarding_test">टेस्ट फ़ोल्डर से आज़माएं</string>
+    <string name="onboarding_test_text">इस डिवाइस पर और आपके स्टोरेज में “SyncPipit test” बनाता है। एक में कोई फ़ाइल रखें, “अभी सिंक करें” पर टैप करें, और उसे दूसरे में पहुंचते देखें। फिर उसे मिटाकर “पिछली कॉपी” से वापस लाएं।</string>
+    <string name="onboarding_test_where">टेस्ट फ़ोल्डर कहां बनाएं?</string>
+    <string name="onboarding_test_failed">टेस्ट फ़ोल्डर नहीं बन सका। कनेक्शन जांचकर फिर कोशिश करें।</string>
+    <string name="onboarding_own">अपना फ़ोल्डर सिंक करें</string>
+    <string name="onboarding_own_text">यहां का एक फ़ोल्डर, वहां का एक फ़ोल्डर और दिशा चुनें।</string>
+    <string name="onboarding_restore">बैकअप वापस लाएं</string>
+    <string name="onboarding_restore_text">किसी दूसरे इंस्टॉलेशन से खाते, फ़ोल्डर जोड़ियां और सेटिंग ले आता है।</string>
+    <string name="onboarding_look">बस देखना है</string>
+    <string name="onboarding_look_text">सब कुछ बाद में सेट करें।</string>
+</resources>

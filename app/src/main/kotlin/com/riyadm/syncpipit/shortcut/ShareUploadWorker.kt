@@ -80,7 +80,7 @@ class ShareUploadWorker(context: Context, params: WorkerParameters) : CoroutineW
         val taken = existing(app, root)
         direct.forEach { file ->
             val name = uniqueName(file.name) { it.lowercase() in taken }
-            app.remote.upload(root, file, name)
+            app.remote.upload(root, file, name, isNew = true)
             taken += name.lowercase()
             file.delete()
         }
