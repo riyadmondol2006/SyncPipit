@@ -103,7 +103,7 @@
     <string name="metered_wifi">Wi-Fi with limited data</string>
     <string name="metered_wifi_summary">Hotspots and networks you marked as metered in Android</string>
     <string name="slow_mobile">Slow mobile networks</string>
-    <string name="slow_mobile_summary">2G and 3G connections</string>
+    <string name="slow_mobile_summary">2G and similar connections</string>
     <string name="roaming">While roaming</string>
     <string name="roaming_summary">Can be expensive abroad</string>
     <string name="wifi_allowed">Only on these Wi-Fi networks</string>
