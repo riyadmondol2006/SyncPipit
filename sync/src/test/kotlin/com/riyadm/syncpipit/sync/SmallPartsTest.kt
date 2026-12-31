@@ -201,6 +201,11 @@ class PathFsTest {
         val error = assertThrows(SyncException::class.java) { PathFs(root).move("a", "b") }
         assertEquals(ErrorKind.FILE_CHANGED, error.error.kind)
         assertEquals("b", File(root, "b").readText())
+        File(root, "A").writeText("other case")
+        assertEquals(ErrorKind.FILE_CHANGED, assertThrows(SyncException::class.java) { PathFs(root).move("a", "A") }.error.kind)
+        PathFs(root).move("b", "B")
+        assertEquals(setOf("a", "A", "B"), root.list()!!.toSet())
+        assertEquals("a" to "other case", File(root, "a").readText() to File(root, "A").readText())
     }
 
     @Test fun `two pairs on one folder do not touch each other's downloads`() {

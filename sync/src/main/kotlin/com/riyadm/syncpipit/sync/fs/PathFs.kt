@@ -163,18 +163,35 @@ internal class PathFs(
         val target = file(to).toPath()
         requireRoot()
         Files.createDirectories(target.parent)
+        val onlyCase = from != to && from.equals(to, ignoreCase = true)
+        if (onlyCase && RelPath.name(from) != RelPath.name(to) && !isListed(target)) return@local changeCase(from, to)
         if (Files.exists(target, LinkOption.NOFOLLOW_LINKS)) {
-            // Shared storage ignores case: "a.jpg" exists because it is the file being renamed to "A.jpg".
-            if (from.equals(to, ignoreCase = true) && from != to && Files.isSameFile(source, target)) {
-                val between = File(root, RelPath.withSuffix(from, ReservedNames.PART_SUFFIX)).toPath()
-                Files.move(source, between)
-                Files.move(between, target)
-                return@local
-            }
+            // Shared storage ignores case: if only a folder is spelled differently, the file is there already.
+            if (onlyCase && Files.isSameFile(source, target)) return@local
             throw SyncException(ErrorKind.FILE_CHANGED, "$to already exists")
         }
         Files.move(source, target)
         Unit
+    }
+
+    private fun isListed(path: Path) = path.fileName.toString() in path.parent.toFile().list().orEmpty()
+
+    /**
+     * Takes a step in between, because shared storage takes "a.jpg" and "A.jpg" for one file. It must not be asked for the new
+     * name before that: Android remembers the answer for a while, and a rename to that name then does nothing, without an error.
+     */
+    private fun changeCase(from: String, to: String) {
+        val source = file(from).toPath()
+        val target = file(to).toPath()
+        val between = File(root, RelPath.withSuffix(from, ReservedNames.PART_SUFFIX)).toPath()
+        Files.move(source, between)
+        repeat(CASE_TRIES) {
+            Files.move(between, target)
+            if (isListed(target)) return
+            Thread.sleep(CASE_WAIT_MS)
+        }
+        Files.move(between, source)
+        throw SyncException(ErrorKind.LOCAL_NOT_WRITABLE, "$from could not be renamed to $to")
     }
 
     override fun delete(path: String) = local(path, writing = true) {
@@ -201,5 +218,7 @@ internal class PathFs(
     private companion object {
         /** FAT stores times in steps of two seconds. */
         const val TIME_STEP_MS = 2_000L
+        const val CASE_TRIES = 40
+        const val CASE_WAIT_MS = 50L
     }
 }
