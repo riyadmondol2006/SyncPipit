@@ -223,7 +223,15 @@ private fun Decision(state: PreviewState.Ready, formats: Formats, nav: Navigator
                 )
             } else if (!pair.reviewed || pair.hold != null) {
                 Choice(
-                    { width -> Button({ nav.back(); messages?.launch { app.sync.approve(pair.id) } }, width.then(tall)) { Text(stringResource(R.string.preview_start), textAlign = TextAlign.Center) } },
+                    { width ->
+                        Button(
+                            {
+                                if (state.deletesOnDevice + state.deletesOnRemote > 0) deleting = true
+                                else { nav.back(); messages?.launch { app.sync.approve(pair.id) } }
+                            },
+                            width.then(tall),
+                        ) { Text(stringResource(R.string.preview_start), textAlign = TextAlign.Center) }
+                    },
                     { TextButton(nav::back) { Text(stringResource(R.string.preview_not_now)) } },
                 )
             } else if (state.groups.isNotEmpty()) {
@@ -238,8 +246,8 @@ private fun Decision(state: PreviewState.Ready, formats: Formats, nav: Navigator
     }
     if (deleting) {
         val lines = listOfNotNull(
-            if (state.heldOnDevice > 0) formats.plural(R.plurals.preview_delete_device, state.heldOnDevice) else null,
-            if (state.heldOnRemote > 0) formats.plural(R.plurals.preview_delete_remote, state.heldOnRemote) else null,
+            if (state.deletesOnDevice > 0) formats.plural(R.plurals.preview_delete_device, state.deletesOnDevice) else null,
+            if (state.deletesOnRemote > 0) formats.plural(R.plurals.preview_delete_remote, state.deletesOnRemote) else null,
             stringResource(R.string.preview_delete_text),
         )
         ConfirmDialog(

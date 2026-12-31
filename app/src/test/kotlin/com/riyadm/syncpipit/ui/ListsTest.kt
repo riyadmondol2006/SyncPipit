@@ -21,6 +21,7 @@ import com.riyadm.syncpipit.ui.main.common.DevicePlace
 import com.riyadm.syncpipit.ui.main.common.DevicePlace.Storage
 import com.riyadm.syncpipit.ui.main.review.BulkChoice
 import com.riyadm.syncpipit.ui.main.review.PlanGroup
+import com.riyadm.syncpipit.ui.main.review.asFirstRun
 import com.riyadm.syncpipit.ui.main.review.planGroups
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -118,5 +119,14 @@ class ListsTest {
         assertEquals(DevicePlace(Storage.INTERNAL, "A b/c+d"), DevicePlace.of("content://com.android.externalstorage.documents/tree/primary%3AA%20b%2Fc+d"))
         assertEquals(DevicePlace(Storage.REMOVABLE, ""), DevicePlace.of("content://com.android.externalstorage.documents/tree/1A2B-3C4D%3A"))
         assertEquals(DevicePlace(Storage.OTHER_APP, "Notes"), DevicePlace.of("content://org.example.docs/tree/root%3Ax%2FNotes"))
+    }
+
+    @Test
+    fun `before the first run planned deletes are not shown as held`() {
+        val e = Entry("x", false, 1)
+        val plan = SyncPlan(listOf(Action.Upload("a", "a", e)), hold = HoldReason.NOT_REVIEWED, withheld = listOf(Action.DeleteRemote("b", e), Action.Upload("c", "c", e, replaces = e)))
+        assertEquals(setOf(PlanGroup.UPLOAD, PlanGroup.REPLACE, PlanGroup.DELETE_REMOTE), planGroups(plan.asFirstRun()).keys)
+        val held = plan.copy(hold = HoldReason.MASS_DELETE)
+        assertEquals(PlanGroup.HELD, planGroups(held.asFirstRun()).keys.first())
     }
 }

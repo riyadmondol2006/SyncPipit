@@ -8,6 +8,7 @@ import com.riyadm.syncpipit.AppContainer
 import com.riyadm.syncpipit.R
 import com.riyadm.syncpipit.core.model.ErrorKind
 import com.riyadm.syncpipit.core.model.FolderPair
+import com.riyadm.syncpipit.core.model.HoldReason
 import com.riyadm.syncpipit.core.model.SkipReason
 import com.riyadm.syncpipit.core.model.SyncError
 import com.riyadm.syncpipit.core.model.SyncException
@@ -53,6 +54,10 @@ fun planGroups(plan: SyncPlan): Map<PlanGroup, List<PlanRow>> {
     return groups.toMap()
 }
 
+/** Before the first run nothing is "on hold": what waits for the user's yes is simply what this pair is going to do. */
+internal fun SyncPlan.asFirstRun(): SyncPlan =
+    if (hold == HoldReason.NOT_REVIEWED) copy(actions = actions + withheld, withheld = emptyList(), hold = null) else this
+
 private fun heldNote(group: PlanGroup): PlanNote? = when (group) {
     PlanGroup.DELETE_DEVICE -> PlanNote.Text(R.string.plan_from_device)
     PlanGroup.DELETE_REMOTE -> PlanNote.Text(R.string.plan_from_remote)
@@ -91,8 +96,8 @@ sealed interface PreviewState {
         val same: Int,
         val bytesUp: Long,
         val bytesDown: Long,
-        val heldOnDevice: Int,
-        val heldOnRemote: Int,
+        val deletesOnDevice: Int,
+        val deletesOnRemote: Int,
     ) : PreviewState
 }
 
@@ -115,7 +120,7 @@ class PreviewModel(private val app: AppContainer, private val pairId: String) : 
     }
 
     private suspend fun plan(pair: FolderPair): PreviewState = try {
-        val plan = app.sync.preview(pair)
+        val plan = app.sync.preview(pair).asFirstRun()
         withContext(Dispatchers.Default) {
             PreviewState.Ready(
                 pair = pair,
@@ -123,8 +128,8 @@ class PreviewModel(private val app: AppContainer, private val pairId: String) : 
                 same = plan.actions.count { it is Action.Adopt },
                 bytesUp = plan.bytesUp,
                 bytesDown = plan.bytesDown,
-                heldOnDevice = plan.withheld.count { it is Action.DeleteLocal },
-                heldOnRemote = plan.withheld.count { it is Action.DeleteRemote },
+                deletesOnDevice = (plan.actions + plan.withheld).count { it is Action.DeleteLocal && !it.afterMove },
+                deletesOnRemote = (plan.actions + plan.withheld).count { it is Action.DeleteRemote && !it.afterMove },
             )
         }
     } catch (e: CancellationException) {
