@@ -203,6 +203,20 @@ class PathFsTest {
         assertEquals("b", File(root, "b").readText())
     }
 
+    @Test fun `two pairs on one folder do not touch each other's downloads`() {
+        val root = temp.newFolder("root")
+        val one = PathFs(root, staging = "incoming-1")
+        val other = PathFs(root, staging = "incoming-2")
+        val staged = one.stage("a.txt").also { it.writeText("for one") }
+        // Every run cleans up first, also the short one that settles a conflict.
+        other.cleanUp()
+        other.commit(other.stage("b.txt").also { it.writeText("for the other") }, "b.txt", 5_000)
+        one.commit(staged, "a.txt", 5_000)
+        assertEquals("for one" to "for the other", File(root, "a.txt").readText() to File(root, "b.txt").readText())
+        one.cleanUp(); other.cleanUp()
+        assertEquals(setOf("a.txt", "b.txt"), root.list()!!.toSet())
+    }
+
     @Test fun `a folder renamed during a run is not created again`() {
         val root = temp.newFolder("root").also { File(it, "a.txt").writeText("x") }
         val fs = PathFs(root)

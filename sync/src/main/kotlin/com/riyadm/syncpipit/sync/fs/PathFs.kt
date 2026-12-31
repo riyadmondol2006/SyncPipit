@@ -29,10 +29,12 @@ internal class PathFs(
     private val root: File,
     /** Throws when the app may not read [root] completely or its volume is not there. */
     private val checkAccess: (File) -> Unit = {},
+    /** Folder for unfinished downloads. One per pair, because pairs may share [root] and run at the same time. */
+    staging: String = "incoming",
     private val now: () -> Long = System::currentTimeMillis,
 ) : LocalFs {
     private val rootPath = root.toPath()
-    private val stagingDir = File(root, "${ReservedNames.TRASH_DIR}/incoming")
+    private val stagingDir = File(root, "${ReservedNames.TRASH_DIR}/$staging")
     private val counter = AtomicInteger()
 
     @Volatile
