@@ -151,7 +151,7 @@ class FakeActivity : ActivityRepository {
     override suspend fun log(events: List<SyncEvent>) { check(); this.events += events }
     override suspend fun clear() = events.clear()
     override suspend fun prune(olderThan: Long) = Unit
-    override suspend fun closeAbandonedRuns() = Unit
+    override suspend fun closeAbandonedRuns() = check()
 }
 
 class FakeConflicts : ConflictRepository {
