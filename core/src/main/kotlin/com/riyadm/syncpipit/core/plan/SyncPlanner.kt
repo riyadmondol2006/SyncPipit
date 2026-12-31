@@ -1,0 +1,600 @@
+package com.riyadm.syncpipit.core.plan
+
+import com.riyadm.syncpipit.core.contract.RemoteTraits
+import com.riyadm.syncpipit.core.model.AppSettings
+import com.riyadm.syncpipit.core.model.ConflictPolicy
+import com.riyadm.syncpipit.core.model.FolderPair
+import com.riyadm.syncpipit.core.model.HoldReason
+import com.riyadm.syncpipit.core.model.SkipReason
+import com.riyadm.syncpipit.core.model.SyncMethod
+import com.riyadm.syncpipit.core.util.DateFolders
+import com.riyadm.syncpipit.core.util.RelPath
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+import kotlin.math.abs
+
+class PlanRequest(
+    val pair: FolderPair,
+    /** Complete listings. A listing that failed must never get here. */
+    val local: List<Entry>,
+    val remote: List<Entry>,
+    val base: Map<String, BaseEntry>,
+    val traits: RemoteTraits,
+    val settings: AppSettings,
+    val onMobile: Boolean,
+    val now: Long,
+    /** Answers to an earlier plan's [SyncPlan.compare]: true = same content. */
+    val compared: Map<String, Boolean> = emptyMap(),
+    /** The user approved deletes for this run, so nothing is withheld. */
+    val attended: Boolean = false,
+    val deviceName: String = "device",
+    /** When photos were taken, for date folders. */
+    val captureTimes: Map<String, Long> = emptyMap(),
+    val zone: ZoneId = ZoneId.systemDefault(),
+)
+
+/** Compares both sides with the last known state and decides every step of a run. Pure: no I/O, no clock. */
+object SyncPlanner {
+    /** FAT cards store times in 2-second steps. */
+    const val LOCAL_TIME_TOLERANCE_MS = 2_000L
+
+    fun plan(request: PlanRequest): SyncPlan = Planner(request).plan()
+
+    fun supportsDateFolders(method: SyncMethod) = method == SyncMethod.UPLOAD_ONLY || method == SyncMethod.UPLOAD_THEN_DELETE
+}
+
+private class Planner(private val r: PlanRequest) {
+    private val pair = r.pair
+    private val method = pair.method
+    private val filter = SyncFilter(pair, r.settings)
+    private val options = pair.options ?: r.settings.syncOptions
+    private val hasTimes = r.traits.timePrecisionMs != null
+    private val remoteTolerance = maxOf(SyncPlanner.LOCAL_TIME_TOLERANCE_MS, r.traits.timePrecisionMs ?: 0)
+    private val dateTemplate = pair.dateFolderTemplate?.takeIf { SyncPlanner.supportsDateFolders(method) && DateFolders.isValid(it) }
+
+    private val actions = mutableListOf<Action>()
+    private val skipped = LinkedHashMap<String, Skipped>()
+    private val compare = mutableListOf<NeedsCompare>()
+
+    /** Paths that exist but must not be touched on either side. */
+    private val frozen = HashSet<String>()
+
+    private val local = HashMap<String, Entry>()
+    private val remote = HashMap<String, Entry>()
+
+    fun plan(): SyncPlan {
+        r.local.forEach { if (admit(it)) local[it.path] = it }
+        indexRemote()
+        val base = r.base.filterValues { row ->
+            val excluded = filter.isReserved(row.path) || filter.check(row.path, row.isDir) != null
+            // Without the row the file counts as new if the exclusion is lifted, instead of as deleted.
+            if (excluded) actions += Action.Forget(row.path)
+            !excluded
+        }
+        freezeTypeClashes()
+
+        if (dateTemplate != null) planDated(base) else planFiles(base)
+        if (r.compared.isEmpty() && compare.isNotEmpty()) {
+            // The caller has to answer these before anything can be decided safely.
+            return SyncPlan(emptyList(), skipped.values.toList(), compare)
+        }
+        if (dateTemplate == null) {
+            detectMoves(base)
+            stopCaseCollisions()
+        }
+        planFolders(base)
+        return guard(base)
+    }
+
+    // --- Reading the listings -------------------------------------------------------------------------------------
+
+    private fun admit(entry: Entry): Boolean {
+        if (filter.isReserved(entry.path)) return false
+        filter.check(entry.path, entry.isDir)?.let {
+            skipOnce(entry, it)
+            return false
+        }
+        if (entry.blocked != null) {
+            skipped[entry.path] = Skipped(entry.path, entry.blocked, entry.size)
+            frozen += entry.path
+            return false
+        }
+        return true
+    }
+
+    /** Reports an excluded folder once instead of every file in it. */
+    private fun skipOnce(entry: Entry, reason: SkipReason) {
+        if (reason == SkipReason.EXCLUDED && pair.excludeSubfolders && '/' in entry.path) return
+        if (RelPath.ancestors(entry.path).any { it in skipped }) return
+        skipped[entry.path] = Skipped(entry.path, reason, entry.size)
+    }
+
+    private fun indexRemote() {
+        val duplicates = HashSet<String>()
+        for (entry in r.remote) {
+            if (dateTemplate == null && !admit(entry)) continue
+            if (dateTemplate != null && filter.isReserved(entry.path)) continue
+            val previous = remote.put(entry.path, entry)
+            if (previous != null && !(previous.isDir && entry.isDir)) duplicates += entry.path
+        }
+        for (path in duplicates) {
+            remote.remove(path)
+            local.remove(path)
+            frozen += path
+            skipped[path] = Skipped(path, SkipReason.DUPLICATE_ON_REMOTE)
+        }
+    }
+
+    /** A file on one side and a folder of the same name on the other: nobody can say what was meant. */
+    private fun freezeTypeClashes() {
+        val clashes = local.values.filter { l -> remote[l.path]?.let { it.isDir != l.isDir } == true }.map { it.path }
+        for (path in clashes) {
+            frozen += path
+            skipped[path] = Skipped(path, SkipReason.CONFLICT_PENDING)
+        }
+    }
+
+    private fun isFrozen(path: String) =
+        frozen.isNotEmpty() && (path in frozen || RelPath.ancestors(path).any { it in frozen })
+
+    // --- Comparing ------------------------------------------------------------------------------------------------
+
+    private fun near(a: Long, b: Long, tolerance: Long) = a == 0L || b == 0L || abs(a - b) <= tolerance
+
+    private fun localChanged(l: Entry, b: BaseEntry) =
+        l.size != b.localSize || !near(l.time, b.localTime, SyncPlanner.LOCAL_TIME_TOLERANCE_MS)
+
+    private fun remoteChanged(e: Entry, b: BaseEntry): Boolean {
+        val sizeDiffers = e.size >= 0 && b.remoteSize >= 0 && e.size != b.remoteSize
+        return sizeDiffers || (b.remoteTime != null && !near(e.time, b.remoteTime, remoteTolerance))
+    }
+
+    private enum class Match { SAME, DIFFERENT, ASK }
+
+    /** [strict] demands proof by hash wherever the service offers one: the answer decides whether a file is deleted. */
+    private fun match(path: String, l: Entry, e: Entry, strict: Boolean = false): Match {
+        r.compared[path]?.let { return if (it) Match.SAME else Match.DIFFERENT }
+        if (e.size >= 0 && l.size != e.size) return Match.DIFFERENT
+        val timesAgree = hasTimes && l.time != 0L && e.time != 0L && abs(l.time - e.time) <= remoteTolerance
+        val canHash = r.traits.hashes.isNotEmpty()
+        return when {
+            timesAgree && !(strict && canHash) -> Match.SAME
+            canHash || hasTimes -> Match.ASK
+            // No hashes and no times: size is all this service can offer. Never enough to delete a source on.
+            else -> if (strict) Match.DIFFERENT else Match.SAME
+        }.also { if (it == Match.ASK) compare += NeedsCompare(path, l, e) }
+    }
+
+    // --- Files ----------------------------------------------------------------------------------------------------
+
+    private fun planFiles(base: Map<String, BaseEntry>) {
+        val paths = sortedSetOf<String>()
+        local.values.filterNot { it.isDir }.mapTo(paths) { it.path }
+        remote.values.filterNot { it.isDir }.mapTo(paths) { it.path }
+        base.values.filterNot { it.isDir }.mapTo(paths) { it.path }
+        for (path in paths) {
+            if (isFrozen(path)) continue
+            val l = local[path]?.takeUnless { it.isDir }
+            val e = remote[path]?.takeUnless { it.isDir }
+            val b = base[path]?.takeUnless { it.isDir }
+            if (l == null && e == null) {
+                if (b != null) actions += Action.Forget(path)
+                continue
+            }
+            when (method) {
+                SyncMethod.TWO_WAY -> twoWay(path, l, e, b)
+                SyncMethod.UPLOAD_ONLY, SyncMethod.UPLOAD_THEN_DELETE -> if (l != null) sendUp(path, path, l, e, b)
+                SyncMethod.UPLOAD_MIRROR -> mirrorUp(path, l, e, b)
+                SyncMethod.DOWNLOAD_ONLY, SyncMethod.DOWNLOAD_THEN_DELETE -> if (e != null) bringDown(path, l, e, b)
+                SyncMethod.DOWNLOAD_MIRROR -> mirrorDown(path, l, e, b)
+            }
+        }
+    }
+
+    private fun twoWay(path: String, l: Entry?, e: Entry?, b: BaseEntry?) {
+        when {
+            l != null && e != null -> {
+                val deviceEdited = b == null || localChanged(l, b)
+                val remoteEdited = b == null || remoteChanged(e, b)
+                when {
+                    deviceEdited && remoteEdited -> when (match(path, l, e)) {
+                        Match.SAME -> actions += Action.Adopt(path, l, e)
+                        Match.DIFFERENT -> conflict(path, l, e)
+                        Match.ASK -> Unit
+                    }
+                    deviceEdited -> upload(path, path, l, e)
+                    remoteEdited -> download(path, e, l)
+                    b?.remoteTime == null -> actions += Action.Adopt(path, l, e)
+                }
+            }
+            // An edit always beats a delete on the other side.
+            l != null -> if (b == null || localChanged(l, b)) upload(path, path, l, null) else actions += Action.DeleteLocal(path, l)
+            e != null -> if (b == null || remoteChanged(e, b)) download(path, e, null) else actions += Action.DeleteRemote(path, e)
+        }
+    }
+
+    private fun conflict(path: String, l: Entry, e: Entry) {
+        val timesKnown = hasTimes && l.time != 0L && e.time != 0L && l.time != e.time
+        when (pair.conflictPolicy) {
+            ConflictPolicy.DEVICE_WINS -> upload(path, path, l, e)
+            ConflictPolicy.REMOTE_WINS -> download(path, e, l)
+            ConflictPolicy.ASK -> {
+                actions += Action.ReportConflict(path, l, e)
+                skipped[path] = Skipped(path, SkipReason.CONFLICT_PENDING, l.size)
+            }
+            ConflictPolicy.NEWEST_WINS -> when {
+                !timesKnown -> actions += Action.KeepBoth(path, conflictName(path), l, e)
+                l.time > e.time -> upload(path, path, l, e)
+                else -> download(path, e, l)
+            }
+            ConflictPolicy.KEEP_BOTH -> actions += Action.KeepBoth(path, conflictName(path), l, e)
+        }
+    }
+
+    private fun conflictName(path: String): String {
+        val stamp = DateTimeFormatter.ofPattern("yyyy-MM-dd HH.mm", Locale.ROOT).format(Instant.ofEpochMilli(r.now).atZone(r.zone))
+        val device = r.deviceName.filter { it.isLetterOrDigit() || it in " -_" }.trim().take(24).ifEmpty { "device" }
+        return unique(RelPath.withSuffix(path, " (conflict, $device, $stamp)")) { it in local || it in remote }
+    }
+
+    private inline fun unique(path: String, taken: (String) -> Boolean): String {
+        if (!taken(path)) return path
+        var n = 2
+        while (taken(RelPath.withSuffix(path, " ($n)"))) n++
+        return RelPath.withSuffix(path, " ($n)")
+    }
+
+    /** Upload only and upload then delete. */
+    private fun sendUp(path: String, remotePath: String, l: Entry, e: Entry?, b: BaseEntry?) {
+        val moves = method == SyncMethod.UPLOAD_THEN_DELETE
+        val alreadySent = b != null && !localChanged(l, b)
+        if (alreadySent) {
+            if (!moves) return
+            if (e == null || remoteChanged(e, b!!)) {
+                // The only proven copy is on this device: send it again before thinking of deleting it.
+                sendAndMaybeDelete(path, remotePath, l, e, moves)
+            } else {
+                deleteSourceWhenDue(path, b!!.syncedAt) { Action.DeleteLocal(path, l, afterMove = true) }
+            }
+            return
+        }
+        when (if (e == null) Match.DIFFERENT else match(path, l, e, strict = moves)) {
+            Match.SAME -> {
+                actions += Action.Adopt(path, l, e!!)
+                if (moves) deleteSourceWhenDue(path, r.now) { Action.DeleteLocal(path, l, afterMove = true) }
+            }
+            Match.DIFFERENT -> sendAndMaybeDelete(path, remotePath, l, e, moves)
+            Match.ASK -> Unit
+        }
+    }
+
+    private fun sendAndMaybeDelete(path: String, remotePath: String, l: Entry, e: Entry?, moves: Boolean) {
+        if (upload(path, remotePath, l, e) && moves) {
+            deleteSourceWhenDue(path, r.now) { Action.DeleteLocal(path, l, afterMove = true) }
+        }
+    }
+
+    private fun mirrorUp(path: String, l: Entry?, e: Entry?, b: BaseEntry?) {
+        if (l == null) {
+            actions += Action.DeleteRemote(path, e!!)
+            return
+        }
+        when {
+            e == null -> upload(path, path, l, null)
+            b != null && !localChanged(l, b) && !remoteChanged(e, b) -> if (b.remoteTime == null) actions += Action.Adopt(path, l, e)
+            else -> when (match(path, l, e)) {
+                Match.SAME -> actions += Action.Adopt(path, l, e)
+                Match.DIFFERENT -> upload(path, path, l, e)
+                Match.ASK -> Unit
+            }
+        }
+    }
+
+    /** Download only and download then delete. */
+    private fun bringDown(path: String, l: Entry?, e: Entry, b: BaseEntry?) {
+        val moves = method == SyncMethod.DOWNLOAD_THEN_DELETE
+        val alreadyHere = b != null && !remoteChanged(e, b)
+        if (alreadyHere) {
+            if (!moves) {
+                if (b!!.remoteTime == null && l != null) actions += Action.Adopt(path, l, e)
+                return
+            }
+            if (l == null || localChanged(l, b!!)) {
+                fetchAndMaybeDelete(path, e, l, moves)
+            } else {
+                deleteSourceWhenDue(path, b.syncedAt) { Action.DeleteRemote(path, e, afterMove = true) }
+            }
+            return
+        }
+        when (if (l == null) Match.DIFFERENT else match(path, l, e, strict = moves)) {
+            Match.SAME -> {
+                actions += Action.Adopt(path, l!!, e)
+                if (moves) deleteSourceWhenDue(path, r.now) { Action.DeleteRemote(path, e, afterMove = true) }
+            }
+            Match.DIFFERENT -> fetchAndMaybeDelete(path, e, l, moves)
+            Match.ASK -> Unit
+        }
+    }
+
+    private fun fetchAndMaybeDelete(path: String, e: Entry, l: Entry?, moves: Boolean) {
+        if (download(path, e, l) && moves) {
+            deleteSourceWhenDue(path, r.now) { Action.DeleteRemote(path, e, afterMove = true) }
+        }
+    }
+
+    private fun mirrorDown(path: String, l: Entry?, e: Entry?, b: BaseEntry?) {
+        if (e == null) {
+            actions += Action.DeleteLocal(path, l!!)
+            return
+        }
+        when {
+            l == null -> download(path, e, null)
+            b != null && !localChanged(l, b) && !remoteChanged(e, b) -> if (b.remoteTime == null) actions += Action.Adopt(path, l, e)
+            else -> when (match(path, l, e)) {
+                Match.SAME -> actions += Action.Adopt(path, l, e)
+                Match.DIFFERENT -> download(path, e, l)
+                Match.ASK -> Unit
+            }
+        }
+    }
+
+    private inline fun deleteSourceWhenDue(path: String, copiedAt: Long, delete: () -> Action) {
+        val due = copiedAt + pair.deleteDelayDays * 86_400_000L
+        if (due <= r.now) actions += delete() else skipped[path] = Skipped(path, SkipReason.WAITING_TO_DELETE)
+    }
+
+    private fun upload(path: String, remotePath: String, l: Entry, replaces: Entry?): Boolean {
+        val limit = if (r.onMobile && !options.mobileLimitsSameAsWifi) options.maxUploadMobile else options.maxUploadWifi
+        if (limit > 0 && l.size > limit) {
+            skipped[path] = Skipped(path, SkipReason.TOO_LARGE, l.size)
+            return false
+        }
+        actions += Action.Upload(path, remotePath, l, replaces)
+        return true
+    }
+
+    private fun download(path: String, e: Entry, replaces: Entry?): Boolean {
+        val limit = if (r.onMobile && !options.mobileLimitsSameAsWifi) options.maxDownloadMobile else options.maxDownloadWifi
+        val reason = when {
+            replaces == null && !path.split('/').all(RelPath::isValidOnDevice) -> SkipReason.INVALID_NAME
+            limit > 0 && e.size > limit -> SkipReason.TOO_LARGE
+            else -> null
+        }
+        if (reason != null) {
+            skipped[path] = Skipped(path, reason, e.size)
+            return false
+        }
+        actions += Action.Download(path, e, replaces)
+        return true
+    }
+
+    // --- Date folders ---------------------------------------------------------------------------------------------
+
+    private fun planDated(base: Map<String, BaseEntry>) {
+        val taken = base.values.mapNotNullTo(HashSet()) { it.remotePath }
+        for (l in local.values.filterNot { it.isDir }.sortedBy { it.path }) {
+            if (isFrozen(l.path)) continue
+            val b = base[l.path]
+            val target = b?.remotePath ?: run {
+                val time = r.captureTimes[l.path] ?: l.time
+                val wanted = RelPath.join(DateFolders.format(dateTemplate!!, time, r.zone), RelPath.name(l.path))
+                // Two folders can hold different photos with the same name on the same day.
+                unique(wanted) { it in taken }
+            }
+            taken += target
+            sendUp(l.path, target, l, remote[target]?.takeUnless { it.isDir }, b)
+        }
+        for (row in base.values) {
+            if (!row.isDir && row.path !in local && !isFrozen(row.path) && (row.remotePath ?: row.path) !in remote) actions += Action.Forget(row.path)
+        }
+    }
+
+    // --- Renames --------------------------------------------------------------------------------------------------
+
+    /** Turns "deleted here, new there" pairs into a server-side move instead of a second transfer. */
+    private fun detectMoves(base: Map<String, BaseEntry>) {
+        if (method == SyncMethod.TWO_WAY || method == SyncMethod.UPLOAD_MIRROR) {
+            if (r.traits.canServerSideMove) {
+                val gone = actions.filterIsInstance<Action.DeleteRemote>().filter { d -> base[d.path]?.let { !remoteChanged(d.entry, it) } == true }
+                val new = actions.filterIsInstance<Action.Upload>().filter { it.replaces == null && it.path !in base }
+                pairUp(gone, new, { base.getValue(it.path).let { b -> b.localSize to b.localTime } }, { it.source.size to it.source.time }) { d, u ->
+                    Action.MoveRemote(u.path, d.path, u.source)
+                }
+            }
+        }
+        if (method == SyncMethod.TWO_WAY || method == SyncMethod.DOWNLOAD_MIRROR) {
+            val gone = actions.filterIsInstance<Action.DeleteLocal>().filter { d -> base[d.path]?.let { !localChanged(d.entry, it) && it.remoteTime != null } == true }
+            val new = actions.filterIsInstance<Action.Download>().filter { it.replaces == null && it.path !in base }
+            pairUp(gone, new, { base.getValue(it.path).let { b -> b.remoteSize to b.remoteTime!! } }, { it.source.size to it.source.time }) { d, n ->
+                Action.MoveLocal(n.path, d.path, n.source)
+            }
+        }
+    }
+
+    /** Only an unambiguous size + exact time match counts; empty files and untimed files never do. */
+    private fun <D : Action, N : Action> pairUp(
+        gone: List<D>, new: List<N>, oldKey: (D) -> Pair<Long, Long>, newKey: (N) -> Pair<Long, Long>, move: (D, N) -> Action,
+    ) {
+        if (gone.isEmpty() || new.isEmpty()) return
+        val before = gone.groupBy(oldKey)
+        val after = new.groupBy(newKey)
+        val replaced = HashSet<Action>()
+        val moves = mutableListOf<Action>()
+        for ((key, olds) in before) {
+            val news = after[key] ?: continue
+            if (key.first <= 0 || key.second == 0L || olds.size != 1 || news.size != 1) continue
+            replaced += olds[0]
+            replaced += news[0]
+            moves += move(olds[0], news[0])
+        }
+        if (replaced.isNotEmpty()) {
+            actions.removeAll { it in replaced }
+            actions += moves
+        }
+    }
+
+    /** Shared storage ignores case, so "A.jpg" and "a.jpg" cannot both live on the device. */
+    private fun stopCaseCollisions() {
+        val onDevice = HashMap<String, String>()
+        val leaving = actions.mapNotNullTo(HashSet()) { if (it is Action.MoveLocal) it.from else null }
+        local.keys.forEach { if (it !in leaving) onDevice[it.lowercase(Locale.ROOT)] = it }
+        val refused = actions.filter { action ->
+            if (action !is Action.Download || action.replaces != null) return@filter false
+            val key = action.path.lowercase(Locale.ROOT)
+            val clash = onDevice.putIfAbsent(key, action.path)
+            clash != null && clash != action.path
+        }
+        if (refused.isEmpty()) return
+        val paths = refused.mapTo(HashSet()) { it.path }
+        // The device twin must not be uploaded either: on a case-insensitive service it would replace the other file.
+        val twins = paths.mapNotNull { onDevice[it.lowercase(Locale.ROOT)] }.toSet()
+        actions.removeAll { it.path in paths || (it is Action.Upload && it.path in twins) }
+        (paths + twins).forEach { skipped[it] = Skipped(it, SkipReason.CASE_COLLISION) }
+    }
+
+    // --- Folders --------------------------------------------------------------------------------------------------
+
+    private fun planFolders(base: Map<String, BaseEntry>) {
+        if (dateTemplate != null) {
+            if (pair.deleteEmptyFolders && method.movesSource) removeEmptied(local, Action::RemoveLocalDir)
+            return
+        }
+        if (method.movesSource) {
+            if (!pair.deleteEmptyFolders) return
+            if (method == SyncMethod.UPLOAD_THEN_DELETE) removeEmptied(local, Action::RemoveLocalDir) else removeEmptied(remote, Action::RemoveRemoteDir)
+            return
+        }
+        val dirs = sortedSetOf<String>()
+        local.values.filter { it.isDir }.mapTo(dirs) { it.path }
+        remote.values.filter { it.isDir }.mapTo(dirs) { it.path }
+        base.values.filter { it.isDir }.mapTo(dirs) { it.path }
+
+        // A folder is still needed on a side when a file is about to arrive below it.
+        val neededRemote = HashSet<String>()
+        val neededLocal = HashSet<String>()
+        for (action in actions) when (action) {
+            is Action.Upload -> neededRemote += RelPath.ancestors(action.remotePath)
+            is Action.MoveRemote -> neededRemote += RelPath.ancestors(action.path)
+            is Action.Download -> neededLocal += RelPath.ancestors(action.path)
+            is Action.MoveLocal -> neededLocal += RelPath.ancestors(action.path)
+            else -> Unit
+        }
+        val emptyDirsMatter = r.traits.storesEmptyDirs
+        for (path in dirs) {
+            if (isFrozen(path)) continue
+            val onDevice = local[path]?.isDir == true
+            val onRemote = remote[path]?.isDir == true
+            val known = base[path]?.isDir == true
+            when {
+                onDevice && onRemote -> if (!known) actions += Action.Adopt(path, local.getValue(path), remote.getValue(path))
+                onDevice -> when (method) {
+                    SyncMethod.TWO_WAY -> when {
+                        !emptyDirsMatter -> Unit
+                        !known || path in neededRemote -> actions += Action.MakeRemoteDir(path)
+                        else -> actions += Action.RemoveLocalDir(path)
+                    }
+                    SyncMethod.UPLOAD_ONLY -> if (emptyDirsMatter && !known) actions += Action.MakeRemoteDir(path)
+                    SyncMethod.UPLOAD_MIRROR -> if (emptyDirsMatter) actions += Action.MakeRemoteDir(path)
+                    SyncMethod.DOWNLOAD_MIRROR -> if (emptyDirsMatter && path !in neededLocal) actions += Action.RemoveLocalDir(path)
+                    else -> Unit
+                }
+                onRemote -> {
+                    val valid = path.split('/').all(RelPath::isValidOnDevice)
+                    when (method) {
+                        SyncMethod.TWO_WAY ->
+                            if (known && path !in neededLocal) actions += Action.RemoveRemoteDir(path)
+                            else if (valid) actions += Action.MakeLocalDir(path) else skipped[path] = Skipped(path, SkipReason.INVALID_NAME)
+                        SyncMethod.DOWNLOAD_ONLY -> if (!known && valid) actions += Action.MakeLocalDir(path)
+                        SyncMethod.DOWNLOAD_MIRROR -> if (valid) actions += Action.MakeLocalDir(path)
+                        SyncMethod.UPLOAD_MIRROR -> if (path !in neededRemote) actions += Action.RemoveRemoteDir(path)
+                        else -> Unit
+                    }
+                }
+                else -> actions += Action.Forget(path)
+            }
+        }
+    }
+
+    /** Folders with nothing left once this run's deletes are done. The executor still checks that they are empty. */
+    private fun removeEmptied(side: Map<String, Entry>, remove: (String) -> Action) {
+        val leaving = actions.mapNotNullTo(HashSet()) {
+            if (it is Action.DeleteLocal || it is Action.DeleteRemote) it.path else null
+        }
+        val occupied = HashSet<String>()
+        side.values.filter { !it.isDir && it.path !in leaving }.forEach { occupied += RelPath.ancestors(it.path) }
+        (frozen + skipped.keys).forEach { occupied += RelPath.ancestors(it) }
+        side.values.filter { it.isDir && it.path !in occupied && !isFrozen(it.path) }.forEach { actions += remove(it.path) }
+    }
+
+    // --- Safety and order -----------------------------------------------------------------------------------------
+
+    private fun guard(base: Map<String, BaseEntry>): SyncPlan {
+        val removals = actions.filter { it is Action.DeleteLocal || it is Action.DeleteRemote }
+        val folderRemovals = actions.filter { it is Action.RemoveLocalDir || it is Action.RemoveRemoteDir }
+        val propagated = removals.count { !(it is Action.DeleteLocal && it.afterMove || it is Action.DeleteRemote && it.afterMove) }
+
+        var hold: HoldReason? = null
+        var withheld: List<Action> = emptyList()
+        if (!r.attended) {
+            val unreviewed = method.needsReview && !pair.reviewed
+            val replacing = actions.filter { it is Action.Upload && it.replaces != null || it is Action.Download && it.replaces != null }
+            when {
+                unreviewed && (removals.isNotEmpty() || replacing.isNotEmpty() || folderRemovals.isNotEmpty()) -> {
+                    hold = HoldReason.NOT_REVIEWED
+                    withheld = removals + folderRemovals + replacing
+                }
+                propagated > 0 && sideLooksWiped(base) -> {
+                    hold = HoldReason.SOURCE_EMPTY
+                    withheld = removals + folderRemovals
+                }
+                looksLikeMassDelete(propagated, base) -> {
+                    hold = HoldReason.MASS_DELETE
+                    withheld = removals + folderRemovals
+                }
+            }
+        }
+        val held = withheld.toHashSet()
+        val order = actions.filterNot { it in held }.sortedWith(compareBy<Action> { rank(it) }.thenComparator { a, b ->
+            // Parents before children when creating, children before parents when removing.
+            if (rank(a) == LAST_RANK) b.path.compareTo(a.path) else a.path.compareTo(b.path)
+        })
+        return SyncPlan(order, skipped.values.toList(), emptyList(), hold, withheld)
+    }
+
+    private fun looksLikeMassDelete(deletes: Int, base: Map<String, BaseEntry>): Boolean {
+        val safety = r.settings.safety
+        if (!safety.massDeleteGuard || deletes < safety.minDeletes) return false
+        val total = maxOf(base.values.count { !it.isDir }, local.values.count { !it.isDir }, remote.values.count { !it.isDir }, 1)
+        return deletes * 100L >= safety.deletePercent.toLong() * total
+    }
+
+    /** One side has no files at all while the other does: a wiped card, a new phone, or the wrong direction. */
+    private fun sideLooksWiped(base: Map<String, BaseEntry>): Boolean {
+        if (!r.settings.safety.massDeleteGuard) return false
+        val localEmpty = local.values.none { !it.isDir }
+        val remoteEmpty = remote.values.none { !it.isDir }
+        return when (method) {
+            SyncMethod.UPLOAD_MIRROR -> localEmpty
+            SyncMethod.DOWNLOAD_MIRROR -> remoteEmpty
+            SyncMethod.TWO_WAY -> (localEmpty || remoteEmpty) && base.values.count { !it.isDir } >= WIPE_MIN_FILES
+            else -> false
+        }
+    }
+
+    private fun rank(action: Action): Int = when (action) {
+        is Action.Forget, is Action.Adopt -> 0
+        is Action.MakeLocalDir, is Action.MakeRemoteDir -> 1
+        is Action.MoveLocal, is Action.MoveRemote -> 2
+        is Action.KeepBoth, is Action.ReportConflict -> 3
+        is Action.Upload, is Action.Download -> 4
+        is Action.DeleteLocal, is Action.DeleteRemote -> 5
+        is Action.RemoveLocalDir, is Action.RemoveRemoteDir -> LAST_RANK
+    }
+
+    private companion object {
+        const val LAST_RANK = 6
+        const val WIPE_MIN_FILES = 5
+    }
+}
