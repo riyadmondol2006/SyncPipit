@@ -139,7 +139,7 @@ class BackupRoundTripTest {
 
     private class FakeConnector : AccountConnector {
         var config: String? = null
-        override val providers = emptyList<ProviderSpec>()
+        override val providers = listOf(ProviderSpec("smb", "SMB", ProviderGroup.NETWORK, AuthKind.FORM, "smb"))
         override fun provider(id: String) = error("not used")
         override fun connect(spec: ProviderSpec, values: Map<String, String>, existing: Account?) = emptyFlow<Nothing>()
         override suspend fun answer(value: String) = Unit

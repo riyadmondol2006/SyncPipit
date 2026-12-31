@@ -20,7 +20,7 @@ class BackupFileTest {
     )
     private val secrets = BackupSecrets("""{"nas":{"pass":"hunter2"}}""", "tasker", mapOf("pair.p" to "correct horse"))
 
-    private fun read(text: String) = BackupFile.read(text.byteInputStream())
+    private fun read(text: String) = BackupFile.read(text.byteInputStream(), listOf("smb"))
     private fun problem(block: () -> Unit) = assertThrows(BackupException::class.java) { block() }.problem
 
     @Test fun `plain round trip`() = assertEquals(file, read(file.encode()))
@@ -54,6 +54,7 @@ class BackupFileTest {
         assertEquals(BackupProblem.NEWER_VERSION, problem { read(text.replace("\"version\":1", "\"version\":2")) })
         assertEquals(BackupProblem.NOT_A_BACKUP, problem { read(text.dropLast(20)) })
         assertEquals(BackupProblem.DAMAGED, problem { read("""{"format":"syncpipit-backup","version":1}""") })
+        assertEquals("service that does not exist", BackupProblem.DAMAGED, problem { read(text.replace("\"providerId\":\"smb\"", "\"providerId\":\"x\"")) })
         assertEquals("pair without its account", BackupProblem.DAMAGED, problem { read(text.replace("\"accountId\":\"a\"", "\"accountId\":\"b\"")) })
     }
 

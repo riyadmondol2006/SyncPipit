@@ -89,7 +89,8 @@ internal data class BackupFile(
         private const val MAX_BYTES = 32 * 1024 * 1024
         private val validId = Regex("[A-Za-z0-9_-]+")
 
-        fun read(input: InputStream): BackupFile {
+        /** [services] are the ids of the providers this version knows; no screen can show an account of another one. */
+        fun read(input: InputStream, services: Collection<String>): BackupFile {
             val bytes = input.readAtMost(MAX_BYTES) ?: throw notABackup()
             val root = try {
                 AppJson.parseToJsonElement(bytes.decodeToString()) as? JsonObject
@@ -110,6 +111,7 @@ internal data class BackupFile(
             file.openPart = openPart(root)
             // Ids become names of config sections and of cache folders, so nothing but our own form gets in.
             if (file.pairs.any { it.accountId !in ids || !validId.matches(it.id) } || !ids.all(validId::matches)) throw damaged()
+            if (file.accounts.any { it.providerId !in services }) throw damaged()
             return file
         }
 

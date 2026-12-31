@@ -44,11 +44,11 @@ class JsonBackupManager internal constructor(
         out.flush()
     }
 
-    override suspend fun inspect(input: InputStream) = withContext(Dispatchers.IO) { BackupFile.read(input).summary() }
+    override suspend fun inspect(input: InputStream) = withContext(Dispatchers.IO) { read(input).summary() }
 
     override suspend fun restore(input: InputStream, password: String?) = withContext(Dispatchers.IO) {
         // Everything is read and decrypted before anything is changed.
-        val file = BackupFile.read(input)
+        val file = read(input)
         val sealed = if (password != null && file.sealed != null) file.unseal(password) else null
         if (sealed != null) {
             connector.importConfig(sealed.engineConfig)
@@ -75,5 +75,6 @@ class JsonBackupManager internal constructor(
         file.summary()
     }
 
+    private fun read(input: InputStream) = BackupFile.read(input, connector.providers.map { it.id })
     private fun BackupFile.summary() = BackupSummary(accounts.size, pairs.size, createdAt, sealed != null)
 }
