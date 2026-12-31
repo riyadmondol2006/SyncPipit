@@ -14,9 +14,12 @@ import androidx.activity.result.contract.ActivityResultContracts.RequestPermissi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.toggleable
@@ -86,6 +89,8 @@ fun WifiPickerSheet(title: String, selected: List<String>, onSave: (List<String>
     val close = { scope.launch { state.hide() }.invokeOnCompletion { onDismiss() } }
     val names = (listOfNotNull(current.ssid) + nearby).filter { it !in chosen }.distinct()
 
+    // Before Android 11 the sheet's own window does not know about the navigation bar.
+    val bars = WindowInsets.navigationBars
     ModalBottomSheet(onDismiss, sheetState = state) {
         Column(Modifier.padding(horizontal = 24.dp)) {
             Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() })
@@ -108,7 +113,7 @@ fun WifiPickerSheet(title: String, selected: List<String>, onSave: (List<String>
                 }
             }
         }
-        Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
+        Row(Modifier.fillMaxWidth().windowInsetsPadding(bars).padding(horizontal = 24.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) {
             TextButton({ close() }) { Text(stringResource(R.string.action_cancel)) }
             Button({ onSave(chosen); close() }) { Text(stringResource(R.string.action_save)) }
         }

@@ -10,10 +10,12 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
@@ -74,8 +76,10 @@ import kotlinx.coroutines.launch
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun EventSheet(event: SyncEvent, pair: FolderPair?, formats: Formats, nav: Navigator, onDismiss: () -> Unit) {
+    // Before Android 11 the sheet's own window does not know about the navigation bar.
+    val bars = WindowInsets.navigationBars
     ModalBottomSheet(onDismiss) {
-        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 16.dp).navigationBarsPadding()) {
+        Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 16.dp).windowInsetsPadding(bars)) {
             Column(Modifier.padding(horizontal = 24.dp), Arrangement.spacedBy(16.dp)) {
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     Icon(painterResource(event.type.icon), null, Modifier.padding(top = 4.dp), tint = event.type.color())

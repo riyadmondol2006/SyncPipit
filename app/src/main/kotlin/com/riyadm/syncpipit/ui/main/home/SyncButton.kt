@@ -3,10 +3,12 @@ package com.riyadm.syncpipit.ui.main.home
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
@@ -70,9 +72,11 @@ fun rememberSyncNow(): (List<String>) -> Unit {
 @Composable
 private fun MobileDataSheet(onSync: (Boolean) -> Unit, onDismiss: () -> Unit) {
     var dontAsk by rememberSaveable { mutableStateOf(false) }
+    // Before Android 11 the sheet's own window does not know about the navigation bar.
+    val bars = WindowInsets.navigationBars
     ModalBottomSheet(onDismiss) {
         Column(
-            Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 16.dp).navigationBarsPadding(),
+            Modifier.verticalScroll(rememberScrollState()).padding(horizontal = 24.dp).padding(bottom = 16.dp).windowInsetsPadding(bars),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(stringResource(R.string.mobile_title), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
