@@ -85,9 +85,9 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private const val EXTRA_ROUTE = "com.riyadm.syncpipit.ROUTE"
 
-        // The colours Android itself uses from version 10 on, and only where there are buttons.
+        // Used before Android 10; later versions draw their own, and only where there are buttons.
         private val LIGHT_VEIL = Color.argb(0xe6, 0xff, 0xff, 0xff)
-        private val DARK_VEIL = Color.argb(0x80, 0x1b, 0x1b, 0x1b)
+        private val DARK_VEIL = Color.argb(0xcc, 0x1b, 0x1b, 0x1b)
 
         /** Opens the app on [route]. Routes only show screens; nothing is changed until the user confirms it there. */
         fun intent(context: Context, route: Route): Intent = Intent(context, MainActivity::class.java)
