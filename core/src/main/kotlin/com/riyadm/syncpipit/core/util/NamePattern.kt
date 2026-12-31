@@ -44,7 +44,7 @@ class NamePattern private constructor(val source: String, private val tokens: Li
         fun parse(line: String): NamePattern? {
             val text = line.trim()
             if (text.isEmpty()) return null
-            val anchored = if (text.startsWith("/")) text else "**/$text"
+            val anchored = if (text.startsWith("/") || text.startsWith("**/")) text else "**/$text"
             val points = anchored.trimEnd('/').lowercase(Locale.ROOT).codePoints().toArray()
             return NamePattern(text, Parser(points).sequence(insideBraces = false)).takeIf { points.isNotEmpty() }
         }
