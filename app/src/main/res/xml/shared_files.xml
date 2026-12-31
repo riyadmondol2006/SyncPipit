@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Files the user opens or shares from the activity list. Each address is granted to one app, for that file only. -->
+<paths>
+    <root-path name="storage" path="storage/" />
+    <cache-path name="opened" path="opened/" />
+</paths>

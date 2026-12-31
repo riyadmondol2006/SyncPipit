@@ -72,7 +72,7 @@ fun PipitScreen(
     actions: @Composable RowScope.() -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
     floatingActionButton: @Composable () -> Unit = {},
-    snackbarHost: @Composable () -> Unit = {},
+    snackbarHost: @Composable () -> Unit = { MessageHost() },
     listState: LazyListState = rememberLazyListState(),
     spacing: Dp = 12.dp,
     content: LazyListScope.() -> Unit,

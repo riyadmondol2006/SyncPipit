@@ -10,6 +10,7 @@ import com.riyadm.syncpipit.core.model.SyncRun
 import com.riyadm.syncpipit.core.model.TrashItem
 import com.riyadm.syncpipit.core.plan.BaseEntry
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import java.io.InputStream
 import java.io.OutputStream
 
@@ -74,6 +75,9 @@ data class EventFilter(
 interface ActivityRepository {
     fun events(filter: EventFilter, limit: Int): Flow<List<SyncEvent>>
     fun runs(pairId: String? = null, limit: Int = 100): Flow<List<SyncRun>>
+
+    /** One run, or null once it was pruned or cleared. Stores that can look it up directly should override this. */
+    fun run(id: Long): Flow<SyncRun?> = runs(limit = Int.MAX_VALUE).map { runs -> runs.firstOrNull { it.id == id } }
     fun lastRunPerPair(): Flow<Map<String, SyncRun>>
     fun lastSuccessPerPair(): Flow<Map<String, Long>>
     suspend fun startRun(run: SyncRun): Long
