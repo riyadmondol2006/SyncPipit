@@ -45,8 +45,9 @@ class MainActivity : AppCompatActivity() {
             val settings = loaded ?: return@setContent
             val dark = isDark(settings.theme)
             LaunchedEffect(dark) {
-                val bars = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-                enableEdgeToEdge(bars, bars)
+                val status = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                // Lists scroll behind the buttons of the navigation bar; both stay readable only with a veil between them.
+                enableEdgeToEdge(status, SystemBarStyle.auto(LIGHT_VEIL, DARK_VEIL) { dark })
                 ready = true
             }
             LaunchedEffect(settings.theme) { applyNightMode(settings.theme) }
@@ -82,6 +83,10 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val EXTRA_ROUTE = "com.riyadm.syncpipit.ROUTE"
+
+        // The colours Android itself uses from version 10 on, and only where there are buttons.
+        private val LIGHT_VEIL = Color.argb(0xe6, 0xff, 0xff, 0xff)
+        private val DARK_VEIL = Color.argb(0x80, 0x1b, 0x1b, 0x1b)
 
         /** Opens the app on [route]. Routes only show screens; nothing is changed until the user confirms it there. */
         fun intent(context: Context, route: Route): Intent = Intent(context, MainActivity::class.java)
