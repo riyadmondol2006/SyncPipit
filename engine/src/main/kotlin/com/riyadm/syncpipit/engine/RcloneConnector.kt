@@ -177,7 +177,7 @@ class RcloneConnector(
             val url = checkNotNull(form.url)
             val client = ServerClient(pin)
             if (spec.auth != AuthKind.NEXTCLOUD_LOGIN) {
-                val vendor = client.vendor(url)
+                val vendor = client.vendor(url, form.user, password.orEmpty())
                 // Large uploads need the address with the user's id in it.
                 val short = url.pathSegments.indexOf("webdav").takeIf { it > 0 && url.pathSegments[it - 1] == "remote.php" }
                 if (vendor != "nextcloud" || short == null) return mapOf("vendor" to vendor)
@@ -437,8 +437,10 @@ class RcloneConnector(
 
     private fun isOurs(name: String) = SECTION_NAME.matches(name)
 
+    /** Options that run a program or read a file on this device, or change more than their own account. */
     private fun isUnsafe(key: String) =
-        key == "ssh" || key.endsWith("_command") || key.endsWith("_file") || key.startsWith("global.") || (key.startsWith("override.") && key != "override.use_server_modtime")
+        key == "ssh" || key == "bearer_token_command" || key.endsWith("_file") || key.startsWith("global.") ||
+            (key.startsWith("override.") && key != "override.use_server_modtime")
 
     private companion object {
         const val TEMPORARY = "tmp_"

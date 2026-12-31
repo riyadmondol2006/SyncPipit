@@ -54,6 +54,33 @@ func localName(file string) string {
 	return encoder.MultiEncoder(encoder.EncodeRaw).ToStandardPath(strings.TrimPrefix(file, "/"))
 }
 
+// deviceName undoes a difference between names as rclone lists them and as the app passes them in.
+// rclone doubles its quote character "‛" in listings, but accepts it single.
+func deviceName(name string) string {
+	if !strings.ContainsRune(name, encoder.QuoteRune) {
+		return name
+	}
+	parts := strings.Split(name, "/")
+	for i, part := range parts {
+		single := strings.ReplaceAll(part, "‛‛", "‛")
+		if encoder.Standard.Decode(single) == encoder.Standard.Decode(part) {
+			parts[i] = single
+		}
+	}
+	return strings.Join(parts, "/")
+}
+
+// checkName refuses the few names that would come back from the service as another
+// name, for example with a line break in it. The next sync would take the file for deleted.
+func checkName(remote string) error {
+	for _, part := range strings.Split(remote, "/") {
+		if deviceName(encoder.Standard.Encode(encoder.Standard.Decode(part))) != part {
+			return fmt.Errorf("invalid name: %q can't be stored unchanged", part)
+		}
+	}
+	return nil
+}
+
 func localObject(ctx context.Context, file string) (fs.Object, error) {
 	f, err := localFs()
 	if err != nil {
@@ -73,6 +100,9 @@ func rcUpload(ctx context.Context, in rc.Params) (rc.Params, error) {
 	}
 	f, remote, err := rc.GetFsAndRemote(ctx, in)
 	if err != nil {
+		return nil, err
+	}
+	if err = checkName(remote); err != nil {
 		return nil, err
 	}
 	lenient, _ := in.GetBool("lenient")

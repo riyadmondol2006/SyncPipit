@@ -94,10 +94,12 @@ internal class ServerClient(pin: String?, private val pollMs: Long = 1500) {
     }
 
     /** rclone's name for the software behind a WebDAV address; it decides how times and hashes are stored. */
-    suspend fun vendor(url: HttpUrl): String {
+    suspend fun vendor(url: HttpUrl, user: String = "", password: String = ""): String {
         if (url.host == "fastmail.com" || url.host.endsWith(".fastmail.com")) return "fastmail"
         val base = ServerUrl.cloudBase(url)
-        val status = send(Request.Builder().url(base.newBuilder().addPathSegment("status.php").build()))
+        val request = Request.Builder().url(base.newBuilder().addPathSegment("status.php").build())
+        if (user.isNotEmpty()) request.header("Authorization", basic(user, password)) // some servers say nothing without it
+        val status = send(request)
         if (status.server.startsWith("rclone/")) return "rclone"
         val product = status.takeIf { it.code == 200 }?.json()?.text("productname")?.lowercase().orEmpty()
         return when {

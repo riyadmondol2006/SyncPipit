@@ -4,8 +4,10 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"crypto/tls"
 	"encoding/json"
 	"fmt"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -110,11 +112,11 @@ func write(t *testing.T, path, text string) string {
 	return path
 }
 
-func davServer(t *testing.T, tls bool) *httptest.Server {
+func davServer(t *testing.T, secure bool) *httptest.Server {
 	t.Helper()
 	handler := &webdav.Handler{FileSystem: webdav.Dir(t.TempDir()), LockSystem: webdav.NewMemLS()}
 	server := httptest.NewUnstartedServer(handler)
-	if tls {
+	if secure {
 		server.StartTLS()
 	} else {
 		server.Start()
@@ -189,6 +191,54 @@ func TestUploadDownloadRoundTrip(t *testing.T) {
 	must(t, "syncpipit/download", rc.Params{"local": file + ".new", "fs": "acc_t:", "remote": "in/plain.txt"})
 	if got, _ := os.ReadFile(file + ".new"); string(got) != "CONTENT OF plain.txt" {
 		t.Fatalf("overwrite was skipped: %q", got)
+	}
+}
+
+func TestNamesThatWouldChangeAreRefused(t *testing.T) {
+	for name, ok := range map[string]bool{
+		"plain": true, "‛x": true, "a‛b": true, "／": true, "a‛／b": true, "␊": true, "a：b": true, "..．": true,
+		"line\nbreak": false, "a‛‛b": false, "tab\t": false,
+	} {
+		if err := checkName("dir/" + name); (err == nil) != ok {
+			t.Errorf("%q: %v", name, err)
+		}
+	}
+}
+
+func TestExplicitFTPSProbe(t *testing.T) {
+	cert := httptest.NewUnstartedServer(nil)
+	cert.StartTLS()
+	defer cert.Close()
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = listener.Close() }()
+	answer := make(chan string, 1)
+	go func() {
+		for {
+			conn, err := listener.Accept()
+			if err != nil {
+				return
+			}
+			_, _ = conn.Write([]byte("220-Hello\r\n220 ready\r\n"))
+			line, _ := bufio.NewReader(conn).ReadString('\n')
+			reply := <-answer
+			_, _ = conn.Write([]byte(reply + "\r\n"))
+			if line == "AUTH TLS\r\n" && strings.HasPrefix(reply, "234") {
+				_ = tls.Server(conn, cert.TLS).Handshake()
+			}
+			_ = conn.Close()
+		}
+	}()
+	probe := rc.Params{"address": listener.Addr().String(), "starttls": "ftp"}
+	answer <- "234 go ahead"
+	if out := must(t, "syncpipit/probe-tls", probe); out["sha256"] != fingerprint(cert.Certificate()) || out["trusted"] != false {
+		t.Fatal(out)
+	}
+	answer <- "502 not implemented"
+	if _, err = call(t, "syncpipit/probe-tls", probe); err == nil || !strings.Contains(err.Error(), "does not offer TLS") {
+		t.Fatal(err)
 	}
 }
 
