@@ -469,6 +469,7 @@ private fun failureText(kind: ErrorKind, spec: ProviderSpec): String = when (kin
     ErrorKind.SIGN_IN_EXPIRED, ErrorKind.ACCESS_DENIED -> stringResource(if (spec.auth == AuthKind.OAUTH) R.string.failed_denied_oauth else R.string.failed_denied)
     ErrorKind.CERTIFICATE -> stringResource(R.string.failed_certificate)
     ErrorKind.HOST_KEY -> stringResource(R.string.failed_host_key)
+    ErrorKind.NOT_ENCRYPTED -> stringResource(R.string.failed_not_encrypted)
     ErrorKind.RATE_LIMITED -> stringResource(R.string.failed_rate_limited, spec.displayName)
     ErrorKind.REMOTE_FOLDER_MISSING -> stringResource(R.string.failed_folder)
     ErrorKind.SERVER_ERROR -> stringResource(R.string.failed_server, spec.displayName)

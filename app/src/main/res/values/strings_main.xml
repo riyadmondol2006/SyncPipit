@@ -60,6 +60,7 @@
     <string name="err_invalid_name">The other side does not accept this file name.</string>
     <string name="err_certificate">The server\'s certificate is not trusted.</string>
     <string name="err_host_key">The server\'s identity has changed.</string>
+    <string name="err_not_encrypted">The server does not encrypt the connection.</string>
     <string name="err_verify_failed">The copy did not match the original.</string>
     <string name="err_storage_permission">SyncPipit may not read your files.</string>
     <string name="err_server_error">The server reported a problem.</string>
@@ -84,6 +85,7 @@
     <string name="fix_invalid_name">Rename the file, or leave it out with a pattern in the folder pair.</string>
     <string name="fix_certificate">If you did not expect this, do not continue. Otherwise reconnect the account and check the certificate.</string>
     <string name="fix_host_key">If the server was not reinstalled, someone may be intercepting the connection. Reconnect the account to check.</string>
+    <string name="fix_not_encrypted">Switch on encryption at the server, or stop requiring it in the account.</string>
     <string name="fix_verify_failed">The damaged copy was thrown away. Sync tries again.</string>
     <string name="fix_storage_permission">Allow file access so sync can continue.</string>
     <string name="fix_server_error">This is usually temporary. Sync tries again later.</string>

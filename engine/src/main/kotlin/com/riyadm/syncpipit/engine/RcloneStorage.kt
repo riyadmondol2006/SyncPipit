@@ -269,7 +269,7 @@ class RcloneStorage internal constructor(private val rc: RcClient, private val l
     internal suspend fun requireSmbEncryption(name: String, root: String) {
         val reply = rc.run("syncpipit/probe-smb", objectOf("name" to name, "share" to root.trim('/').substringBefore('/')))
         if (reply["encrypted"]?.jsonPrimitive?.booleanOrNull != true) {
-            throw SyncException(SyncError(ErrorKind.ACCESS_DENIED, "The server does not encrypt the connection"))
+            throw SyncException(SyncError(ErrorKind.NOT_ENCRYPTED, "The server does not encrypt the connection"))
         }
     }
 

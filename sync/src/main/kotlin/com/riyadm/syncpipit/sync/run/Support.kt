@@ -11,7 +11,8 @@ import java.util.concurrent.atomic.AtomicInteger
 internal val ErrorKind.stopsRun: Boolean
     get() = when (this) {
         ErrorKind.NO_NETWORK, ErrorKind.HOST_NOT_FOUND, ErrorKind.SIGN_IN_EXPIRED, ErrorKind.QUOTA_FULL, ErrorKind.DEVICE_FULL,
-        ErrorKind.STORAGE_PERMISSION, ErrorKind.LOCAL_FOLDER_MISSING, ErrorKind.CERTIFICATE, ErrorKind.HOST_KEY, ErrorKind.CANCELLED,
+        ErrorKind.STORAGE_PERMISSION, ErrorKind.LOCAL_FOLDER_MISSING, ErrorKind.CERTIFICATE, ErrorKind.HOST_KEY,
+        ErrorKind.NOT_ENCRYPTED, ErrorKind.CANCELLED,
         -> true
         else -> false
     }

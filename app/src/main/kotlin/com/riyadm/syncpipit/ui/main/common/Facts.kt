@@ -32,7 +32,7 @@ class Fix(val label: String, val go: () -> Unit)
 /** The screen where the user can solve this kind of error, if there is one. */
 @Composable
 fun fixFor(kind: ErrorKind, pair: FolderPair?, nav: Navigator): Fix? = when (kind) {
-    ErrorKind.SIGN_IN_EXPIRED, ErrorKind.CERTIFICATE, ErrorKind.HOST_KEY, ErrorKind.HOST_NOT_FOUND ->
+    ErrorKind.SIGN_IN_EXPIRED, ErrorKind.CERTIFICATE, ErrorKind.HOST_KEY, ErrorKind.NOT_ENCRYPTED, ErrorKind.HOST_NOT_FOUND ->
         pair?.let { Fix(stringResource(R.string.fix_open_account)) { nav.open(Route.AccountEditor(it.accountId)) } }
     ErrorKind.STORAGE_PERMISSION -> Fix(stringResource(R.string.fix_open_permissions)) { nav.open(Route.Permissions) }
     ErrorKind.LOCAL_FOLDER_MISSING, ErrorKind.REMOTE_FOLDER_MISSING, ErrorKind.LOCAL_NOT_WRITABLE, ErrorKind.FILE_TOO_LARGE, ErrorKind.INVALID_NAME ->

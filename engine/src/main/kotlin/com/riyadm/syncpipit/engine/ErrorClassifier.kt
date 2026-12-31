@@ -35,6 +35,7 @@ internal object ErrorClassifier {
         "host key mismatch|no key is pinned|knownhosts:|common algorithm for host key" to ErrorKind.HOST_KEY,
         "failed to parse private key|decryption password incorrect" to ErrorKind.SIGN_IN_EXPIRED, // may mention x509 as well
         "x509|certpath|trust anchor|sslhandshake|sslpeerunverified|failed to verify certificate|does not offer tls|first record does not look like a tls|tls: (handshake|protocol|internal|unsupported|no )|server gave http response to https" to ErrorKind.CERTIFICATE,
+        "does not encrypt" to ErrorKind.NOT_ENCRYPTED,
         "corrupted on transfer|verification failed|(hashes|sizes) differ|content_hash_mismatch|bad digest|baddigest" to ErrorKind.VERIFY_FAILED,
 
         // Google says "quota exceeded" both for a full drive and for too many requests.
@@ -52,7 +53,7 @@ internal object ErrorClassifier {
         "read-only file system|(open|mkdir|rename|remove|create|chtimes|write) /(storage|sdcard)/\\S.*(permission denied|operation not permitted|no such file)" to ErrorKind.LOCAL_NOT_WRITABLE,
 
         "(directory|object|bucket|drive|item|share|network name|path)( name)?.? ?(was |is )?(not found|doesn't exist|does not exist)|network name not found|share name cannot be found|nosuchbucket|nosuchkey|not_found|itemnotfound|no such file or directory|is a file not a directory|${status("404")}" to ErrorKind.REMOTE_FOLDER_MISSING,
-        "bad password\\?|access.?denied|access violation|forbidden|permission.?denied|insufficient.*(permission|scope|privilege)|not authorized|user blocked|does not encrypt|${status("403")}" to ErrorKind.ACCESS_DENIED,
+        "bad password\\?|access.?denied|access violation|forbidden|permission.?denied|insufficient.*(permission|scope|privilege)|not authorized|user blocked|${status("403")}" to ErrorKind.ACCESS_DENIED,
 
         "no such host|unable to resolve host|unknownhost|no address associated|name or service not known|name resolution|server misbehaving|no route to host|host is unreachable|host is down" to ErrorKind.HOST_NOT_FOUND,
         "network is (unreachable|down)|connect: (operation not permitted|permission denied)|dial .*operation not permitted" to ErrorKind.NO_NETWORK,
