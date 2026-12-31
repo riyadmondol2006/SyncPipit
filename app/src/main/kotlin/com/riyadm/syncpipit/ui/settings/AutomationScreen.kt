@@ -94,7 +94,7 @@ fun AutomationScreen(nav: Navigator) {
                 Section(stringResource(R.string.automation_names), Modifier.pipitItem()) {
                     Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(stringResource(R.string.automation_names_text), style = MaterialTheme.typography.bodyMedium)
-                        CodeBox("folderPairs = Camera, Work*")
+                        CodeBox("folderPairs:Camera,Work*")
                     }
                 }
             }

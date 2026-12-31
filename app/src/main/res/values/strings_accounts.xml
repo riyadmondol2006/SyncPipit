@@ -82,6 +82,8 @@
     <string name="connect_channel_description">Shown while you sign in to a service in the browser</string>
     <string name="connect_notification_title">Signing in to %1$s</string>
     <string name="connect_notification_text">Finish in the browser, then come back.</string>
+    <string name="connect_finished_title">%1$s answered</string>
+    <string name="connect_finished_text">Tap to go on in SyncPipit.</string>
     <string name="problem_required">This is needed.</string>
     <string name="problem_port">A port is a number from 1 to 65535.</string>
     <string name="problem_host">Only the name or IP address, without slashes or spaces.</string>
@@ -114,6 +116,7 @@
     <string name="choose_drive">Choose what to connect</string>
     <string name="done_title">%1$s is connected</string>
     <string name="done_reconnected">%1$s is connected again</string>
+    <string name="done_moved">This account now leads to another place than before. Its folder pairs are compared anew. Look at their previews before automatic sync goes on.</string>
     <string name="done_text">Next, choose which folder to keep in sync with it.</string>
     <string name="done_create_pair">Create a folder pair</string>
     <string name="done_continue_setup">Continue setup</string>
@@ -166,6 +169,9 @@
     <string name="perm_files">Files on this device</string>
     <string name="perm_files_why">To read the folders you choose, and to save what comes from your storage. SyncPipit touches no other files.</string>
     <string name="perm_files_without">Without it, nothing can be synced.</string>
+    <string name="perm_photo">Places in photos</string>
+    <string name="perm_photo_why">Photos remember where they were taken. Android removes that from the copies apps read, unless you allow it here.</string>
+    <string name="perm_photo_without">Without it, uploaded photos lose their location for good.</string>
     <string name="perm_notify">Notifications</string>
     <string name="perm_notify_why">To tell you when something needs you, such as an expired sign-in or a conflict.</string>
     <string name="perm_notify_without">Without it, problems show only when you open the app.</string>

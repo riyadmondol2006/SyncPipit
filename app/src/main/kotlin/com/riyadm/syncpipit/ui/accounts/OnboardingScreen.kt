@@ -197,12 +197,7 @@ private fun Storage(accounts: List<Account>, nav: Navigator) {
     }
     Section(null) {
         connector.providers.filter { it.id in common }.sortedBy { common.indexOf(it.id) }.forEach { spec -> ProviderRow(spec) { nav.open(Route.Connect(spec.id)) } }
-        val more = connector.providers.size - common.size
-        PipitRow(
-            stringResource(R.string.onboarding_all_services), summary = if (more > 0) stringResource(R.string.onboarding_all_services_text) else null,
-            icon = painterResource(R.drawable.ic_search), onClick = { nav.open(Route.ChooseProvider) },
-            trailing = { RowIcon(R.drawable.ic_chevron) },
-        )
+        AllProvidersRow { nav.open(Route.ChooseProvider) }
     }
 }
 

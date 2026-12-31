@@ -43,7 +43,7 @@ fun SafetySettingsScreen(nav: Navigator) {
             FootNote(note, Modifier.pipitItem().padding(top = 8.dp))
         }
         item {
-            Section(stringResource(R.string.trash_title), Modifier.pipitItem()) {
+            Section(stringResource(R.string.safety_trash_title), Modifier.pipitItem()) {
                 SwitchRow(stringResource(R.string.trash_device), safety.localTrash, { on -> change { it.copy(localTrash = on) } }, summary = stringResource(R.string.trash_device_summary))
                 SwitchRow(stringResource(R.string.trash_remote), safety.remoteTrash, { on -> change { it.copy(remoteTrash = on) } }, summary = stringResource(R.string.trash_remote_summary))
                 ChoiceRow(

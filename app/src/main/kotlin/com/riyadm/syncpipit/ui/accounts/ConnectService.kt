@@ -1,5 +1,6 @@
 package com.riyadm.syncpipit.ui.accounts
 
+import android.annotation.SuppressLint
 import android.app.ForegroundServiceStartNotAllowedException
 import android.app.PendingIntent
 import android.app.Service
@@ -28,20 +29,8 @@ class ConnectService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        NotificationManagerCompat.from(this).createNotificationChannel(
-            NotificationChannelCompat.Builder(CHANNEL, NotificationManagerCompat.IMPORTANCE_LOW)
-                .setName(getString(R.string.connect_channel))
-                .setDescription(getString(R.string.connect_channel_description))
-                .build(),
-        )
-        val back = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
-        val notification = NotificationCompat.Builder(this, CHANNEL)
-            .setSmallIcon(com.riyadm.syncpipit.sync.R.drawable.ic_stat_pipit)
-            .setContentTitle(getString(R.string.connect_notification_title, intent?.getStringExtra(SERVICE).orEmpty()))
-            .setContentText(getString(R.string.connect_notification_text))
-            .setContentIntent(back)
-            .setOngoing(true)
-            .build()
+        val title = getString(R.string.connect_notification_title, intent?.getStringExtra(SERVICE).orEmpty())
+        val notification = builder(this, title, getString(R.string.connect_notification_text)).setOngoing(true).setSilent(true).build()
         val type = if (Build.VERSION.SDK_INT >= 34) ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE else 0
         ServiceCompat.startForeground(this, ID, notification, type)
         running = this
@@ -64,6 +53,7 @@ class ConnectService : Service() {
         private const val SERVICE = "service"
         private const val LIMIT_MS = 15 * 60_000L
 
+        private const val FINISHED_ID = 0x5552
         private var running: ConnectService? = null
         private var wanted = false
 
@@ -76,6 +66,30 @@ class ConnectService : Service() {
                 // The user left the app in the same moment. The sign-in usually works without the service, too.
                 if (Build.VERSION.SDK_INT < 31 || e !is ForegroundServiceStartNotAllowedException) throw e
             }
+        }
+
+        /** For browsers that stay in front after the sign-in. */
+        @SuppressLint("MissingPermission")
+        fun showFinished(context: Context, service: String) {
+            val text = builder(context, context.getString(R.string.connect_finished_title, service), context.getString(R.string.connect_finished_text))
+            val manager = NotificationManagerCompat.from(context)
+            if (manager.areNotificationsEnabled()) manager.notify(FINISHED_ID, text.setAutoCancel(true).build())
+        }
+
+        fun clearFinished(context: Context) = NotificationManagerCompat.from(context).cancel(FINISHED_ID)
+
+        private fun builder(context: Context, title: String, text: String): NotificationCompat.Builder {
+            NotificationManagerCompat.from(context).createNotificationChannel(
+                NotificationChannelCompat.Builder(CHANNEL, NotificationManagerCompat.IMPORTANCE_HIGH)
+                    .setName(context.getString(R.string.connect_channel))
+                    .setDescription(context.getString(R.string.connect_channel_description))
+                    .build(),
+            )
+            return NotificationCompat.Builder(context, CHANNEL)
+                .setSmallIcon(com.riyadm.syncpipit.sync.R.drawable.ic_stat_pipit)
+                .setContentTitle(title)
+                .setContentText(text)
+                .setContentIntent(PendingIntent.getActivity(context, 0, Intent(context, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE))
         }
 
         /** Android ends the app if a service that was just started is stopped before it could show its notification. */

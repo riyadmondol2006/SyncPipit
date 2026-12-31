@@ -1,12 +1,15 @@
 package com.riyadm.syncpipit.ui.accounts
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -87,17 +90,33 @@ private fun groupTitle(group: ProviderGroup) = stringResource(
 
 @Composable
 fun ProviderRow(spec: ProviderSpec, onClick: () -> Unit) {
+    MarkedRow({ ProviderMark(spec) }, onClick) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
+            Text(spec.displayName, style = MaterialTheme.typography.bodyLarge)
+            if (spec.beta) StatusPill(stringResource(R.string.beta), Tone.NEUTRAL)
+        }
+    }
+}
+
+/** Leads from a short list of services to all of them; lined up with the rows of [ProviderRow]. */
+@Composable
+fun AllProvidersRow(onClick: () -> Unit) {
+    MarkedRow({ Icon(painterResource(R.drawable.ic_search), null, tint = MaterialTheme.colorScheme.onSurfaceVariant) }, onClick) {
+        Text(stringResource(R.string.onboarding_all_services), style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(R.string.onboarding_all_services_text), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+@Composable
+private fun MarkedRow(mark: @Composable () -> Unit, onClick: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
     Surface(onClick, color = Color.Transparent) {
         Row(
             Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            ProviderMark(spec)
-            FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
-                Text(spec.displayName, style = MaterialTheme.typography.bodyLarge)
-                if (spec.beta) StatusPill(stringResource(R.string.beta), Tone.NEUTRAL)
-            }
+            Box(Modifier.size(40.dp), contentAlignment = Alignment.Center) { mark() }
+            Column(Modifier.weight(1f), content = content)
             RowIcon(R.drawable.ic_chevron)
         }
     }

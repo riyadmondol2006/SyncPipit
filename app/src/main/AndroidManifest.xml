@@ -20,6 +20,9 @@
         android:maxSdkVersion="29"
         tools:ignore="ScopedStorage" />
 
+    <!-- Without it Android blanks out where a photo was taken, and the uploaded copy would lose that for good. -->
+    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
+
     <!-- Only for "sync on these Wi-Fi networks": Android treats the name of a network as a location. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -187,12 +190,12 @@
 
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.files"
+            android:authorities="${applicationId}.log"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/shared_files" />
+                android:resource="@xml/log_files" />
         </provider>
 
         <!-- Remembers the app's language below Android 13. -->

@@ -20,7 +20,11 @@ import com.riyadm.syncpipit.core.model.ProviderSpec
 import com.riyadm.syncpipit.core.model.SyncError
 import com.riyadm.syncpipit.core.model.SyncException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /** One attempt to connect an account. Lives as long as its screen is on the back stack, so rotation does not end a sign-in. */
 class ConnectModel(private val context: Context, private val app: AppContainer, val spec: ProviderSpec, private val accountId: String?) : ViewModel() {
@@ -41,11 +45,20 @@ class ConnectModel(private val context: Context, private val app: AppContainer, 
     var existing by mutableStateOf<Account?>(null)
         private set
 
+    /** The account led to another server, user or start folder before. */
+    var moved by mutableStateOf(false)
+        private set
+
+    private var stored = emptyMap<String, String>()
+    private var inBrowser = false
     private var job: Job? = null
 
     init {
         viewModelScope.launch {
-            existing = accountId?.let { app.accounts.get(it) }?.also { values.putAll(ProviderForm.prefill(spec, it)) }
+            existing = accountId?.let { app.accounts.get(it) }?.also {
+                stored = app.connector.formValues(it)
+                values.putAll(ProviderForm.prefill(spec, it) + stored)
+            }
             if (spec.supportsCustomClientId) {
                 clientId = app.settings.current().oauthClientIds[spec.id].orEmpty()
                 clientSecret = app.secrets.get(SecretStore.oauthSecret(spec.id)).orEmpty()
@@ -64,10 +77,11 @@ class ConnectModel(private val context: Context, private val app: AppContainer, 
     fun connect() {
         job?.cancel()
         step = ConnectStep.Working
+        inBrowser = false
         job = viewModelScope.launch {
             try {
                 saveOwnClient()
-                app.connector.connect(spec, ProviderForm.result(spec, values), existing).collect(::show)
+                app.connector.connect(spec, ProviderForm.result(spec, values), existing).collect { next -> show(if (next is ConnectStep.Done) ConnectStep.Done(save(next.account)) else next) }
             } catch (e: SyncException) {
                 show(ConnectStep.Failed(e.error))
             } finally {
@@ -77,18 +91,51 @@ class ConnectModel(private val context: Context, private val app: AppContainer, 
         }
     }
 
-    private fun show(next: ConnectStep) {
-        if (next is ConnectStep.OpenBrowser) ConnectService.start(context, spec.displayName)
-        val wasInBrowser = step is ConnectStep.OpenBrowser
-        step = next
-        if (wasInBrowser && next !is ConnectStep.Working && next !is ConnectStep.OpenBrowser) returnToApp()
+    /** The connector only sets up the engine; keeping the account is up to us. Leaving the screen now must not lose it. */
+    private suspend fun save(account: Account): Account = withContext(NonCancellable) {
+        val before = existing
+        val others = app.accounts.accounts.first().filter { it.id != account.id }
+        val saved = if (before != null) account else account.copy(
+            name = accountName(account, others.map { it.name }),
+            position = (others.maxOfOrNull { it.position } ?: -1) + 1,
+        )
+        app.accounts.save(saved)
+        if (before != null && ProviderForm.leadsElsewhere(spec, before, saved, stored, values)) {
+            app.pairs.all().filter { it.accountId == saved.id }.forEach { pair ->
+                moved = true
+                app.pairs.startOver(pair.id)
+            }
+        }
+        app.sync.reschedule()
+        saved
     }
 
-    /** The sign-in is finished but the browser is still in front. Allowed because our task lies right below it. */
-    private fun returnToApp() {
-        if (ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return
-        context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    private fun show(next: ConnectStep) {
+        step = next
+        if (next is ConnectStep.OpenBrowser) {
+            inBrowser = true
+            ConnectService.start(context, spec.displayName)
+        } else if (inBrowser) {
+            // The browser has answered; what follows happens here again.
+            inBrowser = false
+            returnToApp()
+        }
     }
+
+    /**
+     * The sign-in is finished but the browser is still in front. Android allows this while the browser tab lies in our own
+     * task; browsers that open a task of their own keep the front, and a notification leads back instead.
+     */
+    private fun returnToApp() {
+        if (inFront()) return
+        context.startActivity(Intent(context, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+        viewModelScope.launch {
+            delay(1_500)
+            if (!inFront()) ConnectService.showFinished(context, spec.displayName)
+        }
+    }
+
+    private fun inFront() = ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)
 
     /** The engine reads both from there. */
     private suspend fun saveOwnClient() {

@@ -98,6 +98,31 @@ class ProviderFormTest {
         }
     }
 
+    @Test fun `reconnecting to the same place keeps the sync state, anything else does not`() {
+        val before = Account("a", "smb", "NAS", "media", "nas.local")
+        val smb = ProviderCatalog.find("smb")!!
+        val values = ProviderForm.defaults(smb) + mapOf("host" to "nas.local", "user" to "media", "ui.path" to "photos")
+        fun elsewhere(after: Account = before, new: Map<String, String> = values, stored: Map<String, String> = values) = ProviderForm.leadsElsewhere(smb, before, after, stored, new)
+        assertFalse(elsewhere())
+        assertFalse(elsewhere(new = values + mapOf("pass" to "new", "port" to "4450", "ui.encrypt" to "true")))
+        assertTrue(elsewhere(new = values + ("ui.path" to "")))
+        assertTrue(elsewhere(after = before.copy(server = "other.local")))
+        assertTrue(elsewhere(after = before.copy(userLabel = "guest")))
+        assertTrue("unknown counts as moved", elsewhere(stored = emptyMap()))
+        val drive = ProviderCatalog.find("dropbox")!!
+        val mine = Account("b", "dropbox", "Dropbox", "me@example.com")
+        assertFalse(ProviderForm.leadsElsewhere(drive, mine, mine, emptyMap(), emptyMap()))
+        assertTrue(ProviderForm.leadsElsewhere(drive, mine, mine.copy(userLabel = "other@example.com"), emptyMap(), emptyMap()))
+    }
+
+    @Test fun `accounts of one service get different names`() {
+        val account = Account("a", "gdrive", "Google Drive", "me@example.com")
+        assertEquals("Google Drive", accountName(account, listOf("NAS")))
+        assertEquals("Google Drive (me@example.com)", accountName(account, listOf("Google Drive")))
+        assertEquals("Google Drive (me@example.com) 2", accountName(account, listOf("Google Drive", "Google Drive (me@example.com)")))
+        assertEquals("Google Drive 2", accountName(account.copy(userLabel = ""), listOf("Google Drive")))
+    }
+
     @Test fun `initials are short and tell similar names apart`() {
         assertEquals(listOf("GD", "OD", "Ne", "pC", "ME", "KD"), listOf("Google Drive", "OneDrive", "Nextcloud", "pCloud", "MEGA", "K-Drive").map(::monogram))
         ProviderCatalog.all.forEach { assertTrue(it.displayName, monogram(it.displayName).length in 1..2) }

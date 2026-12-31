@@ -33,8 +33,8 @@ data class Overview(
     val tone: Tone get() = state.tone
 
     fun headline(context: Context): String = when {
-        phase == SyncPhase.CANCELLING -> context.getString(R.string.status_stopping)
-        state == OverviewState.SYNCING && pairName != null -> context.getString(R.string.status_syncing_pair, pairName)
+        phase == SyncPhase.CANCELLING -> context.getString(R.string.overview_stopping)
+        state == OverviewState.SYNCING && pairName != null -> context.getString(R.string.overview_syncing_pair, pairName)
         else -> context.getString(state.label)
     }
 }
@@ -50,14 +50,14 @@ val OverviewState.tone: Tone
 
 val OverviewState.label: Int
     get() = when (this) {
-        OverviewState.NO_PAIRS -> R.string.status_no_pairs
-        OverviewState.SYNCING -> R.string.status_syncing
-        OverviewState.HELD -> R.string.status_held
-        OverviewState.SIGN_IN -> R.string.status_sign_in
-        OverviewState.FAILED -> R.string.status_failed
-        OverviewState.PAUSED -> R.string.status_paused
-        OverviewState.WAITING_FIRST_RUN -> R.string.status_never
-        OverviewState.OK -> R.string.status_ok
+        OverviewState.NO_PAIRS -> R.string.overview_no_pairs
+        OverviewState.SYNCING -> R.string.overview_syncing
+        OverviewState.HELD -> R.string.overview_held
+        OverviewState.SIGN_IN -> R.string.overview_sign_in
+        OverviewState.FAILED -> R.string.overview_failed
+        OverviewState.PAUSED -> R.string.overview_paused
+        OverviewState.WAITING_FIRST_RUN -> R.string.overview_never
+        OverviewState.OK -> R.string.overview_ok
     }
 
 fun AppContainer.overview(): Flow<Overview> {

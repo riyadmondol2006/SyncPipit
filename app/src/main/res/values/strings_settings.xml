@@ -179,6 +179,7 @@
     <string name="schedule_open_sync">Sync conditions</string>
     <string name="schedule_note">Android may move a sync by a few minutes to save power. If Wi-Fi or power is missing at that time, it runs as soon as they are back.</string>
     <string name="schedule_note_short">Short intervals use more battery and need the \u201crun in the background\u201d permission. For photos, instant upload on the folder pair is faster and lighter.</string>
+    <string name="schedule_exact">Android may start syncs some minutes late. For exact times, allow alarms and reminders.</string>
     <plurals name="schedule_own">
         <item quantity="one">%1$d folder pair has its own schedule and ignores this one.</item>
         <item quantity="other">%1$d folder pairs have their own schedule and ignore this one.</item>
@@ -209,7 +210,7 @@
         <item quantity="other">A sync that would delete at least %1$d files and %2$d%% of a folder pair waits for your decision. Everything else still syncs.</item>
     </plurals>
     <string name="guard_note_off">Without the guard, a folder that was emptied by mistake is emptied on the other side, too.</string>
-    <string name="trash_title">Trash</string>
+    <string name="safety_trash_title">Trash</string>
     <string name="trash_device">Keep files removed from this device</string>
     <string name="trash_device_summary">Files that a sync deletes or replaces here</string>
     <string name="trash_remote">Keep files removed from the storage</string>
@@ -387,16 +388,16 @@
     <string name="automation_copy_command">Copy command</string>
 
     <!-- Status in widgets, tile and shortcuts -->
-    <string name="status_ok">Up to date</string>
-    <string name="status_syncing">Syncing</string>
-    <string name="status_syncing_pair">Syncing %1$s</string>
-    <string name="status_stopping">Stopping\u2026</string>
-    <string name="status_held">Needs your decision</string>
-    <string name="status_sign_in">Sign-in needed</string>
-    <string name="status_failed">Last sync had problems</string>
-    <string name="status_paused">Paused</string>
-    <string name="status_never">Not synced yet</string>
-    <string name="status_no_pairs">No folder pairs</string>
+    <string name="overview_ok">Up to date</string>
+    <string name="overview_syncing">Syncing</string>
+    <string name="overview_syncing_pair">Syncing %1$s</string>
+    <string name="overview_stopping">Stopping\u2026</string>
+    <string name="overview_held">Needs your decision</string>
+    <string name="overview_sign_in">Sign-in needed</string>
+    <string name="overview_failed">Last sync had problems</string>
+    <string name="overview_paused">Paused</string>
+    <string name="overview_never">Not synced yet</string>
+    <string name="overview_no_pairs">No folder pairs</string>
     <string name="tile_sync">Sync now</string>
     <string name="tile_stop">Stop sync</string>
     <string name="tile_description">%1$s. %2$s</string>

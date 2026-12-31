@@ -24,7 +24,7 @@
         android:layout_marginHorizontal="10dp"
         android:layout_weight="1"
         android:maxLines="1"
-        android:text="@string/status_ok"
+        android:text="@string/overview_ok"
         android:textColor="@color/widget_preview_text"
         android:textSize="15sp" />
 

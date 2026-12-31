@@ -227,7 +227,7 @@ private fun ShareLogDialog(onDismiss: () -> Unit) {
 private suspend fun copyForSharing(context: Context, app: AppContainer, redact: Boolean): Uri {
     val log = app.sync.exportLog(redact)
     val copy = withContext(Dispatchers.IO) { log.copyTo(File(context.cacheDir, "shared/syncpipit-log.txt"), overwrite = true) }
-    return FileProvider.getUriForFile(context, "${context.packageName}.files", copy)
+    return FileProvider.getUriForFile(context, "${context.packageName}.log", copy)
 }
 
 private fun shareFile(context: Context, uri: Uri) {

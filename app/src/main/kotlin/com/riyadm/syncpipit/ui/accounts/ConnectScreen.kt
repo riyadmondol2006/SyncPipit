@@ -62,6 +62,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.riyadm.syncpipit.LocalApp
 import com.riyadm.syncpipit.R
@@ -100,6 +101,10 @@ fun ConnectScreen(nav: Navigator, providerId: String, accountId: String?) {
     val step = model.step
     val connect = rememberConnect(model)
 
+    LifecycleResumeEffect(Unit) {
+        ConnectService.clearFinished(context)
+        onPauseOrDispose {}
+    }
     if (step is ConnectStep.OpenBrowser) LaunchedEffect(step) { openTab(activity ?: context, step.url) }
     // Back returns to the filled-in form first; only from there it leaves.
     BackHandler(enabled = step != null && step !is ConnectStep.Done, onBack = model::cancel)
@@ -118,7 +123,7 @@ fun ConnectScreen(nav: Navigator, providerId: String, accountId: String?) {
             is ConnectStep.ConfirmIdentity -> item { Identity(step, model::answer, Modifier.pipitItem()) }
             is ConnectStep.NeedsCode -> item { Code(step, model::answer, Modifier.pipitItem()) }
             is ConnectStep.Choose -> item { Choose(step, model::answer, Modifier.pipitItem()) }
-            is ConnectStep.Done -> item { Done(step.account, reconnected = accountId != null, nav, leave, Modifier.pipitItem()) }
+            is ConnectStep.Done -> item { Done(step.account, accountId != null, model.moved, nav, leave, Modifier.pipitItem()) }
             is ConnectStep.Failed -> item { Failed(step.error, spec, connect, model::cancel, Modifier.pipitItem()) }
         }
     }
@@ -409,7 +414,7 @@ private fun Choose(step: ConnectStep.Choose, onAnswer: (String) -> Unit, modifie
 }
 
 @Composable
-private fun Done(account: Account, reconnected: Boolean, nav: Navigator, onDone: () -> Unit, modifier: Modifier) {
+private fun Done(account: Account, reconnected: Boolean, moved: Boolean, nav: Navigator, onDone: () -> Unit, modifier: Modifier) {
     val spec = LocalApp.current.connector.provider(account.providerId)
     val setup = nav.isInOnboarding
     Column(modifier.padding(vertical = 32.dp), verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -422,6 +427,7 @@ private fun Done(account: Account, reconnected: Boolean, nav: Navigator, onDone:
             style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading(); liveRegion = LiveRegionMode.Polite },
         )
         if (account.subtitle.isNotEmpty()) Text(account.subtitle, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        if (moved) Notice(stringResource(R.string.done_moved), Tone.WARNING, icon = painterResource(R.drawable.ic_folder))
         when {
             setup -> Button(onDone) { Text(stringResource(R.string.done_continue_setup)) }
             reconnected -> Button(onDone) { Text(stringResource(R.string.action_done)) }

@@ -1,5 +1,9 @@
 package com.riyadm.syncpipit.ui.settings
 
+import android.app.AlarmManager
+import android.content.Intent
+import android.os.Build
+import android.provider.Settings
 import android.text.format.DateFormat
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -25,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -37,6 +42,8 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.syncpipit.LocalApp
 import com.riyadm.syncpipit.R
@@ -65,8 +72,26 @@ fun ScheduleSettingsScreen(nav: Navigator) {
         val s = settings.value
         item { NextRun(s.schedule, s.autosync, pairs, lastRuns, { nav.open(Route.SyncSettings) }, Modifier.pipitItem()) }
         item { ScheduleEditor(s.schedule, { schedule -> settings.update { it.copy(schedule = schedule) } }, Modifier.pipitItem()) }
+        if (s.schedule is Schedule.Weekly) item { ExactTimes(Modifier.pipitItem()) }
         val own = pairs.count { it.schedule != null }
         if (own > 0) item { FootNote(pluralStringResource(R.plurals.schedule_own, own, own), Modifier.pipitItem()) }
+    }
+}
+
+/** Android 14 and later let apps wake up at an exact time only if the user agrees. */
+@Composable
+private fun ExactTimes(modifier: Modifier) {
+    if (Build.VERSION.SDK_INT < 31) return
+    val context = LocalContext.current
+    val alarms = context.getSystemService(AlarmManager::class.java)
+    var allowed by remember { mutableStateOf(alarms.canScheduleExactAlarms()) }
+    LifecycleResumeEffect(Unit) {
+        allowed = alarms.canScheduleExactAlarms()
+        onPauseOrDispose {}
+    }
+    if (allowed) return
+    Notice(stringResource(R.string.schedule_exact), Tone.NEUTRAL, modifier, icon = painterResource(R.drawable.ic_schedule)) {
+        TextButton({ context.openOrElse(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, "package:${context.packageName}".toUri())) {} }) { Text(stringResource(R.string.action_allow)) }
     }
 }
 

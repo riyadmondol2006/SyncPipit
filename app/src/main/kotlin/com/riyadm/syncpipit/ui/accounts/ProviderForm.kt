@@ -11,6 +11,7 @@ enum class FieldProblem { REQUIRED, BAD_PORT, BAD_HOST, BAD_URL, UNENCRYPTED }
 object ProviderForm {
     /** The switch that allows plain http. */
     const val INSECURE = "ui.insecure"
+    private val signInKeys = setOf(INSECURE, "ui.login", "ui.auth", "ui.encrypt", "ui.ftp_tls", "2fa")
     private val userKeys = setOf("user", "username", "email", "apple_id")
 
     fun defaults(spec: ProviderSpec): Map<String, String> = spec.fields.associate { it.key to it.default }
@@ -25,6 +26,17 @@ object ProviderForm {
             }
             if (known.isNotEmpty() && problem(field, known) == null) put(field.key, known)
         }
+    }
+
+    /**
+     * Whether a reconnected account may now show other files than before. In doubt the answer is yes: that only costs a new
+     * comparison, while an old one applied to another place could delete files.
+     */
+    fun leadsElsewhere(spec: ProviderSpec, before: Account, after: Account, stored: Map<String, String>, values: Map<String, String>): Boolean {
+        if (!before.server.equals(after.server, ignoreCase = true) || before.userLabel != after.userLabel) return true
+        // Everything but how to sign in and the port can decide which files are there.
+        val fields = visible(spec, values).filter { !it.kind.isSecret && it.kind != FieldKind.PORT && it.key !in signInKeys }
+        return fields.any { field -> values[field.key].orEmpty().trim() != (stored[field.key] ?: if (stored.isEmpty()) return true else field.default) }
     }
 
     /** A field whose condition refers to a hidden field is hidden too. */
@@ -112,6 +124,14 @@ object ProviderForm {
     } catch (_: java.net.URISyntaxException) {
         null
     }
+}
+
+/** "Google Drive", then with the login, then with a number: two accounts of the same service must be told apart. */
+fun accountName(account: Account, taken: List<String>): String {
+    if (account.name !in taken) return account.name
+    val base = if (account.userLabel.isBlank()) account.name else "${account.name} (${account.userLabel})"
+    if (base !in taken) return base
+    return generateSequence(2) { it + 1 }.map { "$base $it" }.first { it !in taken }
 }
 
 /** Never trimmed, never kept in the saved screen state. */
