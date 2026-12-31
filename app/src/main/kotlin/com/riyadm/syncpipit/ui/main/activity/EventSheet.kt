@@ -207,7 +207,7 @@ private fun FileActions(event: SyncEvent, pair: FolderPair?, nav: Navigator, onD
             confirm = stringResource(R.string.event_link_confirm),
             onConfirm = {
                 work(R.string.event_link) {
-                    val link = files.publicLink(pair, event, (local as? Local.Here)?.file)
+                    val link = files.publicLink(pair, event)
                     if (link != null) copy(link) else { onDismiss(); messages?.show(none) }
                 }
             },

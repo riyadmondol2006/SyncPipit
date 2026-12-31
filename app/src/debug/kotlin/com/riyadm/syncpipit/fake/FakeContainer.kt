@@ -218,6 +218,7 @@ class FakeContainer(private val cache: File, empty: Boolean = false, scene: Stri
         override suspend fun emptyTrash(items: List<TrashItem>) = trash.remove(items.map { it.id })
         override fun blockers(pair: FolderPair) = buildList { if (!pair.enabled) add(Blocker.PAIR_OFF); if (pair.hold != null) add(Blocker.NEEDS_REVIEW); if (!conditions.value.wifi) add(Blocker.WAITING_FOR_WIFI) }
         override fun reschedule() = Unit
+        override suspend fun remotePath(pairId: String, path: String) = path
         override suspend fun createTestPair(accountId: String) = FolderPair("t1", "SyncPipit test", localRoot = "/storage/emulated/0/SyncPipit test", accountId = accountId, remoteRoot = "SyncPipit test").also { pairs.save(it) }
         override suspend fun sendWakeOnLan(macAddress: String, broadcastAddress: String, port: Int) = Unit
         override suspend fun exportLog(redactPaths: Boolean) = File(cache, "syncpipit.log").apply { writeText("log") }

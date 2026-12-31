@@ -10,7 +10,6 @@ import androidx.core.content.FileProvider
 import androidx.core.net.toUri
 import androidx.documentfile.provider.DocumentFile
 import com.riyadm.syncpipit.AppContainer
-import com.riyadm.syncpipit.core.contract.RemoteRoot
 import com.riyadm.syncpipit.core.contract.remote
 import com.riyadm.syncpipit.core.model.Account
 import com.riyadm.syncpipit.core.model.ErrorKind
@@ -20,10 +19,8 @@ import com.riyadm.syncpipit.core.model.ProviderGroup
 import com.riyadm.syncpipit.core.model.SyncEvent
 import com.riyadm.syncpipit.core.model.SyncException
 import com.riyadm.syncpipit.core.model.TrashItem
-import com.riyadm.syncpipit.core.util.DateFolders
 import com.riyadm.syncpipit.core.util.RelPath
 import java.io.File
-import java.time.ZoneId
 import java.util.Locale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -78,26 +75,18 @@ class EventFiles(private val context: Context, private val app: AppContainer) {
         }
         val target = File(folder, "${event.id}/${RelPath.name(event.path)}")
         if (!target.parentFile!!.isDirectory && !target.parentFile!!.mkdirs()) throw SyncException(ErrorKind.DEVICE_FULL)
-        app.remote.download(root, remotePath(pair, root, event, null), target)
+        app.remote.download(root, app.sync.remotePath(pair.id, event.path), target)
         lend(target)
     }
 
-    suspend fun publicLink(pair: FolderPair, event: SyncEvent, local: DeviceFile?): String? = withContext(Dispatchers.IO) {
+    suspend fun publicLink(pair: FolderPair, event: SyncEvent): String? = withContext(Dispatchers.IO) {
         val root = pair.remote(accountOf(pair))
-        app.remote.publicLink(root, remotePath(pair, root, event, local))
+        app.remote.publicLink(root, app.sync.remotePath(pair.id, event.path))
     }
 
     private fun lend(file: File) = DeviceFile(FileProvider.getUriForFile(context, "${context.packageName}.files", file), file.name, file.lastModified())
 
     private suspend fun accountOf(pair: FolderPair): Account = app.accounts.get(pair.accountId) ?: throw SyncException(ErrorKind.REMOTE_FOLDER_MISSING)
-
-    /** Date folders put the file somewhere else than its device path says; the date is the photo's, which is usually the file's. */
-    private suspend fun remotePath(pair: FolderPair, root: RemoteRoot, event: SyncEvent, local: DeviceFile?): String {
-        val template = pair.dateFolderTemplate ?: return event.path
-        val zone = ZoneId.systemDefault()
-        val dated = listOfNotNull(local?.modified, event.time).map { RelPath.join(DateFolders.format(template, it, zone), RelPath.name(event.path)) }
-        return (dated + event.path).distinct().firstOrNull { app.remote.stat(root, it) != null } ?: throw SyncException(ErrorKind.REMOTE_FOLDER_MISSING, event.path)
-    }
 }
 
 /** Events after which the remote still has the file. */

@@ -544,6 +544,8 @@ internal class SyncEngine(
         }
     }
 
+    override suspend fun remotePath(pairId: String, path: String): String = runner.remotePath(pairId, path)
+
     override suspend fun createTestPair(accountId: String): FolderPair = whileBusy {
         val account = accounts.get(accountId) ?: throw SyncException(ErrorKind.SIGN_IN_EXPIRED, "The account no longer exists")
         val folder = File(platform.sharedStorage(), TEST_FOLDER)

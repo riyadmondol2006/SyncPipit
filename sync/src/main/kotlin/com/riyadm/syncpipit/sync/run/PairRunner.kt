@@ -95,6 +95,8 @@ internal class PairRunner(private val deps: RunnerDeps) {
         else -> SyncError(ErrorKind.UNKNOWN, e.stackTraceToString().take(MAX_TRACE))
     }
 
+    suspend fun remotePath(pairId: String, path: String): String = deps.baseline.load(pairId)[path]?.remotePath ?: path
+
     /** Those of [paths] that differ from the last sync. When the folder cannot be read all of them count, and the run reports why. */
     suspend fun unsynced(pair: FolderPair, paths: Set<String>): Set<String> = withContext(Dispatchers.IO) {
         val base = deps.baseline.load(pair.id)
