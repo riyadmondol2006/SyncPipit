@@ -1,0 +1,659 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="main_add">Add</string>
+    <string name="main_cancel">Cancel</string>
+    <string name="main_close">Close</string>
+    <string name="main_collapsed">Collapsed</string>
+    <string name="main_create">Create</string>
+    <string name="main_expanded">Expanded</string>
+    <string name="main_more_options">More options</string>
+    <string name="main_no">No</string>
+    <string name="main_off">Off</string>
+    <string name="main_ok">OK</string>
+    <string name="main_on">On</string>
+    <string name="main_retry">Try again</string>
+    <string name="main_save">Save</string>
+    <string name="main_yes">Yes</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_activity">Activity</string>
+    <string name="tab_folders">Folders</string>
+    <string name="tab_more">More</string>
+
+    <!-- Numbers and times. %1$s is a number that is already formatted for the language. -->
+    <string name="fmt_bytes">%1$s B</string>
+    <string name="fmt_kb">%1$s kB</string>
+    <string name="fmt_mb">%1$s MB</string>
+    <string name="fmt_gb">%1$s GB</string>
+    <string name="fmt_tb">%1$s TB</string>
+    <string name="fmt_pb">%1$s PB</string>
+    <string name="fmt_per_second">%1$s/s</string>
+    <string name="fmt_just_now">just now</string>
+    <string name="fmt_in_a_moment">in a moment</string>
+    <string name="fmt_today">Today</string>
+    <string name="fmt_yesterday">Yesterday</string>
+    <string name="fmt_days_short">%1$s d</string>
+    <string name="fmt_hours_short">%1$s h</string>
+    <string name="fmt_minutes_short">%1$s min</string>
+    <string name="fmt_seconds_short">%1$s s</string>
+    <!-- Two parts of a duration: "1 h" and "12 min" -->
+    <string name="fmt_two_units">%1$s %2$s</string>
+    <string name="fmt_about_left">about %1$s left</string>
+    <string name="fmt_under_a_minute_left">less than a minute left</string>
+    <!-- A date and a time of day -->
+    <string name="fmt_date_time">%1$s, %2$s</string>
+
+    <!-- What went wrong -->
+    <string name="err_no_network">There is no internet connection.</string>
+    <string name="err_host_not_found">The server could not be found.</string>
+    <string name="err_timeout">The server took too long to answer.</string>
+    <string name="err_sign_in_expired">The sign-in has expired.</string>
+    <string name="err_access_denied">Access was denied.</string>
+    <string name="err_quota_full">The remote storage is full.</string>
+    <string name="err_device_full">This device is out of space.</string>
+    <string name="err_rate_limited">The service asked us to slow down.</string>
+    <string name="err_local_folder_missing">The device folder is missing.</string>
+    <string name="err_remote_folder_missing">The remote file or folder is missing.</string>
+    <string name="err_local_not_writable">The device folder cannot be written to.</string>
+    <string name="err_file_changed">The file changed while it was being copied.</string>
+    <string name="err_file_too_large">The file is too large for the service.</string>
+    <string name="err_invalid_name">The other side does not accept this file name.</string>
+    <string name="err_certificate">The server\'s certificate is not trusted.</string>
+    <string name="err_host_key">The server\'s identity has changed.</string>
+    <string name="err_verify_failed">The copy did not match the original.</string>
+    <string name="err_storage_permission">SyncPipit may not read your files.</string>
+    <string name="err_server_error">The server reported a problem.</string>
+    <string name="err_cancelled">Sync was stopped.</string>
+    <string name="err_unknown">Something unexpected went wrong.</string>
+
+    <!-- What to do about it -->
+    <string name="fix_no_network">Sync continues by itself once you are back online.</string>
+    <string name="fix_host_not_found">Check the server address, and that this device is on the right network.</string>
+    <string name="fix_timeout">Check that the server is running. Sync tries again later.</string>
+    <string name="fix_sign_in_expired">Reconnect the account to keep syncing.</string>
+    <string name="fix_access_denied">Check that this account may read and change the folder, and that no other app has the file open.</string>
+    <string name="fix_quota_full">Free up space on the remote or get more storage. Nothing was lost.</string>
+    <string name="fix_device_full">Free up space on this device, then sync again.</string>
+    <string name="fix_rate_limited">Nothing to do. Sync tries again after a pause.</string>
+    <string name="fix_local_folder_missing">Check that the SD card or USB drive is connected, or choose another folder. Nothing was deleted on the remote.</string>
+    <string name="fix_remote_folder_missing">It may have been moved or renamed. Choose the folder again. Nothing was deleted on this device.</string>
+    <string name="fix_local_not_writable">Choose another folder, or a method that only uploads.</string>
+    <string name="fix_file_changed">Nothing to do. It is copied on the next sync.</string>
+    <string name="fix_file_too_large">Leave it out with a size limit or a pattern in the folder pair.</string>
+    <string name="fix_invalid_name">Rename the file, or leave it out with a pattern in the folder pair.</string>
+    <string name="fix_certificate">If you did not expect this, do not continue. Otherwise reconnect the account and check the certificate.</string>
+    <string name="fix_host_key">If the server was not reinstalled, someone may be intercepting the connection. Reconnect the account to check.</string>
+    <string name="fix_verify_failed">The damaged copy was thrown away. Sync tries again.</string>
+    <string name="fix_storage_permission">Allow file access so sync can continue.</string>
+    <string name="fix_server_error">This is usually temporary. Sync tries again later.</string>
+    <string name="fix_cancelled">Files that were already copied stay where they are. The next sync picks up the rest.</string>
+    <string name="fix_unknown">Try again. If it keeps happening, the details below help to find the cause.</string>
+    <string name="fix_open_account">Open account</string>
+    <string name="fix_open_pair">Open folder pair</string>
+    <string name="fix_open_permissions">Open permissions</string>
+
+    <!-- Home -->
+    <string name="home_ok">All up to date</string>
+    <string name="home_syncing">Syncing</string>
+    <string name="home_attention">Needs attention</string>
+    <string name="home_paused">Paused</string>
+    <string name="home_first">Ready to sync</string>
+    <string name="home_first_text">Not every folder has been synced yet.</string>
+    <string name="home_nothing">Nothing to sync yet</string>
+    <string name="home_nothing_text">Connect a storage service first. Then choose which folders to keep in sync.</string>
+    <string name="home_no_pairs_text">Choose a folder on this device and one in your account to keep them in sync.</string>
+    <string name="home_last_sync">Last synced %1$s</string>
+    <string name="home_next">Next %1$s</string>
+    <string name="home_next_now">Next as soon as possible</string>
+    <string name="home_sync_now">Sync now</string>
+    <string name="home_stop">Stop</string>
+    <string name="home_add_account">Add an account</string>
+    <string name="home_files_of">%1$s of %2$s files</string>
+    <string name="home_then">Then: %1$s</string>
+    <string name="home_recent">Last sync</string>
+    <string name="home_accounts">Accounts</string>
+    <string name="home_free_of">%1$s free of %2$s</string>
+    <string name="home_free">%1$s free</string>
+    <string name="home_used">%1$s used</string>
+    <string name="home_quota_unknown">This service does not report its storage space.</string>
+
+    <!-- Cards on Home -->
+    <string name="card_allow">Allow</string>
+    <string name="card_review">Review</string>
+    <string name="card_reconnect">Reconnect</string>
+    <string name="card_choose">Choose</string>
+    <string name="card_details">See details</string>
+    <string name="card_see_why">See why</string>
+    <string name="card_storage_title">File access is off</string>
+    <string name="card_storage_text">SyncPipit cannot see your folders, so nothing is being synced.</string>
+    <string name="card_sign_in_title">%1$s: sign in again</string>
+    <string name="card_sign_in_text">The sign-in has expired. Folders on this account are not syncing.</string>
+    <string name="card_held_title">%1$s: deletes are on hold</string>
+    <string name="card_review_title">%1$s: check before the first sync</string>
+    <string name="card_review_text">This method can remove files. Look at what it would do, then start it.</string>
+    <string name="card_conflicts_text">These files changed on both sides. Choose which version to keep.</string>
+    <string name="card_failed_title">%1$s: not everything was synced</string>
+    <string name="card_failed_text">The last sync did not finish.</string>
+    <string name="card_stale_title">%1$s has not synced lately</string>
+    <string name="card_stale_text">The last successful sync was %1$s.</string>
+    <string name="card_battery_title">Android may stop background sync</string>
+    <string name="card_battery_text">Let SyncPipit run in the background so scheduled syncs are not skipped.</string>
+    <string name="card_notifications_title">Notifications are off</string>
+    <string name="card_notifications_text">You will not be told when a sync fails or needs an answer.</string>
+
+    <!-- Manual sync on mobile data -->
+    <string name="mobile_title">Sync on mobile data?</string>
+    <string name="mobile_text">You are not on Wi-Fi. Syncing now can use a lot of your data plan.</string>
+    <string name="mobile_dont_ask">Do not ask again</string>
+    <string name="mobile_sync">Sync now</string>
+    <string name="mobile_wait">Not now</string>
+
+    <!-- Totals of a run -->
+    <string name="count_uploaded">Uploaded</string>
+    <string name="count_downloaded">Downloaded</string>
+    <string name="count_deleted_device">Deleted on device</string>
+    <string name="count_deleted_remote">Deleted on remote</string>
+    <string name="sum_nothing">No changes</string>
+
+    <!-- Where a folder is -->
+    <string name="place_internal">Internal storage</string>
+    <string name="place_removable">SD card or USB drive</string>
+    <string name="place_other_app">Another app</string>
+    <!-- The storage or account, then the folder on it -->
+    <string name="place_on_storage">%1$s: %2$s</string>
+    <string name="place_whole_account">everything</string>
+
+    <!-- Sync methods -->
+    <string name="method_two_way">Two-way</string>
+    <string name="method_two_way_text">Both sides end up the same. A file you delete on one side is also deleted on the other.</string>
+    <string name="method_upload_only">Upload</string>
+    <string name="method_upload_only_text">New and changed files go to the remote. Nothing is deleted on either side.</string>
+    <string name="method_upload_then_delete">Upload, then delete here</string>
+    <string name="method_upload_then_delete_text">Files go to the remote. Once a copy is confirmed there, the file is deleted from this device.</string>
+    <string name="method_upload_mirror">Mirror to remote</string>
+    <string name="method_upload_mirror_text">Makes the remote an exact copy of this device. Files that are only on the remote are deleted there.</string>
+    <string name="method_download_only">Download</string>
+    <string name="method_download_only_text">New and changed files come to this device. Nothing is deleted on either side.</string>
+    <string name="method_download_then_delete">Download, then delete there</string>
+    <string name="method_download_then_delete_text">Files come to this device. Once a copy is confirmed here, the file is deleted from the remote.</string>
+    <string name="method_download_mirror">Mirror to device</string>
+    <string name="method_download_mirror_text">Makes this device an exact copy of the remote. Files that are only on this device are deleted here.</string>
+    <string name="method_picker">How to sync</string>
+    <string name="method_group_both">Both ways</string>
+    <string name="method_group_up">From device to remote</string>
+    <string name="method_group_down">From remote to device</string>
+    <string name="method_read_only">SyncPipit cannot write to the chosen device folder, so methods that change it are not available.</string>
+
+    <!-- Why a pair is not syncing by itself: short, then as a sentence -->
+    <string name="blocker_autosync_off">Autosync is off</string>
+    <string name="blocker_autosync_off_text">Autosync is switched off. Folders sync only when you start it.</string>
+    <string name="blocker_pair_off">Switched off</string>
+    <string name="blocker_pair_off_text">Switched off. Turn it on in Folders to sync again.</string>
+    <string name="blocker_pair_autosync_off">Manual only</string>
+    <string name="blocker_pair_autosync_off_text">Autosync is off for this folder pair. It syncs only when you start it.</string>
+    <string name="blocker_needs_review">Needs review</string>
+    <string name="blocker_needs_review_text">Waiting for you to look at what the next sync would do.</string>
+    <string name="blocker_storage_permission">No file access</string>
+    <string name="blocker_storage_permission_text">SyncPipit may not read your files yet.</string>
+    <string name="blocker_sign_in">Sign in again</string>
+    <string name="blocker_sign_in_text">The account needs you to sign in again.</string>
+    <string name="blocker_no_internet">No internet</string>
+    <string name="blocker_no_internet_text">There is no internet connection. Sync continues once you are online.</string>
+    <string name="blocker_waiting_for_wifi">Waiting for Wi-Fi</string>
+    <string name="blocker_waiting_for_wifi_text">Waiting for Wi-Fi. Mobile data is not used for automatic syncs.</string>
+    <string name="blocker_metered_wifi">Metered Wi-Fi</string>
+    <string name="blocker_metered_wifi_text">This Wi-Fi counts as metered. Sync waits for another network.</string>
+    <string name="blocker_wifi_not_allowed">Not on this Wi-Fi</string>
+    <string name="blocker_wifi_not_allowed_text">This Wi-Fi network is not one you allow for syncing.</string>
+    <string name="blocker_wifi_name_unknown">Wi-Fi name unknown</string>
+    <string name="blocker_wifi_name_unknown_text">SyncPipit cannot see which Wi-Fi this is. Turn on location and allow it for this app, or remove the network rule.</string>
+    <string name="blocker_roaming">Roaming</string>
+    <string name="blocker_roaming_text">You are roaming. Sync waits until you are back on your own network.</string>
+    <string name="blocker_slow_mobile">Slow connection</string>
+    <string name="blocker_slow_mobile_text">The mobile connection is slow. Sync waits for a faster one.</string>
+    <string name="blocker_not_charging">Waiting for charger</string>
+    <string name="blocker_not_charging_text">Waiting for the charger. This is set to sync only while charging.</string>
+    <string name="blocker_battery_low">Battery low</string>
+    <string name="blocker_battery_low_text">The battery is below your limit. Sync continues once it is charged.</string>
+    <string name="blocker_battery_saver">Battery saver is on</string>
+    <string name="blocker_battery_saver_text">Battery saver is on. Sync continues once it is off.</string>
+    <string name="blocker_account_wifi_only">Not on the account\'s Wi-Fi</string>
+    <string name="blocker_account_wifi_only_text">This account is only used on certain Wi-Fi networks, and this is not one of them.</string>
+
+    <!-- Status of a pair -->
+    <string name="status_syncing">Syncing</string>
+    <string name="status_queued">Next in line</string>
+    <string name="status_off">Off</string>
+    <string name="status_held">Deletes on hold</string>
+    <string name="status_needs_review">Needs review</string>
+    <string name="status_sign_in">Sign in again</string>
+    <string name="status_storage">No file access</string>
+    <string name="status_failed">Last sync failed</string>
+    <string name="status_never">Not synced yet</string>
+    <string name="status_up_to_date">Up to date</string>
+    <string name="phase_idle">Idle</string>
+    <string name="phase_waking">Waking up the server</string>
+    <string name="phase_scanning_device">Looking through the device folder</string>
+    <string name="phase_scanning_remote">Looking through the remote folder</string>
+    <string name="phase_comparing">Comparing both sides</string>
+    <string name="phase_transferring">Copying files</string>
+    <string name="phase_cleaning">Finishing up</string>
+    <string name="phase_cancelling">Stopping</string>
+
+    <!-- Runs -->
+    <string name="run_title">Sync</string>
+    <string name="run_running">Running</string>
+    <string name="run_success">Done</string>
+    <string name="run_partial">Partly done</string>
+    <string name="run_failed">Failed</string>
+    <string name="run_cancelled">Stopped</string>
+    <string name="run_held">Deletes on hold</string>
+    <!-- How a run started, and when -->
+    <string name="run_how_when">%1$s · %2$s</string>
+    <string name="run_open">Open this sync</string>
+    <string name="run_started">Started</string>
+    <string name="run_duration">Took</string>
+    <string name="run_reason">Started by</string>
+    <string name="run_sent">Sent</string>
+    <string name="run_received">Received</string>
+    <string name="run_skipped">Skipped files</string>
+    <string name="run_conflicts">Conflicts</string>
+    <string name="run_failed_files">Failed files</string>
+    <string name="run_events">What happened</string>
+    <string name="run_gone">This sync is no longer stored</string>
+    <string name="run_gone_text">Its history was cleared or is older than the time you keep it.</string>
+    <string name="trigger_manual">You</string>
+    <string name="trigger_schedule">Schedule</string>
+    <string name="trigger_instant">A new file</string>
+    <string name="trigger_retry">Another try</string>
+    <string name="trigger_automation">Automation</string>
+    <string name="trigger_preview">Preview</string>
+
+    <!-- Activity -->
+    <string name="activity_all">All</string>
+    <string name="activity_all_folders">All folders</string>
+    <string name="activity_uploads">Uploads</string>
+    <string name="activity_downloads">Downloads</string>
+    <string name="activity_deletes">Deletes</string>
+    <string name="activity_conflicts">Conflicts</string>
+    <string name="activity_problems">Problems</string>
+    <string name="activity_search">Search activity</string>
+    <string name="activity_search_hint">File or folder name</string>
+    <string name="activity_search_clear">Clear search</string>
+    <string name="activity_search_close">Close search</string>
+    <string name="activity_hide_skipped">Hide skipped files</string>
+    <string name="activity_show_skipped">Show skipped files</string>
+    <string name="activity_clear">Clear history</string>
+    <string name="activity_clear_title">Clear the history?</string>
+    <string name="activity_clear_text">This removes the list of past syncs. Your files, folder pairs and previous copies stay.</string>
+    <string name="activity_cleared">History cleared</string>
+    <string name="activity_empty">No activity yet</string>
+    <string name="activity_empty_text">After the first sync you can see here what happened to each file.</string>
+    <string name="activity_no_match">Nothing matches</string>
+    <string name="activity_no_match_text">No events fit this filter.</string>
+    <string name="activity_reset">Show everything</string>
+    <!-- %1$s is a file name -->
+    <string name="event_upload">Uploaded %1$s</string>
+    <string name="event_download">Downloaded %1$s</string>
+    <string name="event_uploading">Uploading</string>
+    <string name="event_downloading">Downloading</string>
+    <string name="event_delete_local">Deleted %1$s on this device</string>
+    <string name="event_delete_remote">Deleted %1$s on the remote</string>
+    <string name="event_move_local">Moved %1$s on this device</string>
+    <string name="event_move_remote">Moved %1$s on the remote</string>
+    <string name="event_mkdir_local">Created the folder %1$s on this device</string>
+    <string name="event_mkdir_remote">Created the folder %1$s on the remote</string>
+    <string name="event_conflict">%1$s changed on both sides</string>
+    <string name="event_skipped">Skipped %1$s</string>
+    <string name="event_warning">Warning about %1$s</string>
+    <string name="event_warning_plain">Warning</string>
+    <string name="event_error">Could not sync %1$s</string>
+    <string name="event_error_plain">Sync ran into a problem</string>
+    <string name="event_info">Note about %1$s</string>
+    <string name="event_info_plain">Note</string>
+    <string name="event_run_started">Sync started</string>
+    <string name="event_run_finished">Sync finished</string>
+    <string name="event_run_cancelled">Sync stopped</string>
+    <string name="event_run_skipped">Sync did not start</string>
+    <!-- The folder and size of a file -->
+    <string name="event_folder_size">%1$s · %2$s</string>
+    <string name="event_path">Path</string>
+    <string name="event_pair">Folder pair</string>
+    <string name="event_size">Size</string>
+    <string name="event_time">Time</string>
+    <string name="event_show_detail">Show technical details</string>
+    <string name="event_hide_detail">Hide technical details</string>
+    <string name="event_open">Open</string>
+    <string name="event_share">Share</string>
+    <string name="event_fetch">Download and open</string>
+    <string name="event_fetch_text">The file is not on this device. This gets a copy to look at.</string>
+    <string name="event_restore">Restore the previous copy</string>
+    <string name="event_copy_path">Copy path</string>
+    <string name="event_copied">Copied</string>
+    <string name="event_link">Get a public link</string>
+    <string name="event_link_title">Create a public link?</string>
+    <string name="event_link_text">Anyone who has the link can open %1$s without signing in. You can remove the link in the service\'s own app.</string>
+    <string name="event_link_confirm">Create and copy</string>
+    <string name="event_link_none">This service cannot create public links.</string>
+    <string name="event_no_app">No app on this device can open this file.</string>
+
+    <!-- Files left out -->
+    <string name="skip_excluded">Left out by a pattern or folder rule</string>
+    <string name="skip_hidden">Hidden files are left out</string>
+    <string name="skip_not_included">Does not match the patterns to include</string>
+    <string name="skip_too_large">Larger than your size limit</string>
+    <string name="skip_duplicate">The remote has several files with this name</string>
+    <string name="skip_case">Another file differs only in upper and lower case</string>
+    <string name="skip_invalid_name">The other side does not accept this name</string>
+    <string name="skip_unreadable">The file could not be read</string>
+    <string name="skip_waiting_to_delete">Waiting before it is deleted</string>
+    <string name="skip_changing">Still being written</string>
+    <string name="skip_conflict">Waiting for your choice in Conflicts</string>
+    <string name="skip_symlink">Links to other places are not followed</string>
+    <string name="skip_held">On hold until you decide</string>
+
+    <!-- Folder pairs -->
+    <string name="folders_empty">No folder pairs yet</string>
+    <string name="folders_empty_text">A folder pair connects a folder on this device with one in your account and keeps them in sync.</string>
+    <string name="folders_test">Create test pair</string>
+    <string name="folders_test_text">A test pair uses two new, small folders, so you can try everything without risk.</string>
+    <string name="folders_test_made">Test pair created</string>
+    <string name="folders_test_where">Which account?</string>
+    <string name="folders_choose_one">Choose a folder pair to see its details.</string>
+    <string name="pair_new">New folder pair</string>
+    <string name="pair_create">Create folder pair</string>
+    <string name="pair_edit">Edit folder pair</string>
+    <string name="pair_options">Options for %1$s</string>
+    <string name="pair_switch">Sync %1$s</string>
+    <string name="pair_sync">Sync this pair</string>
+    <string name="pair_preview">Preview changes</string>
+    <string name="pair_preview_short">Preview</string>
+    <string name="pair_duplicate">Duplicate</string>
+    <string name="pair_copy_name">%1$s (copy)</string>
+    <string name="pair_duplicated">Copy created. It stays off until you choose its folders and switch it on.</string>
+    <string name="pair_delete">Delete</string>
+    <string name="pair_delete_confirm">Delete pair</string>
+    <string name="pair_delete_title">Delete the folder pair %1$s?</string>
+    <string name="pair_delete_text">Only the connection is removed. All files stay where they are, on this device and on the remote.</string>
+    <string name="pair_delete_text_encrypted">Only the connection is removed. All files stay where they are. The encrypted files on the remote can then only be read with your password, so make sure you still have it.</string>
+    <string name="pair_deleted">%1$s deleted. Its files are still there.</string>
+    <string name="pair_move_up">Move up</string>
+    <string name="pair_move_down">Move down</string>
+    <string name="pair_account_missing">Account removed</string>
+    <string name="pair_last">Last synced %1$s</string>
+    <string name="pair_never">Never synced</string>
+    <string name="pair_manual_only">Only when you start it</string>
+    <string name="pair_gone">This folder pair no longer exists</string>
+    <string name="pair_gone_text">It was deleted. Its files are still where they were.</string>
+    <string name="pair_what">What it does</string>
+    <string name="pair_rules">Rules</string>
+    <string name="pair_rule_schedule">Schedule</string>
+    <string name="pair_rule_instant">Upload right away</string>
+    <string name="pair_rule_network">Network</string>
+    <string name="pair_rule_power">Power</string>
+    <string name="pair_rule_charging">Only while charging</string>
+    <string name="pair_rule_dates">Date folders</string>
+    <string name="pair_rule_filters">Patterns</string>
+    <string name="pair_rule_encryption">Encryption</string>
+    <string name="pair_history">History</string>
+
+    <!-- Pair editor -->
+    <string name="editor_name">Name</string>
+    <string name="editor_where">Folders</string>
+    <string name="editor_device_folder">Device folder</string>
+    <string name="editor_remote_folder">Remote folder</string>
+    <string name="editor_account">Account</string>
+    <string name="editor_choose_folder">Choose a folder</string>
+    <string name="editor_choose_account">Choose an account</string>
+    <string name="editor_add_account">Add an account</string>
+    <string name="editor_account_first">Choose an account first</string>
+    <string name="editor_how">Method</string>
+    <string name="editor_change_method">Change method</string>
+    <string name="editor_conflicts">If a file changed on both sides</string>
+    <string name="editor_empty_folders">Delete folders that become empty</string>
+    <string name="editor_empty_folders_text">Only folders in which sync deleted the last file.</string>
+    <string name="editor_permanent">Delete permanently</string>
+    <string name="editor_permanent_text">Skips the recycle bin of %1$s. Files that sync deletes there cannot be brought back.</string>
+    <string name="editor_delay">Wait before deleting</string>
+    <string name="editor_delay_none">Delete right after copying</string>
+    <string name="editor_delay_label">Days</string>
+    <string name="editor_delay_range">0 to 365 days</string>
+    <string name="editor_when">When</string>
+    <string name="editor_enabled">Switched on</string>
+    <string name="editor_enabled_text">While off, this pair does not sync by itself.</string>
+    <string name="editor_instant">Upload new files right away</string>
+    <string name="editor_instant_text">Watches the folder and shows a permanent notification. Uses a little more battery.</string>
+    <string name="editor_global_schedule">Use the schedule for all folders</string>
+    <string name="editor_more">More options</string>
+    <string name="editor_files">Files to leave out</string>
+    <string name="editor_limits">Limits and conditions</string>
+    <string name="editor_limits_default">Default options</string>
+    <string name="editor_limits_own">Own options</string>
+    <string name="editor_default_options">Use default options</string>
+    <string name="editor_default_options_text">Network, battery and size limits from Settings.</string>
+    <string name="editor_autosync">Sync automatically</string>
+    <string name="editor_saved">Folder pair saved</string>
+    <string name="editor_discard_title">Discard your changes?</string>
+    <string name="editor_discard_text">The changes to this folder pair have not been saved.</string>
+    <string name="editor_discard">Discard</string>
+    <string name="editor_keep">Keep editing</string>
+    <string name="editor_fix_first">Not ready to save yet</string>
+    <string name="editor_overlap_title">Folders overlap</string>
+    <string name="editor_save_anyway">Save anyway</string>
+    <string name="conflict_keep_both">Keep both files</string>
+    <string name="conflict_newest">The newer one wins</string>
+    <string name="conflict_device">The device wins</string>
+    <string name="conflict_remote">The remote wins</string>
+    <string name="conflict_ask">Ask me</string>
+
+    <!-- What is wrong with a pair that is being edited. %1$s is the name of another pair. -->
+    <string name="find_no_device_folder">Choose a device folder.</string>
+    <string name="find_no_account">Choose an account.</string>
+    <string name="find_no_remote_folder">Choose a remote folder.</string>
+    <string name="find_same_pair">%1$s already syncs these two folders. Change one of them.</string>
+    <string name="find_read_only">SyncPipit cannot write to this device folder. Choose another folder or a method that only uploads.</string>
+    <string name="find_mirror_device">%1$s downloads into the same device folder. The mirror would delete those files again. Use separate folders.</string>
+    <string name="find_mirror_remote">%1$s uploads into the same remote folder. The mirror would delete those files again. Use separate folders.</string>
+    <string name="find_password_short">Use at least %1$d characters for the password.</string>
+    <string name="find_password_different">The two passwords are not the same.</string>
+    <string name="find_date_folder">Use at least one of the date parts, for example {yyyy}, and no special characters.</string>
+    <string name="find_shared_device">%1$s uses the same device folder. A file deleted by one pair can also be deleted by the other.</string>
+    <string name="find_shared_remote">%1$s uses the same remote folder. A file deleted by one pair can also be deleted by the other.</string>
+
+    <!-- Which files -->
+    <string name="files_hidden">Leave out hidden files</string>
+    <string name="files_hidden_text">Files and folders whose name starts with a dot.</string>
+    <string name="files_hidden_out">Hidden files left out</string>
+    <string name="files_hidden_in">Hidden files included</string>
+    <string name="files_subfolders">Leave out subfolders</string>
+    <string name="files_no_subfolders">No subfolders</string>
+    <string name="files_exclude">Leave out</string>
+    <string name="files_exclude_text">Example: *.tmp or /Private</string>
+    <string name="files_include">Sync only</string>
+    <string name="files_include_text">Leave empty for all files. Example: *.{jpg,png}</string>
+    <string name="files_pattern">Add a pattern</string>
+    <string name="files_remove">Remove %1$s</string>
+    <string name="files_test">Test a file name</string>
+    <string name="files_test_hint">Trips/IMG_2041.jpg</string>
+    <string name="files_test_text">Type a name to see whether it would be synced.</string>
+    <string name="files_test_synced">Would be synced</string>
+    <string name="files_test_by">Left out by %1$s</string>
+
+    <!-- Date folders -->
+    <string name="dates_title">Folders by date</string>
+    <string name="dates_use">Sort uploads into date folders</string>
+    <string name="dates_text">The remote gets a folder per year, month or day. The device folder stays as it is.</string>
+    <string name="dates_template">Folder pattern</string>
+    <string name="dates_tokens">Date parts: %1$s</string>
+    <string name="dates_example">A photo taken now goes to %1$s</string>
+
+    <!-- Encryption -->
+    <string name="encryption_title">Encryption</string>
+    <string name="encryption_use">Encrypt files on the remote</string>
+    <string name="encryption_text">Files are encrypted on this device before they are uploaded. The service only sees unreadable data.</string>
+    <string name="encryption_warning_title">A lost password means lost files</string>
+    <string name="encryption_warning">Nobody can recover the password, not even us. Without it the files on the remote can never be read again. Write it down somewhere safe.</string>
+    <string name="encryption_password">Password</string>
+    <string name="encryption_password_again">Repeat password</string>
+    <string name="encryption_show">Show password</string>
+    <string name="encryption_hide">Hide password</string>
+    <string name="encryption_set">The password is set. To use another one, create a new pair with an empty remote folder.</string>
+    <string name="encryption_again">Enter the password these files were encrypted with.</string>
+    <string name="encryption_names">Also encrypt file names</string>
+    <string name="encryption_names_text">Hides names and folder names. Can only be chosen when the pair is created.</string>
+    <string name="encryption_names_fixed">Chosen when the pair was created.</string>
+    <string name="encryption_off_title">Turn encryption off?</string>
+    <string name="encryption_off_text">New files are uploaded readable for the service. Files that are already encrypted stay that way and are no longer recognized, so they are uploaded again.</string>
+    <string name="encryption_off">Turn off</string>
+    <string name="encryption_recovery">Save recovery file</string>
+    <string name="encryption_recovery_text">A text file with the password and what it is for. Keep it somewhere safe, not in this folder.</string>
+    <string name="encryption_recovery_saved">Recovery file saved</string>
+    <string name="recovery_name">SyncPipit recovery %1$s.txt</string>
+    <string name="recovery_file">SyncPipit recovery file\n\nFolder pair: %1$s\nAccount: %2$s\nRemote folder: %3$s\nFile names encrypted: %4$s\nPassword: %5$s\n\nThe files use the rclone crypt format. SyncPipit can read them with this password, and so can rclone on a computer. Anyone with this file can read them too, so keep it safe.\n</string>
+
+    <!-- Schedule -->
+    <string name="sched_kind">Schedule</string>
+    <string name="sched_kind_every">Every few minutes or hours</string>
+    <string name="sched_kind_weekly">On certain days and times</string>
+    <string name="sched_manual">Only when you start it</string>
+    <string name="sched_interval">How often</string>
+    <string name="sched_custom">Other</string>
+    <string name="sched_custom_title">How often</string>
+    <string name="sched_custom_label">Minutes</string>
+    <string name="sched_custom_range">5 to 43,200 minutes</string>
+    <string name="sched_every_day">every day</string>
+    <!-- Days and times: "Mon, Tue at 08:00" -->
+    <string name="sched_days_at">%1$s at %2$s</string>
+    <string name="sched_days">Days</string>
+    <string name="sched_times">Times</string>
+    <string name="sched_add_time">Add time</string>
+    <string name="sched_remove_time">Remove %1$s</string>
+
+    <!-- Limits and conditions -->
+    <string name="opts_network">Network</string>
+    <string name="opts_wifi_only">Wi-Fi only</string>
+    <string name="opts_any_network">Wi-Fi and mobile data</string>
+    <string name="opts_metered">Allow metered Wi-Fi</string>
+    <string name="opts_metered_text">For example a phone hotspot.</string>
+    <string name="opts_roaming">Allow roaming</string>
+    <string name="opts_slow">Allow slow mobile data</string>
+    <string name="opts_slow_text">2G and similar.</string>
+    <string name="opts_allowed_wifi">Only on these Wi-Fi networks</string>
+    <string name="opts_allowed_wifi_text">Leave empty for any network.</string>
+    <string name="opts_blocked_wifi">Never on these Wi-Fi networks</string>
+    <string name="opts_blocked_wifi_text">For example a hotel or a work network.</string>
+    <string name="opts_add_wifi">Add network</string>
+    <string name="opts_add_current">Add %1$s</string>
+    <string name="opts_remove_wifi">Remove %1$s</string>
+    <string name="opts_wifi_name">Network name</string>
+    <string name="opts_wifi_name_text">Upper and lower case matter.</string>
+    <string name="opts_charging">Only while charging</string>
+    <string name="opts_battery">Battery level</string>
+    <string name="opts_any_battery">Any level</string>
+    <string name="opts_battery_above">Above %1$s</string>
+    <string name="opts_saver">Pause while battery saver is on</string>
+    <string name="opts_max_upload">Largest file to upload</string>
+    <string name="opts_max_download">Largest file to download</string>
+    <string name="opts_mobile_same">Same limits on mobile data</string>
+    <string name="opts_max_upload_mobile">Largest upload on mobile data</string>
+    <string name="opts_max_download_mobile">Largest download on mobile data</string>
+    <string name="opts_no_limit">No limit</string>
+    <string name="opts_up_to">%1$s</string>
+    <string name="opts_size_label">MB</string>
+    <string name="opts_size_range">1 to 1,000,000 MB</string>
+
+    <!-- Folder pickers -->
+    <string name="picker_device_title">Device folder</string>
+    <string name="picker_remote_title">Remote folder</string>
+    <string name="picker_close">Close</string>
+    <string name="picker_storages">Storage</string>
+    <string name="picker_system">Use the system picker</string>
+    <string name="picker_system_text">For folders of other apps, or a USB drive that is not listed.</string>
+    <string name="picker_new_folder">New folder</string>
+    <string name="picker_folder_name">Folder name</string>
+    <string name="picker_bad_name">This name contains characters that are not allowed.</string>
+    <string name="picker_empty">No folders here.</string>
+    <string name="picker_use">Use %1$s</string>
+    <string name="picker_use_account">Use the whole account</string>
+
+    <!-- Preview -->
+    <string name="preview_title">Preview</string>
+    <string name="preview_refresh">Check again</string>
+    <string name="preview_working">Comparing both sides</string>
+    <string name="preview_working_text">Nothing is changed while you look. Large folders can take a few minutes.</string>
+    <string name="preview_nothing">Nothing to do</string>
+    <string name="preview_nothing_text">Both sides already match.</string>
+    <string name="preview_up">%1$s to upload</string>
+    <string name="preview_down">%1$s to download</string>
+    <!-- A kind of change and how many: "Upload 30" -->
+    <string name="preview_chip">%1$s %2$s</string>
+    <string name="preview_start">Looks right, start syncing</string>
+    <string name="preview_not_now">Not now</string>
+    <string name="preview_held_title">These deletes are on hold</string>
+    <string name="preview_delete">Delete these files</string>
+    <string name="preview_copy_back">Copy them back</string>
+    <string name="preview_later">Decide later</string>
+    <string name="preview_delete_title">Delete these files?</string>
+    <string name="preview_delete_text">Where deleted files are kept, you can bring them back from Previous copies for a while.</string>
+    <string name="plan_held">On hold</string>
+    <string name="plan_upload">Upload</string>
+    <string name="plan_download">Download</string>
+    <string name="plan_replace">Replace</string>
+    <string name="plan_delete_device">Delete on device</string>
+    <string name="plan_delete_remote">Delete on remote</string>
+    <string name="plan_conflict">Conflicts</string>
+    <string name="plan_move">Move</string>
+    <string name="plan_new_folder">New folders</string>
+    <string name="plan_skipped">Skipped</string>
+    <string name="plan_from_device">Would be deleted on this device</string>
+    <string name="plan_from_remote">Would be deleted on the remote</string>
+    <string name="plan_replaces_remote">Replaces the file on the remote</string>
+    <string name="plan_replaces_device">Replaces the file on this device</string>
+    <string name="plan_keeps_both">Both versions are kept</string>
+    <string name="plan_asks">Waits for your choice</string>
+    <string name="plan_after_copy">After its copy is confirmed</string>
+    <string name="plan_empty_folder">Empty folder</string>
+    <string name="plan_on_device">On this device</string>
+    <string name="plan_on_remote">On the remote</string>
+    <string name="plan_goes_to">Goes to %1$s</string>
+    <string name="plan_was_at">Was at %1$s</string>
+
+    <!-- Conflicts -->
+    <string name="conflicts_title">Conflicts</string>
+    <string name="conflicts_text">These files changed on both sides since the last sync. The version you do not keep goes to the trash, where the service or your settings allow it.</string>
+    <string name="conflicts_none">No conflicts</string>
+    <string name="conflicts_none_text">When a file changes on both sides, you can choose here which version to keep.</string>
+    <string name="conflicts_device">Device</string>
+    <string name="conflicts_remote">Remote</string>
+    <string name="conflicts_keep_device">Keep device</string>
+    <string name="conflicts_keep_remote">Keep remote</string>
+    <string name="conflicts_keep_both">Keep both</string>
+    <!-- A time of day, for the newer of two versions -->
+    <string name="conflicts_newer">%1$s, newer</string>
+    <string name="conflicts_no_time">Date unknown</string>
+    <string name="conflicts_all">All</string>
+    <string name="conflicts_all_title">One answer for all</string>
+    <string name="bulk_newer">Keep the newer</string>
+    <string name="bulk_newer_text">For each file the newer version replaces the older one. If it is not clear which one is newer, both are kept.</string>
+    <string name="bulk_device">Keep device versions</string>
+    <string name="bulk_device_text">The versions on this device replace the ones on the remote.</string>
+    <string name="bulk_remote">Keep remote versions</string>
+    <string name="bulk_remote_text">The versions on the remote replace the ones on this device.</string>
+    <string name="bulk_both">Keep both</string>
+    <string name="bulk_both_text">Both versions are kept. The device version gets a new name.</string>
+
+    <!-- Previous copies -->
+    <string name="trash_title">Previous copies</string>
+    <string name="trash_none">No previous copies</string>
+    <string name="trash_none_text">Files that sync deletes or replaces are kept here for a while, so you can bring them back.</string>
+    <string name="trash_deleted">Deleted %1$s · %2$s · %3$s</string>
+    <string name="trash_replaced">Replaced %1$s · %2$s · %3$s</string>
+    <string name="trash_on_device">on device</string>
+    <string name="trash_on_remote">on remote</string>
+    <string name="trash_restore">Restore %1$s</string>
+    <string name="trash_delete">Delete %1$s for good</string>
+    <string name="trash_restored_one">%1$s restored</string>
+    <string name="trash_empty_action">Delete all</string>
+    <string name="trash_delete_text">These copies are removed for good. This cannot be undone.</string>
+    <string name="trash_delete_confirm">Delete for good</string>
+</resources>
