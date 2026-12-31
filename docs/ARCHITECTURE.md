@@ -31,8 +31,8 @@ implementations together by hand (no DI framework). `:sync` never depends on `:e
 
 ## Engine
 
-One process-wide library. Requests are JSON over rclone's remote-control API (`NativeEngine.rpc`), plus two calls of our
-own in `engine/src/main/go/rpc.go`. Transfers set `IgnoreTimes`, because `copyfile` silently skips files it considers
+One process-wide library. Requests are JSON over rclone's remote-control API (`NativeEngine.rpc`), plus a few calls of our
+own in `engine/src/main/go/internal/calls`. Transfers set `IgnoreTimes`, because `copyfile` silently skips files it considers
 equal and `movefile` then deletes the source. Error replies echo their input, passwords included, so they are reduced
 to the `error` field before anything is logged. rclone.conf is encrypted with a password kept in the Android Keystore.
 
