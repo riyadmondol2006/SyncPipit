@@ -1,7 +1,7 @@
 name: Build and release
 
 # Every push to main that passes the tests becomes a signed release: 1.0.<run number>.
-# Pull requests are built and tested but never signed or published.
+# Pull requests and other branches are built and tested but never signed or published.
 on:
   push:
     branches: [main]
@@ -75,7 +75,7 @@ jobs:
         run: ./gradlew :core:test testDebugUnitTest :app:lintRelease --continue
 
       - name: Prepare signing
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
         run: |
@@ -86,7 +86,7 @@ jobs:
           (umask 077 && printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks")
 
       - name: Build signed APKs
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           BUILD_NUMBER: ${{ github.run_number }}
           KEYSTORE_FILE: ${{ runner.temp }}/release.jks
@@ -102,7 +102,7 @@ jobs:
         run: rm -f "$RUNNER_TEMP/release.jks"
 
       - name: Verify and publish
-        if: github.event_name != 'pull_request'
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: 1.0.${{ github.run_number }}
