@@ -17,6 +17,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.syncpipit.core.model.ThemeMode
 import com.riyadm.syncpipit.nav.AppNav
 import com.riyadm.syncpipit.nav.Route
+import com.riyadm.syncpipit.sync.service.SyncNotifications
 import com.riyadm.syncpipit.ui.lock.LockGate
 import com.riyadm.syncpipit.ui.theme.SyncPipitTheme
 import com.riyadm.syncpipit.ui.theme.isDark
@@ -94,9 +95,11 @@ class MainActivity : AppCompatActivity() {
             .putExtra(EXTRA_ROUTE, Json.encodeToString(Route.serializer(), route))
 
         /** The activity is exported, so the extra can hold anything; what is not one of our routes is ignored. */
-        private fun routeIn(intent: Intent): Route? = intent.getStringExtra(EXTRA_ROUTE)?.let {
-            try {
-                Json.decodeFromString(Route.serializer(), it)
+        private fun routeIn(intent: Intent): Route? {
+            // Notifications about a sync only know its pair.
+            val route = intent.getStringExtra(EXTRA_ROUTE) ?: return intent.getStringExtra(SyncNotifications.EXTRA_PAIR_ID)?.let(Route::PairDetail)
+            return try {
+                Json.decodeFromString(Route.serializer(), route)
             } catch (_: SerializationException) {
                 null
             } catch (_: IllegalArgumentException) {
