@@ -58,7 +58,8 @@ internal class LogExporter(private val storeDir: File, private val outDir: File,
             line(header())
             line("Conditions: ${conditions.copy(ssid = conditions.ssid?.let { "(known)" })}")
             val quiet = settings.syncOptions.copy(allowedSsids = emptyList(), blockedSsids = emptyList())
-            line("Settings: ${settings.copy(automation = AutomationSettings(settings.automation.enabled), oauthClientIds = settings.oauthClientIds.mapValues { "(set)" }, syncOptions = quiet)}")
+            val patterns = settings.excludePatterns.filter { !redactPaths || it in AppSettings.DEFAULT_EXCLUDES }
+            line("Settings: ${settings.copy(excludePatterns = patterns, automation = AutomationSettings(settings.automation.enabled), oauthClientIds = settings.oauthClientIds.mapValues { "(set)" }, syncOptions = quiet)}")
             line()
             line("== Accounts")
             accounts.forEach { line("${redactor.account(it.id)}: ${it.providerId}, ${it.status}, smart=${it.smartChangeDetection}, wake=${it.wakeOnLan != null}") }
@@ -81,7 +82,7 @@ internal class LogExporter(private val storeDir: File, private val outDir: File,
             line()
             line("== Events, newest first")
             events.forEach { e ->
-                line("${Instant.ofEpochMilli(e.time)} #${e.runId} ${e.type} ${redactor.path(e.path)} ${e.size} ${e.skip ?: ""} ${e.error?.let { "${it.kind} ${redactor.text(it.detail)}" }.orEmpty()}")
+                line("${Instant.ofEpochMilli(e.time)} #${e.runId} ${e.type} ${redactor.path(e.path)} ${e.size} ${e.skip ?: ""} ${e.error?.let { "${it.kind} ${redactor.text(it.detail, e.path)}" }.orEmpty()}")
             }
             line()
             line("== Engine")
@@ -99,7 +100,8 @@ internal class LogExporter(private val storeDir: File, private val outDir: File,
 internal class Redactor(private val hidePaths: Boolean, pairs: List<FolderPair>, accounts: List<Account>) {
     private val pairNames = pairs.withIndex().associate { (i, p) -> p.id to if (hidePaths) "pair ${i + 1}" else p.name }
     private val accountNames = accounts.withIndex().associate { (i, a) -> a.id to if (hidePaths) "account ${i + 1}" else a.name }
-    private val names = accounts.flatMap { listOf(it.server, it.userLabel) }.filter { it.length > 2 }.sortedByDescending { it.length }
+    private val names = (accounts.flatMap { listOf(it.server, it.userLabel, it.name) } + pairs.flatMap { listOf(it.localRoot, it.remoteRoot, it.name) })
+        .filter { it.length > 2 }.sortedByDescending { it.length }
 
     fun pair(id: String) = pairNames[id] ?: "deleted pair"
     fun account(id: String) = accountNames[id] ?: "deleted account"
@@ -115,20 +117,26 @@ internal class Redactor(private val hidePaths: Boolean, pairs: List<FolderPair>,
         }
     }
 
-    /** Free text: whatever could be a name is cut out, because it cannot be told apart reliably. */
-    fun text(text: String): String {
+    /** Free text: whatever could be a name is cut out, because it cannot be told apart reliably. [about] is the file it is about, if known. */
+    fun text(text: String, about: String = ""): String {
         if (!hidePaths) return text
-        var result = text
+        var result = if (about.isEmpty()) text else text.replace(about, "[path]")
         names.forEach { result = result.replace(it, "[name]") }
         result = QUOTED.replace(result, "\"[name]\"")
         // The engine writes "level: file name: message", and file names may contain spaces.
         result = SUBJECT.replace(result) { "${it.groupValues[1]}[path]: " }
+        result = ABSOLUTE.replace(result, "[path]")
         return ADDRESS.replace(WITH_SLASH.replace(result, "[path]"), "[address]")
     }
 
     companion object {
         private val QUOTED = Regex("\"[^\"]*\"")
-        private val SUBJECT = Regex("^((?:\\S+ )?(?:DEBUG|INFO|NOTICE|WARN|WARNING|ERROR|[A-Z]+)\\s*:?\\s+)([^:]*[./][^:]*): ")
+
+        /** After the time that [RemoteStorage.drainLog] puts in front and the engine's own: "2026/12/31 10:00:00 ERROR : a b.txt: Failed to copy". */
+        private val SUBJECT = Regex("^((?:\\S+ ){0,5}(?:DEBUG|INFO|NOTICE|WARNING|ERROR|CRITICAL|ALERT|EMERGENCY)\\s*: )(?:[^:]|:(?! ))*: ")
+
+        /** Up to the message that follows, as in "open /storage/emulated/0/a b.txt: permission denied". */
+        private val ABSOLUTE = Regex("(?<![^\\s'(])/.*?(?=: |$)")
         private val WITH_SLASH = Regex("\\S*/\\S*")
         private val ADDRESS = Regex("[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+|\\b\\d{1,3}(?:\\.\\d{1,3}){3}\\b")
 
