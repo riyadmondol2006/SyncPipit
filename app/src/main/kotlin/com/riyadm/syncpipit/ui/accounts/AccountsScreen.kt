@@ -3,8 +3,11 @@ package com.riyadm.syncpipit.ui.accounts
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -35,7 +38,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.syncpipit.LocalApp
 import com.riyadm.syncpipit.R
-import com.riyadm.syncpipit.ui.settings.RowIcon
 import com.riyadm.syncpipit.appScope
 import com.riyadm.syncpipit.core.model.Account
 import com.riyadm.syncpipit.core.model.AccountStatus
@@ -82,7 +84,7 @@ fun AccountsScreen(nav: Navigator) {
         floatingActionButton = {
             if (accounts.isNotEmpty()) {
                 ExtendedFloatingActionButton(
-                    { Text(stringResource(R.string.accounts_add)) }, { RowIcon(R.drawable.ic_add) }, { nav.open(Route.ChooseProvider) },
+                    { Text(stringResource(R.string.accounts_add)) }, { Icon(painterResource(R.drawable.ic_add), null) }, { nav.open(Route.ChooseProvider) },
                     containerColor = MaterialTheme.colorScheme.primary,
                     contentColor = MaterialTheme.colorScheme.onPrimary,
                 )
@@ -112,6 +114,8 @@ fun AccountsScreen(nav: Navigator) {
                 )
             }
         }
+        // The last card can be scrolled out from under the button.
+        if (accounts.isNotEmpty()) item { Spacer(Modifier.height(64.dp)) }
         if (accounts.isEmpty()) {
             item {
                 EmptyState(painterResource(R.drawable.ic_cloud), stringResource(R.string.accounts_empty), stringResource(R.string.accounts_empty_text), Modifier.pipitItem()) {
@@ -148,7 +152,7 @@ private fun AccountCard(
             account.quota?.let { QuotaBar(it, Modifier.fillMaxWidth()) }
             // Only what needs attention gets a label; a connected account speaks for itself.
             if (account.status != AccountStatus.CONNECTED) {
-                Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+                FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Arrangement.spacedBy(4.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                     AccountPill(account.status)
                     if (account.status == AccountStatus.SIGN_IN_REQUIRED) FilledTonalButton(onReconnect) { Text(stringResource(R.string.account_reconnect)) }
                 }

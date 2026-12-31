@@ -339,7 +339,7 @@
     <string name="lock_mismatch">The two PINs were different. Choose one again.</string>
 
     <!-- Widgets, shortcuts and automation -->
-    <string name="automation_title">Shortcuts and automation</string>
+    <string name="automation_title">Automation</string>
     <string name="quick_title">Quick access</string>
     <string name="quick_status_widget">Status widget</string>
     <string name="quick_pairs_widget">Folder pairs widget</string>
@@ -425,7 +425,7 @@
         <item quantity="other">Upload %1$d files</item>
     </plurals>
     <string name="share_pairs">Folder pairs</string>
-    <string name="share_pairs_note">The files are copied into the pair\u2019s folder and synced from there.</string>
+    <string name="share_pairs_note">Goes into the pair\u2019s folder, and from there to the other side.</string>
     <string name="share_accounts">Another folder</string>
     <string name="share_here">Upload here</string>
     <string name="share_no_folders">No folders in here.</string>

@@ -185,7 +185,8 @@ private fun PairRow(line: PairLine, overview: Overview) {
                 Text(status, style = TextStyle(GlanceTheme.colors.onSurfaceVariant, 12.sp), maxLines = 1)
             }
             Spacer(GlanceModifier.width(8.dp))
-            if (line.state != OverviewState.PAUSED) SyncButton(overview, line)
+            // A pair that is switched off keeps the height of the others.
+            if (line.state != OverviewState.PAUSED) SyncButton(overview, line) else Spacer(GlanceModifier.height(44.dp))
         }
         Spacer(GlanceModifier.height(6.dp))
     }

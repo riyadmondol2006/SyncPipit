@@ -2,6 +2,7 @@ package com.riyadm.syncpipit.ui.accounts
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -175,7 +176,7 @@ private fun WakeSection(wake: WakeOnLan?, modifier: Modifier, onChange: (WakeOnL
                 stringResource(R.string.wake_wait), wake.waitSeconds, listOf(5, 10, 20, 30, 60, 90, 120, 180), { pluralStringResource(R.plurals.seconds, it, it) },
                 { onChange(wake.copy(waitSeconds = it)) },
             )
-            Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            FlowRow(Modifier.padding(horizontal = 8.dp), itemVerticalAlignment = Alignment.CenterVertically) {
                 TextButton({
                     scope.launch {
                         test = try {

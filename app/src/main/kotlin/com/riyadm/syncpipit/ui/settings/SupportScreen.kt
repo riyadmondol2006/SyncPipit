@@ -10,6 +10,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -166,7 +167,7 @@ private fun MakerHelp(nav: Navigator, modifier: Modifier) {
             (listOfNotNull(mine) + PhoneMaker.entries.filter { it != mine }).forEach { maker ->
                 Expandable(maker.label, initiallyOpen = maker == mine) { Steps(stringResource(maker.steps)) }
             }
-            Row(Modifier.padding(horizontal = 8.dp)) {
+            FlowRow(Modifier.padding(horizontal = 8.dp)) {
                 TextButton({ context.openOrElse(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, "package:${context.packageName}".toUri())) {} }) { Text(stringResource(R.string.maker_app_settings)) }
                 TextButton({ nav.open(Route.Permissions) }) { Text(stringResource(R.string.perm_title)) }
             }

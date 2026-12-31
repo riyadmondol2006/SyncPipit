@@ -68,10 +68,10 @@
     <string name="beta">Beta</string>
 
     <!-- Connecting -->
-    <string name="connect_title">Connect %1$s</string>
-    <string name="reconnect_title">Reconnect %1$s</string>
+    <string name="connect_title">Connect storage</string>
+    <string name="reconnect_title">Sign in again</string>
     <string name="connect_beta">%1$s has no official interface for other apps. This connection works, but can stop when the service changes something. Keep another copy of important files.</string>
-    <string name="connect_oauth_text">You sign in on the website of %1$s. SyncPipit never sees your password.</string>
+    <string name="connect_oauth_text">You sign in on the website of the service. SyncPipit never sees your password.</string>
     <string name="connect_advanced">Advanced</string>
     <string name="connect_action">Connect</string>
     <string name="connect_continue_browser">Continue in the browser</string>

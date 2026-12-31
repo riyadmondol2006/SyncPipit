@@ -12,6 +12,7 @@ import androidx.browser.customtabs.CustomTabsIntent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -114,7 +115,7 @@ fun ConnectScreen(nav: Navigator, providerId: String, accountId: String?) {
     }
     BackHandler(enabled = step is ConnectStep.Done, onBack = leave)
 
-    val title = if (accountId == null) stringResource(R.string.connect_title, spec.displayName) else stringResource(R.string.reconnect_title, spec.displayName)
+    val title = stringResource(if (accountId == null) R.string.connect_title else R.string.reconnect_title)
     PipitScreen(title, onBack = { if (step == null) nav.back() else if (step is ConnectStep.Done) leave() else model.cancel() }) {
         when (step) {
             null -> form(model, connect)
@@ -164,12 +165,11 @@ private fun LazyListScope.form(model: ConnectModel, onConnect: () -> Unit) {
     if (spec.beta) item { Notice(stringResource(R.string.connect_beta, spec.displayName), Tone.NEUTRAL, Modifier.pipitItem(), icon = painterResource(R.drawable.ic_info)) }
     item {
         Column(Modifier.pipitItem().padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            if (spec.auth == AuthKind.OAUTH) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                    ProviderMark(spec, size = 56.dp)
-                    Text(stringResource(R.string.connect_oauth_text, spec.displayName), style = MaterialTheme.typography.bodyLarge)
-                }
+            Row(Modifier.padding(bottom = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                ProviderMark(spec, size = 56.dp)
+                Text(spec.displayName, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
             }
+            if (spec.auth == AuthKind.OAUTH) Text(stringResource(R.string.connect_oauth_text), style = MaterialTheme.typography.bodyLarge)
             basic.forEach { Field(it, model, problems[it.key]) }
         }
     }
@@ -346,7 +346,7 @@ private fun StepPage(icon: Int, title: String, text: String?, modifier: Modifier
 private fun InBrowser(step: ConnectStep.OpenBrowser, spec: ProviderSpec, onCancel: () -> Unit, modifier: Modifier) {
     val context = LocalContext.current
     StepPage(R.drawable.ic_open_in, stringResource(R.string.browser_title), stringResource(R.string.browser_text, spec.displayName), modifier) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button({ openTab(context, step.url) }) { Text(stringResource(R.string.browser_again)) }
             TextButton(onCancel) { Text(stringResource(R.string.action_cancel)) }
         }
@@ -377,7 +377,7 @@ private fun Identity(step: ConnectStep.ConfirmIdentity, onAnswer: (String) -> Un
                 Text(stringResource(R.string.identity_changed_confirm))
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (step.changed) {
                 Button({ onAnswer("no") }) { Text(stringResource(R.string.identity_reject)) }
                 TextButton({ onAnswer("yes") }, enabled = understood, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(stringResource(R.string.identity_trust_new)) }
@@ -450,7 +450,7 @@ private fun Failed(error: SyncError, spec: ProviderSpec, onRetry: () -> Unit, on
                 TextButton(requests.localNetwork) { Text(stringResource(R.string.action_allow)) }
             }
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(onRetry) { Text(stringResource(R.string.action_try_again)) }
             TextButton(onEdit) { Text(stringResource(R.string.failed_edit)) }
         }

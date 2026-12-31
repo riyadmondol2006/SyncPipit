@@ -1,14 +1,20 @@
 package com.riyadm.syncpipit.ui.settings
 
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riyadm.syncpipit.BuildConfig
 import com.riyadm.syncpipit.LocalApp
@@ -91,18 +97,26 @@ fun MoreScreen(nav: Navigator) {
     }
 }
 
-/** [badge] is for something that needs the user; it takes the place of the arrow. */
+/**
+ * [badge] is for something that needs the user; it takes the place of the arrow. In large type it goes below the text, which
+ * would have no room beside it.
+ */
 @Composable
 private fun Entry(nav: Navigator, route: Route, icon: Int, title: String, summary: String, badge: String? = null, tone: Tone = Tone.WARNING) {
-    PipitRow(
-        title,
-        summary = summary,
-        icon = painterResource(icon),
-        onClick = { nav.open(route) },
-        trailing = {
-            if (badge != null) StatusPill(badge, tone) else RowIcon(R.drawable.ic_chevron)
-        },
-    )
+    val large = LocalDensity.current.fontScale > 1.3f
+    if (badge == null || !large) {
+        PipitRow(
+            title, summary = summary, icon = painterResource(icon), onClick = { nav.open(route) },
+            trailing = { if (badge != null) StatusPill(badge, tone) else RowIcon(R.drawable.ic_chevron) },
+        )
+        return
+    }
+    Surface({ nav.open(route) }, color = Color.Transparent) {
+        Column {
+            PipitRow(title, summary = summary, icon = painterResource(icon), trailing = { RowIcon(R.drawable.ic_chevron) })
+            StatusPill(badge, tone, Modifier.padding(start = 56.dp, end = 16.dp, bottom = 12.dp))
+        }
+    }
 }
 
 @Composable

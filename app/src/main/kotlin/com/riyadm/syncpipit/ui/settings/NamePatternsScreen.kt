@@ -2,6 +2,7 @@ package com.riyadm.syncpipit.ui.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -56,7 +57,7 @@ fun NamePatternsScreen(nav: Navigator) {
                 if (patterns.isEmpty()) {
                     Text(stringResource(R.string.patterns_empty), Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                Row(Modifier.padding(horizontal = 8.dp)) {
+                FlowRow(Modifier.padding(horizontal = 8.dp)) {
                     TextButton({ editing = "" }) {
                         Icon(painterResource(R.drawable.ic_add), null, Modifier.padding(end = 8.dp))
                         Text(stringResource(R.string.patterns_add))
