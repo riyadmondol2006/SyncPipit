@@ -1,0 +1,134 @@
+package com.riyadm.syncpipit.sync.run
+
+import com.riyadm.syncpipit.core.contract.RemoteRoot
+import com.riyadm.syncpipit.core.contract.RemoteStorage
+import com.riyadm.syncpipit.core.contract.TrashRepository
+import com.riyadm.syncpipit.core.model.ErrorKind
+import com.riyadm.syncpipit.core.model.ProviderSpec
+import com.riyadm.syncpipit.core.model.SafetySettings
+import com.riyadm.syncpipit.core.model.SyncException
+import com.riyadm.syncpipit.core.model.TrashItem
+import com.riyadm.syncpipit.core.plan.Entry
+import com.riyadm.syncpipit.core.util.RelPath
+import com.riyadm.syncpipit.core.util.ReservedNames
+import com.riyadm.syncpipit.sync.fs.LocalFs
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
+import java.time.Instant
+import java.time.ZoneId
+import java.time.format.DateTimeFormatter
+import java.util.Locale
+
+/**
+ * Keeps what sync is about to delete or overwrite, in `.syncpipit-trash/<date>/<time>/<path>` on the same side.
+ * Services with a recycle bin or version history of their own do this better, so they are left to it.
+ */
+internal class Trash(
+    private val pairId: String,
+    private val fs: LocalFs,
+    private val remote: RemoteStorage,
+    private val root: RemoteRoot,
+    private val index: TrashRepository,
+    private val safety: SafetySettings,
+    private val provider: ProviderSpec?,
+    private val now: () -> Long,
+    zone: ZoneId,
+) {
+    /** One folder per run, so the same file can be replaced many times a day without any name clash. */
+    private val folder = "${ReservedNames.TRASH_DIR}/" + STAMP.format(Instant.ofEpochMilli(now()).atZone(zone))
+
+    /** Moves the file away, or returns null when it is not kept and the caller deletes or overwrites it. */
+    suspend fun keepLocal(path: String, entry: Entry, replaced: Boolean): TrashItem? {
+        if (!safety.localTrash) return null
+        return keep(path, entry, onDevice = true, replaced) { fs.move(path, it) }
+    }
+
+    suspend fun keepRemote(path: String, entry: Entry, replaced: Boolean): TrashItem? {
+        val service = if (replaced) provider?.hasNativeVersions == true else provider?.hasNativeTrash == true || root.permanentDelete
+        if (service || !safety.remoteTrash) return null
+        return keep(path, entry, onDevice = false, replaced) { remote.move(root, path, it) }
+    }
+
+    private suspend fun keep(path: String, entry: Entry, onDevice: Boolean, replaced: Boolean, move: suspend (String) -> Unit): TrashItem {
+        val item = TrashItem(
+            pairId = pairId, onDevice = onDevice, originalPath = path, trashPath = "$folder/$path",
+            size = entry.size.coerceAtLeast(0), removedAt = now(), replaced = replaced,
+        )
+        move(item.trashPath)
+        // Moved but not in the list would be a file the user cannot find any more.
+        withContext(NonCancellable) { index.add(item) }
+        return item
+    }
+
+    /** Undoes [keepLocal] or [keepRemote] after the replacement failed. If that fails too, the file stays in the trash list. */
+    suspend fun putBack(item: TrashItem) = withContext(NonCancellable) {
+        try {
+            if (item.onDevice) fs.move(item.trashPath, item.originalPath) else remote.move(root, item.trashPath, item.originalPath)
+        } catch (_: SyncException) {
+            return@withContext
+        }
+        index.remove(index.items.first().filter { it.pairId == pairId && it.onDevice == item.onDevice && it.trashPath == item.trashPath }.map { it.id })
+        removeEmptyParents(item)
+    }
+
+    /** Brings [item] back. A file that has taken its place meanwhile goes to the trash instead. */
+    suspend fun restore(item: TrashItem) {
+        if (item.onDevice) {
+            if (fs.stat(item.trashPath) == null) throw gone(item)
+            val current = fs.stat(item.originalPath)
+            val kept = current?.let { keepLocal(item.originalPath, it, replaced = true) }
+            if (current != null && kept == null) fs.delete(item.originalPath)
+            try {
+                fs.move(item.trashPath, item.originalPath)
+            } catch (e: SyncException) {
+                kept?.let { putBack(it) }
+                throw e
+            }
+        } else {
+            if (remote.stat(root, item.trashPath) == null) throw gone(item)
+            val current = remote.stat(root, item.originalPath)
+            val kept = current?.let { keepRemote(item.originalPath, it, replaced = true) }
+            if (current != null && kept == null) remote.delete(root, item.originalPath)
+            try {
+                remote.move(root, item.trashPath, item.originalPath)
+            } catch (e: SyncException) {
+                kept?.let { putBack(it) }
+                throw e
+            }
+        }
+        withContext(NonCancellable) { index.remove(listOf(item.id)) }
+        removeEmptyParents(item)
+    }
+
+    /** Deletes [item] for good. One that is already gone only leaves the list. */
+    suspend fun purge(item: TrashItem) {
+        if (!item.trashPath.startsWith("${ReservedNames.TRASH_DIR}/")) throw SyncException(ErrorKind.UNKNOWN, "Not a trash path: ${item.trashPath}")
+        if (item.onDevice) {
+            if (fs.stat(item.trashPath) != null) fs.delete(item.trashPath)
+        } else if (remote.stat(root, item.trashPath) != null) {
+            remote.delete(root, item.trashPath)
+        }
+        withContext(NonCancellable) { index.remove(listOf(item.id)) }
+        removeEmptyParents(item)
+    }
+
+    private suspend fun removeEmptyParents(item: TrashItem) {
+        for (dir in RelPath.ancestors(item.trashPath).toList().reversed()) {
+            try {
+                if (item.onDevice) { if (!fs.removeEmptyDir(dir)) return } else remote.removeDir(root, dir)
+            } catch (_: SyncException) {
+                return // still in use by other files, or tidied up another time
+            }
+        }
+    }
+
+    private suspend fun gone(item: TrashItem): SyncException {
+        index.remove(listOf(item.id))
+        return SyncException(ErrorKind.FILE_CHANGED, "${item.originalPath} is no longer in the trash")
+    }
+
+    private companion object {
+        val STAMP: DateTimeFormatter = DateTimeFormatter.ofPattern("yyyy-MM-dd/HHmmssSSS", Locale.ROOT)
+    }
+}
