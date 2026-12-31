@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <application>
+        <!-- For automation apps. Enabled as a component only while the user has automation turned on, and every command needs the secret. -->
+        <receiver
+            android:name=".AutomationReceiver"
+            android:enabled="false"
+            android:exported="true"
+            tools:ignore="ExportedReceiver">
+            <intent-filter>
+                <action android:name="syncNow" />
+                <action android:name="cancelSync" />
+                <action android:name="enableAutosync" />
+                <action android:name="disableAutosync" />
+                <action android:name="enableFolderPair" />
+                <action android:name="disableFolderPair" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
