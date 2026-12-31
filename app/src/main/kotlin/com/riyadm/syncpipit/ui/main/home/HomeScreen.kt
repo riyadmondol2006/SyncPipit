@@ -1,8 +1,5 @@
 package com.riyadm.syncpipit.ui.main.home
 
-import android.Manifest
-import android.content.pm.PackageManager
-import android.os.Build
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -45,6 +42,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -124,7 +122,7 @@ private fun notificationsAllowed(): Boolean {
     val context = LocalContext.current
     var allowed by remember { mutableStateOf(true) }
     LifecycleResumeEffect(context) {
-        allowed = Build.VERSION.SDK_INT < 33 || context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED
+        allowed = NotificationManagerCompat.from(context).areNotificationsEnabled()
         onPauseOrDispose {}
     }
     return allowed
