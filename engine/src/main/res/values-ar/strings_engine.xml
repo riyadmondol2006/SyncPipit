@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the connection steps and of the page the browser shows after a sign-in. -->
+<resources>
+    <string name="engine_code_needed">أدخل رمز المصادقة الثنائية لحسابك.</string>
+    <string name="engine_code_apple">أدخل الرمز الظاهر على أجهزة Apple لديك، أو اكتب \u2066sms\u2069 لتصلك رسالة نصية.</string>
+    <string name="engine_code_sms">أدخل الرمز من الرسالة النصية.</string>
+    <string name="engine_choose_library">اختر مكتبة</string>
+    <string name="engine_choose_site">اختر موقعًا</string>
+    <string name="engine_choose_shared_drive">اختر مساحة تخزين مشتركة</string>
+    <string name="engine_choose_team">اختر فريقًا</string>
+    <string name="engine_choose_workspace">اختر مساحة عمل</string>
+    <string name="engine_choose_phone">إرسال الرمز إلى</string>
+    <string name="engine_choose_other">اختر خيارًا</string>
+    <string name="engine_no_browser_login">لا يتيح هذا الخادم تسجيل الدخول عبر المتصفح. سجّل الدخول باسم المستخدم وكلمة مرور التطبيق بدلًا من ذلك.</string>
+    <string name="engine_page_done_title">تم تسجيل دخولك</string>
+    <string name="engine_page_done_text">يمكنك العودة إلى SyncPipit. يمكن إغلاق علامة التبويب هذه.</string>
+    <string name="engine_page_done_button">العودة إلى SyncPipit</string>
+    <string name="engine_page_failed_title">لم ينجح تسجيل الدخول</string>
+    <string name="engine_page_failed_text">ارجع إلى SyncPipit وأعد المحاولة.</string>
+</resources>

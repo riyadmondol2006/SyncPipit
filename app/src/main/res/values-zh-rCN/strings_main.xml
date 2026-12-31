@@ -1,0 +1,663 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="main_add">添加</string>
+    <string name="main_cancel">取消</string>
+    <string name="main_close">关闭</string>
+    <string name="main_collapsed">已收起</string>
+    <string name="main_create">创建</string>
+    <string name="main_expanded">已展开</string>
+    <string name="main_more_options">更多选项</string>
+    <string name="main_no">否</string>
+    <string name="main_off">关</string>
+    <string name="main_ok">确定</string>
+    <string name="main_on">开</string>
+    <string name="main_retry">重试</string>
+    <string name="main_save">保存</string>
+    <string name="main_yes">是</string>
+    <string name="tab_home">首页</string>
+    <string name="tab_activity">动态</string>
+    <string name="tab_folders">文件夹</string>
+    <string name="tab_more">更多</string>
+
+    <!-- Numbers and times. %1$s is a number that is already formatted for the language. -->
+    <string name="fmt_bytes">%1$s B</string>
+    <string name="fmt_kb">%1$s kB</string>
+    <string name="fmt_mb">%1$s MB</string>
+    <string name="fmt_gb">%1$s GB</string>
+    <string name="fmt_tb">%1$s TB</string>
+    <string name="fmt_pb">%1$s PB</string>
+    <string name="fmt_per_second">%1$s/秒</string>
+    <string name="fmt_just_now">刚刚</string>
+    <string name="fmt_in_a_moment">马上</string>
+    <string name="fmt_today">今天</string>
+    <string name="fmt_yesterday">昨天</string>
+    <string name="fmt_days_short">%1$s 天</string>
+    <string name="fmt_hours_short">%1$s 小时</string>
+    <string name="fmt_minutes_short">%1$s 分钟</string>
+    <string name="fmt_seconds_short">%1$s 秒</string>
+    <!-- Two parts of a duration: "1 h" and "12 min" -->
+    <string name="fmt_two_units">%1$s %2$s</string>
+    <string name="fmt_about_left">大约还需 %1$s</string>
+    <string name="fmt_under_a_minute_left">剩余不到 1 分钟</string>
+    <!-- A date and a time of day -->
+    <string name="fmt_date_time">%1$s %2$s</string>
+
+    <!-- What went wrong -->
+    <string name="err_no_network">没有网络连接。</string>
+    <string name="err_host_not_found">找不到服务器。</string>
+    <string name="err_timeout">服务器响应超时。</string>
+    <string name="err_sign_in_expired">登录已过期。</string>
+    <string name="err_access_denied">访问被拒绝。</string>
+    <string name="err_quota_full">远端存储空间已满。</string>
+    <string name="err_device_full">本设备存储空间不足。</string>
+    <string name="err_rate_limited">服务要求降低请求频率。</string>
+    <string name="err_local_folder_missing">设备上的文件夹不见了。</string>
+    <string name="err_remote_folder_missing">远端文件或文件夹不见了。</string>
+    <string name="err_local_not_writable">无法写入设备上的文件夹。</string>
+    <string name="err_file_changed">文件在复制过程中发生了更改。</string>
+    <string name="err_file_too_large">文件超出该服务的大小限制。</string>
+    <string name="err_invalid_name">另一端不接受此文件名。</string>
+    <string name="err_certificate">服务器证书不受信任。</string>
+    <string name="err_host_key">服务器身份已改变。</string>
+    <string name="err_verify_failed">副本与原文件不一致。</string>
+    <string name="err_storage_permission">SyncPipit 无权读取您的文件。</string>
+    <string name="err_server_error">服务器报告了问题。</string>
+    <string name="err_cancelled">同步已停止。</string>
+    <string name="err_unknown">发生了意外错误。</string>
+
+    <!-- What to do about it -->
+    <string name="fix_no_network">恢复联网后，同步会自动继续。</string>
+    <string name="fix_host_not_found">请检查服务器地址，并确认本设备连接的是正确的网络。</string>
+    <string name="fix_timeout">请检查服务器是否在运行。稍后会再次尝试同步。</string>
+    <string name="fix_sign_in_expired">重新连接账号即可继续同步。</string>
+    <string name="fix_access_denied">请确认该账号可以读取和修改此文件夹，且文件没有被其他应用打开。</string>
+    <string name="fix_quota_full">请清理远端空间或扩容。没有任何内容丢失。</string>
+    <string name="fix_device_full">请清理本设备空间，然后重新同步。</string>
+    <string name="fix_rate_limited">无需操作。暂停片刻后会再次尝试同步。</string>
+    <string name="fix_local_folder_missing">请检查 SD 卡或 U 盘是否已连接，或选择其他文件夹。远端没有删除任何内容。</string>
+    <string name="fix_remote_folder_missing">它可能已被移动或重命名。请重新选择文件夹。本设备上没有删除任何内容。</string>
+    <string name="fix_local_not_writable">请选择其他文件夹，或选用只上传的同步方式。</string>
+    <string name="fix_file_changed">无需操作。下次同步时会复制它。</string>
+    <string name="fix_file_too_large">可在文件夹对中用大小限制或匹配规则将其排除。</string>
+    <string name="fix_invalid_name">请重命名文件，或在文件夹对中用匹配规则将其排除。</string>
+    <string name="fix_certificate">如果这出乎您的意料，请不要继续。否则请重新连接账号并核对证书。</string>
+    <string name="fix_host_key">如果服务器并未重装，可能有人在截取连接。请重新连接账号进行核实。</string>
+    <string name="fix_verify_failed">损坏的副本已丢弃。稍后会再次尝试同步。</string>
+    <string name="fix_storage_permission">请允许访问文件，以便继续同步。</string>
+    <string name="fix_server_error">这通常是暂时的。稍后会再次尝试同步。</string>
+    <string name="fix_cancelled">已复制的文件保持原样。下次同步会继续处理其余文件。</string>
+    <string name="fix_unknown">请重试。如果问题反复出现，下面的详细信息有助于查明原因。</string>
+    <string name="fix_open_account">打开账号</string>
+    <string name="fix_open_pair">打开文件夹对</string>
+    <string name="fix_open_permissions">打开权限设置</string>
+
+    <!-- Home -->
+    <string name="home_ok">全部已是最新</string>
+    <string name="home_syncing">正在同步</string>
+    <string name="home_attention">需要处理</string>
+    <string name="home_paused">已暂停</string>
+    <string name="home_first">可以开始同步</string>
+    <string name="home_first_text">还有文件夹尚未同步过。</string>
+    <string name="home_nothing">暂无可同步内容</string>
+    <string name="home_nothing_text">请先连接存储服务，然后选择要保持同步的文件夹。</string>
+    <string name="home_no_pairs_text">选择本设备上的一个文件夹和账号中的一个文件夹，让它们保持同步。</string>
+    <string name="home_last_sync">上次同步：%1$s</string>
+    <string name="home_next">下次：%1$s</string>
+    <string name="home_next_now">下次：尽快</string>
+    <string name="home_sync_now">立即同步</string>
+    <string name="home_stop">停止</string>
+    <string name="home_add_account">添加账号</string>
+    <string name="home_files_of">%1$s / %2$s 个文件</string>
+    <string name="home_then">随后：%1$s</string>
+    <string name="home_recent">上次同步</string>
+    <string name="home_accounts">账号</string>
+    <string name="home_free_of">可用 %1$s，共 %2$s</string>
+    <string name="home_free">可用 %1$s</string>
+    <string name="home_used">已用 %1$s</string>
+    <string name="home_quota_unknown">该服务不提供存储空间信息。</string>
+
+    <!-- Cards on Home -->
+    <string name="card_allow">允许</string>
+    <string name="card_review">查看</string>
+    <string name="card_reconnect">重新连接</string>
+    <string name="card_choose">选择</string>
+    <string name="card_details">查看详情</string>
+    <string name="card_see_why">查看原因</string>
+    <string name="card_storage_title">文件访问权限未开启</string>
+    <string name="card_storage_text">SyncPipit 看不到您的文件夹，因此没有同步任何内容。</string>
+    <string name="card_sign_in_title">%1$s：请重新登录</string>
+    <string name="card_sign_in_text">登录已过期。该账号下的文件夹没有在同步。</string>
+    <string name="card_held_title">%1$s：删除操作已暂缓</string>
+    <string name="card_review_title">%1$s：首次同步前请检查</string>
+    <string name="card_review_text">这种方式可能会移除文件。请先看看它会做什么，再开始。</string>
+    <string name="card_conflicts_text">这些文件在两端都有改动。请选择保留哪个版本。</string>
+    <string name="card_failed_title">%1$s：部分内容未同步</string>
+    <string name="card_failed_text">上次同步未完成。</string>
+    <string name="card_stale_title">%1$s 很久没有同步了</string>
+    <string name="card_stale_text">上次成功同步：%1$s。</string>
+    <string name="card_battery_title">Android 可能会停止后台同步</string>
+    <string name="card_battery_text">请允许 SyncPipit 在后台运行，以免错过定时同步。</string>
+    <string name="card_notifications_title">通知已关闭</string>
+    <string name="card_notifications_text">同步失败或需要您决定时，您将不会收到提醒。</string>
+
+    <!-- Manual sync on mobile data -->
+    <string name="mobile_title">使用移动数据同步？</string>
+    <string name="mobile_text">当前未连接 WLAN。现在同步可能会消耗大量流量。</string>
+    <string name="mobile_dont_ask">不再询问</string>
+    <string name="mobile_sync">立即同步</string>
+    <string name="mobile_wait">暂不</string>
+
+    <!-- Totals of a run -->
+    <string name="count_uploaded">已上传</string>
+    <string name="count_downloaded">已下载</string>
+    <string name="count_deleted_device">设备端删除</string>
+    <string name="count_deleted_remote">远端删除</string>
+    <string name="sum_nothing">无变化</string>
+
+    <!-- Where a folder is -->
+    <string name="place_internal">内部存储</string>
+    <string name="place_removable">SD 卡或 U 盘</string>
+    <string name="place_other_app">其他应用</string>
+    <!-- The storage or account, then the folder on it -->
+    <string name="place_on_storage">%1$s：%2$s</string>
+    <string name="place_whole_account">全部内容</string>
+
+    <!-- Sync methods -->
+    <string name="method_two_way">双向</string>
+    <string name="method_two_way_text">两端保持一致。在一端删除的文件，另一端也会删除。</string>
+    <string name="method_upload_only">上传</string>
+    <string name="method_upload_only_text">新增和改动的文件传到远端。两端都不删除任何内容。</string>
+    <string name="method_upload_then_delete">上传后删除本机文件</string>
+    <string name="method_upload_then_delete_text">文件传到远端。确认远端已有副本后，从本设备删除该文件。</string>
+    <string name="method_upload_mirror">镜像到远端</string>
+    <string name="method_upload_mirror_text">让远端成为本设备的完全副本。仅远端有的文件会在远端删除。</string>
+    <string name="method_download_only">下载</string>
+    <string name="method_download_only_text">新增和改动的文件传到本设备。两端都不删除任何内容。</string>
+    <string name="method_download_then_delete">下载后删除远端文件</string>
+    <string name="method_download_then_delete_text">文件传到本设备。确认本机已有副本后，从远端删除该文件。</string>
+    <string name="method_download_mirror">镜像到设备</string>
+    <string name="method_download_mirror_text">让本设备成为远端的完全副本。仅本设备有的文件会在本设备删除。</string>
+    <string name="method_picker">同步方式</string>
+    <string name="method_group_both">双向</string>
+    <string name="method_group_up">从设备到远端</string>
+    <string name="method_group_down">从远端到设备</string>
+    <string name="method_read_only">SyncPipit 无法写入所选的设备文件夹，因此会改动它的同步方式不可用。</string>
+
+    <!-- Why a pair is not syncing by itself: short, then as a sentence -->
+    <string name="blocker_autosync_off">自动同步已关闭</string>
+    <string name="blocker_autosync_off_text">自动同步已关闭。只有您手动开始时，文件夹才会同步。</string>
+    <string name="blocker_pair_off">已停用</string>
+    <string name="blocker_pair_off_text">已停用。在“文件夹”中开启后可重新同步。</string>
+    <string name="blocker_pair_autosync_off">仅手动</string>
+    <string name="blocker_pair_autosync_off_text">此文件夹对的自动同步已关闭。只有您手动开始时才会同步。</string>
+    <string name="blocker_needs_review">待查看</string>
+    <string name="blocker_needs_review_text">等待您查看下次同步将执行的操作。</string>
+    <string name="blocker_storage_permission">无文件访问权限</string>
+    <string name="blocker_storage_permission_text">SyncPipit 还无权读取您的文件。</string>
+    <string name="blocker_sign_in">请重新登录</string>
+    <string name="blocker_sign_in_text">该账号需要您重新登录。</string>
+    <string name="blocker_no_internet">无网络</string>
+    <string name="blocker_no_internet_text">没有网络连接。联网后同步会继续。</string>
+    <string name="blocker_waiting_for_wifi">等待 WLAN</string>
+    <string name="blocker_waiting_for_wifi_text">正在等待 WLAN。自动同步不使用移动数据。</string>
+    <string name="blocker_metered_wifi">按流量计费的 WLAN</string>
+    <string name="blocker_metered_wifi_text">此 WLAN 按流量计费。同步将等待其他网络。</string>
+    <string name="blocker_wifi_not_allowed">不在允许的 WLAN 上</string>
+    <string name="blocker_wifi_not_allowed_text">此 WLAN 网络不在您允许同步的范围内。</string>
+    <string name="blocker_wifi_name_unknown">WLAN 名称未知</string>
+    <string name="blocker_wifi_name_unknown_text">SyncPipit 无法识别当前的 WLAN。请开启位置信息并授权本应用，或移除网络规则。</string>
+    <string name="blocker_roaming">漫游中</string>
+    <string name="blocker_roaming_text">您正在漫游。回到归属网络后再同步。</string>
+    <string name="blocker_slow_mobile">网络缓慢</string>
+    <string name="blocker_slow_mobile_text">移动网络较慢。同步将等待更快的网络。</string>
+    <string name="blocker_not_charging">等待充电</string>
+    <string name="blocker_not_charging_text">正在等待连接充电器。已设置为仅充电时同步。</string>
+    <string name="blocker_battery_low">电量不足</string>
+    <string name="blocker_battery_low_text">电量低于您设定的下限。充电后同步会继续。</string>
+    <string name="blocker_battery_saver">省电模式已开启</string>
+    <string name="blocker_battery_saver_text">省电模式已开启。关闭后同步会继续。</string>
+    <string name="blocker_account_wifi_only">不在账号指定的 WLAN 上</string>
+    <string name="blocker_account_wifi_only_text">该账号仅在特定 WLAN 网络上使用，当前网络不在其中。</string>
+
+    <!-- Status of a pair -->
+    <string name="status_syncing">正在同步</string>
+    <string name="status_queued">即将开始</string>
+    <string name="status_off">关</string>
+    <string name="status_held">删除已暂缓</string>
+    <string name="status_needs_review">待查看</string>
+    <string name="status_sign_in">请重新登录</string>
+    <string name="status_storage">无文件访问权限</string>
+    <string name="status_failed">上次同步失败</string>
+    <string name="status_never">尚未同步</string>
+    <string name="status_up_to_date">已是最新</string>
+    <string name="phase_idle">空闲</string>
+    <string name="phase_waking">正在唤醒服务器</string>
+    <string name="phase_scanning_device">正在扫描设备文件夹</string>
+    <string name="phase_scanning_remote">正在扫描远端文件夹</string>
+    <string name="phase_comparing">正在比较两端</string>
+    <string name="phase_transferring">正在复制文件</string>
+    <string name="phase_cleaning">正在收尾</string>
+    <string name="phase_cancelling">正在停止</string>
+
+    <!-- Runs -->
+    <string name="run_title">同步</string>
+    <string name="run_running">进行中</string>
+    <string name="run_success">完成</string>
+    <string name="run_partial">部分完成</string>
+    <string name="run_failed">失败</string>
+    <string name="run_cancelled">已停止</string>
+    <string name="run_held">删除已暂缓</string>
+    <!-- How a run started, and when -->
+    <string name="run_how_when">%1$s · %2$s</string>
+    <string name="run_open">打开此次同步</string>
+    <string name="run_started">开始时间</string>
+    <string name="run_duration">耗时</string>
+    <string name="run_reason">触发方式</string>
+    <string name="run_sent">已发送</string>
+    <string name="run_received">已接收</string>
+    <string name="run_skipped">跳过的文件</string>
+    <string name="run_conflicts">冲突</string>
+    <string name="run_failed_files">失败的文件</string>
+    <string name="run_events">过程记录</string>
+    <string name="run_gone">此次同步记录已不存在</string>
+    <string name="run_gone_text">历史记录已清除，或已超过保留期限。</string>
+    <string name="trigger_manual">手动</string>
+    <string name="trigger_schedule">定时计划</string>
+    <string name="trigger_instant">新文件</string>
+    <string name="trigger_retry">重试</string>
+    <string name="trigger_automation">自动化</string>
+    <string name="trigger_preview">预览</string>
+
+    <!-- Activity -->
+    <string name="activity_all">全部</string>
+    <string name="activity_all_folders">所有文件夹</string>
+    <string name="activity_uploads">上传</string>
+    <string name="activity_downloads">下载</string>
+    <string name="activity_deletes">删除</string>
+    <string name="activity_conflicts">冲突</string>
+    <string name="activity_problems">问题</string>
+    <string name="activity_search">搜索动态</string>
+    <string name="activity_search_hint">文件或文件夹名称</string>
+    <string name="activity_search_clear">清除搜索内容</string>
+    <string name="activity_search_close">关闭搜索</string>
+    <string name="activity_hide_skipped">隐藏跳过的文件</string>
+    <string name="activity_show_skipped">显示跳过的文件</string>
+    <string name="activity_clear">清除历史记录</string>
+    <string name="activity_clear_title">清除历史记录？</string>
+    <string name="activity_clear_text">这会移除过往同步的记录列表。您的文件、文件夹对和历史副本会保留。</string>
+    <string name="activity_cleared">历史记录已清除</string>
+    <string name="activity_empty">暂无动态</string>
+    <string name="activity_empty_text">首次同步后，可在此查看每个文件的处理情况。</string>
+    <string name="activity_no_match">没有匹配项</string>
+    <string name="activity_no_match_text">没有符合此筛选条件的记录。</string>
+    <string name="activity_reset">显示全部</string>
+    <!-- %1$s is a file name -->
+    <string name="event_upload">已上传 %1$s</string>
+    <string name="event_download">已下载 %1$s</string>
+    <string name="event_uploading">正在上传</string>
+    <string name="event_downloading">正在下载</string>
+    <string name="event_delete_local">已在本设备删除 %1$s</string>
+    <string name="event_delete_remote">已在远端删除 %1$s</string>
+    <string name="event_move_local">已在本设备移动 %1$s</string>
+    <string name="event_move_remote">已在远端移动 %1$s</string>
+    <string name="event_mkdir_local">已在本设备创建文件夹 %1$s</string>
+    <string name="event_mkdir_remote">已在远端创建文件夹 %1$s</string>
+    <string name="event_conflict">%1$s 在两端都有改动</string>
+    <string name="event_skipped">已跳过 %1$s</string>
+    <string name="event_warning">关于 %1$s 的警告</string>
+    <string name="event_warning_plain">警告</string>
+    <string name="event_error">无法同步 %1$s</string>
+    <string name="event_error_plain">同步遇到问题</string>
+    <string name="event_info">关于 %1$s 的说明</string>
+    <string name="event_info_plain">说明</string>
+    <string name="event_run_started">同步开始</string>
+    <string name="event_run_finished">同步完成</string>
+    <string name="event_run_cancelled">同步已停止</string>
+    <string name="event_run_skipped">同步未开始</string>
+    <!-- The folder and size of a file -->
+    <string name="event_folder_size">%1$s · %2$s</string>
+    <string name="event_path">路径</string>
+    <string name="event_pair">文件夹对</string>
+    <string name="event_size">大小</string>
+    <string name="event_time">时间</string>
+    <string name="event_show_detail">显示技术详情</string>
+    <string name="event_hide_detail">隐藏技术详情</string>
+    <string name="event_open">打开</string>
+    <string name="event_share">分享</string>
+    <string name="event_fetch">下载并打开</string>
+    <string name="event_fetch_text">该文件不在本设备上。将下载一份副本供查看。</string>
+    <string name="event_settle">选择保留哪个版本</string>
+    <string name="event_restore">恢复历史副本</string>
+    <string name="event_copy_path">复制路径</string>
+    <string name="event_copied">已复制</string>
+    <string name="event_link">获取公开链接</string>
+    <string name="event_link_title">创建公开链接？</string>
+    <string name="event_link_text">任何拿到链接的人无需登录即可打开 %1$s。您可以在该服务自己的应用中移除链接。</string>
+    <string name="event_link_confirm">创建并复制</string>
+    <string name="event_link_none">该服务无法创建公开链接。</string>
+    <string name="event_no_app">本设备上没有可打开此文件的应用。</string>
+
+    <!-- Files left out -->
+    <string name="skip_excluded">被匹配规则或文件夹规则排除</string>
+    <string name="skip_hidden">隐藏文件已排除</string>
+    <string name="skip_not_included">不符合要包含的匹配规则</string>
+    <string name="skip_too_large">超过您设定的大小限制</string>
+    <string name="skip_duplicate">远端有多个同名文件</string>
+    <string name="skip_case">另有文件名仅大小写不同的文件</string>
+    <string name="skip_invalid_name">另一端不接受此名称</string>
+    <string name="skip_unreadable">无法读取该文件</string>
+    <string name="skip_waiting_to_delete">等待到期后删除</string>
+    <string name="skip_changing">文件仍在写入中</string>
+    <string name="skip_conflict">等待您在“冲突”中做出选择</string>
+    <string name="skip_symlink">不跟随指向其他位置的链接</string>
+    <string name="skip_held">暂缓，等您决定</string>
+
+    <!-- Folder pairs -->
+    <string name="folders_empty">还没有文件夹对</string>
+    <string name="folders_empty_text">文件夹对将本设备上的一个文件夹与账号中的一个文件夹连接起来，并保持同步。</string>
+    <string name="folders_test">创建测试文件夹对</string>
+    <string name="folders_test_text">测试文件夹对使用两个新建的小文件夹，可以放心尝试所有功能。</string>
+    <string name="folders_test_made">测试文件夹对已创建</string>
+    <string name="folders_test_where">使用哪个账号？</string>
+    <string name="folders_choose_one">选择一个文件夹对查看详情。</string>
+    <string name="pair_new">新建文件夹对</string>
+    <string name="pair_create">创建文件夹对</string>
+    <string name="pair_edit">编辑文件夹对</string>
+    <string name="pair_options">“%1$s”的选项</string>
+    <string name="pair_switch">同步“%1$s”</string>
+    <string name="pair_sync">同步此文件夹对</string>
+    <string name="pair_preview">预览更改</string>
+    <string name="pair_preview_short">预览</string>
+    <string name="pair_duplicate">复制配置</string>
+    <string name="pair_copy_name">%1$s（副本）</string>
+    <string name="pair_duplicated">已创建副本。选好文件夹并启用之前，它保持停用。</string>
+    <string name="pair_delete">删除</string>
+    <string name="pair_delete_confirm">删除文件夹对</string>
+    <string name="pair_delete_title">删除文件夹对“%1$s”？</string>
+    <string name="pair_delete_text">仅移除连接关系。所有文件仍保留在原处，包括本设备和远端。</string>
+    <string name="pair_delete_text_encrypted">仅移除连接关系。所有文件仍保留在原处。之后远端的加密文件只能凭您的密码读取，请确认密码仍在您手中。</string>
+    <string name="pair_deleted">已删除“%1$s”。其中的文件仍然保留。</string>
+    <string name="pair_move_up">上移</string>
+    <string name="pair_move_down">下移</string>
+    <string name="pair_account_missing">账号已移除</string>
+    <string name="pair_last">上次同步：%1$s</string>
+    <string name="pair_never">从未同步</string>
+    <string name="pair_manual_only">仅手动开始时</string>
+    <string name="pair_gone">此文件夹对已不存在</string>
+    <string name="pair_gone_text">它已被删除。其中的文件仍在原处。</string>
+    <string name="pair_what">同步行为</string>
+    <string name="pair_rules">规则</string>
+    <string name="pair_rule_schedule">定时计划</string>
+    <string name="pair_rule_instant">即时上传</string>
+    <string name="pair_rule_network">网络</string>
+    <string name="pair_rule_power">电源</string>
+    <string name="pair_rule_charging">仅充电时</string>
+    <string name="pair_rule_dates">日期文件夹</string>
+    <string name="pair_rule_filters">匹配规则</string>
+    <string name="pair_rule_encryption">加密</string>
+    <string name="pair_history">历史记录</string>
+
+    <!-- Pair editor -->
+    <string name="editor_name">名称</string>
+    <string name="editor_name_empty">留空则为：%1$s</string>
+    <string name="editor_where">文件夹</string>
+    <string name="editor_device_folder">设备文件夹</string>
+    <string name="editor_remote_folder">远端文件夹</string>
+    <string name="editor_account">账号</string>
+    <string name="editor_choose_folder">选择文件夹</string>
+    <string name="editor_choose_account">选择账号</string>
+    <string name="editor_add_account">添加账号</string>
+    <string name="editor_account_first">请先选择账号</string>
+    <string name="editor_how">方式</string>
+    <string name="editor_change_method">更改方式</string>
+    <string name="editor_conflicts">文件在两端都有改动时</string>
+    <string name="editor_empty_folders">删除变空的文件夹</string>
+    <string name="editor_empty_folders_text">仅限同步删除了其中最后一个文件的文件夹。</string>
+    <string name="editor_permanent">永久删除</string>
+    <string name="editor_permanent_text">不经过 %1$s 的回收站。同步在那里删除的文件无法找回。</string>
+    <string name="editor_delay">延后删除</string>
+    <string name="editor_delay_none">复制后立即删除</string>
+    <string name="editor_delay_label">天数</string>
+    <string name="editor_delay_range">0 到 365 天</string>
+    <string name="editor_when">时机</string>
+    <string name="editor_enabled">已启用</string>
+    <string name="editor_enabled_text">停用时，此文件夹对不会自行同步。</string>
+    <string name="editor_instant">立即上传新文件</string>
+    <string name="editor_instant_text">监视文件夹并显示常驻通知。会稍微多耗一些电。</string>
+    <string name="editor_global_schedule">使用全局计划</string>
+    <string name="editor_more">更多选项</string>
+    <string name="editor_files">要排除的文件</string>
+    <string name="editor_limits">限制与条件</string>
+    <string name="editor_limits_default">默认选项</string>
+    <string name="editor_limits_own">单独设置</string>
+    <string name="editor_default_options">使用默认选项</string>
+    <string name="editor_default_options_text">沿用“设置”中的网络、电池和大小限制。</string>
+    <string name="editor_autosync">自动同步</string>
+    <string name="editor_saved">文件夹对已保存</string>
+    <string name="editor_discard_title">放弃更改？</string>
+    <string name="editor_discard_text">对此文件夹对的更改尚未保存。</string>
+    <string name="editor_discard">放弃</string>
+    <string name="editor_keep">继续编辑</string>
+    <string name="editor_fix_first">暂时还无法保存</string>
+    <string name="editor_overlap_title">文件夹有重叠</string>
+    <string name="editor_save_anyway">仍要保存</string>
+    <string name="conflict_keep_both">两个文件都保留</string>
+    <string name="conflict_newest">以较新者为准</string>
+    <string name="conflict_device">以设备端为准</string>
+    <string name="conflict_remote">以远端为准</string>
+    <string name="conflict_ask">每次询问我</string>
+
+    <!-- What is wrong with a pair that is being edited. %1$s is the name of another pair. -->
+    <string name="find_no_device_folder">请选择设备文件夹。</string>
+    <string name="find_no_account">请选择账号。</string>
+    <string name="find_no_remote_folder">请选择远端文件夹。</string>
+    <string name="find_same_pair">“%1$s”已在同步这两个文件夹。请更换其中一个。</string>
+    <string name="find_read_only">SyncPipit 无法写入此设备文件夹。请选择其他文件夹，或选用只上传的同步方式。</string>
+    <string name="find_mirror_device">“%1$s”会下载到同一个设备文件夹。镜像会再次删除那些文件。请使用不同的文件夹。</string>
+    <string name="find_mirror_remote">“%1$s”会上传到同一个远端文件夹。镜像会再次删除那些文件。请使用不同的文件夹。</string>
+    <string name="find_password_different">两次输入的密码不一致。</string>
+    <string name="find_date_folder">请至少使用一个日期部分（例如 {yyyy}），且不要包含特殊字符。</string>
+    <string name="find_shared_device">“%1$s”使用同一个设备文件夹。一个文件夹对删除的文件，也可能被另一个删除。</string>
+    <string name="find_shared_remote">“%1$s”使用同一个远端文件夹。一个文件夹对删除的文件，也可能被另一个删除。</string>
+
+    <!-- Which files -->
+    <string name="files_hidden">排除隐藏文件</string>
+    <string name="files_hidden_text">名称以点开头的文件和文件夹。</string>
+    <string name="files_hidden_out">已排除隐藏文件</string>
+    <string name="files_hidden_in">包含隐藏文件</string>
+    <string name="files_subfolders">排除子文件夹</string>
+    <string name="files_no_subfolders">不含子文件夹</string>
+    <string name="files_exclude">排除</string>
+    <string name="files_exclude_text">例如：*.tmp 或 /Private</string>
+    <string name="files_include">仅同步</string>
+    <string name="files_include_text">留空表示所有文件。例如：*.{jpg,png}</string>
+    <string name="files_pattern">添加匹配规则</string>
+    <string name="files_remove">移除 %1$s</string>
+    <string name="files_test">测试文件名</string>
+    <string name="files_test_hint">Trips/IMG_2041.jpg</string>
+    <string name="files_test_text">输入名称，看看它是否会被同步。</string>
+    <string name="files_test_synced">会被同步</string>
+    <string name="files_test_by">被 %1$s 排除</string>
+
+    <!-- Date folders -->
+    <string name="dates_title">按日期分文件夹</string>
+    <string name="dates_use">将上传内容按日期归类</string>
+    <string name="dates_text">远端按年、月或日建立文件夹。设备文件夹保持原样。</string>
+    <string name="dates_template">文件夹命名格式</string>
+    <string name="dates_tokens">日期部分：%1$s</string>
+    <string name="dates_example">现在拍摄的照片会存到 %1$s</string>
+
+    <!-- Encryption -->
+    <string name="encryption_title">加密</string>
+    <string name="encryption_use">加密远端文件</string>
+    <string name="encryption_text">文件先在本设备上加密，再上传。服务端只能看到无法读取的数据。</string>
+    <string name="encryption_warning_title">密码丢失，文件即丢失</string>
+    <string name="encryption_warning">任何人都无法找回密码，我们也不例外。没有密码，远端文件将永远无法读取。请把它记在安全的地方。</string>
+    <string name="encryption_password">密码</string>
+    <string name="encryption_password_again">再次输入密码</string>
+    <string name="encryption_show">显示密码</string>
+    <string name="encryption_hide">隐藏密码</string>
+    <string name="encryption_set">密码已设置。如需使用其他密码，请用一个空的远端文件夹新建文件夹对。</string>
+    <string name="encryption_again">请输入加密这些文件时使用的密码。</string>
+    <string name="encryption_names">同时加密文件名</string>
+    <string name="encryption_names_text">隐藏文件名和文件夹名。只能在创建文件夹对时选择。</string>
+    <string name="encryption_names_fixed">创建文件夹对时已确定。</string>
+    <string name="encryption_off_title">关闭加密？</string>
+    <string name="encryption_off_text">新文件上传后服务端可以读取。已加密的文件仍保持加密，且不再被识别，因此会重新上传。</string>
+    <string name="encryption_off">关闭</string>
+    <string name="encryption_recovery">保存恢复文件</string>
+    <string name="encryption_recovery_text">一个记录密码及其用途的文本文件。请存放在安全的地方，不要放在此文件夹里。</string>
+    <string name="encryption_recovery_saved">恢复文件已保存</string>
+    <string name="recovery_name">SyncPipit 恢复文件 %1$s.txt</string>
+    <string name="recovery_file">SyncPipit 恢复文件\n\n文件夹对：%1$s\n账号：%2$s\n远端文件夹：%3$s\n文件名已加密：%4$s\n密码：%5$s\n\n这些文件采用 rclone crypt 格式。SyncPipit 可用此密码读取，电脑上的 rclone 也可以。任何拿到本文件的人同样能读取它们，请妥善保管。\n</string>
+
+    <!-- Schedule -->
+    <string name="sched_kind">定时计划</string>
+    <string name="sched_kind_every">每隔几分钟或几小时</string>
+    <string name="sched_kind_weekly">在指定日期和时间</string>
+    <string name="sched_manual">仅手动开始时</string>
+    <string name="sched_interval">频率</string>
+    <string name="sched_custom">其他</string>
+    <string name="sched_custom_title">频率</string>
+    <string name="sched_custom_label">分钟</string>
+    <string name="sched_custom_range">5 到 43,200 分钟</string>
+    <string name="sched_every_day">每天</string>
+    <!-- Days and times: "Mon, Tue at 08:00" -->
+    <string name="sched_days_at">%1$s %2$s</string>
+    <string name="sched_days">日期</string>
+    <string name="sched_times">时间</string>
+    <string name="sched_add_time">添加时间</string>
+    <string name="sched_remove_time">移除 %1$s</string>
+
+    <!-- Limits and conditions -->
+    <string name="opts_network">网络</string>
+    <string name="opts_wifi_only">仅 WLAN</string>
+    <string name="opts_any_network">WLAN 和移动数据</string>
+    <string name="opts_metered">允许按流量计费的 WLAN</string>
+    <string name="opts_metered_text">例如手机热点。</string>
+    <string name="opts_roaming">允许漫游时同步</string>
+    <string name="opts_slow">允许慢速移动数据</string>
+    <string name="opts_slow_text">2G 及类似网络。</string>
+    <string name="opts_allowed_wifi">仅限这些 WLAN 网络</string>
+    <string name="opts_allowed_wifi_text">留空表示任意网络。</string>
+    <string name="opts_blocked_wifi">禁用这些 WLAN 网络</string>
+    <string name="opts_blocked_wifi_text">例如酒店或公司网络。</string>
+    <string name="opts_add_wifi">添加网络</string>
+    <string name="opts_add_current">添加“%1$s”</string>
+    <string name="opts_remove_wifi">移除“%1$s”</string>
+    <string name="opts_wifi_name">网络名称</string>
+    <string name="opts_wifi_name_text">区分大小写。</string>
+    <string name="opts_charging">仅充电时</string>
+    <string name="opts_battery">电量</string>
+    <string name="opts_any_battery">不限</string>
+    <string name="opts_battery_above">高于 %1$s</string>
+    <string name="opts_saver">省电模式开启时暂停</string>
+    <string name="opts_max_upload">上传文件大小上限</string>
+    <string name="opts_max_download">下载文件大小上限</string>
+    <string name="opts_mobile_same">移动数据下采用相同限制</string>
+    <string name="opts_max_upload_mobile">移动数据上传上限</string>
+    <string name="opts_max_download_mobile">移动数据下载上限</string>
+    <string name="opts_no_limit">不限</string>
+    <string name="opts_size_label">MB</string>
+    <string name="opts_size_range">1 到 1,000,000 MB</string>
+
+    <!-- Folder pickers -->
+    <string name="picker_device_title">设备文件夹</string>
+    <string name="picker_remote_title">远端文件夹</string>
+    <string name="picker_close">关闭</string>
+    <string name="picker_storages">存储设备</string>
+    <string name="picker_system">使用系统选择器</string>
+    <string name="picker_system_text">用于选择其他应用的文件夹，或未列出的 U 盘。</string>
+    <string name="picker_new_folder">新建文件夹</string>
+    <string name="picker_folder_name">文件夹名称</string>
+    <string name="picker_bad_name">名称中含有不允许的字符。</string>
+    <string name="picker_empty">这里没有文件夹。</string>
+    <string name="picker_locked">Android 不开放此文件夹</string>
+    <string name="picker_locked_text">请选择其他文件夹，或返回“存储设备”尝试系统选择器。</string>
+    <string name="picker_use">使用“%1$s”</string>
+    <string name="picker_use_account">使用整个账号</string>
+
+    <!-- Preview -->
+    <string name="preview_title">预览</string>
+    <string name="preview_refresh">重新检查</string>
+    <string name="preview_working">正在比较两端</string>
+    <string name="preview_working_text">查看期间不会改动任何内容。大文件夹可能需要几分钟。</string>
+    <string name="preview_nothing">无需操作</string>
+    <string name="preview_nothing_text">两端已经一致。</string>
+    <string name="preview_up">待上传 %1$s</string>
+    <string name="preview_down">待下载 %1$s</string>
+    <!-- A kind of change and how many: "Upload 30" -->
+    <string name="preview_chip">%1$s %2$s</string>
+    <string name="preview_start">确认无误，开始同步</string>
+    <string name="preview_not_now">暂不</string>
+    <string name="preview_held_title">这些删除操作已暂缓</string>
+    <string name="preview_delete">删除这些文件</string>
+    <string name="preview_copy_back">复制回来</string>
+    <string name="preview_later">以后决定</string>
+    <string name="preview_delete_title">删除这些文件？</string>
+    <string name="preview_delete_text">在保留已删除文件的一端，您可以在一段时间内从“历史副本”中找回。</string>
+    <string name="plan_held">已暂缓</string>
+    <string name="plan_upload">上传</string>
+    <string name="plan_download">下载</string>
+    <string name="plan_replace">替换</string>
+    <string name="plan_delete_device">从设备删除</string>
+    <string name="plan_delete_remote">从远端删除</string>
+    <string name="plan_conflict">冲突</string>
+    <string name="plan_move">移动</string>
+    <string name="plan_new_folder">新文件夹</string>
+    <string name="plan_skipped">已跳过</string>
+    <string name="plan_from_device">将从本设备删除</string>
+    <string name="plan_from_remote">将从远端删除</string>
+    <string name="plan_replaces_remote">替换远端的文件</string>
+    <string name="plan_replaces_device">替换本设备上的文件</string>
+    <string name="plan_keeps_both">两个版本都保留</string>
+    <string name="plan_asks">等待您选择</string>
+    <string name="plan_after_copy">确认副本后执行</string>
+    <string name="plan_empty_folder">空文件夹</string>
+    <string name="plan_on_device">在本设备上</string>
+    <string name="plan_on_remote">在远端</string>
+    <string name="plan_goes_to">移至 %1$s</string>
+    <string name="plan_was_at">原位置：%1$s</string>
+
+    <!-- Conflicts -->
+    <string name="conflicts_title">冲突</string>
+    <string name="conflicts_text">这些文件自上次同步以来在两端都有改动。在服务或您的设置允许的情况下，未保留的版本会进入回收站。</string>
+    <string name="conflicts_none">没有冲突</string>
+    <string name="conflicts_none_text">当文件在两端都有改动时，可在此选择保留哪个版本。</string>
+    <string name="conflicts_device">设备端</string>
+    <string name="conflicts_remote">远端</string>
+    <string name="conflicts_keep_device">保留设备版</string>
+    <string name="conflicts_keep_remote">保留远端版</string>
+    <string name="conflicts_keep_both">都保留</string>
+    <!-- A time of day, for the newer of two versions -->
+    <string name="conflicts_newer">%1$s，较新</string>
+    <string name="conflicts_no_time">日期未知</string>
+    <string name="conflicts_all">一次处理全部</string>
+    <string name="conflicts_all_title">全部按同一选择处理</string>
+    <string name="bulk_newer">保留较新的</string>
+    <string name="bulk_newer_text">每个文件都用较新的版本替换较旧的。若无法判断哪个更新，则两个都保留。</string>
+    <string name="bulk_device">保留设备端版本</string>
+    <string name="bulk_device_text">用本设备上的版本替换远端版本。</string>
+    <string name="bulk_remote">保留远端版本</string>
+    <string name="bulk_remote_text">用远端版本替换本设备上的版本。</string>
+    <string name="bulk_both">都保留</string>
+    <string name="bulk_both_text">两个版本都保留。设备端版本会改用新名称。</string>
+
+    <!-- Previous copies -->
+    <string name="trash_title">历史副本</string>
+    <string name="trash_none">没有历史副本</string>
+    <string name="trash_none_text">被同步删除或替换的文件会在这里保留一段时间，以便找回。</string>
+    <string name="trash_deleted_device">已从本设备删除</string>
+    <string name="trash_deleted_remote">已从远端删除</string>
+    <string name="trash_replaced_device">在本设备上被替换</string>
+    <string name="trash_replaced_remote">在远端被替换</string>
+    <!-- How long ago, then the size -->
+    <string name="trash_when_size">%1$s · %2$s</string>
+    <string name="trash_restore">恢复 %1$s</string>
+    <string name="trash_delete">彻底删除 %1$s</string>
+    <string name="trash_restored_one">已恢复 %1$s</string>
+    <string name="trash_empty_action">全部删除</string>
+    <string name="trash_delete_text">这些副本将被彻底删除，且无法撤销。</string>
+    <string name="trash_delete_confirm">彻底删除</string>
+</resources>

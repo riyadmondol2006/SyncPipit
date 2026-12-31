@@ -1,0 +1,555 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Words used on many screens -->
+    <string name="action_allow">允许</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_continue">继续</string>
+    <string name="action_copy">复制</string>
+    <string name="action_done">完成</string>
+    <string name="action_later">稍后</string>
+    <string name="action_save">保存</string>
+    <string name="action_try_again">重试</string>
+    <string name="copied">已复制</string>
+    <string name="no_browser">未找到浏览器。地址已复制。</string>
+    <string name="expanded">已展开</string>
+    <string name="collapsed">已收起</string>
+    <string name="settings_other_value">其他数值</string>
+    <string name="password_show">显示密码</string>
+    <string name="password_hide">隐藏密码</string>
+    <string name="password_mismatch">两次输入不一致。</string>
+    <string name="limit_none">不限</string>
+    <string name="limit_unlimited">无限制</string>
+    <string name="size_mb">%1$d MB</string>
+    <string name="size_gb">%1$d GB</string>
+    <string name="speed_kb">%1$d KB/s</string>
+    <string name="speed_mb">%1$d MB/s</string>
+    <string name="today_at">今天 %1$s</string>
+    <string name="tomorrow_at">明天 %1$s</string>
+    <string name="yesterday_at">昨天 %1$s</string>
+    <string name="version_number">版本 %1$s</string>
+
+    <!-- More -->
+    <string name="more_title">更多</string>
+    <string name="more_storage">存储</string>
+    <string name="more_accounts_none">连接您的第一个存储</string>
+    <string name="more_permissions_ok">权限均已授予</string>
+    <string name="more_permissions_summary">文件、通知、后台运行</string>
+    <string name="more_sync">同步</string>
+    <string name="more_while_charging">充电时</string>
+    <string name="more_battery_above">电量高于 %1$d%%</string>
+    <string name="more_safety_trash">移除的文件保留 %1$s</string>
+    <string name="more_safety_guard">批量删除保护已开启</string>
+    <string name="more_safety_off">无保护</string>
+    <string name="more_app">应用</string>
+    <string name="more_notify_changes">改动</string>
+    <string name="more_notify_errors">问题</string>
+    <string name="more_notify_stale">逾期未同步</string>
+    <string name="more_notify_none">无</string>
+    <string name="more_lock_off">未启用应用锁</string>
+    <string name="more_lock_on">应用锁已开启</string>
+    <string name="more_lock_settings">设置已锁定</string>
+    <string name="more_automation_on">微件，已允许其他应用</string>
+    <string name="more_automation_off">微件、快捷方式、其他应用</string>
+    <string name="more_care">维护与帮助</string>
+    <string name="more_backup">备份或恢复您的设置</string>
+    <string name="more_support">指南、常见问题、反馈问题</string>
+    <string name="more_about">隐私、源代码、许可证</string>
+
+    <!-- Sync settings -->
+    <string name="sync_title">同步条件</string>
+    <string name="autosync">自动同步</string>
+    <string name="autosync_summary">在满足下列条件时，按计划及文件变动自动运行。“立即同步”随时可用。</string>
+    <string name="autosync_off">自动同步已关闭</string>
+    <string name="internet_title">网络</string>
+    <string name="network_wifi_only">仅 WLAN</string>
+    <string name="network_any">WLAN 和移动数据</string>
+    <string name="metered_wifi">限流量的 WLAN</string>
+    <string name="metered_wifi_summary">热点，以及您在 Android 中标记为按流量计费的网络</string>
+    <string name="slow_mobile">慢速移动网络</string>
+    <string name="slow_mobile_summary">2G 和 3G 连接</string>
+    <string name="roaming">漫游时</string>
+    <string name="roaming_summary">在境外可能费用很高</string>
+    <string name="wifi_allowed">仅限这些 WLAN 网络</string>
+    <string name="wifi_allowed_any">所有网络</string>
+    <string name="wifi_blocked">禁用这些 WLAN 网络</string>
+    <string name="wifi_blocked_none">无</string>
+    <string name="power_title">电源</string>
+    <string name="charging_only">仅充电时</string>
+    <string name="min_battery">电量</string>
+    <string name="min_battery_any">不限</string>
+    <string name="min_battery_above">高于 %1$d%%</string>
+    <string name="battery_saver">省电模式开启时暂停</string>
+    <string name="battery_saver_summary">Android 自带的省电功能</string>
+    <string name="size_title">文件大小上限</string>
+    <string name="size_unit">大小（MB）</string>
+    <string name="size_upload_wifi">WLAN 上传</string>
+    <string name="size_download_wifi">WLAN 下载</string>
+    <string name="size_same">移动数据下采用相同限制</string>
+    <string name="size_upload_mobile">移动数据上传</string>
+    <string name="size_download_mobile">移动数据下载</string>
+    <string name="size_note">超过上限的文件会被排除，并列在“动态”中。它们绝不会因此被删除。</string>
+    <string name="transfers">传输</string>
+    <string name="parallel_uploads">同时上传多个文件</string>
+    <string name="parallel_uploads_summary">大量小文件时更快。网络较慢时请关闭。</string>
+    <string name="parallel_downloads">同时下载多个文件</string>
+    <string name="bandwidth_wifi">WLAN 限速</string>
+    <string name="bandwidth_mobile">移动数据限速</string>
+    <string name="speed_unit">速度（KB/s）</string>
+    <string name="retry_title">同步失败后</string>
+    <string name="retry_mode">重试</string>
+    <string name="retry_always">总是</string>
+    <string name="retry_autosync">仅自动同步</string>
+    <string name="retry_never">从不</string>
+    <string name="retry_wait">重试前等待</string>
+    <string name="retry_max">最多重试</string>
+    <string name="retry_note">仅针对暂时性问题（如网络中断）。密码错误会立即报告。</string>
+    <string name="manual_sync">“立即同步”</string>
+    <string name="warn_mobile">使用移动数据前询问</string>
+    <string name="warn_mobile_summary">在没有 WLAN 时手动开始同步</string>
+
+    <!-- Wi-Fi picker -->
+    <string name="wifi_name">网络名称</string>
+    <string name="wifi_name_help">须与 Android 的 WLAN 设置中显示的完全一致</string>
+    <string name="wifi_add">添加网络</string>
+    <string name="wifi_connected">当前已连接</string>
+    <string name="wifi_location_title">显示附近网络</string>
+    <string name="wifi_location_text">Android 将 WLAN 网络名称视为位置数据。授予位置信息权限后，SyncPipit 才能列出网络并判断您连接的是哪一个。它不会读取或存储您的位置。您也可以手动输入名称，但应用仍需此权限才能识别网络。</string>
+    <string name="wifi_location_allow">允许访问位置信息</string>
+    <string name="wifi_location_off">本设备的位置信息已关闭，因此 Android 会隐藏 WLAN 网络名称。</string>
+    <string name="wifi_location_switch_on">开启</string>
+    <string name="wifi_background_title">还需一项权限</string>
+    <string name="wifi_background_text">应用关闭时也会同步。若要在那时识别网络，请在下一页选择“始终允许”。在此之前，限定网络的同步会一直等待。</string>
+
+    <!-- Schedule -->
+    <string name="schedule_title">定时计划</string>
+    <string name="schedule_when">何时同步</string>
+    <string name="schedule_interval">按固定间隔</string>
+    <string name="schedule_weekly">在指定日期和时间</string>
+    <string name="schedule_manual">仅在我手动开始时</string>
+    <string name="schedule_manual_summary">设为即时上传新文件的文件夹对仍照常上传</string>
+    <string name="schedule_how_often">频率</string>
+    <string name="schedule_days">日期</string>
+    <string name="schedule_times">时间</string>
+    <string name="schedule_add_time">添加时间</string>
+    <string name="schedule_remove_time">移除 %1$s</string>
+    <string name="schedule_days_at">%1$s %2$s</string>
+    <string name="schedule_every_day">每天</string>
+    <string name="schedule_no_time">未选择时间</string>
+    <string name="schedule_next">下次自动同步</string>
+    <string name="schedule_next_never">暂无安排</string>
+    <string name="schedule_next_soon">条件满足后立即进行</string>
+    <string name="schedule_autosync_off">自动同步已关闭，此计划不会生效。</string>
+    <string name="schedule_open_sync">同步条件</string>
+    <string name="schedule_note">为省电，Android 可能将同步推迟或提前几分钟。若届时没有 WLAN 或电源，会在恢复后立即运行。</string>
+    <string name="schedule_note_short">间隔过短会更耗电，并且需要“后台运行”权限。对照片来说，即时上传新文件更快也更省电，可在文件夹对中开启。</string>
+    <string name="schedule_exact">Android 可能晚几分钟才开始同步。如需准时，请允许“闹钟和提醒”。</string>
+
+    <!-- Safety -->
+    <string name="safety_title">安全保护</string>
+    <string name="guard_title">批量删除保护</string>
+    <string name="guard_switch">暂缓大量删除的同步</string>
+    <string name="guard_switch_summary">防止文件夹被清空、换错存储卡或手滑误操作带来的损失</string>
+    <string name="guard_min">文件数量</string>
+    <string name="guard_percent">占文件夹对的比例</string>
+    <string name="at_least_percent">至少 %1$d%%</string>
+    <string name="guard_note_off">关闭保护后，若某个文件夹被误清空，另一端也会被清空。</string>
+    <string name="safety_trash_title">历史副本</string>
+    <string name="trash_device">保留本设备上移除的文件</string>
+    <string name="trash_device_summary">同步在本机删除或替换的文件</string>
+    <string name="trash_remote">保留远端移除的文件</string>
+    <string name="trash_remote_summary">适用于本身没有回收站的服务</string>
+    <string name="trash_days">保留时长</string>
+    <string name="trash_open">查看历史副本</string>
+    <string name="trash_open_summary">查看并恢复已移除的文件</string>
+    <string name="trash_note">历史副本存放在您文件旁名为 .syncpipit-trash 的文件夹中，并占用该处空间。它从不参与同步。</string>
+    <string name="history_title">动态</string>
+    <string name="history_days">历史记录保留时长</string>
+
+    <!-- Name patterns -->
+    <string name="patterns_title">名称匹配规则</string>
+    <string name="patterns_intro">匹配任一规则的文件和文件夹，会从所有文件夹对的两端排除。它们绝不会因此被删除。各文件夹对还可以另设自己的规则。</string>
+    <string name="patterns_list">已排除</string>
+    <string name="patterns_empty">没有排除任何内容。</string>
+    <string name="patterns_add">添加规则</string>
+    <string name="patterns_edit">编辑规则</string>
+    <string name="patterns_edit_named">编辑 %1$s</string>
+    <string name="patterns_remove_named">移除 %1$s</string>
+    <string name="patterns_reset">恢复默认</string>
+    <string name="patterns_reset_title">恢复默认列表？</string>
+    <string name="patterns_reset_text">您自己添加的规则会从列表中移除。</string>
+    <string name="patterns_field">规则</string>
+    <string name="patterns_field_help">例如 *.tmp 或 Cache</string>
+    <string name="patterns_test">试一试</string>
+    <string name="patterns_test_path">文件夹对中的文件或文件夹</string>
+    <string name="patterns_skipped_by">被 %1$s 排除</string>
+    <string name="patterns_synced">会被同步</string>
+    <string name="patterns_syntax">匹配规则语法</string>
+    <string name="syntax_star">任意文件夹中所有以 .tmp 结尾的名称。* 代表除 / 外的任意字符。</string>
+    <string name="syntax_question">\? 恰好代表一个字符。</string>
+    <string name="syntax_braces">几种结尾之一。</string>
+    <string name="syntax_range">1 到 80 之间的整数。</string>
+    <string name="syntax_class">以 a、b 或 c 开头。</string>
+    <string name="syntax_not_class">不以数字开头。</string>
+    <string name="syntax_folder">所有叫这个名称的文件或文件夹，及其全部内容。</string>
+    <string name="syntax_anchor">因开头有 /，仅匹配文件夹对的顶层。</string>
+    <string name="syntax_deep">** 可跨越多级文件夹：Work 内任意深度的任何 draft。</string>
+    <string name="syntax_escape">\\ 让下一个字符按原样处理：以 [old] 开头的名称。</string>
+    <string name="syntax_case">不区分大小写。</string>
+
+    <!-- Appearance -->
+    <string name="appearance_title">外观</string>
+    <string name="theme_title">主题</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色</string>
+    <string name="theme_dark">深色</string>
+    <string name="theme_black">纯黑</string>
+    <string name="dynamic_color">取色自壁纸</string>
+    <string name="dynamic_color_summary">使用 Android 系统配色，代替墨色与杏色</string>
+    <string name="language_title">语言</string>
+    <string name="language_app">应用语言</string>
+    <string name="language_system">与设备一致</string>
+    <string name="language_more">在 GitHub 上帮忙翻译 SyncPipit，这里就能出现更多语言。</string>
+    <string name="behaviour_title">操作习惯</string>
+    <string name="swipe_tabs">滑动切换标签页</string>
+    <string name="swipe_tabs_summary">左右滑动切换标签页</string>
+    <string name="hide_skipped">在“动态”中隐藏跳过的文件</string>
+    <string name="hide_skipped_summary">被匹配规则或大小限制排除的文件</string>
+
+    <!-- Notifications -->
+    <string name="notifications_title">通知</string>
+    <string name="notify_blocked">Android 不允许 SyncPipit 发送通知。</string>
+    <string name="notify_when">提醒内容</string>
+    <string name="notify_changes">已同步的文件</string>
+    <string name="notify_changes_summary">自动同步复制或删除了内容后</string>
+    <string name="notify_errors">问题</string>
+    <string name="notify_errors_summary">同步失败、冲突、登录过期</string>
+    <string name="notify_stale">逾期未同步</string>
+    <string name="notify_stale_off">关</string>
+    <string name="notify_stale_after">超过 %1$s 未成功时</string>
+    <string name="notify_stale_text">当文件夹对这么久都没有成功同步时提醒您。</string>
+    <string name="notify_always">等待您决定的同步总是会发出通知。</string>
+    <string name="notify_system">Android 设置</string>
+    <string name="notify_system_all">所有通知</string>
+    <string name="notify_system_all_summary">声音、角标和锁屏</string>
+    <string name="notify_channel_off">已在 Android 中关闭</string>
+
+    <!-- Security -->
+    <string name="security_title">应用锁</string>
+    <string name="lock_switch">用 PIN 码锁定</string>
+    <string name="lock_switch_summary">打开应用时要求输入 PIN 码</string>
+    <string name="lock_change_pin">修改 PIN 码</string>
+    <string name="lock_biometrics">指纹或面容</string>
+    <string name="lock_biometrics_summary">PIN 码仍然可用</string>
+    <string name="lock_biometrics_none">请先在 Android 中录入指纹或面容</string>
+    <string name="lock_biometric_confirm">请验证是您本人</string>
+    <string name="lock_behaviour">锁定时机</string>
+    <string name="lock_timeout">离开应用后锁定</string>
+    <string name="lock_settings_only">仅保护设置</string>
+    <string name="lock_settings_only_summary">无需 PIN 码即可查看状态和使用“立即同步”</string>
+    <string name="lock_forgotten">忘记 PIN 码后无法找回。您只能在 Android 中清除应用数据并重新设置。您的文件不受影响。应用锁定时同步照常进行。</string>
+    <string name="lock_title">SyncPipit 已锁定</string>
+    <string name="lock_title_settings">设置已锁定</string>
+    <string name="lock_enter_pin">输入 PIN 码</string>
+    <string name="lock_unlock">解锁</string>
+    <string name="lock_use_pin">使用 PIN 码</string>
+    <string name="lock_use_biometrics">使用指纹或面容</string>
+    <string name="lock_delete_digit">删除最后一位</string>
+    <string name="lock_wrong_pin">PIN 码不正确。</string>
+    <string name="lock_wait">尝试次数过多。请等待 %1$s。</string>
+    <string name="lock_enter_current">输入当前 PIN 码</string>
+    <string name="lock_enter_current_text">用于确认是您本人</string>
+    <string name="lock_choose_pin">设置 PIN 码</string>
+    <string name="lock_choose_text">4 到 12 位数字</string>
+    <string name="lock_repeat_pin">再次输入</string>
+    <string name="lock_save_pin">保存 PIN 码</string>
+    <string name="lock_turn_off">关闭应用锁</string>
+    <string name="lock_mismatch">两次输入的 PIN 码不同。请重新设置。</string>
+
+    <!-- Widgets, shortcuts and automation -->
+    <string name="automation_title">自动化</string>
+    <string name="quick_title">快捷入口</string>
+    <string name="quick_status_widget">状态微件</string>
+    <string name="quick_pairs_widget">文件夹对微件</string>
+    <string name="quick_tile">快捷设置开关</string>
+    <string name="quick_tile_summary">在通知栏中开始或停止同步</string>
+    <string name="quick_tile_manual">下滑两次，编辑快捷设置，将“立即同步”拖到合适位置</string>
+    <string name="quick_shortcut">文件夹对快捷方式</string>
+    <string name="quick_shortcut_summary">主屏幕图标，只同步该文件夹对</string>
+    <string name="quick_shortcut_choose">要让它同步哪个文件夹对？</string>
+    <string name="automation_apps">允许其他应用控制</string>
+    <string name="automation_switch">允许自动化应用</string>
+    <string name="automation_switch_summary">Tasker、MacroDroid、Home Assistant 或 adb 可开始和停止同步</string>
+    <string name="automation_secret">密钥</string>
+    <string name="automation_secret_text">每条命令都必须包含此密钥。只提供给您信任的应用。</string>
+    <string name="automation_copy_secret">复制密钥</string>
+    <string name="automation_renew">更换密钥</string>
+    <string name="automation_renew_title">生成新密钥？</string>
+    <string name="automation_renew_text">使用旧密钥的命令会失效，直到您改用新密钥。</string>
+    <string name="automation_tasker">在 Tasker 等应用中</string>
+    <string name="automation_tasker_text">添加“Send Intent”操作。填入下面某个 action、package、class 和 extra，目标选择 Broadcast Receiver。</string>
+    <string name="automation_package">包名</string>
+    <string name="automation_class">类名</string>
+    <string name="automation_extras">附加参数（Extra）</string>
+    <string name="automation_names">指定文件夹对</string>
+    <string name="automation_names_text">再添加一个 extra，填写文件夹对名称，以逗号分隔。* 代表任意字符。</string>
+    <string name="automation_actions">操作</string>
+    <string name="automation_sync">立即同步</string>
+    <string name="automation_sync_text">不带名称时：同步所有已启用的文件夹对。带名称时：只同步指定的，即使它们已停用。</string>
+    <string name="automation_stop">停止正在运行的同步</string>
+    <string name="automation_stop_text">已复制的文件会保留。</string>
+    <string name="automation_on">开启自动同步</string>
+    <string name="automation_on_text">不带名称则作用于整个应用，带名称则仅作用于这些文件夹对。</string>
+    <string name="automation_off">关闭自动同步</string>
+    <string name="automation_off_text">不带名称则作用于整个应用，带名称则仅作用于这些文件夹对。</string>
+    <string name="automation_pair_on">启用文件夹对</string>
+    <string name="automation_pair_on_text">至少需要一个名称。</string>
+    <string name="automation_pair_off">停用文件夹对</string>
+    <string name="automation_pair_off_text">至少需要一个名称。</string>
+    <string name="automation_optional">folderPairs 部分为可选项。</string>
+    <string name="automation_answer">返回结果</string>
+    <string name="automation_answer_text">adb 会打印结果：ok、已拒绝（自动化未开启或密钥错误）、没有该名称的文件夹对、缺少 folderPairs，或未知操作。</string>
+    <string name="automation_finished">同步完成时</string>
+    <string name="automation_finished_text">在允许自动化期间，SyncPipit 每完成一次同步都会发送此广播。其 extra 包括 folderPair、result、uploaded、downloaded、deleted 和 failed。</string>
+    <string name="automation_example_pair">Camera</string>
+    <string name="automation_copy_action">复制 action</string>
+    <string name="automation_copy_command">复制命令</string>
+
+    <!-- Status in widgets, tile and shortcuts -->
+    <string name="overview_ok">已是最新</string>
+    <string name="overview_syncing">正在同步</string>
+    <string name="overview_syncing_pair">正在同步“%1$s”</string>
+    <string name="overview_stopping">正在停止\u2026</string>
+    <string name="overview_held">等待您决定</string>
+    <string name="overview_sign_in">需要登录</string>
+    <string name="overview_failed">上次同步有问题</string>
+    <string name="overview_paused">已暂停</string>
+    <string name="overview_never">尚未同步</string>
+    <string name="overview_no_pairs">没有文件夹对</string>
+    <string name="tile_sync">立即同步</string>
+    <string name="tile_stop">停止同步</string>
+    <string name="tile_description">%1$s。%2$s</string>
+    <string name="widget_status_name">同步状态</string>
+    <string name="widget_status_description">显示状态，并可一键同步全部</string>
+    <string name="widget_pairs_name">文件夹对</string>
+    <string name="widget_pairs_description">列出每个文件夹对，各带一个按钮</string>
+    <string name="widget_last_sync">上次同步：%1$s</string>
+    <string name="widget_synced_at">同步于 %1$s</string>
+    <string name="widget_empty">在应用中创建文件夹对后会显示在这里。</string>
+    <string name="widget_preview_pair_1">相机</string>
+    <string name="widget_preview_pair_2">文档</string>
+    <string name="shortcut_sync_all">立即同步</string>
+    <string name="shortcut_sync_all_long">立即同步所有文件夹对</string>
+    <string name="shortcut_sync_pair">同步“%1$s”</string>
+    <string name="shortcut_syncing_pair">正在同步“%1$s”</string>
+    <string name="shortcut_syncing_all">正在同步</string>
+    <string name="shortcut_pair_gone">此文件夹对已不存在。</string>
+    <string name="shortcut_nothing_to_sync">没有可同步的文件夹对。</string>
+
+    <!-- Sharing files to the app -->
+    <string name="share_target">上传到同步文件夹</string>
+    <string name="share_pairs">文件夹对</string>
+    <string name="share_pairs_note">存入该文件夹对的文件夹，再从那里同步到另一端。</string>
+    <string name="share_accounts">其他文件夹</string>
+    <string name="share_here">上传到这里</string>
+    <string name="share_no_folders">这里没有文件夹。</string>
+    <string name="share_list_failed">无法加载文件夹。</string>
+    <string name="share_no_account">请先打开 SyncPipit 连接一个存储。</string>
+    <string name="share_copying">正在读取文件（%1$d/%2$d）</string>
+    <string name="share_read_failed">有文件无法读取。没有上传任何内容。</string>
+    <string name="share_nothing">没有可上传的文件。</string>
+    <string name="share_text_name">分享的文本</string>
+    <string name="share_started">正在上传到 %1$s</string>
+    <string name="share_channel">分享的文件</string>
+    <string name="share_channel_description">从分享菜单上传文件的进度</string>
+
+    <!-- Backup -->
+    <string name="backup_title">备份与恢复</string>
+    <string name="backup_create">创建备份</string>
+    <string name="backup_create_summary">将您的设置保存到文件。同步的文件不包含在内。</string>
+    <string name="backup_restore">恢复备份</string>
+    <string name="backup_restore_summary">改动任何内容前先显示备份内容</string>
+    <string name="backup_contents">备份包含的内容</string>
+    <string name="backup_in_always">始终包含</string>
+    <string name="backup_in_always_summary">账号、文件夹对和设置</string>
+    <string name="backup_in_password">仅在设有密码时</string>
+    <string name="backup_in_password_summary">登录信息、加密密码和您自己的客户端密钥。文件的这部分经过加密。</string>
+    <string name="backup_in_never">从不包含</string>
+    <string name="backup_in_never_summary">您的文件、应用锁 PIN 码，以及迄今的同步记录。恢复后的文件夹对会重新比较两端。</string>
+    <string name="backup_with">包含登录信息</string>
+    <string name="backup_with_summary">受密码保护。恢复后一切重新连接好。</string>
+    <string name="backup_without">不含登录信息</string>
+    <string name="backup_without_summary">无需密码。恢复后需要重新登录每个账号。</string>
+    <string name="backup_password">备份密码</string>
+    <string name="backup_password_repeat">再次输入密码</string>
+    <string name="backup_choose_place">选择保存位置</string>
+    <string name="backup_working">请稍候\u2026</string>
+    <string name="backup_saved">备份已保存</string>
+    <string name="backup_saved_with">请记住密码：没有它就无法恢复登录信息。</string>
+    <string name="backup_saved_without">备份中不含登录信息。其中的文件夹名称和服务器地址可直接读取。</string>
+    <string name="backup_restore_question">恢复此备份？</string>
+    <string name="backup_found">创建时间：%1$s\n包含%2$s和%3$s。</string>
+    <string name="backup_restore_effect">设置将被替换。备份中的账号和文件夹对会被添加，或替换掉其来源项。其他文件夹对保留。\n\n恢复的文件夹对在您逐一检查之前不会自动同步。</string>
+    <string name="backup_restore_action">恢复</string>
+    <string name="backup_skip_password">不含登录信息恢复</string>
+    <string name="backup_use_password">连同登录信息恢复</string>
+    <string name="backup_restored">备份已恢复</string>
+    <string name="backup_restored_with">请打开每个文件夹对，查看预览后开启自动同步。</string>
+    <string name="backup_restored_without">请先登录您的账号。然后打开每个文件夹对，查看预览后开启自动同步。</string>
+    <string name="backup_open_accounts">账号</string>
+    <string name="backup_open_pairs">文件夹对</string>
+    <string name="backup_error_file">无法读取或写入文件。请换个位置重试。</string>
+    <string name="backup_error_other">此文件不是 SyncPipit 备份。</string>
+    <string name="backup_error_damaged">备份已损坏或不完整。没有任何改动。</string>
+    <string name="backup_error_newer">此备份来自更新版本的 SyncPipit。请先更新应用。</string>
+    <string name="backup_error_password">密码不正确。</string>
+
+    <!-- Help -->
+    <string name="support_title">帮助</string>
+    <string name="guide_title">使用指南</string>
+    <string name="guide_pairs">文件夹对</string>
+    <string name="guide_pairs_text">文件夹对将本设备上的一个文件夹与远端（即您连接的存储）上的一个文件夹连接起来。其中的全部内容都会同步，包括子文件夹。\n文件夹对数量不限，也可以连接不同的远端。两个文件夹对不应包含同一个文件夹。</string>
+    <string name="guide_methods">同步方式</string>
+    <string name="guide_methods_text">双向：两端变得一致。新增、改动和删除的文件双向传递。\n上传：新增和改动的文件传到远端。两端都不删除任何内容。\n上传后删除本机文件：文件安全送达后从设备移除，可立即移除，也可过几天再移除。\n镜像到远端：远端成为设备文件夹的完全副本。仅远端有的内容会在远端删除。\n三种下载方式在相反方向上做同样的事。</string>
+    <string name="guide_first">首次同步</string>
+    <string name="guide_first_text">首次自动同步只添加文件，不删除任何文件。两端相同的文件会被识别，不会重复复制。\n可能删除文件的方式，只有在您看过预览并同意后才会开始。</string>
+    <string name="guide_conflicts">冲突</string>
+    <string name="guide_conflicts_text">文件自上次同步以来在两端都有改动时，就会产生冲突。通常两个版本都保留：本设备的版本改用新名称。\n您也可以在文件夹对中改为：以较新者、设备端或远端为准，或每次询问您。</string>
+    <string name="guide_trash">删除和替换的文件</string>
+    <string name="guide_trash_text">被同步删除或替换的文件会作为历史副本保留一段时间。可在“更多”→“安全保护”中找到并恢复。\n如果服务自带回收站，在远端删除的文件会进入那里。</string>
+    <string name="guide_when">何时同步</string>
+    <string name="guide_when_text">按定时计划、在您点按“立即同步”时，以及文件夹对开启即时上传时的文件变动之后。\n自动同步会等待您设定的条件，例如 WLAN 或足够的电量。文件夹对会显示它在等什么。</string>
+    <string name="guide_encryption">加密文件夹</string>
+    <string name="guide_encryption_text">文件夹对可以在文件离开设备前将其加密。这样远端只能看到无法读取的数据，还可以选择连名称也无法读取。\n没有密码，任何人都无法找回文件。在电脑上可用 rclone 凭同一密码打开。</string>
+    <string name="guide_new_phone">换新手机</string>
+    <string name="guide_new_phone_text">在旧手机上创建包含登录信息的备份，在新手机上恢复。开启自动同步前，请查看每个文件夹对的预览。\n请关闭旧手机上的自动同步，否则两部手机会同时处理相同的文件夹。</string>
+    <string name="faq_title">常见问题</string>
+    <string name="faq_not_syncing">为什么文件夹对不自动同步？</string>
+    <string name="faq_not_syncing_text">打开该文件夹对：它会指出缺什么，例如 WLAN、电源或登录。\n如果什么都不缺但同步仍然延迟，请允许 SyncPipit 在后台运行，并查看下面针对您手机的提示。</string>
+    <string name="faq_held">为什么同步在等我决定？</string>
+    <string name="faq_held_text">它原本会删除异常多的文件。其他内容都已同步。打开文件夹对查看列表，然后选择删除这些文件，或将它们复制回来。</string>
+    <string name="faq_skipped">为什么另一端缺了某个文件？</string>
+    <string name="faq_skipped_text">在“动态”中显示跳过的文件并查找它。旁边会写明原因：太大、被匹配规则排除、是隐藏文件，或名称在那一端不允许。</string>
+    <string name="faq_battery">耗电多吗？</string>
+    <string name="faq_battery_text">两次同步之间几乎不耗电。电量主要用于传输。拉长间隔、仅用 WLAN、充电时同步最有效。即时上传新文件比短间隔同步更省电。</string>
+    <string name="faq_slow">为什么同步很慢？</string>
+    <string name="faq_slow_text">大量小文件比少数大文件耗时更长，因为服务要逐个处理。有些服务还会对请求过于频繁的应用限速。请检查“同步条件”中的限速设置。</string>
+    <string name="faq_drive">Google 云端硬盘提示请求过多</string>
+    <string name="faq_drive_text">Google 会合并计算同一客户端 ID 所有用户的请求。请设置您自己的：打开账号，选择“重新登录”，按“使用自己的客户端 ID”下的步骤操作。</string>
+    <string name="faq_sd">可以同步存储卡或 U 盘吗？</string>
+    <string name="faq_sd_text">可以。拔出期间，相关文件夹对会暂停。存储卡缺失绝不会被当作文件已删除。</string>
+    <string name="faq_android_data">为什么无法选择 Android/data？</string>
+    <string name="faq_android_data_text">Android 不向任何应用开放其他应用的文件夹。许多应用可以将文件存储或导出到别处，例如 Documents。</string>
+    <string name="faq_photos">能否删除手机中的照片，同时保留在云端？</string>
+    <string name="faq_photos_text">可以，使用“上传”或“上传后删除本机文件”。若用“双向”或镜像方式，在一端删除的照片，另一端也会删除。</string>
+    <string name="faq_uninstall">卸载应用会怎样？</string>
+    <string name="faq_uninstall_text">两端的文件都会保留。账号、文件夹对和设置会丢失，因此请先创建备份。</string>
+    <string name="problem_title">有功能不正常</string>
+    <string name="logging">详细日志</string>
+    <string name="logging_summary">开启后重现问题，再分享日志。日志只保存在本设备上。</string>
+    <string name="share_log">分享日志</string>
+    <string name="share_log_summary">通过电子邮件、即时通讯或附在反馈中</string>
+    <string name="share_log_text">日志中绝不包含密码、令牌和密钥。</string>
+    <string name="share_log_redact">隐藏文件和文件夹名称</string>
+    <string name="share_log_redact_summary">用短代码替换</string>
+    <string name="share_log_action">分享</string>
+    <string name="share_log_failed">无法写入日志。是否存储空间已满？</string>
+    <string name="report">反馈问题</string>
+    <string name="report_summary">打开 GitHub，并填好应用版本、Android 版本和手机型号。发送前您可以先查看。</string>
+    <string name="maker_title">适用于您手机的后台运行提示</string>
+    <string name="maker_intro">无论 Android 是否允许，部分厂商都会停止后台应用。不同版本的菜单名称可能略有差异。</string>
+    <string name="maker_intro_known">无论 Android 是否允许，%1$s 手机都会停止后台应用。不同版本的菜单名称可能略有差异。</string>
+    <string name="maker_app_settings">应用设置</string>
+    <string name="maker_samsung">打开“设置”“应用程序”“SyncPipit”“电池”，选择“不受限制”。\n打开“设置”“电池”“后台使用限制”。\n将 SyncPipit 添加到“从不自动休眠的应用程序”。</string>
+    <string name="maker_xiaomi">打开“设置”“应用设置”“应用管理”“SyncPipit”。\n开启“自启动”。\n在“省电策略”中选择“无限制”。\n打开最近任务，长按 SyncPipit，点按锁形图标。</string>
+    <string name="maker_oneplus">打开“设置”“应用”“应用管理”“SyncPipit”“耗电管理”。\n开启“允许后台活动”和“允许自启动”。\n打开最近任务，点按 SyncPipit 上的菜单，选择“锁定”。</string>
+    <string name="maker_oppo">打开“设置”“应用”“应用管理”“SyncPipit”“耗电管理”。\n开启“允许后台活动”和“允许自启动”。\n打开最近任务，点按 SyncPipit 上的菜单，选择“锁定”。</string>
+    <string name="maker_huawei">打开“设置”“电池”“应用启动管理”。\n找到 SyncPipit，关闭“自动管理”。\n在弹出窗口中允许“自启动”“关联启动”和“后台活动”。</string>
+    <string name="maker_vivo">打开“设置”“电池”“后台耗电管理”。\n选择 SyncPipit，允许后台高耗电。\n打开“设置”“应用”“自启动”，开启 SyncPipit。</string>
+
+    <!-- About -->
+    <string name="about_title">关于</string>
+    <string name="about_text">让本设备上的文件夹与您选择的存储保持同步。免费、无广告，源代码公开。</string>
+    <string name="about_source">源代码</string>
+    <string name="about_licenses_summary">本应用所使用的软件</string>
+    <string name="about_trademarks">各服务名称归其所有者所有。SyncPipit 与它们均无关联。</string>
+    <string name="privacy_title">隐私说明（简明版）</string>
+    <string name="privacy_files">您的文件只去往您指定的地方：从本设备直接传到您连接的存储，以及传回来。</string>
+    <string name="privacy_no_tracking">本应用没有数据分析、广告和用户账户。开发者不会收到任何关于您或您文件的信息。</string>
+    <string name="privacy_contacts">本应用会连接您设置的存储服务，并为检查更新连接 GitHub。GitHub 会因此看到您的 IP 地址，就像您访问任何网站一样。您可以关闭更新检查。</string>
+    <string name="privacy_secrets">登录信息以加密形式存储在本设备上，密钥保存在 Android Keystore 中。只有在您用密码保护的备份中，它们才会离开本设备。</string>
+    <string name="privacy_location">如果您允许访问位置信息，它仅用于读取当前 WLAN 网络的名称。</string>
+    <string name="privacy_delete">要删除本应用掌握的一切信息，请移除您的账号或卸载应用。</string>
+    <string name="licenses_title">许可证</string>
+    <string name="licenses_intro">SyncPipit 使用了以下项目。点按项目可阅读其许可证。</string>
+    <string name="licenses_app">应用</string>
+    <string name="licenses_engine">传输引擎</string>
+    <plurals name="password_min">
+        <item quantity="other">至少 %1$d 个字符</item>
+    </plurals>
+    <plurals name="seconds">
+        <item quantity="other">%1$d 秒</item>
+    </plurals>
+    <plurals name="minutes">
+        <item quantity="other">%1$d 分钟</item>
+    </plurals>
+    <plurals name="days">
+        <item quantity="other">%1$d 天</item>
+    </plurals>
+    <plurals name="tries">
+        <item quantity="other">%1$d 次</item>
+    </plurals>
+    <plurals name="accounts">
+        <item quantity="other">%1$d 个账号</item>
+    </plurals>
+    <plurals name="pairs">
+        <item quantity="other">%1$d 个文件夹对</item>
+    </plurals>
+    <plurals name="accounts_connected">
+        <item quantity="other">已连接 %1$d 个</item>
+    </plurals>
+    <plurals name="accounts_need_sign_in">
+        <item quantity="other">%1$d 个需要登录</item>
+    </plurals>
+    <plurals name="schedule_own">
+        <item quantity="other">有 %1$d 个文件夹对使用自己的计划，不受此计划影响。</item>
+    </plurals>
+    <plurals name="every_minutes">
+        <item quantity="other">每 %1$d 分钟</item>
+    </plurals>
+    <plurals name="every_hours">
+        <item quantity="other">每 %1$d 小时</item>
+    </plurals>
+    <plurals name="at_least_files">
+        <item quantity="other">至少 %1$d 个文件</item>
+    </plurals>
+    <plurals name="guard_note">
+        <item quantity="other">当一次同步将删除至少 %1$d 个文件且占文件夹对 %2$d%% 以上时，会等待您决定。其他内容照常同步。</item>
+    </plurals>
+    <plurals name="patterns_count">
+        <item quantity="other">%1$d 条排除规则</item>
+    </plurals>
+    <plurals name="lock_after_seconds">
+        <item quantity="other">%1$d 秒后</item>
+    </plurals>
+    <plurals name="lock_after_minutes">
+        <item quantity="other">%1$d 分钟后</item>
+    </plurals>
+    <plurals name="lock_digits_entered">
+        <item quantity="other">已输入 %1$d 位数字</item>
+    </plurals>
+    <plurals name="share_title">
+        <item quantity="other">上传 %1$d 个文件</item>
+    </plurals>
+    <plurals name="share_uploading">
+        <item quantity="other">正在将 %1$d 个文件上传到 %2$s</item>
+    </plurals>
+    <plurals name="share_done">
+        <item quantity="other">%1$d 个文件已在 %2$s 中</item>
+    </plurals>
+    <plurals name="share_failed">
+        <item quantity="other">%1$d 个文件未能上传到 %2$s</item>
+    </plurals>
+    <plurals name="licenses_count">
+        <item quantity="other">%1$d 个项目</item>
+    </plurals>
+</resources>

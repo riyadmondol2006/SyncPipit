@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Updates -->
+    <string name="update_title">Обновления</string>
+    <string name="update_badge">Доступна %1$s</string>
+    <string name="update_channel">Обновления приложения</string>
+    <string name="update_channel_description">Сообщает о выходе новой версии SyncPipit</string>
+    <string name="update_notification_title">Доступна версия SyncPipit %1$s</string>
+    <string name="update_notification_text">Посмотрите, что нового, и установите</string>
+    <string name="update_ready_title">Обновление готово</string>
+    <string name="update_ready_text">Нажмите, чтобы подтвердить установку</string>
+    <string name="update_installed">Установленная версия</string>
+    <string name="update_check">Проверить обновления</string>
+    <string name="update_checking">Проверка\u2026</string>
+    <string name="update_checked">Последняя проверка: %1$s</string>
+    <string name="update_never_checked">Еще не проверялось</string>
+    <string name="update_current">У вас последняя версия.</string>
+    <string name="update_newer">Вышла версия %1$s.</string>
+    <string name="update_no_release">Пока не опубликовано ни одной версии.</string>
+    <string name="update_rate_limited">GitHub разрешает лишь несколько проверок в час с одного подключения. Повторите после %1$s.</string>
+    <string name="update_offline">Не удалось связаться с GitHub. Проверьте подключение к интернету.</string>
+    <string name="update_unusable">В ответе GitHub нет версии для этого устройства. Повторите позже.</string>
+    <string name="update_install">Скачать и установить</string>
+    <string name="update_install_ready">Установить</string>
+    <string name="update_retry">Повторить</string>
+    <string name="update_skip">Пропустить эту версию</string>
+    <string name="update_skipped">Вы пропустили эту версию, уведомлений о ней не будет.</string>
+    <string name="update_progress">%1$s из %2$s</string>
+    <string name="update_verifying">Проверка загруженного файла\u2026</string>
+    <string name="update_installing">Установка. Android может попросить подтверждение.</string>
+    <string name="update_notes">Что нового</string>
+    <string name="update_page">Открыть на GitHub</string>
+    <string name="update_auto">Проверять автоматически</string>
+    <string name="update_auto_summary">Раз в день. Без вас ничего не устанавливается.</string>
+    <string name="update_wifi_only">Скачивать только по Wi-Fi</string>
+    <string name="update_note">Обновления берутся со страницы проекта на GitHub. Перед установкой приложение проверяет, что файл получен полностью и подписан тем же ключом, что и эта версия. Ничего, кроме самого запроса, не отправляется.</string>
+    <string name="update_mobile_title">Скачать без Wi-Fi?</string>
+    <string name="update_mobile_text">Вы используете мобильный интернет или лимитную сеть Wi-Fi. Размер загрузки: %1$s.</string>
+    <string name="update_mobile_confirm">Скачать</string>
+    <string name="update_permission">Новая версия скачана и проверена. Чтобы SyncPipit мог ее установить, нужно разрешение Android. Устанавливаются только его собственные обновления.</string>
+    <string name="update_error_download">Скачивание прервано. При повторе оно продолжится с того же места.</string>
+    <string name="update_error_storage">На устройстве недостаточно свободного места.</string>
+    <string name="update_error_no_digest">У этого выпуска нет контрольной суммы, поэтому файл нельзя проверить. Он не установлен.</string>
+    <string name="update_error_digest">Скачанный файл поврежден и удален. Повторите попытку.</string>
+    <string name="update_error_signature">Файл не является подлинным обновлением SyncPipit и удален. Пожалуйста, сообщите об этом.</string>
+    <string name="update_error_not_newer">Файл не новее установленной версии. Ничего не изменено.</string>
+    <string name="update_error_cancelled">Установка отменена. Скачанный файл сохранен.</string>
+    <string name="update_error_blocked">Android или защитное приложение заблокировали установку.</string>
+    <string name="update_error_conflict">Android отклонил эту версию. Она не подходит этому устройству или установленному приложению.</string>
+    <string name="update_error_install">Android не удалось установить обновление.</string>
+</resources>

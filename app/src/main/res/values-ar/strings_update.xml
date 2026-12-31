@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Updates -->
+    <string name="update_title">التحديثات</string>
+    <string name="update_badge">يتوفر %1$s</string>
+    <string name="update_channel">تحديثات التطبيق</string>
+    <string name="update_channel_description">يُعلمك عند صدور إصدار جديد من SyncPipit</string>
+    <string name="update_notification_title">يتوفر SyncPipit %1$s</string>
+    <string name="update_notification_text">اطّلع على الجديد وثبّته</string>
+    <string name="update_ready_title">التحديث جاهز</string>
+    <string name="update_ready_text">انقر لتأكيد التثبيت</string>
+    <string name="update_installed">الإصدار المثبَّت</string>
+    <string name="update_check">التحقّق من وجود تحديثات</string>
+    <string name="update_checking">جارٍ التحقّق\u2026</string>
+    <string name="update_checked">آخر تحقّق: %1$s</string>
+    <string name="update_never_checked">لم يتم التحقّق بعد</string>
+    <string name="update_current">هذا أحدث إصدار.</string>
+    <string name="update_newer">صدر الإصدار %1$s.</string>
+    <string name="update_no_release">لم يُنشر أي إصدار بعد.</string>
+    <string name="update_rate_limited">لا يسمح GitHub إلا ببضع عمليات تحقّق في الساعة من الاتصال الواحد. أعد المحاولة بعد %1$s.</string>
+    <string name="update_offline">تعذّر الوصول إلى GitHub. تحقّق من الاتصال بالإنترنت.</string>
+    <string name="update_unusable">لم يتضمن رد GitHub إصدارًا لهذا الجهاز. أعد المحاولة لاحقًا.</string>
+    <string name="update_install">تنزيل وتثبيت</string>
+    <string name="update_install_ready">تثبيت</string>
+    <string name="update_retry">إعادة المحاولة</string>
+    <string name="update_skip">تخطّي هذا الإصدار</string>
+    <string name="update_skipped">تخطّيت هذا الإصدار، لذا لن تصلك إشعارات عنه.</string>
+    <string name="update_progress">%1$s من %2$s</string>
+    <string name="update_verifying">جارٍ فحص الملف المنزَّل\u2026</string>
+    <string name="update_installing">جارٍ التثبيت. قد يطلب منك Android التأكيد.</string>
+    <string name="update_notes">ما الجديد</string>
+    <string name="update_page">فتح على GitHub</string>
+    <string name="update_auto">التحقّق تلقائيًا</string>
+    <string name="update_auto_summary">مرة في اليوم. لا يُثبَّت شيء دون موافقتك.</string>
+    <string name="update_wifi_only">التنزيل عبر Wi-Fi فقط</string>
+    <string name="update_note">تأتي التحديثات من صفحة المشروع على GitHub. وقبل التثبيت يتحقّق التطبيق من أن الملف مكتمل وموقَّع بالمفتاح نفسه الذي وُقّع به هذا الإصدار. لا يُرسل شيء سوى الطلب نفسه.</string>
+    <string name="update_mobile_title">التنزيل دون Wi-Fi؟</string>
+    <string name="update_mobile_text">أنت تستخدم بيانات الجوّال أو شبكة Wi-Fi محدودة الاستهلاك. حجم التنزيل %1$s.</string>
+    <string name="update_mobile_confirm">تنزيل</string>
+    <string name="update_permission">نُزِّل الإصدار الجديد وتم فحصه. يحتاج Android إلى إذنك قبل أن يثبّته SyncPipit. لا يثبّت التطبيق إلا تحديثاته الخاصة.</string>
+    <string name="update_error_download">انقطع التنزيل. سيُستأنف من الموضع نفسه عند إعادة المحاولة.</string>
+    <string name="update_error_storage">لا توجد مساحة فارغة كافية على هذا الجهاز.</string>
+    <string name="update_error_no_digest">لا يتضمن هذا الإصدار مجموع تحقّق، لذا يتعذّر التأكد من الملف المنزَّل. لم يتم تثبيته.</string>
+    <string name="update_error_digest">الملف المنزَّل تالف وقد حُذف. أعد المحاولة.</string>
+    <string name="update_error_signature">الملف ليس تحديثًا أصليًا لتطبيق SyncPipit وقد حُذف. يُرجى الإبلاغ عن ذلك.</string>
+    <string name="update_error_not_newer">الملف ليس أحدث من الإصدار المثبَّت. لم يتغيّر شيء.</string>
+    <string name="update_error_cancelled">أُلغي التثبيت. تم الاحتفاظ بالملف المنزَّل.</string>
+    <string name="update_error_blocked">حظر Android أو تطبيق أمان عملية التثبيت.</string>
+    <string name="update_error_conflict">رفض Android هذا الإصدار. فهو لا يناسب هذا الجهاز أو التطبيق المثبَّت.</string>
+    <string name="update_error_install">تعذّر على Android تثبيت التحديث.</string>
+</resources>

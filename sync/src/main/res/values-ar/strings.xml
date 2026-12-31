@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_channel_syncing">المزامنة</string>
+    <string name="sync_channel_syncing_about">التقدّم أثناء نسخ الملفات</string>
+    <string name="sync_channel_watching">المراقبة</string>
+    <string name="sync_channel_watching_about">يظهر أثناء مراقبة المجلدات بحثًا عن ملفات جديدة، أو أثناء انتظار المزامنة شبكة Wi-Fi أو شاحنًا. يمكنك إيقاف هذا الإشعار.</string>
+    <string name="sync_channel_results">النتائج</string>
+    <string name="sync_channel_results_about">ما غيّرته المزامنة المنتهية</string>
+    <string name="sync_channel_problems">المشاكل</string>
+    <string name="sync_channel_problems_about">المزامنات الفاشلة والتعارضات وعمليات الحذف التي تنتظر قرارك</string>
+    <string name="sync_channel_updates">التحديثات</string>
+    <string name="sync_channel_updates_about">الإصدارات الجديدة من SyncPipit</string>
+
+    <string name="sync_syncing">جارٍ المزامنة</string>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_syncing_pair">جارٍ مزامنة \u2068%1$s\u2069</string>
+    <string name="sync_phase_starting">جارٍ التحضير</string>
+    <string name="sync_phase_waking">جارٍ إيقاظ الخادم</string>
+    <string name="sync_phase_looking">جارٍ البحث عن تغييرات</string>
+    <string name="sync_phase_stopping">جارٍ الإيقاف</string>
+    <string name="sync_action_stop">إيقاف</string>
+
+    <string name="sync_watching_text">تُرفع الملفات الجديدة فور حفظها</string>
+    <string name="sync_waiting_title">المزامنة في الانتظار</string>
+    <string name="sync_waiting_text">تبدأ عند استيفاء شروط الشبكة والبطارية</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_held_title">\u2068%1$s\u2069 بانتظار قرارك</string>
+    <string name="sync_held_empty">أحد الجانبين فارغ فجأة. لم يُحذف شيء. تحقّق من المجلدين قبل استمرار المزامنة.</string>
+    <string name="sync_held_review">ستحذف المزامنة الأولى ملفات موجودة الآن أو تستبدلها. راجع القائمة قبل أن تستمر.</string>
+    <string name="sync_conflicts_text">في \u2068%1$s\u2069. لم تُفقد أي نسخة. افتح التطبيق لرؤيتها.</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_done_title">تمت مزامنة \u2068%1$s\u2069</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_failed_title">تعذّرت مزامنة \u2068%1$s\u2069</string>
+    <string name="sync_stale_title">لم تتم مزامنة \u2068%1$s\u2069 منذ مدة</string>
+
+    <string name="sync_error_no_network">لم يتوفر اتصال بالشبكة. ستحاول المزامنة التالية مجددًا.</string>
+    <string name="sync_error_unreachable">لم يرد الخادم. تحقّق من أنه يعمل ومن إمكانية الوصول إليه من هذه الشبكة.</string>
+    <string name="sync_error_sign_in">انتهت صلاحية تسجيل الدخول. أعد ربط الحساب لمواصلة المزامنة.</string>
+    <string name="sync_error_denied">تم رفض الوصول. تحقّق من أذونات المجلد والحساب.</string>
+    <string name="sync_error_quota">الحساب ممتلئ. أخلِ مساحة فيه أو غيّر الخطة، ثم أعد المزامنة.</string>
+    <string name="sync_error_device_full">مساحة هذا الجهاز شبه ممتلئة. أخلِ مساحة ثم أعد المزامنة.</string>
+    <string name="sync_error_rate">طلبت الخدمة التوقف قليلًا. ستحاول المزامنة التالية مجددًا.</string>
+    <string name="sync_error_local_missing">المجلد على هذا الجهاز غير موجود. إن كان على بطاقة SD أو محرك USB فأعد توصيله. لم يُحذف أي شيء.</string>
+    <string name="sync_error_remote_missing">المجلد البعيد غير موجود. أنشئه من جديد أو اختر غيره. لم يُحذف أي شيء.</string>
+    <string name="sync_error_not_writable">لا يمكن الكتابة في المجلد على هذا الجهاز.</string>
+    <string name="sync_error_permission">ليس لدى SyncPipit إذن بقراءة ملفاتك. اسمح بالوصول إلى كل الملفات من الإعدادات.</string>
+    <string name="sync_error_identity">تعذّر تأكيد هوية الخادم أو أنها تغيّرت. أعد ربط الحساب للتحقّق منها.</string>
+    <string name="sync_error_server">أبلغ الخادم عن خطأ. ستحاول المزامنة التالية مجددًا.</string>
+    <string name="sync_error_other">افتح التطبيق لمعرفة ما حدث.</string>
+    <plurals name="sync_progress">
+        <item quantity="zero">%1$d من %2$d ملف</item>
+        <item quantity="one">%1$d من %2$d ملف</item>
+        <item quantity="two">%1$d من %2$d ملف</item>
+        <item quantity="few">%1$d من %2$d ملفات</item>
+        <item quantity="many">%1$d من %2$d ملفًا</item>
+        <item quantity="other">%1$d من %2$d ملف</item>
+    </plurals>
+    <plurals name="sync_progress_speed">
+        <item quantity="zero">%1$d من %2$d ملف، %3$s في الثانية</item>
+        <item quantity="one">%1$d من %2$d ملف، %3$s في الثانية</item>
+        <item quantity="two">%1$d من %2$d ملف، %3$s في الثانية</item>
+        <item quantity="few">%1$d من %2$d ملفات، %3$s في الثانية</item>
+        <item quantity="many">%1$d من %2$d ملفًا، %3$s في الثانية</item>
+        <item quantity="other">%1$d من %2$d ملف، %3$s في الثانية</item>
+    </plurals>
+    <plurals name="sync_waiting_pairs">
+        <item quantity="zero">%1$d أخرى في الانتظار</item>
+        <item quantity="one">واحد آخر في الانتظار</item>
+        <item quantity="two">اثنان آخران في الانتظار</item>
+        <item quantity="few">%1$d أخرى في الانتظار</item>
+        <item quantity="many">%1$d أخرى في الانتظار</item>
+        <item quantity="other">%1$d أخرى في الانتظار</item>
+    </plurals>
+    <plurals name="sync_watching_folders">
+        <item quantity="zero">مراقبة %1$d مجلد</item>
+        <item quantity="one">مراقبة مجلد واحد</item>
+        <item quantity="two">مراقبة مجلدين</item>
+        <item quantity="few">مراقبة %1$d مجلدات</item>
+        <item quantity="many">مراقبة %1$d مجلدًا</item>
+        <item quantity="other">مراقبة %1$d مجلد</item>
+    </plurals>
+    <plurals name="sync_held_deletes">
+        <item quantity="zero">ستحذف المزامنة %1$d ملف. لم يُحذف شيء. راجع القائمة قبل أن تستمر.</item>
+        <item quantity="one">ستحذف المزامنة ملفًا واحدًا. لم يُحذف شيء. راجع القائمة قبل أن تستمر.</item>
+        <item quantity="two">ستحذف المزامنة ملفين. لم يُحذف شيء. راجع القائمة قبل أن تستمر.</item>
+        <item quantity="few">ستحذف المزامنة %1$d ملفات. لم يُحذف شيء. راجع القائمة قبل أن تستمر.</item>
+        <item quantity="many">ستحذف المزامنة %1$d ملفًا. لم يُحذف شيء. راجع القائمة قبل أن تستمر.</item>
+        <item quantity="other">ستحذف المزامنة %1$d ملف. لم يُحذف شيء. راجع القائمة قبل أن تستمر.</item>
+    </plurals>
+    <plurals name="sync_conflicts_title">
+        <item quantity="zero">تغيّر %1$d ملف على الجانبين</item>
+        <item quantity="one">تغيّر ملف واحد على الجانبين</item>
+        <item quantity="two">تغيّر ملفان على الجانبين</item>
+        <item quantity="few">تغيّرت %1$d ملفات على الجانبين</item>
+        <item quantity="many">تغيّر %1$d ملفًا على الجانبين</item>
+        <item quantity="other">تغيّر %1$d ملف على الجانبين</item>
+    </plurals>
+    <plurals name="sync_uploaded">
+        <item quantity="zero">تم رفع %1$d ملف</item>
+        <item quantity="one">تم رفع ملف واحد</item>
+        <item quantity="two">تم رفع ملفين</item>
+        <item quantity="few">تم رفع %1$d ملفات</item>
+        <item quantity="many">تم رفع %1$d ملفًا</item>
+        <item quantity="other">تم رفع %1$d ملف</item>
+    </plurals>
+    <plurals name="sync_downloaded">
+        <item quantity="zero">تم تنزيل %1$d ملف</item>
+        <item quantity="one">تم تنزيل ملف واحد</item>
+        <item quantity="two">تم تنزيل ملفين</item>
+        <item quantity="few">تم تنزيل %1$d ملفات</item>
+        <item quantity="many">تم تنزيل %1$d ملفًا</item>
+        <item quantity="other">تم تنزيل %1$d ملف</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="zero">تم حذف %1$d ملف</item>
+        <item quantity="one">تم حذف ملف واحد</item>
+        <item quantity="two">تم حذف ملفين</item>
+        <item quantity="few">تم حذف %1$d ملفات</item>
+        <item quantity="many">تم حذف %1$d ملفًا</item>
+        <item quantity="other">تم حذف %1$d ملف</item>
+    </plurals>
+    <plurals name="sync_partial_title">
+        <item quantity="zero">تعذّرت مزامنة %1$d ملف في \u2068%2$s\u2069</item>
+        <item quantity="one">تعذّرت مزامنة ملف واحد في \u2068%2$s\u2069</item>
+        <item quantity="two">تعذّرت مزامنة ملفين في \u2068%2$s\u2069</item>
+        <item quantity="few">تعذّرت مزامنة %1$d ملفات في \u2068%2$s\u2069</item>
+        <item quantity="many">تعذّرت مزامنة %1$d ملفًا في \u2068%2$s\u2069</item>
+        <item quantity="other">تعذّرت مزامنة %1$d ملف في \u2068%2$s\u2069</item>
+    </plurals>
+    <plurals name="sync_stale_text">
+        <item quantity="zero">كانت آخر مزامنة كاملة قبل %1$d يوم. افتح التطبيق لمعرفة ما يمنعها.</item>
+        <item quantity="one">كانت آخر مزامنة كاملة قبل يوم واحد. افتح التطبيق لمعرفة ما يمنعها.</item>
+        <item quantity="two">كانت آخر مزامنة كاملة قبل يومين. افتح التطبيق لمعرفة ما يمنعها.</item>
+        <item quantity="few">كانت آخر مزامنة كاملة قبل %1$d أيام. افتح التطبيق لمعرفة ما يمنعها.</item>
+        <item quantity="many">كانت آخر مزامنة كاملة قبل %1$d يومًا. افتح التطبيق لمعرفة ما يمنعها.</item>
+        <item quantity="other">كانت آخر مزامنة كاملة قبل %1$d يوم. افتح التطبيق لمعرفة ما يمنعها.</item>
+    </plurals>
+</resources>

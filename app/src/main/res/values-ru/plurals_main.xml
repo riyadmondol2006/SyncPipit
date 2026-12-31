@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="fmt_minutes_ago">
+        <item quantity="one">%1$d мин назад</item>
+        <item quantity="few">%1$d мин назад</item>
+        <item quantity="many">%1$d мин назад</item>
+        <item quantity="other">%1$d мин назад</item>
+    </plurals>
+    <plurals name="fmt_hours_ago">
+        <item quantity="one">%1$d час назад</item>
+        <item quantity="few">%1$d часа назад</item>
+        <item quantity="many">%1$d часов назад</item>
+        <item quantity="other">%1$d часа назад</item>
+    </plurals>
+    <plurals name="fmt_days_ago">
+        <item quantity="one">%1$d день назад</item>
+        <item quantity="few">%1$d дня назад</item>
+        <item quantity="many">%1$d дней назад</item>
+        <item quantity="other">%1$d дня назад</item>
+    </plurals>
+    <plurals name="fmt_in_minutes">
+        <item quantity="one">через %1$d мин</item>
+        <item quantity="few">через %1$d мин</item>
+        <item quantity="many">через %1$d мин</item>
+        <item quantity="other">через %1$d мин</item>
+    </plurals>
+    <plurals name="fmt_in_hours">
+        <item quantity="one">через %1$d час</item>
+        <item quantity="few">через %1$d часа</item>
+        <item quantity="many">через %1$d часов</item>
+        <item quantity="other">через %1$d часа</item>
+    </plurals>
+    <plurals name="fmt_in_days">
+        <item quantity="one">через %1$d день</item>
+        <item quantity="few">через %1$d дня</item>
+        <item quantity="many">через %1$d дней</item>
+        <item quantity="other">через %1$d дня</item>
+    </plurals>
+    <plurals name="home_attention_text">
+        <item quantity="one">%1$d вопрос ждет вашего ответа.</item>
+        <item quantity="few">%1$d вопроса ждут вашего ответа.</item>
+        <item quantity="many">%1$d вопросов ждут вашего ответа.</item>
+        <item quantity="other">%1$d вопроса ждут вашего ответа.</item>
+    </plurals>
+    <plurals name="home_partly_waiting">
+        <item quantity="one">%1$d пара папок на паузе: %2$s</item>
+        <item quantity="few">%1$d пары папок на паузе: %2$s</item>
+        <item quantity="many">%1$d пар папок на паузе: %2$s</item>
+        <item quantity="other">%1$d пары папок на паузе: %2$s</item>
+    </plurals>
+    <plurals name="home_show_more">
+        <item quantity="one">Показать еще %1$d</item>
+        <item quantity="few">Показать еще %1$d</item>
+        <item quantity="many">Показать еще %1$d</item>
+        <item quantity="other">Показать еще %1$d</item>
+    </plurals>
+    <plurals name="home_then_more">
+        <item quantity="one">Затем: %1$s и еще %2$d</item>
+        <item quantity="few">Затем: %1$s и еще %2$d</item>
+        <item quantity="many">Затем: %1$s и еще %2$d</item>
+        <item quantity="other">Затем: %1$s и еще %2$d</item>
+    </plurals>
+    <plurals name="card_conflicts_title">
+        <item quantity="one">У %1$d файла две версии</item>
+        <item quantity="few">У %1$d файлов две версии</item>
+        <item quantity="many">У %1$d файлов две версии</item>
+        <item quantity="other">У %1$d файла две версии</item>
+    </plurals>
+    <plurals name="card_failed_files">
+        <item quantity="one">Не удалось синхронизировать %1$d файл.</item>
+        <item quantity="few">Не удалось синхронизировать %1$d файла.</item>
+        <item quantity="many">Не удалось синхронизировать %1$d файлов.</item>
+        <item quantity="other">Не удалось синхронизировать %1$d файла.</item>
+    </plurals>
+    <plurals name="held_mass_delete">
+        <item quantity="one">Следующая синхронизация удалила бы %1$d файл — больше обычного. Пока вы не решите, ничего не удаляется.</item>
+        <item quantity="few">Следующая синхронизация удалила бы %1$d файла — больше обычного. Пока вы не решите, ничего не удаляется.</item>
+        <item quantity="many">Следующая синхронизация удалила бы %1$d файлов — больше обычного. Пока вы не решите, ничего не удаляется.</item>
+        <item quantity="other">Следующая синхронизация удалила бы %1$d файла — больше обычного. Пока вы не решите, ничего не удаляется.</item>
+    </plurals>
+    <plurals name="held_source_empty">
+        <item quantity="one">Одна из сторон внезапно оказалась пустой. Синхронизация удалила бы %1$d файл с другой. Пока вы не решите, ничего не удаляется.</item>
+        <item quantity="few">Одна из сторон внезапно оказалась пустой. Синхронизация удалила бы %1$d файла с другой. Пока вы не решите, ничего не удаляется.</item>
+        <item quantity="many">Одна из сторон внезапно оказалась пустой. Синхронизация удалила бы %1$d файлов с другой. Пока вы не решите, ничего не удаляется.</item>
+        <item quantity="other">Одна из сторон внезапно оказалась пустой. Синхронизация удалила бы %1$d файла с другой. Пока вы не решите, ничего не удаляется.</item>
+    </plurals>
+    <plurals name="status_conflicts">
+        <item quantity="one">%1$d конфликт</item>
+        <item quantity="few">%1$d конфликта</item>
+        <item quantity="many">%1$d конфликтов</item>
+        <item quantity="other">%1$d конфликта</item>
+    </plurals>
+    <plurals name="status_files_failed">
+        <item quantity="one">Ошибка: %1$d файл</item>
+        <item quantity="few">Ошибка: %1$d файла</item>
+        <item quantity="many">Ошибка: %1$d файлов</item>
+        <item quantity="other">Ошибка: %1$d файла</item>
+    </plurals>
+    <plurals name="sum_uploaded">
+        <item quantity="one">загружено: %1$d</item>
+        <item quantity="few">загружено: %1$d</item>
+        <item quantity="many">загружено: %1$d</item>
+        <item quantity="other">загружено: %1$d</item>
+    </plurals>
+    <plurals name="sum_downloaded">
+        <item quantity="one">скачано: %1$d</item>
+        <item quantity="few">скачано: %1$d</item>
+        <item quantity="many">скачано: %1$d</item>
+        <item quantity="other">скачано: %1$d</item>
+    </plurals>
+    <plurals name="sum_deleted">
+        <item quantity="one">удалено: %1$d</item>
+        <item quantity="few">удалено: %1$d</item>
+        <item quantity="many">удалено: %1$d</item>
+        <item quantity="other">удалено: %1$d</item>
+    </plurals>
+    <plurals name="editor_delay_days">
+        <item quantity="one">Ждать %1$d день</item>
+        <item quantity="few">Ждать %1$d дня</item>
+        <item quantity="many">Ждать %1$d дней</item>
+        <item quantity="other">Ждать %1$d дня</item>
+    </plurals>
+    <plurals name="files_patterns">
+        <item quantity="one">%1$d шаблон</item>
+        <item quantity="few">%1$d шаблона</item>
+        <item quantity="many">%1$d шаблонов</item>
+        <item quantity="other">%1$d шаблона</item>
+    </plurals>
+    <plurals name="find_password_short">
+        <item quantity="one">Пароль должен быть не короче %1$d символа.</item>
+        <item quantity="few">Пароль должен быть не короче %1$d символов.</item>
+        <item quantity="many">Пароль должен быть не короче %1$d символов.</item>
+        <item quantity="other">Пароль должен быть не короче %1$d символа.</item>
+    </plurals>
+    <plurals name="sched_every_minutes">
+        <item quantity="one">Каждую %1$d минуту</item>
+        <item quantity="few">Каждые %1$d минуты</item>
+        <item quantity="many">Каждые %1$d минут</item>
+        <item quantity="other">Каждые %1$d минуты</item>
+    </plurals>
+    <plurals name="sched_every_hours">
+        <item quantity="one">Каждый %1$d час</item>
+        <item quantity="few">Каждые %1$d часа</item>
+        <item quantity="many">Каждые %1$d часов</item>
+        <item quantity="other">Каждые %1$d часа</item>
+    </plurals>
+    <plurals name="sched_every_days">
+        <item quantity="one">Каждый %1$d день</item>
+        <item quantity="few">Каждые %1$d дня</item>
+        <item quantity="many">Каждые %1$d дней</item>
+        <item quantity="other">Каждые %1$d дня</item>
+    </plurals>
+    <plurals name="preview_same">
+        <item quantity="one">%1$d файл уже совпадает</item>
+        <item quantity="few">%1$d файла уже совпадают</item>
+        <item quantity="many">%1$d файлов уже совпадают</item>
+        <item quantity="other">%1$d файла уже совпадают</item>
+    </plurals>
+    <plurals name="preview_delete_device">
+        <item quantity="one">На этом устройстве будет удален %1$d файл.</item>
+        <item quantity="few">На этом устройстве будут удалены %1$d файла.</item>
+        <item quantity="many">На этом устройстве будут удалены %1$d файлов.</item>
+        <item quantity="other">На этом устройстве будут удалены %1$d файла.</item>
+    </plurals>
+    <plurals name="preview_delete_remote">
+        <item quantity="one">В хранилище будет удален %1$d файл.</item>
+        <item quantity="few">В хранилище будут удалены %1$d файла.</item>
+        <item quantity="many">В хранилище будут удалены %1$d файлов.</item>
+        <item quantity="other">В хранилище будут удалены %1$d файла.</item>
+    </plurals>
+    <plurals name="conflicts_bulk_title">
+        <item quantity="one">Решить %1$d конфликт?</item>
+        <item quantity="few">Решить %1$d конфликта?</item>
+        <item quantity="many">Решить %1$d конфликтов?</item>
+        <item quantity="other">Решить %1$d конфликта?</item>
+    </plurals>
+    <plurals name="trash_count">
+        <item quantity="one">%1$d файл</item>
+        <item quantity="few">%1$d файла</item>
+        <item quantity="many">%1$d файлов</item>
+        <item quantity="other">%1$d файла</item>
+    </plurals>
+    <plurals name="trash_text">
+        <item quantity="one">Файлы, удаленные или замененные синхронизацией. Они хранятся %1$d день.</item>
+        <item quantity="few">Файлы, удаленные или замененные синхронизацией. Они хранятся %1$d дня.</item>
+        <item quantity="many">Файлы, удаленные или замененные синхронизацией. Они хранятся %1$d дней.</item>
+        <item quantity="other">Файлы, удаленные или замененные синхронизацией. Они хранятся %1$d дня.</item>
+    </plurals>
+    <plurals name="trash_delete_title">
+        <item quantity="one">Удалить %1$d копию?</item>
+        <item quantity="few">Удалить %1$d копии?</item>
+        <item quantity="many">Удалить %1$d копий?</item>
+        <item quantity="other">Удалить %1$d копии?</item>
+    </plurals>
+</resources>

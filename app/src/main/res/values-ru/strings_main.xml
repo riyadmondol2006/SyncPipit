@@ -1,0 +1,663 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Common -->
+    <string name="main_add">Добавить</string>
+    <string name="main_cancel">Отмена</string>
+    <string name="main_close">Закрыть</string>
+    <string name="main_collapsed">Свернуто</string>
+    <string name="main_create">Создать</string>
+    <string name="main_expanded">Развернуто</string>
+    <string name="main_more_options">Другие действия</string>
+    <string name="main_no">Нет</string>
+    <string name="main_off">Выкл.</string>
+    <string name="main_ok">ОК</string>
+    <string name="main_on">Вкл.</string>
+    <string name="main_retry">Повторить</string>
+    <string name="main_save">Сохранить</string>
+    <string name="main_yes">Да</string>
+    <string name="tab_home">Главная</string>
+    <string name="tab_activity">Журнал</string>
+    <string name="tab_folders">Папки</string>
+    <string name="tab_more">Еще</string>
+
+    <!-- Numbers and times. %1$s is a number that is already formatted for the language. -->
+    <string name="fmt_bytes">%1$s Б</string>
+    <string name="fmt_kb">%1$s КБ</string>
+    <string name="fmt_mb">%1$s МБ</string>
+    <string name="fmt_gb">%1$s ГБ</string>
+    <string name="fmt_tb">%1$s ТБ</string>
+    <string name="fmt_pb">%1$s ПБ</string>
+    <string name="fmt_per_second">%1$s/с</string>
+    <string name="fmt_just_now">только что</string>
+    <string name="fmt_in_a_moment">вот-вот</string>
+    <string name="fmt_today">Сегодня</string>
+    <string name="fmt_yesterday">Вчера</string>
+    <string name="fmt_days_short">%1$s дн.</string>
+    <string name="fmt_hours_short">%1$s ч</string>
+    <string name="fmt_minutes_short">%1$s мин</string>
+    <string name="fmt_seconds_short">%1$s с</string>
+    <!-- Two parts of a duration: "1 h" and "12 min" -->
+    <string name="fmt_two_units">%1$s %2$s</string>
+    <string name="fmt_about_left">осталось около %1$s</string>
+    <string name="fmt_under_a_minute_left">осталось меньше минуты</string>
+    <!-- A date and a time of day -->
+    <string name="fmt_date_time">%1$s, %2$s</string>
+
+    <!-- What went wrong -->
+    <string name="err_no_network">Нет подключения к интернету.</string>
+    <string name="err_host_not_found">Сервер не найден.</string>
+    <string name="err_timeout">Сервер слишком долго не отвечал.</string>
+    <string name="err_sign_in_expired">Срок входа истек.</string>
+    <string name="err_access_denied">Доступ запрещен.</string>
+    <string name="err_quota_full">Хранилище заполнено.</string>
+    <string name="err_device_full">На устройстве нет свободного места.</string>
+    <string name="err_rate_limited">Сервис попросил снизить частоту запросов.</string>
+    <string name="err_local_folder_missing">Папка на устройстве не найдена.</string>
+    <string name="err_remote_folder_missing">Файл или папка в хранилище не найдены.</string>
+    <string name="err_local_not_writable">Нет доступа на запись в папку на устройстве.</string>
+    <string name="err_file_changed">Файл изменился во время копирования.</string>
+    <string name="err_file_too_large">Файл слишком большой для сервиса.</string>
+    <string name="err_invalid_name">Другая сторона не принимает такое имя файла.</string>
+    <string name="err_certificate">Сертификат сервера не является доверенным.</string>
+    <string name="err_host_key">Идентификатор сервера изменился.</string>
+    <string name="err_verify_failed">Копия не совпала с оригиналом.</string>
+    <string name="err_storage_permission">SyncPipit не может читать ваши файлы.</string>
+    <string name="err_server_error">Сервер сообщил о неполадке.</string>
+    <string name="err_cancelled">Синхронизация остановлена.</string>
+    <string name="err_unknown">Что-то пошло не так.</string>
+
+    <!-- What to do about it -->
+    <string name="fix_no_network">Синхронизация продолжится сама, когда появится сеть.</string>
+    <string name="fix_host_not_found">Проверьте адрес сервера и то, что устройство подключено к нужной сети.</string>
+    <string name="fix_timeout">Проверьте, работает ли сервер. Синхронизация повторится позже.</string>
+    <string name="fix_sign_in_expired">Подключите аккаунт заново, чтобы продолжить синхронизацию.</string>
+    <string name="fix_access_denied">Проверьте, что этому аккаунту разрешено читать и изменять папку и что файл не открыт в другом приложении.</string>
+    <string name="fix_quota_full">Освободите место в хранилище или увеличьте его объем. Ничего не потеряно.</string>
+    <string name="fix_device_full">Освободите место на устройстве и запустите синхронизацию снова.</string>
+    <string name="fix_rate_limited">Ничего делать не нужно. Синхронизация повторится после паузы.</string>
+    <string name="fix_local_folder_missing">Проверьте, что SD-карта или USB-накопитель подключены, или выберите другую папку. В хранилище ничего не удалено.</string>
+    <string name="fix_remote_folder_missing">Возможно, ее переместили или переименовали. Выберите папку заново. На устройстве ничего не удалено.</string>
+    <string name="fix_local_not_writable">Выберите другую папку или способ, при котором файлы только загружаются.</string>
+    <string name="fix_file_changed">Ничего делать не нужно. Файл скопируется при следующей синхронизации.</string>
+    <string name="fix_file_too_large">Исключите его ограничением по размеру или шаблоном в паре папок.</string>
+    <string name="fix_invalid_name">Переименуйте файл или исключите его шаблоном в паре папок.</string>
+    <string name="fix_certificate">Если вы этого не ожидали, не продолжайте. Иначе подключите аккаунт заново и проверьте сертификат.</string>
+    <string name="fix_host_key">Если сервер не переустанавливали, возможно, кто-то перехватывает соединение. Подключите аккаунт заново, чтобы проверить.</string>
+    <string name="fix_verify_failed">Поврежденная копия отброшена. Синхронизация повторится.</string>
+    <string name="fix_storage_permission">Разрешите доступ к файлам, чтобы синхронизация продолжилась.</string>
+    <string name="fix_server_error">Обычно это временно. Синхронизация повторится позже.</string>
+    <string name="fix_cancelled">Уже скопированные файлы остаются на месте. Остальные скопируются при следующей синхронизации.</string>
+    <string name="fix_unknown">Повторите попытку. Если ошибка повторяется, найти причину помогут сведения ниже.</string>
+    <string name="fix_open_account">Открыть аккаунт</string>
+    <string name="fix_open_pair">Открыть пару папок</string>
+    <string name="fix_open_permissions">Открыть разрешения</string>
+
+    <!-- Home -->
+    <string name="home_ok">Все синхронизировано</string>
+    <string name="home_syncing">Синхронизация</string>
+    <string name="home_attention">Требуется внимание</string>
+    <string name="home_paused">Приостановлено</string>
+    <string name="home_first">Можно синхронизировать</string>
+    <string name="home_first_text">Синхронизированы еще не все папки.</string>
+    <string name="home_nothing">Пока нечего синхронизировать</string>
+    <string name="home_nothing_text">Сначала подключите хранилище. Затем выберите, какие папки синхронизировать.</string>
+    <string name="home_no_pairs_text">Выберите папку на устройстве и папку в аккаунте, чтобы синхронизировать их.</string>
+    <string name="home_last_sync">Синхронизировано: %1$s</string>
+    <string name="home_next">Следующая: %1$s</string>
+    <string name="home_next_now">Следующая — при первой возможности</string>
+    <string name="home_sync_now">Синхронизировать</string>
+    <string name="home_stop">Остановить</string>
+    <string name="home_add_account">Добавить аккаунт</string>
+    <string name="home_files_of">Файлов: %1$s из %2$s</string>
+    <string name="home_then">Затем: %1$s</string>
+    <string name="home_recent">Последняя синхронизация</string>
+    <string name="home_accounts">Аккаунты</string>
+    <string name="home_free_of">Свободно %1$s из %2$s</string>
+    <string name="home_free">Свободно %1$s</string>
+    <string name="home_used">Занято %1$s</string>
+    <string name="home_quota_unknown">Этот сервис не сообщает объем хранилища.</string>
+
+    <!-- Cards on Home -->
+    <string name="card_allow">Разрешить</string>
+    <string name="card_review">Проверить</string>
+    <string name="card_reconnect">Подключить</string>
+    <string name="card_choose">Выбрать</string>
+    <string name="card_details">Подробнее</string>
+    <string name="card_see_why">Почему?</string>
+    <string name="card_storage_title">Нет доступа к файлам</string>
+    <string name="card_storage_text">SyncPipit не видит ваши папки, поэтому ничего не синхронизируется.</string>
+    <string name="card_sign_in_title">%1$s: войдите снова</string>
+    <string name="card_sign_in_text">Срок входа истек. Папки этого аккаунта не синхронизируются.</string>
+    <string name="card_held_title">%1$s: удаление приостановлено</string>
+    <string name="card_review_title">%1$s: проверьте перед первой синхронизацией</string>
+    <string name="card_review_text">Этот способ может удалять файлы. Посмотрите, что он сделает, и запустите.</string>
+    <string name="card_conflicts_text">Эти файлы изменены с обеих сторон. Выберите, какую версию оставить.</string>
+    <string name="card_failed_title">%1$s: синхронизировано не все</string>
+    <string name="card_failed_text">Последняя синхронизация не завершилась.</string>
+    <string name="card_stale_title">%1$s: давно не было синхронизации</string>
+    <string name="card_stale_text">Последняя успешная синхронизация: %1$s.</string>
+    <string name="card_battery_title">Android может остановить фоновую синхронизацию</string>
+    <string name="card_battery_text">Разрешите SyncPipit работать в фоне, чтобы не пропускать синхронизацию по расписанию.</string>
+    <string name="card_notifications_title">Уведомления отключены</string>
+    <string name="card_notifications_text">Вы не узнаете, что синхронизация не удалась или требует ответа.</string>
+
+    <!-- Manual sync on mobile data -->
+    <string name="mobile_title">Синхронизировать через мобильный интернет?</string>
+    <string name="mobile_text">Вы не подключены к Wi-Fi. Синхронизация может израсходовать много трафика.</string>
+    <string name="mobile_dont_ask">Больше не спрашивать</string>
+    <string name="mobile_sync">Синхронизировать</string>
+    <string name="mobile_wait">Не сейчас</string>
+
+    <!-- Totals of a run -->
+    <string name="count_uploaded">Загружено</string>
+    <string name="count_downloaded">Скачано</string>
+    <string name="count_deleted_device">Удалено на устройстве</string>
+    <string name="count_deleted_remote">Удалено в хранилище</string>
+    <string name="sum_nothing">Без изменений</string>
+
+    <!-- Where a folder is -->
+    <string name="place_internal">Внутренняя память</string>
+    <string name="place_removable">SD-карта или USB-накопитель</string>
+    <string name="place_other_app">Другое приложение</string>
+    <!-- The storage or account, then the folder on it -->
+    <string name="place_on_storage">%1$s: %2$s</string>
+    <string name="place_whole_account">весь аккаунт</string>
+
+    <!-- Sync methods -->
+    <string name="method_two_way">Двусторонняя</string>
+    <string name="method_two_way_text">Обе стороны становятся одинаковыми. Файл, удаленный с одной стороны, удаляется и с другой.</string>
+    <string name="method_upload_only">Загрузка</string>
+    <string name="method_upload_only_text">Новые и измененные файлы отправляются в хранилище. Ни с одной стороны ничего не удаляется.</string>
+    <string name="method_upload_then_delete">Загрузить и удалить здесь</string>
+    <string name="method_upload_then_delete_text">Файлы отправляются в хранилище. Как только копия там подтверждена, файл удаляется с этого устройства.</string>
+    <string name="method_upload_mirror">Зеркало в хранилище</string>
+    <string name="method_upload_mirror_text">Делает хранилище точной копией устройства. Файлы, которые есть только в хранилище, удаляются из него.</string>
+    <string name="method_download_only">Скачивание</string>
+    <string name="method_download_only_text">Новые и измененные файлы скачиваются на устройство. Ни с одной стороны ничего не удаляется.</string>
+    <string name="method_download_then_delete">Скачать и удалить там</string>
+    <string name="method_download_then_delete_text">Файлы скачиваются на устройство. Как только копия здесь подтверждена, файл удаляется из хранилища.</string>
+    <string name="method_download_mirror">Зеркало на устройство</string>
+    <string name="method_download_mirror_text">Делает устройство точной копией хранилища. Файлы, которые есть только на устройстве, удаляются с него.</string>
+    <string name="method_picker">Способ синхронизации</string>
+    <string name="method_group_both">В обе стороны</string>
+    <string name="method_group_up">С устройства в хранилище</string>
+    <string name="method_group_down">Из хранилища на устройство</string>
+    <string name="method_read_only">SyncPipit не может записывать в выбранную папку на устройстве, поэтому способы, изменяющие ее, недоступны.</string>
+
+    <!-- Why a pair is not syncing by itself: short, then as a sentence -->
+    <string name="blocker_autosync_off">Автосинхронизация выкл.</string>
+    <string name="blocker_autosync_off_text">Автосинхронизация отключена. Папки синхронизируются, только когда вы их запускаете.</string>
+    <string name="blocker_pair_off">Отключена</string>
+    <string name="blocker_pair_off_text">Пара отключена. Включите ее на вкладке «Папки», чтобы синхронизировать.</string>
+    <string name="blocker_pair_autosync_off">Только вручную</string>
+    <string name="blocker_pair_autosync_off_text">Для этой пары папок автосинхронизация выключена. Она синхронизируется, только когда вы ее запускаете.</string>
+    <string name="blocker_needs_review">Нужна проверка</string>
+    <string name="blocker_needs_review_text">Ждет, когда вы посмотрите, что сделает следующая синхронизация.</string>
+    <string name="blocker_storage_permission">Нет доступа к файлам</string>
+    <string name="blocker_storage_permission_text">SyncPipit пока не может читать ваши файлы.</string>
+    <string name="blocker_sign_in">Войдите снова</string>
+    <string name="blocker_sign_in_text">Нужно снова войти в аккаунт.</string>
+    <string name="blocker_no_internet">Нет интернета</string>
+    <string name="blocker_no_internet_text">Нет подключения к интернету. Синхронизация продолжится, когда появится сеть.</string>
+    <string name="blocker_waiting_for_wifi">Ожидание Wi-Fi</string>
+    <string name="blocker_waiting_for_wifi_text">Ожидание Wi-Fi. Для автоматической синхронизации мобильный интернет не используется.</string>
+    <string name="blocker_metered_wifi">Лимитная сеть Wi-Fi</string>
+    <string name="blocker_metered_wifi_text">Эта сеть Wi-Fi считается лимитной. Синхронизация ждет другую сеть.</string>
+    <string name="blocker_wifi_not_allowed">Не та сеть Wi-Fi</string>
+    <string name="blocker_wifi_not_allowed_text">Эта сеть Wi-Fi не входит в список разрешенных для синхронизации.</string>
+    <string name="blocker_wifi_name_unknown">Имя сети неизвестно</string>
+    <string name="blocker_wifi_name_unknown_text">SyncPipit не видит, что это за сеть Wi-Fi. Включите геолокацию и разрешите ее этому приложению или уберите правило о сетях.</string>
+    <string name="blocker_roaming">Роуминг</string>
+    <string name="blocker_roaming_text">Вы в роуминге. Синхронизация ждет возвращения в домашнюю сеть.</string>
+    <string name="blocker_slow_mobile">Медленная сеть</string>
+    <string name="blocker_slow_mobile_text">Мобильное соединение медленное. Синхронизация ждет более быстрого.</string>
+    <string name="blocker_not_charging">Ожидание зарядки</string>
+    <string name="blocker_not_charging_text">Ожидание зарядки. Синхронизация настроена только во время зарядки.</string>
+    <string name="blocker_battery_low">Низкий заряд</string>
+    <string name="blocker_battery_low_text">Заряд ниже заданного уровня. Синхронизация продолжится после зарядки.</string>
+    <string name="blocker_battery_saver">Включен режим энергосбережения</string>
+    <string name="blocker_battery_saver_text">Включен режим энергосбережения. Синхронизация продолжится после его отключения.</string>
+    <string name="blocker_account_wifi_only">Не та сеть Wi-Fi для аккаунта</string>
+    <string name="blocker_account_wifi_only_text">Этот аккаунт используется только в определенных сетях Wi-Fi, и эта к ним не относится.</string>
+
+    <!-- Status of a pair -->
+    <string name="status_syncing">Синхронизация</string>
+    <string name="status_queued">Следующая в очереди</string>
+    <string name="status_off">Выкл.</string>
+    <string name="status_held">Удаление приостановлено</string>
+    <string name="status_needs_review">Нужна проверка</string>
+    <string name="status_sign_in">Войдите снова</string>
+    <string name="status_storage">Нет доступа к файлам</string>
+    <string name="status_failed">Ошибка синхронизации</string>
+    <string name="status_never">Еще не синхронизирована</string>
+    <string name="status_up_to_date">Синхронизировано</string>
+    <string name="phase_idle">Бездействие</string>
+    <string name="phase_waking">Пробуждение сервера</string>
+    <string name="phase_scanning_device">Просмотр папки на устройстве</string>
+    <string name="phase_scanning_remote">Просмотр папки в хранилище</string>
+    <string name="phase_comparing">Сравнение обеих сторон</string>
+    <string name="phase_transferring">Копирование файлов</string>
+    <string name="phase_cleaning">Завершение</string>
+    <string name="phase_cancelling">Остановка</string>
+
+    <!-- Runs -->
+    <string name="run_title">Синхронизация</string>
+    <string name="run_running">Выполняется</string>
+    <string name="run_success">Готово</string>
+    <string name="run_partial">Выполнено частично</string>
+    <string name="run_failed">Ошибка</string>
+    <string name="run_cancelled">Остановлено</string>
+    <string name="run_held">Удаление приостановлено</string>
+    <!-- How a run started, and when -->
+    <string name="run_how_when">%1$s · %2$s</string>
+    <string name="run_open">Открыть эту синхронизацию</string>
+    <string name="run_started">Начало</string>
+    <string name="run_duration">Длительность</string>
+    <string name="run_reason">Кем запущена</string>
+    <string name="run_sent">Отправлено</string>
+    <string name="run_received">Получено</string>
+    <string name="run_skipped">Пропущенные файлы</string>
+    <string name="run_conflicts">Конфликты</string>
+    <string name="run_failed_files">Файлы с ошибками</string>
+    <string name="run_events">Что произошло</string>
+    <string name="run_gone">Эта синхронизация больше не хранится</string>
+    <string name="run_gone_text">Ее история очищена или старше срока хранения.</string>
+    <string name="trigger_manual">Вы</string>
+    <string name="trigger_schedule">Расписание</string>
+    <string name="trigger_instant">Новый файл</string>
+    <string name="trigger_retry">Повторная попытка</string>
+    <string name="trigger_automation">Автоматизация</string>
+    <string name="trigger_preview">Предпросмотр</string>
+
+    <!-- Activity -->
+    <string name="activity_all">Все</string>
+    <string name="activity_all_folders">Все папки</string>
+    <string name="activity_uploads">Загрузки</string>
+    <string name="activity_downloads">Скачивания</string>
+    <string name="activity_deletes">Удаления</string>
+    <string name="activity_conflicts">Конфликты</string>
+    <string name="activity_problems">Проблемы</string>
+    <string name="activity_search">Поиск в журнале</string>
+    <string name="activity_search_hint">Имя файла или папки</string>
+    <string name="activity_search_clear">Очистить поиск</string>
+    <string name="activity_search_close">Закрыть поиск</string>
+    <string name="activity_hide_skipped">Скрыть пропущенные файлы</string>
+    <string name="activity_show_skipped">Показать пропущенные файлы</string>
+    <string name="activity_clear">Очистить историю</string>
+    <string name="activity_clear_title">Очистить историю?</string>
+    <string name="activity_clear_text">Будет удален список прошлых синхронизаций. Ваши файлы, пары папок и прежние копии останутся.</string>
+    <string name="activity_cleared">История очищена</string>
+    <string name="activity_empty">Пока пусто</string>
+    <string name="activity_empty_text">После первой синхронизации здесь будет видно, что произошло с каждым файлом.</string>
+    <string name="activity_no_match">Ничего не найдено</string>
+    <string name="activity_no_match_text">Под этот фильтр не подходит ни одно событие.</string>
+    <string name="activity_reset">Показать все</string>
+    <!-- %1$s is a file name -->
+    <string name="event_upload">Загружен: %1$s</string>
+    <string name="event_download">Скачан: %1$s</string>
+    <string name="event_uploading">Загрузка</string>
+    <string name="event_downloading">Скачивание</string>
+    <string name="event_delete_local">Удален на устройстве: %1$s</string>
+    <string name="event_delete_remote">Удален в хранилище: %1$s</string>
+    <string name="event_move_local">Перемещен на устройстве: %1$s</string>
+    <string name="event_move_remote">Перемещен в хранилище: %1$s</string>
+    <string name="event_mkdir_local">Создана папка на устройстве: %1$s</string>
+    <string name="event_mkdir_remote">Создана папка в хранилище: %1$s</string>
+    <string name="event_conflict">%1$s: изменен с обеих сторон</string>
+    <string name="event_skipped">Пропущен: %1$s</string>
+    <string name="event_warning">Предупреждение: %1$s</string>
+    <string name="event_warning_plain">Предупреждение</string>
+    <string name="event_error">Не удалось синхронизировать: %1$s</string>
+    <string name="event_error_plain">Проблема при синхронизации</string>
+    <string name="event_info">Примечание: %1$s</string>
+    <string name="event_info_plain">Примечание</string>
+    <string name="event_run_started">Синхронизация начата</string>
+    <string name="event_run_finished">Синхронизация завершена</string>
+    <string name="event_run_cancelled">Синхронизация остановлена</string>
+    <string name="event_run_skipped">Синхронизация не началась</string>
+    <!-- The folder and size of a file -->
+    <string name="event_folder_size">%1$s · %2$s</string>
+    <string name="event_path">Путь</string>
+    <string name="event_pair">Пара папок</string>
+    <string name="event_size">Размер</string>
+    <string name="event_time">Время</string>
+    <string name="event_show_detail">Показать технические сведения</string>
+    <string name="event_hide_detail">Скрыть технические сведения</string>
+    <string name="event_open">Открыть</string>
+    <string name="event_share">Поделиться</string>
+    <string name="event_fetch">Скачать и открыть</string>
+    <string name="event_fetch_text">Файла нет на устройстве. Будет скачана копия для просмотра.</string>
+    <string name="event_settle">Выбрать, какую версию оставить</string>
+    <string name="event_restore">Восстановить прежнюю копию</string>
+    <string name="event_copy_path">Копировать путь</string>
+    <string name="event_copied">Скопировано</string>
+    <string name="event_link">Получить публичную ссылку</string>
+    <string name="event_link_title">Создать публичную ссылку?</string>
+    <string name="event_link_text">Любой, у кого есть ссылка, сможет открыть %1$s без входа в аккаунт. Удалить ссылку можно в приложении самого сервиса.</string>
+    <string name="event_link_confirm">Создать и скопировать</string>
+    <string name="event_link_none">Этот сервис не умеет создавать публичные ссылки.</string>
+    <string name="event_no_app">На устройстве нет приложения, способного открыть этот файл.</string>
+
+    <!-- Files left out -->
+    <string name="skip_excluded">Исключен шаблоном или правилом папки</string>
+    <string name="skip_hidden">Скрытые файлы исключены</string>
+    <string name="skip_not_included">Не подходит под шаблоны включения</string>
+    <string name="skip_too_large">Больше заданного ограничения размера</string>
+    <string name="skip_duplicate">В хранилище несколько файлов с этим именем</string>
+    <string name="skip_case">Есть другой файл, отличающийся только регистром букв</string>
+    <string name="skip_invalid_name">Другая сторона не принимает это имя</string>
+    <string name="skip_unreadable">Не удалось прочитать файл</string>
+    <string name="skip_waiting_to_delete">Ожидает срока удаления</string>
+    <string name="skip_changing">Файл еще записывается</string>
+    <string name="skip_conflict">Ждет вашего выбора в разделе «Конфликты»</string>
+    <string name="skip_symlink">Ссылки на другие места не отслеживаются</string>
+    <string name="skip_held">Отложен до вашего решения</string>
+
+    <!-- Folder pairs -->
+    <string name="folders_empty">Пар папок пока нет</string>
+    <string name="folders_empty_text">Пара папок связывает папку на устройстве с папкой в аккаунте и синхронизирует их.</string>
+    <string name="folders_test">Создать тестовую пару</string>
+    <string name="folders_test_text">Тестовая пара использует две новые маленькие папки, так что все можно попробовать без риска.</string>
+    <string name="folders_test_made">Тестовая пара создана</string>
+    <string name="folders_test_where">В каком аккаунте?</string>
+    <string name="folders_choose_one">Выберите пару папок, чтобы увидеть сведения о ней.</string>
+    <string name="pair_new">Новая пара папок</string>
+    <string name="pair_create">Создать пару папок</string>
+    <string name="pair_edit">Изменить пару папок</string>
+    <string name="pair_options">Действия: %1$s</string>
+    <string name="pair_switch">Синхронизировать %1$s</string>
+    <string name="pair_sync">Синхронизировать пару</string>
+    <string name="pair_preview">Предпросмотр изменений</string>
+    <string name="pair_preview_short">Предпросмотр</string>
+    <string name="pair_duplicate">Дублировать</string>
+    <string name="pair_copy_name">%1$s (копия)</string>
+    <string name="pair_duplicated">Копия создана. Она выключена, пока вы не выберете папки и не включите ее.</string>
+    <string name="pair_delete">Удалить</string>
+    <string name="pair_delete_confirm">Удалить пару</string>
+    <string name="pair_delete_title">Удалить пару папок «%1$s»?</string>
+    <string name="pair_delete_text">Удаляется только связь между папками. Все файлы остаются на месте — на устройстве и в хранилище.</string>
+    <string name="pair_delete_text_encrypted">Удаляется только связь между папками. Все файлы остаются на месте. Но зашифрованные файлы в хранилище после этого можно будет прочитать только с вашим паролем, поэтому убедитесь, что он у вас сохранен.</string>
+    <string name="pair_deleted">Пара «%1$s» удалена. Ее файлы на месте.</string>
+    <string name="pair_move_up">Переместить вверх</string>
+    <string name="pair_move_down">Переместить вниз</string>
+    <string name="pair_account_missing">Аккаунт удален</string>
+    <string name="pair_last">Синхронизировано: %1$s</string>
+    <string name="pair_never">Ни разу не синхронизировалась</string>
+    <string name="pair_manual_only">Только по вашему запуску</string>
+    <string name="pair_gone">Этой пары папок больше нет</string>
+    <string name="pair_gone_text">Она была удалена. Ее файлы остались там, где были.</string>
+    <string name="pair_what">Что делает</string>
+    <string name="pair_rules">Правила</string>
+    <string name="pair_rule_schedule">Расписание</string>
+    <string name="pair_rule_instant">Загружать сразу</string>
+    <string name="pair_rule_network">Сеть</string>
+    <string name="pair_rule_power">Питание</string>
+    <string name="pair_rule_charging">Только во время зарядки</string>
+    <string name="pair_rule_dates">Папки по датам</string>
+    <string name="pair_rule_filters">Шаблоны</string>
+    <string name="pair_rule_encryption">Шифрование</string>
+    <string name="pair_history">История</string>
+
+    <!-- Pair editor -->
+    <string name="editor_name">Название</string>
+    <string name="editor_name_empty">Если не заполнено: %1$s</string>
+    <string name="editor_where">Папки</string>
+    <string name="editor_device_folder">Папка на устройстве</string>
+    <string name="editor_remote_folder">Папка в хранилище</string>
+    <string name="editor_account">Аккаунт</string>
+    <string name="editor_choose_folder">Выбрать папку</string>
+    <string name="editor_choose_account">Выбрать аккаунт</string>
+    <string name="editor_add_account">Добавить аккаунт</string>
+    <string name="editor_account_first">Сначала выберите аккаунт</string>
+    <string name="editor_how">Способ</string>
+    <string name="editor_change_method">Сменить способ</string>
+    <string name="editor_conflicts">Если файл изменен с обеих сторон</string>
+    <string name="editor_empty_folders">Удалять опустевшие папки</string>
+    <string name="editor_empty_folders_text">Только те, из которых синхронизация удалила последний файл.</string>
+    <string name="editor_permanent">Удалять навсегда</string>
+    <string name="editor_permanent_text">Минуя корзину сервиса %1$s. Файлы, которые синхронизация там удалит, восстановить нельзя.</string>
+    <string name="editor_delay">Подождать перед удалением</string>
+    <string name="editor_delay_none">Удалять сразу после копирования</string>
+    <string name="editor_delay_label">Дней</string>
+    <string name="editor_delay_range">От 0 до 365 дней</string>
+    <string name="editor_when">Когда</string>
+    <string name="editor_enabled">Включена</string>
+    <string name="editor_enabled_text">Пока выключена, пара не синхронизируется сама.</string>
+    <string name="editor_instant">Сразу загружать новые файлы</string>
+    <string name="editor_instant_text">Следит за папкой и показывает постоянное уведомление. Расходует чуть больше заряда.</string>
+    <string name="editor_global_schedule">Общее расписание для всех папок</string>
+    <string name="editor_more">Другие параметры</string>
+    <string name="editor_files">Исключаемые файлы</string>
+    <string name="editor_limits">Ограничения и условия</string>
+    <string name="editor_limits_default">Параметры по умолчанию</string>
+    <string name="editor_limits_own">Свои параметры</string>
+    <string name="editor_default_options">Параметры по умолчанию</string>
+    <string name="editor_default_options_text">Сеть, батарея и ограничения размера из настроек.</string>
+    <string name="editor_autosync">Синхронизировать автоматически</string>
+    <string name="editor_saved">Пара папок сохранена</string>
+    <string name="editor_discard_title">Отменить изменения?</string>
+    <string name="editor_discard_text">Изменения в этой паре папок не сохранены.</string>
+    <string name="editor_discard">Не сохранять</string>
+    <string name="editor_keep">Продолжить</string>
+    <string name="editor_fix_first">Пока нельзя сохранить</string>
+    <string name="editor_overlap_title">Папки пересекаются</string>
+    <string name="editor_save_anyway">Все равно сохранить</string>
+    <string name="conflict_keep_both">Оставить оба файла</string>
+    <string name="conflict_newest">Остается более новый</string>
+    <string name="conflict_device">Приоритет у устройства</string>
+    <string name="conflict_remote">Приоритет у хранилища</string>
+    <string name="conflict_ask">Спрашивать меня</string>
+
+    <!-- What is wrong with a pair that is being edited. %1$s is the name of another pair. -->
+    <string name="find_no_device_folder">Выберите папку на устройстве.</string>
+    <string name="find_no_account">Выберите аккаунт.</string>
+    <string name="find_no_remote_folder">Выберите папку в хранилище.</string>
+    <string name="find_same_pair">Пара «%1$s» уже синхронизирует эти две папки. Замените одну из них.</string>
+    <string name="find_read_only">SyncPipit не может записывать в эту папку на устройстве. Выберите другую папку или способ, при котором файлы только загружаются.</string>
+    <string name="find_mirror_device">Пара «%1$s» скачивает в ту же папку на устройстве. Зеркало снова удалит эти файлы. Используйте разные папки.</string>
+    <string name="find_mirror_remote">Пара «%1$s» загружает в ту же папку в хранилище. Зеркало снова удалит эти файлы. Используйте разные папки.</string>
+    <string name="find_password_different">Пароли не совпадают.</string>
+    <string name="find_date_folder">Используйте хотя бы одну часть даты, например {yyyy}, и никаких спецсимволов.</string>
+    <string name="find_shared_device">Пара «%1$s» использует ту же папку на устройстве. Файл, удаленный одной парой, может быть удален и другой.</string>
+    <string name="find_shared_remote">Пара «%1$s» использует ту же папку в хранилище. Файл, удаленный одной парой, может быть удален и другой.</string>
+
+    <!-- Which files -->
+    <string name="files_hidden">Исключать скрытые файлы</string>
+    <string name="files_hidden_text">Файлы и папки, имя которых начинается с точки.</string>
+    <string name="files_hidden_out">Скрытые файлы исключены</string>
+    <string name="files_hidden_in">Скрытые файлы включены</string>
+    <string name="files_subfolders">Исключать вложенные папки</string>
+    <string name="files_no_subfolders">Без вложенных папок</string>
+    <string name="files_exclude">Исключить</string>
+    <string name="files_exclude_text">Пример: *.tmp или /Private</string>
+    <string name="files_include">Только эти</string>
+    <string name="files_include_text">Пусто — все файлы. Пример: *.{jpg,png}</string>
+    <string name="files_pattern">Добавить шаблон</string>
+    <string name="files_remove">Удалить шаблон %1$s</string>
+    <string name="files_test">Проверить имя файла</string>
+    <string name="files_test_hint">Trips/IMG_2041.jpg</string>
+    <string name="files_test_text">Введите имя, чтобы узнать, будет ли файл синхронизирован.</string>
+    <string name="files_test_synced">Будет синхронизирован</string>
+    <string name="files_test_by">Исключен шаблоном %1$s</string>
+
+    <!-- Date folders -->
+    <string name="dates_title">Папки по датам</string>
+    <string name="dates_use">Раскладывать загрузки по датам</string>
+    <string name="dates_text">В хранилище создается папка на каждый год, месяц или день. Папка на устройстве не меняется.</string>
+    <string name="dates_template">Шаблон папок</string>
+    <string name="dates_tokens">Части даты: %1$s</string>
+    <string name="dates_example">Фото, снятое сейчас, попадет в %1$s</string>
+
+    <!-- Encryption -->
+    <string name="encryption_title">Шифрование</string>
+    <string name="encryption_use">Шифровать файлы в хранилище</string>
+    <string name="encryption_text">Файлы шифруются на устройстве перед загрузкой. Сервис видит только нечитаемые данные.</string>
+    <string name="encryption_warning_title">Потерянный пароль — потерянные файлы</string>
+    <string name="encryption_warning">Пароль не сможет восстановить никто, даже мы. Без него файлы в хранилище уже не прочитать. Запишите его в надежном месте.</string>
+    <string name="encryption_password">Пароль</string>
+    <string name="encryption_password_again">Повторите пароль</string>
+    <string name="encryption_show">Показать пароль</string>
+    <string name="encryption_hide">Скрыть пароль</string>
+    <string name="encryption_set">Пароль задан. Чтобы использовать другой, создайте новую пару с пустой папкой в хранилище.</string>
+    <string name="encryption_again">Введите пароль, которым зашифрованы эти файлы.</string>
+    <string name="encryption_names">Шифровать и имена файлов</string>
+    <string name="encryption_names_text">Скрывает имена файлов и папок. Можно выбрать только при создании пары.</string>
+    <string name="encryption_names_fixed">Выбрано при создании пары.</string>
+    <string name="encryption_off_title">Отключить шифрование?</string>
+    <string name="encryption_off_text">Новые файлы будут загружаться в виде, который сервис может прочитать. Уже зашифрованные файлы останутся такими и перестанут распознаваться, поэтому будут загружены заново.</string>
+    <string name="encryption_off">Отключить</string>
+    <string name="encryption_recovery">Сохранить файл восстановления</string>
+    <string name="encryption_recovery_text">Текстовый файл с паролем и пояснением. Храните его в надежном месте, не в этой папке.</string>
+    <string name="encryption_recovery_saved">Файл восстановления сохранен</string>
+    <string name="recovery_name">SyncPipit восстановление %1$s.txt</string>
+    <string name="recovery_file">Файл восстановления SyncPipit\n\nПара папок: %1$s\nАккаунт: %2$s\nПапка в хранилище: %3$s\nИмена файлов зашифрованы: %4$s\nПароль: %5$s\n\nФайлы имеют формат rclone crypt. SyncPipit может читать их с этим паролем, как и rclone на компьютере. Прочитать их сможет и любой, у кого есть этот файл, поэтому берегите его.\n</string>
+
+    <!-- Schedule -->
+    <string name="sched_kind">Расписание</string>
+    <string name="sched_kind_every">Каждые несколько минут или часов</string>
+    <string name="sched_kind_weekly">В определенные дни и время</string>
+    <string name="sched_manual">Только по вашему запуску</string>
+    <string name="sched_interval">Как часто</string>
+    <string name="sched_custom">Другое</string>
+    <string name="sched_custom_title">Как часто</string>
+    <string name="sched_custom_label">Минуты</string>
+    <string name="sched_custom_range">От 5 до 43 200 минут</string>
+    <string name="sched_every_day">каждый день</string>
+    <!-- Days and times: "Mon, Tue at 08:00" -->
+    <string name="sched_days_at">%1$s в %2$s</string>
+    <string name="sched_days">Дни</string>
+    <string name="sched_times">Время</string>
+    <string name="sched_add_time">Добавить время</string>
+    <string name="sched_remove_time">Удалить %1$s</string>
+
+    <!-- Limits and conditions -->
+    <string name="opts_network">Сеть</string>
+    <string name="opts_wifi_only">Только Wi-Fi</string>
+    <string name="opts_any_network">Wi-Fi и мобильный интернет</string>
+    <string name="opts_metered">Разрешить лимитный Wi-Fi</string>
+    <string name="opts_metered_text">Например, точка доступа телефона.</string>
+    <string name="opts_roaming">Разрешить в роуминге</string>
+    <string name="opts_slow">Разрешить медленную мобильную сеть</string>
+    <string name="opts_slow_text">2G и подобные.</string>
+    <string name="opts_allowed_wifi">Только в этих сетях Wi-Fi</string>
+    <string name="opts_allowed_wifi_text">Пусто — любая сеть.</string>
+    <string name="opts_blocked_wifi">Никогда в этих сетях Wi-Fi</string>
+    <string name="opts_blocked_wifi_text">Например, в отеле или на работе.</string>
+    <string name="opts_add_wifi">Добавить сеть</string>
+    <string name="opts_add_current">Добавить %1$s</string>
+    <string name="opts_remove_wifi">Удалить %1$s</string>
+    <string name="opts_wifi_name">Название сети</string>
+    <string name="opts_wifi_name_text">Регистр букв имеет значение.</string>
+    <string name="opts_charging">Только во время зарядки</string>
+    <string name="opts_battery">Уровень заряда</string>
+    <string name="opts_any_battery">Любой</string>
+    <string name="opts_battery_above">Выше %1$s</string>
+    <string name="opts_saver">Пауза в режиме энергосбережения</string>
+    <string name="opts_max_upload">Макс. размер загружаемого файла</string>
+    <string name="opts_max_download">Макс. размер скачиваемого файла</string>
+    <string name="opts_mobile_same">Те же лимиты в мобильной сети</string>
+    <string name="opts_max_upload_mobile">Макс. загрузка через мобильную сеть</string>
+    <string name="opts_max_download_mobile">Макс. скачивание через мобильную сеть</string>
+    <string name="opts_no_limit">Без ограничений</string>
+    <string name="opts_size_label">МБ</string>
+    <string name="opts_size_range">От 1 до 1 000 000 МБ</string>
+
+    <!-- Folder pickers -->
+    <string name="picker_device_title">Папка на устройстве</string>
+    <string name="picker_remote_title">Папка в хранилище</string>
+    <string name="picker_close">Закрыть</string>
+    <string name="picker_storages">Накопители</string>
+    <string name="picker_system">Системный выбор папки</string>
+    <string name="picker_system_text">Для папок других приложений или USB-накопителя, которого нет в списке.</string>
+    <string name="picker_new_folder">Новая папка</string>
+    <string name="picker_folder_name">Имя папки</string>
+    <string name="picker_bad_name">В имени есть недопустимые символы.</string>
+    <string name="picker_empty">Здесь нет папок.</string>
+    <string name="picker_locked">Android не открывает доступ к этой папке</string>
+    <string name="picker_locked_text">Выберите другую папку или вернитесь к накопителям и попробуйте системный выбор.</string>
+    <string name="picker_use">Выбрать «%1$s»</string>
+    <string name="picker_use_account">Использовать весь аккаунт</string>
+
+    <!-- Preview -->
+    <string name="preview_title">Предпросмотр</string>
+    <string name="preview_refresh">Проверить снова</string>
+    <string name="preview_working">Сравнение обеих сторон</string>
+    <string name="preview_working_text">Пока вы смотрите, ничего не меняется. С большими папками это может занять несколько минут.</string>
+    <string name="preview_nothing">Делать нечего</string>
+    <string name="preview_nothing_text">Обе стороны уже совпадают.</string>
+    <string name="preview_up">К загрузке: %1$s</string>
+    <string name="preview_down">К скачиванию: %1$s</string>
+    <!-- A kind of change and how many: "Upload 30" -->
+    <string name="preview_chip">%1$s: %2$s</string>
+    <string name="preview_start">Все верно, начать синхронизацию</string>
+    <string name="preview_not_now">Не сейчас</string>
+    <string name="preview_held_title">Эти удаления приостановлены</string>
+    <string name="preview_delete">Удалить эти файлы</string>
+    <string name="preview_copy_back">Скопировать обратно</string>
+    <string name="preview_later">Решить позже</string>
+    <string name="preview_delete_title">Удалить эти файлы?</string>
+    <string name="preview_delete_text">Там, где удаленные файлы сохраняются, их можно некоторое время восстановить из прежних копий.</string>
+    <string name="plan_held">Отложено</string>
+    <string name="plan_upload">Загрузить</string>
+    <string name="plan_download">Скачать</string>
+    <string name="plan_replace">Заменить</string>
+    <string name="plan_delete_device">Удалить на устройстве</string>
+    <string name="plan_delete_remote">Удалить в хранилище</string>
+    <string name="plan_conflict">Конфликты</string>
+    <string name="plan_move">Переместить</string>
+    <string name="plan_new_folder">Новые папки</string>
+    <string name="plan_skipped">Пропущено</string>
+    <string name="plan_from_device">Будет удален на этом устройстве</string>
+    <string name="plan_from_remote">Будет удален в хранилище</string>
+    <string name="plan_replaces_remote">Заменит файл в хранилище</string>
+    <string name="plan_replaces_device">Заменит файл на этом устройстве</string>
+    <string name="plan_keeps_both">Сохраняются обе версии</string>
+    <string name="plan_asks">Ждет вашего выбора</string>
+    <string name="plan_after_copy">После подтверждения копии</string>
+    <string name="plan_empty_folder">Пустая папка</string>
+    <string name="plan_on_device">На этом устройстве</string>
+    <string name="plan_on_remote">В хранилище</string>
+    <string name="plan_goes_to">Переедет в %1$s</string>
+    <string name="plan_was_at">Был в %1$s</string>
+
+    <!-- Conflicts -->
+    <string name="conflicts_title">Конфликты</string>
+    <string name="conflicts_text">Эти файлы изменены с обеих сторон после прошлой синхронизации. Версия, которую вы не оставите, попадет в корзину, если это позволяют сервис и ваши настройки.</string>
+    <string name="conflicts_none">Конфликтов нет</string>
+    <string name="conflicts_none_text">Когда файл изменится с обеих сторон, здесь можно будет выбрать, какую версию оставить.</string>
+    <string name="conflicts_device">Устройство</string>
+    <string name="conflicts_remote">Хранилище</string>
+    <string name="conflicts_keep_device">С устройства</string>
+    <string name="conflicts_keep_remote">Из хранилища</string>
+    <string name="conflicts_keep_both">Оставить обе</string>
+    <!-- A time of day, for the newer of two versions -->
+    <string name="conflicts_newer">%1$s, новее</string>
+    <string name="conflicts_no_time">Дата неизвестна</string>
+    <string name="conflicts_all">Решить все сразу</string>
+    <string name="conflicts_all_title">Один ответ для всех</string>
+    <string name="bulk_newer">Оставить более новые</string>
+    <string name="bulk_newer_text">Для каждого файла новая версия заменит старую. Если непонятно, какая новее, останутся обе.</string>
+    <string name="bulk_device">Оставить версии с устройства</string>
+    <string name="bulk_device_text">Версии с этого устройства заменят версии в хранилище.</string>
+    <string name="bulk_remote">Оставить версии из хранилища</string>
+    <string name="bulk_remote_text">Версии из хранилища заменят версии на этом устройстве.</string>
+    <string name="bulk_both">Оставить обе</string>
+    <string name="bulk_both_text">Сохраняются обе версии. Версия с устройства получит новое имя.</string>
+
+    <!-- Previous copies -->
+    <string name="trash_title">Прежние копии</string>
+    <string name="trash_none">Прежних копий нет</string>
+    <string name="trash_none_text">Файлы, которые синхронизация удаляет или заменяет, некоторое время хранятся здесь, чтобы их можно было вернуть.</string>
+    <string name="trash_deleted_device">Удален на этом устройстве</string>
+    <string name="trash_deleted_remote">Удален в хранилище</string>
+    <string name="trash_replaced_device">Заменен на этом устройстве</string>
+    <string name="trash_replaced_remote">Заменен в хранилище</string>
+    <!-- How long ago, then the size -->
+    <string name="trash_when_size">%1$s · %2$s</string>
+    <string name="trash_restore">Восстановить %1$s</string>
+    <string name="trash_delete">Удалить %1$s навсегда</string>
+    <string name="trash_restored_one">Восстановлено: %1$s</string>
+    <string name="trash_empty_action">Удалить все</string>
+    <string name="trash_delete_text">Эти копии будут удалены навсегда. Отменить это нельзя.</string>
+    <string name="trash_delete_confirm">Удалить навсегда</string>
+</resources>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Labels of the connection forms in ProviderCatalog.kt. They are looked up by name at run time. -->
+<resources>
+    <!-- Fields -->
+    <string name="field_access_key">访问密钥 ID</string>
+    <string name="field_app_password">应用专用密码</string>
+    <string name="field_apple_id">Apple 账户邮箱</string>
+    <string name="field_application_key">应用密钥</string>
+    <string name="field_bucket">存储桶</string>
+    <string name="field_data_region">数据区域</string>
+    <string name="field_domain">域或工作组</string>
+    <string name="field_drive_id">云端硬盘 ID</string>
+    <string name="field_email">电子邮件</string>
+    <string name="field_endpoint">端点（Endpoint）</string>
+    <string name="field_folder_path">文件夹路径</string>
+    <string name="field_ftp_security">加密方式</string>
+    <string name="field_insecure">允许未加密的 http</string>
+    <string name="field_key_id">密钥 ID</string>
+    <string name="field_key_passphrase">密钥口令</string>
+    <string name="field_login_token">个人登录令牌</string>
+    <string name="field_mailbox_password">邮箱密码</string>
+    <string name="field_microsoft_cloud">Microsoft 云</string>
+    <string name="field_one_time_code">两步验证码</string>
+    <string name="field_password">密码</string>
+    <string name="field_port">端口</string>
+    <string name="field_private_key">私钥</string>
+    <string name="field_private_key_file">私钥文件</string>
+    <string name="field_region">区域</string>
+    <string name="field_secret_key">秘密访问密钥</string>
+    <string name="field_server">服务器名称或 IP 地址</string>
+    <string name="field_server_url">服务器地址</string>
+    <string name="field_service">服务</string>
+    <string name="field_share">共享与文件夹</string>
+    <string name="field_shared_drive">使用共享云端硬盘</string>
+    <string name="field_sign_in_as">登录身份</string>
+    <string name="field_sign_in_with">登录方式</string>
+    <string name="field_site">网站地址或名称</string>
+    <string name="field_smb_encrypt">要求加密</string>
+    <string name="field_start_folder">起始文件夹</string>
+    <string name="field_user">用户名</string>
+
+    <!-- Help below a field -->
+    <string name="help_app_password">请在账号的安全设置中创建。普通密码在这里可能无效。</string>
+    <string name="help_app_password_mailru">Mail.ru 需要可访问邮件、云盘和日历的应用专用密码。请在账号的安全设置中创建。</string>
+    <string name="help_browser_login">浏览器登录会为 SyncPipit 创建应用专用密码，您自己的密码不会交给本应用。</string>
+    <string name="help_bucket">留空可查看所有存储桶。仅限单个存储桶的密钥需填写桶名。</string>
+    <string name="help_cloud_server_url">例如 cloud.example.org</string>
+    <string name="help_domain">除非服务器属于 Windows 域，否则请留空。</string>
+    <string name="help_drive_id_kdrive">在浏览器中打开 kDrive 时，地址栏里 /drive/ 后面的数字。</string>
+    <string name="help_endpoint">例如 s3.example.com，不含存储桶名称。</string>
+    <string name="help_ftp_port">留空使用默认端口：21，隐式 TLS 为 990。</string>
+    <string name="help_ftp_security">不使用 TLS 时，密码和文件以明文在网络中传输，途中任何人都能读取。请仅在您信任的网络上使用普通 FTP。</string>
+    <string name="help_ftp_user">留空则匿名登录。</string>
+    <string name="help_insecure">您的密码和文件将以明文在网络中传输。仅用于可信网络中的服务器。</string>
+    <string name="help_key_id_b2">请使用应用密钥的 ID。主密钥也可以，但会授予全部访问权限。</string>
+    <string name="help_key_passphrase">若密钥没有口令请留空。</string>
+    <string name="help_login_token_jottacloud">在 jottacloud.com 的 Settings、Security 中创建。只能使用一次。</string>
+    <string name="help_mailbox_password">仅适用于双密码模式的账号。</string>
+    <string name="help_one_time_code">仅在开启两步验证时需要。请输入最新的验证码。</string>
+    <string name="help_password_icloud">您的普通 Apple 密码，而非应用专用密码。随后 Apple 会向您的设备发送验证码。大约每月需要重新登录一次。</string>
+    <string name="help_pcloud_region">登录时自动识别。仅在登录失败时更改。</string>
+    <string name="help_private_key">OpenSSH 或 PEM 格式。密钥在本设备上加密存储。</string>
+    <string name="help_region">例如 eu-central-1。若该服务没有区域请留空。</string>
+    <string name="help_share">例如 photos 或 media/photos。留空可查看所有共享。</string>
+    <string name="help_shared_drive">连接组织中的某个共享云端硬盘，而不是“我的云端硬盘”。</string>
+    <string name="help_site">例如 https://example.sharepoint.com/sites/team，或网站名称的一部分。留空表示主网站。</string>
+    <string name="help_smb_encrypt">服务器不加密连接时拒绝同步。需要 SMB 3 且服务器已开启加密。</string>
+    <string name="help_smb_server">例如 192.168.1.20 或 nas.local。需要 SMB 2 或更高版本。</string>
+    <string name="help_start_folder">留空表示主目录。以 / 开头表示从根目录起的路径。</string>
+    <string name="help_webdav_url">完整的 WebDAV 地址，例如 https://example.org/dav</string>
+    <string name="help_zoho_region">您在浏览器中访问 Zoho 所用网址的后缀。</string>
+
+    <!-- Choices -->
+    <string name="choice_automatic">自动</string>
+    <string name="choice_browser">浏览器</string>
+    <string name="choice_ftp_plain">无（普通 FTP）</string>
+    <string name="choice_ftps_explicit">显式 TLS</string>
+    <string name="choice_ftps_implicit">隐式 TLS</string>
+    <string name="choice_guest">访客</string>
+    <string name="choice_home_folder">主目录</string>
+    <string name="choice_key_file">私钥文件</string>
+    <string name="choice_key_text">私钥文本</string>
+    <string name="choice_microsoft_us_government">美国政府版</string>
+    <string name="choice_other">其他</string>
+    <string name="choice_password">密码</string>
+    <string name="choice_region_australia">澳大利亚</string>
+    <string name="choice_region_china">中国</string>
+    <string name="choice_region_eu">欧洲</string>
+    <string name="choice_region_global">全球</string>
+    <string name="choice_region_india">印度</string>
+    <string name="choice_region_japan">日本</string>
+    <string name="choice_region_us">美国</string>
+    <string name="choice_registered_user">注册用户</string>
+    <string name="choice_root_folder">服务器根目录</string>
+    <string name="choice_user_and_app_password">用户名和应用专用密码</string>
+</resources>
