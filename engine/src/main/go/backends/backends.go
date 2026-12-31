@@ -1,7 +1,7 @@
-package main
+// Package backends links in only the storage services SyncPipit offers in its UI.
+// Importing backend/all would add tens of megabytes of SDKs that no phone user needs.
+package backends
 
-// Only the storage services SyncPipit offers in its UI are linked in. Importing
-// backend/all would add tens of megabytes of SDKs that no phone user needs.
 import (
 	_ "github.com/rclone/rclone/backend/alias"
 	_ "github.com/rclone/rclone/backend/b2"

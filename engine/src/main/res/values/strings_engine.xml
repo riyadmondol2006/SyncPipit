@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the connection steps and of the page the browser shows after a sign-in. -->
+<resources>
+    <string name="engine_code_needed">Enter the two-factor code of your account.</string>
+    <string name="engine_code_apple">Enter the code shown on your Apple devices, or type sms to get a text message.</string>
+    <string name="engine_code_sms">Enter the code from the text message.</string>
+    <string name="engine_choose_library">Choose a library</string>
+    <string name="engine_choose_site">Choose a site</string>
+    <string name="engine_choose_shared_drive">Choose a shared drive</string>
+    <string name="engine_choose_team">Choose a team</string>
+    <string name="engine_choose_workspace">Choose a workspace</string>
+    <string name="engine_choose_phone">Send the code to</string>
+    <string name="engine_choose_other">Choose an option</string>
+    <string name="engine_no_browser_login">This server offers no browser sign-in. Sign in with user name and app password instead.</string>
+    <string name="engine_page_done_title">You are signed in</string>
+    <string name="engine_page_done_text">You can return to SyncPipit. This tab can be closed.</string>
+    <string name="engine_page_done_button">Return to SyncPipit</string>
+    <string name="engine_page_failed_title">Sign-in did not work</string>
+    <string name="engine_page_failed_text">Return to SyncPipit and try again.</string>
+</resources>
