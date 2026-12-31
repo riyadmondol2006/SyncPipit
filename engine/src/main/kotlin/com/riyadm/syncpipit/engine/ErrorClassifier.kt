@@ -33,6 +33,7 @@ internal object ErrorClassifier {
         "looking for beginning of value|unexpected end of json" to ErrorKind.SERVER_ERROR, // a web page instead of data
         "changed during the transfer|source file is being updated|removed while it was being listed|local file: object not found" to ErrorKind.FILE_CHANGED,
         "host key mismatch|no key is pinned|knownhosts:|common algorithm for host key" to ErrorKind.HOST_KEY,
+        "failed to parse private key|decryption password incorrect" to ErrorKind.SIGN_IN_EXPIRED, // may mention x509 as well
         "x509|certpath|trust anchor|sslhandshake|sslpeerunverified|failed to verify certificate|does not offer tls|first record does not look like a tls|tls: (handshake|protocol|internal|unsupported|no )|server gave http response to https" to ErrorKind.CERTIFICATE,
         "corrupted on transfer|verification failed|(hashes|sizes) differ|content_hash_mismatch|bad digest|baddigest" to ErrorKind.VERIFY_FAILED,
 
@@ -44,7 +45,7 @@ internal object ErrorClassifier {
         "invalid_grant|couldn't fetch token|empty token|token (has |is )?expired|expired_?(access|auth)_?token|invalid_?(access|auth)_?token|invalid_client|unauthorized_client|invalidauthenticationtoken|refresh token|" +
             "unable to authenticate|logon is invalid|password has expired|automatically locked|login (incorrect|failed|authentication failed)|not logged in|\\b530\\b|" +
             "couldn't login|user session|multi-factor|2fa code|didn't find section in config file|invalidaccesskeyid|signaturedoesnotmatch|bad_auth_token|(incorrect|wrong|invalid) (username|user name|password|credentials|email)|" +
-            "failed to parse private key|decryption password incorrect|unauthorized|unauthenticated|${status("401")}" to ErrorKind.SIGN_IN_EXPIRED,
+            "unauthorized|unauthenticated|${status("401")}" to ErrorKind.SIGN_IN_EXPIRED,
 
         "file.?(is )?too.?(large|big)|entity ?too ?large|maximum (allowed )?(file )?size|too_large|${status("413")}" to ErrorKind.FILE_TOO_LARGE,
         "name(s)? (is |are )?too long|keytoolong|object name is invalid|invalid.?(file)?.?name|name_?invalid|malformed_path|disallowed_name|illegal character" to ErrorKind.INVALID_NAME,

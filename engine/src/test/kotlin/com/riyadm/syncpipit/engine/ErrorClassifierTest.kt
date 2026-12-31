@@ -28,6 +28,7 @@ class ErrorClassifierTest {
         // Sign-in
         SIGN_IN_EXPIRED to "couldn't fetch token: invalid_grant: maybe token expired? - try refreshing with \"rclone config reconnect acc_1:\"",
         SIGN_IN_EXPIRED to "couldn't list files: 401 Unauthorized: \"Cannot authenticate over ajax calls\"",
+        SIGN_IN_EXPIRED to "failed to parse private key file: x509: decryption password incorrect",
         SIGN_IN_EXPIRED to "InvalidAuthenticationToken: Lifetime validation failed, the token is expired.",
         SIGN_IN_EXPIRED to "expired_access_token/..",
         SIGN_IN_EXPIRED to "googleapi: Error 401: Invalid Credentials, authError",
