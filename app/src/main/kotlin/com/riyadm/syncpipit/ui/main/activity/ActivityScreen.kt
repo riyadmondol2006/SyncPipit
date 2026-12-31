@@ -81,6 +81,7 @@ import com.riyadm.syncpipit.ui.components.LocalMessages
 import com.riyadm.syncpipit.ui.components.MessageHost
 import com.riyadm.syncpipit.ui.components.ScreenPadding
 import com.riyadm.syncpipit.ui.components.StatusPill
+import com.riyadm.syncpipit.ui.components.besideBars
 import com.riyadm.syncpipit.ui.components.pipitItem
 import com.riyadm.syncpipit.ui.components.rememberFormats
 import com.riyadm.syncpipit.ui.components.rememberNow
@@ -306,7 +307,7 @@ private fun Events(
     LazyColumn(
         state = list,
         // Below the bar, not behind it, so the day headings have something to stick to.
-        modifier = Modifier.fillMaxSize().padding(top = insets.calculateTopPadding()),
+        modifier = Modifier.fillMaxSize().besideBars(insets).padding(top = insets.calculateTopPadding()),
         contentPadding = PaddingValues(bottom = insets.calculateBottomPadding() + 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {

@@ -37,7 +37,7 @@ import java.time.format.TextStyle
 import java.time.temporal.WeekFields
 import java.util.Locale
 
-private val Intervals = listOf(15, 30, 60, 120, 240, 360, 720, 1440)
+private val Intervals = listOf(5, 15, 30, 60, 120, 240, 360, 720, 1440)
 private const val DAY = 24 * 60
 
 @Composable

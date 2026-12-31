@@ -65,6 +65,8 @@ import com.riyadm.syncpipit.ui.components.pipitItem
 import com.riyadm.syncpipit.ui.lock.LockGate
 import com.riyadm.syncpipit.ui.settings.FootNote
 import com.riyadm.syncpipit.ui.theme.SyncPipitTheme
+import com.riyadm.syncpipit.ui.theme.isDark
+import com.riyadm.syncpipit.ui.theme.showBars
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
@@ -90,6 +92,8 @@ class ShareActivity : AppCompatActivity() {
         setContent {
             val settings by container.settings.settings.collectAsStateWithLifecycle(null)
             val current = settings ?: return@setContent
+            val dark = isDark(current.theme)
+            LaunchedEffect(dark) { showBars(dark) }
             SyncPipitTheme(current.theme, current.dynamicColor) {
                 CompositionLocalProvider(LocalApp provides container) {
                     LockGate { ShareScreen(items.size.coerceAtLeast(1), model, ::finish) { model.copy(applicationContext, items, sharedText(intent), it) } }

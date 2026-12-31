@@ -303,8 +303,16 @@ fun PasswordField(
     var visible by rememberSaveable { mutableStateOf(false) }
     val state = remember { TextFieldState(value) }
     val change by rememberUpdatedState(onChange)
-    LaunchedEffect(value) { if (state.text.toString() != value) state.setTextAndPlaceCursorAtEnd(value) }
-    LaunchedEffect(state) { snapshotFlow { state.text.toString() }.drop(1).collect { change(it) } }
+    val current by rememberUpdatedState(value)
+    // From the first key on the field is ahead of [value]; writing that back would swallow what was typed meanwhile.
+    var typed by remember { mutableStateOf(false) }
+    LaunchedEffect(value) { if (!typed && state.text.toString() != value) state.setTextAndPlaceCursorAtEnd(value) }
+    LaunchedEffect(state) {
+        snapshotFlow { state.text.toString() }.drop(1).collect {
+            if (it != current) typed = true
+            change(it)
+        }
+    }
     OutlinedSecureTextField(
         state,
         modifier.fillMaxWidth(),

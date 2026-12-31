@@ -46,7 +46,7 @@
     <!-- What went wrong -->
     <string name="err_no_network">There is no internet connection.</string>
     <string name="err_host_not_found">The server could not be found.</string>
-    <string name="err_timeout">The server took too long to answer.</string>
+    <string name="err_timeout">The server does not answer.</string>
     <string name="err_sign_in_expired">The sign-in has expired.</string>
     <string name="err_access_denied">Access was denied.</string>
     <string name="err_quota_full">The remote storage is full.</string>
@@ -60,10 +60,12 @@
     <string name="err_invalid_name">The other side does not accept this file name.</string>
     <string name="err_certificate">The server\'s certificate is not trusted.</string>
     <string name="err_host_key">The server\'s identity has changed.</string>
+    <string name="err_not_encrypted">The server does not encrypt the connection.</string>
     <string name="err_verify_failed">The copy did not match the original.</string>
     <string name="err_storage_permission">SyncPipit may not read your files.</string>
     <string name="err_server_error">The server reported a problem.</string>
     <string name="err_cancelled">Sync was stopped.</string>
+    <string name="err_times_not_kept">Downloaded files show the time of the download.</string>
     <string name="err_unknown">Something unexpected went wrong.</string>
 
     <!-- What to do about it -->
@@ -83,10 +85,12 @@
     <string name="fix_invalid_name">Rename the file, or leave it out with a pattern in the folder pair.</string>
     <string name="fix_certificate">If you did not expect this, do not continue. Otherwise reconnect the account and check the certificate.</string>
     <string name="fix_host_key">If the server was not reinstalled, someone may be intercepting the connection. Reconnect the account to check.</string>
+    <string name="fix_not_encrypted">Switch on encryption at the server, or stop requiring it in the account.</string>
     <string name="fix_verify_failed">The damaged copy was thrown away. Sync tries again.</string>
     <string name="fix_storage_permission">Allow file access so sync can continue.</string>
     <string name="fix_server_error">This is usually temporary. Sync tries again later.</string>
     <string name="fix_cancelled">Files that were already copied stay where they are. The next sync picks up the rest.</string>
+    <string name="fix_times_not_kept">Android does not let apps set the date of a file on this storage. Sync remembers the original date, so nothing is copied twice.</string>
     <string name="fix_unknown">Try again. If it keeps happening, the details below help to find the cause.</string>
     <string name="fix_open_account">Open account</string>
     <string name="fix_open_pair">Open folder pair</string>
@@ -453,7 +457,7 @@
     <string name="find_no_account">Choose an account.</string>
     <string name="find_no_remote_folder">Choose a remote folder.</string>
     <string name="find_same_pair">%1$s already syncs these two folders. Change one of them.</string>
-    <string name="find_read_only">SyncPipit cannot write to this device folder. Choose another folder or a method that only uploads.</string>
+    <string name="find_read_only">SyncPipit cannot write to this device folder. If it is on a memory card, choose it again with \u201cUse the system picker\u201d. Otherwise take another folder, or a method that only uploads.</string>
     <string name="find_mirror_device">%1$s downloads into the same device folder. The mirror would delete those files again. Use separate folders.</string>
     <string name="find_mirror_remote">%1$s uploads into the same remote folder. The mirror would delete those files again. Use separate folders.</string>
     <string name="find_password_different">The two passwords are not the same.</string>

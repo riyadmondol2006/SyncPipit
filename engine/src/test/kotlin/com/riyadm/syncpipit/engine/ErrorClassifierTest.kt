@@ -15,8 +15,8 @@ class ErrorClassifierTest {
         HOST_NOT_FOUND to "java.net.UnknownHostException: Unable to resolve host \"cloud.example.org\": No address associated with hostname",
         NO_NETWORK to "Get \"https://www.googleapis.com/drive/v3/about\": dial tcp 142.250.1.95:443: connect: network is unreachable",
         NO_NETWORK to "couldn't connect SMB: dial tcp 192.168.1.20:445: connect: operation not permitted",
-        SERVER_ERROR to "couldn't connect SSH: dial tcp 10.0.2.2:22: connect: connection refused",
-        SERVER_ERROR to "java.net.ConnectException: Failed to connect to /10.0.2.2:8080",
+        TIMEOUT to "couldn't connect SSH: dial tcp 10.0.2.2:22: connect: connection refused",
+        TIMEOUT to "java.net.ConnectException: Failed to connect to /10.0.2.2:8080",
         SERVER_ERROR to "read tcp 10.0.0.5:51234->10.0.0.1:445: read: connection reset by peer",
         SERVER_ERROR to "unexpected EOF",
         TIMEOUT to "couldn't connect SSH: dial tcp 10.0.0.9:22: i/o timeout",
@@ -28,6 +28,7 @@ class ErrorClassifierTest {
         // Sign-in
         SIGN_IN_EXPIRED to "couldn't fetch token: invalid_grant: maybe token expired? - try refreshing with \"rclone config reconnect acc_1:\"",
         SIGN_IN_EXPIRED to "couldn't list files: 401 Unauthorized: \"Cannot authenticate over ajax calls\"",
+        SIGN_IN_EXPIRED to "failed to parse private key file: x509: decryption password incorrect",
         SIGN_IN_EXPIRED to "InvalidAuthenticationToken: Lifetime validation failed, the token is expired.",
         SIGN_IN_EXPIRED to "expired_access_token/..",
         SIGN_IN_EXPIRED to "googleapi: Error 401: Invalid Credentials, authError",

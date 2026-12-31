@@ -41,6 +41,7 @@ import androidx.compose.ui.unit.dp
 import com.riyadm.syncpipit.R
 import com.riyadm.syncpipit.ui.components.MessageHost
 import com.riyadm.syncpipit.ui.components.ScreenPadding
+import com.riyadm.syncpipit.ui.components.besideBars
 import com.riyadm.syncpipit.ui.components.pipitItem
 
 /**
@@ -73,7 +74,7 @@ fun SplitScreen(
         snackbarHost = { MessageHost() },
         contentWindowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal + WindowInsetsSides.Bottom),
     ) { insets ->
-        BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        BoxWithConstraints(Modifier.fillMaxSize().besideBars(insets), contentAlignment = Alignment.TopCenter) {
             val top = insets.calculateTopPadding() + 4.dp
             val bottom = insets.calculateBottomPadding() + 24.dp
             if (maxWidth < 760.dp) {

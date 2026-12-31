@@ -63,9 +63,10 @@ val OverviewState.label: Int
 fun AppContainer.overview(): Flow<Overview> {
     // Progress changes several times a second; only what the surfaces show may pass.
     val running = sync.state.map { it.copy(filesDone = 0, filesTotal = 0, bytesDone = 0, bytesTotal = 0, bytesPerSecond = 0, transfers = emptyList()) }
-    val history = combine(activity.lastRunPerPair(), activity.lastSuccessPerPair(), ::Pair)
-    return combine(running.distinctUntilChanged(), pairs.pairs, accounts.accounts, history, settings.settings.map { it.autosync }) { state, pairs, accounts, (runs, successes), autosync ->
-        overviewOf(state, pairs, accounts, runs, successes, autosync)
+    val conflicted = conflicts.conflicts.map { all -> all.mapTo(HashSet()) { it.pairId } }.distinctUntilChanged()
+    val history = combine(activity.lastRunPerPair(), activity.lastSuccessPerPair(), conflicted, ::Triple)
+    return combine(running.distinctUntilChanged(), pairs.pairs, accounts.accounts, history, settings.settings.map { it.autosync }) { state, pairs, accounts, (runs, successes, conflicted), autosync ->
+        overviewOf(state, pairs, accounts, runs, successes, autosync, conflicted)
     }.distinctUntilChanged()
 }
 
@@ -76,6 +77,8 @@ fun overviewOf(
     lastRuns: Map<String, SyncRun>,
     lastSuccess: Map<String, Long>,
     autosync: Boolean,
+    /** Pairs with files that changed on both sides and wait for the user's choice. */
+    conflicted: Set<String> = emptySet(),
 ): Overview {
     val signedOut = accounts.filter { it.status == AccountStatus.SIGN_IN_REQUIRED }.map { it.id }.toSet()
     val lines = pairs.sortedBy { it.position }.map { pair ->
@@ -85,6 +88,7 @@ fun overviewOf(
             !pair.enabled -> OverviewState.PAUSED
             pair.accountId in signedOut -> OverviewState.SIGN_IN
             lastRuns[pair.id]?.result.let { it == RunResult.FAILED || it == RunResult.PARTIAL } -> OverviewState.FAILED
+            pair.id in conflicted -> OverviewState.HELD
             lastSuccess[pair.id] == null -> OverviewState.WAITING_FIRST_RUN
             else -> OverviewState.OK
         }

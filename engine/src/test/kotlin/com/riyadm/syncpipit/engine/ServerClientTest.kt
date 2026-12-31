@@ -90,7 +90,7 @@ class ServerClientTest {
             client.vendor(server.url("/"))
             throw AssertionError("answered")
         } catch (e: SyncException) {
-            assertEquals(ErrorKind.SERVER_ERROR, e.error.kind)
+            assertEquals(ErrorKind.TIMEOUT, e.error.kind)
         }
     }
 }

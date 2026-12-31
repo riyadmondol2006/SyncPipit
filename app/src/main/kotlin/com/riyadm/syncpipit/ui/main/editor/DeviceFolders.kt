@@ -56,10 +56,13 @@ class DeviceFolders(private val context: Context) {
         }
     }
 
-    /** Keeps access to a folder from the system picker, or returns its plain path when the app can already reach it that way. */
+    /**
+     * Keeps access to a folder from the system picker, or returns its plain path when that already allows everything. Before
+     * Android 11 a memory card can only be read by path; the picker is the one way to write to it.
+     */
     suspend fun adopt(tree: Uri): String = withContext(Dispatchers.IO) {
         val plain = File(deviceKey(tree.toString()))
-        if (plain.path.startsWith("/storage/") && plain.canRead() && plain.listFiles() != null) return@withContext plain.path
+        if (plain.path.startsWith("/storage/") && plain.canRead() && plain.canWrite() && plain.listFiles() != null) return@withContext plain.path
         val both = Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION
         try {
             context.contentResolver.takePersistableUriPermission(tree, both)

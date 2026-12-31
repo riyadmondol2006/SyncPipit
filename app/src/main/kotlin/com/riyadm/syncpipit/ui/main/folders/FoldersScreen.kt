@@ -116,6 +116,14 @@ fun FoldersScreen(nav: Navigator) {
                     ReorderableItem(reorder, key = pair.id) { dragging ->
                         val up = stringResource(R.string.pair_move_up)
                         val down = stringResource(R.string.pair_move_down)
+                        // Dragging is not possible with TalkBack or a keyboard. The order must not be read inside the semantics
+                        // block: it can change after the card has left the screen, and Compose then crashes on it.
+                        val ids = order.map { it.pair.id }
+                        val at = ids.indexOf(pair.id)
+                        val moves = listOfNotNull(
+                            if (at > 0) CustomAccessibilityAction(up) { store(ids.moved(at, at - 1)); true } else null,
+                            if (at in 0 until ids.lastIndex) CustomAccessibilityAction(down) { store(ids.moved(at, at + 1)); true } else null,
+                        )
                         PairCard(
                             facts = facts,
                             status = facts.status(sync),
@@ -128,15 +136,7 @@ fun FoldersScreen(nav: Navigator) {
                                 if (beside && nav.current is Route.PairDetail) nav.replaceTop(detail) else nav.open(detail)
                             },
                             onEnable = { on -> protect { messages?.launch { app.setPairEnabled(pair.id, on) } } },
-                            modifier = Modifier.pipitItem().semantics {
-                                // Dragging is not possible with TalkBack or a keyboard.
-                                val ids = order.map { it.pair.id }
-                                val at = ids.indexOf(pair.id)
-                                customActions = listOfNotNull(
-                                    if (at > 0) CustomAccessibilityAction(up) { store(ids.moved(at, at - 1)); true } else null,
-                                    if (at in 0 until ids.lastIndex) CustomAccessibilityAction(down) { store(ids.moved(at, at + 1)); true } else null,
-                                )
-                            },
+                            modifier = Modifier.pipitItem().semantics { customActions = moves },
                         ) {
                             if (pairs.size > 1) {
                                 IconButton(

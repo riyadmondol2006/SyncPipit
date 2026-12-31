@@ -135,6 +135,7 @@
     <string name="failed_denied">The server refused the sign-in. Check user name and password. Some services need an app password when two-factor sign-in is on.</string>
     <string name="failed_denied_oauth">Access was not allowed. Sign in again and confirm every permission the page asks for.</string>
     <string name="failed_certificate">The server\u2019s certificate was not accepted, so nothing was sent.</string>
+    <string name="failed_not_encrypted">The server does not encrypt the connection. Switch on encryption at the server, or do not require it under Advanced.</string>
     <string name="failed_host_key">The server\u2019s identity was not accepted, so nothing was sent.</string>
     <string name="failed_rate_limited">%1$s is turning requests away because there were too many. Wait a few minutes. Your own client ID avoids this.</string>
     <string name="failed_folder">The sign-in worked, but the folder or share does not exist. Check its name.</string>

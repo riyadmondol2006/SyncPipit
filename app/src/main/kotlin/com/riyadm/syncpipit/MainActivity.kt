@@ -3,10 +3,8 @@ package com.riyadm.syncpipit
 import android.app.UiModeManager
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -18,9 +16,11 @@ import com.riyadm.syncpipit.core.model.ThemeMode
 import com.riyadm.syncpipit.nav.AppNav
 import com.riyadm.syncpipit.nav.Route
 import com.riyadm.syncpipit.nav.requestedRoute
+import com.riyadm.syncpipit.sync.service.SyncNotifications
 import com.riyadm.syncpipit.ui.lock.LockGate
 import com.riyadm.syncpipit.ui.theme.SyncPipitTheme
 import com.riyadm.syncpipit.ui.theme.isDark
+import com.riyadm.syncpipit.ui.theme.showBars
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.serialization.json.Json
 
@@ -45,8 +45,7 @@ class MainActivity : AppCompatActivity() {
             val settings = loaded ?: return@setContent
             val dark = isDark(settings.theme)
             LaunchedEffect(dark) {
-                val bars = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-                enableEdgeToEdge(bars, bars)
+                showBars(dark)
                 ready = true
             }
             LaunchedEffect(settings.theme) { applyNightMode(settings.theme) }
@@ -88,6 +87,8 @@ class MainActivity : AppCompatActivity() {
             .setAction(Intent.ACTION_VIEW)
             .putExtra(EXTRA_ROUTE, Json.encodeToString(Route.serializer(), route))
 
-        private fun routeIn(intent: Intent, app: AppContainer) = requestedRoute(intent.getStringExtra(EXTRA_ROUTE), app.connector.providers.map { it.id })
+        /** Notifications about a sync only name its pair. */
+        private fun routeIn(intent: Intent, app: AppContainer): Route? =
+            requestedRoute(intent.getStringExtra(EXTRA_ROUTE), app.connector.providers.map { it.id }) ?: intent.getStringExtra(SyncNotifications.EXTRA_PAIR_ID)?.let(Route::PairDetail)
     }
 }

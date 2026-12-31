@@ -307,7 +307,7 @@ private class PairRun(
         // The downloads went on, but the pair is not in sync until there is room again, and the user has to hear why.
         val problem = stoppedBy ?: SyncError(ErrorKind.QUOTA_FULL).takeIf { remoteFull.get() }
         if (problem == null && !fs.keepsTimes && recorder.run.downloaded > 0 && attended) {
-            recorder.note(EventType.WARNING, error = SyncError(ErrorKind.UNKNOWN, "This storage does not keep modification times, so downloaded files show the time of the download"))
+            recorder.note(EventType.INFO, error = SyncError(ErrorKind.TIMES_NOT_KEPT))
         }
         val cancelled = problem?.kind == ErrorKind.CANCELLED
         val result = when {

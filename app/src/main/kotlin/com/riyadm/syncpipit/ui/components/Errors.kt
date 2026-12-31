@@ -24,10 +24,12 @@ val ErrorKind.sentence: Int
         ErrorKind.INVALID_NAME -> R.string.err_invalid_name
         ErrorKind.CERTIFICATE -> R.string.err_certificate
         ErrorKind.HOST_KEY -> R.string.err_host_key
+        ErrorKind.NOT_ENCRYPTED -> R.string.err_not_encrypted
         ErrorKind.VERIFY_FAILED -> R.string.err_verify_failed
         ErrorKind.STORAGE_PERMISSION -> R.string.err_storage_permission
         ErrorKind.SERVER_ERROR -> R.string.err_server_error
         ErrorKind.CANCELLED -> R.string.err_cancelled
+        ErrorKind.TIMES_NOT_KEPT -> R.string.err_times_not_kept
         ErrorKind.UNKNOWN -> R.string.err_unknown
     }
 
@@ -51,9 +53,11 @@ val ErrorKind.advice: Int
         ErrorKind.INVALID_NAME -> R.string.fix_invalid_name
         ErrorKind.CERTIFICATE -> R.string.fix_certificate
         ErrorKind.HOST_KEY -> R.string.fix_host_key
+        ErrorKind.NOT_ENCRYPTED -> R.string.fix_not_encrypted
         ErrorKind.VERIFY_FAILED -> R.string.fix_verify_failed
         ErrorKind.STORAGE_PERMISSION -> R.string.fix_storage_permission
         ErrorKind.SERVER_ERROR -> R.string.fix_server_error
         ErrorKind.CANCELLED -> R.string.fix_cancelled
+        ErrorKind.TIMES_NOT_KEPT -> R.string.fix_times_not_kept
         ErrorKind.UNKNOWN -> R.string.fix_unknown
     }
