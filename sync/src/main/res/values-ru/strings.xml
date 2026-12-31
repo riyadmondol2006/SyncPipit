@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sync_channel_syncing">Синхронизация</string>
+    <string name="sync_channel_syncing_about">Ход копирования файлов</string>
+    <string name="sync_channel_watching">Наблюдение за папками</string>
+    <string name="sync_channel_watching_about">Показывается, пока приложение следит за появлением новых файлов или ждет Wi-Fi или зарядки. Этот тип уведомлений можно отключить.</string>
+    <string name="sync_channel_results">Результаты</string>
+    <string name="sync_channel_results_about">Что изменила завершенная синхронизация</string>
+    <string name="sync_channel_problems">Проблемы</string>
+    <string name="sync_channel_problems_about">Неудачные синхронизации, конфликты и удаления, ждущие вашего решения</string>
+    <string name="sync_channel_updates">Обновления</string>
+    <string name="sync_channel_updates_about">Новые версии SyncPipit</string>
+
+    <string name="sync_syncing">Синхронизация</string>
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_syncing_pair">Синхронизация: %1$s</string>
+    <string name="sync_phase_starting">Подготовка</string>
+    <string name="sync_phase_waking">Пробуждение сервера</string>
+    <string name="sync_phase_looking">Поиск изменений</string>
+    <string name="sync_phase_stopping">Остановка</string>
+    <string name="sync_action_stop">Остановить</string>
+
+    <string name="sync_watching_text">Новые файлы загружаются сразу после сохранения</string>
+    <string name="sync_waiting_title">Синхронизация ожидает</string>
+    <string name="sync_waiting_text">Начнется, когда будут выполнены условия по сети и заряду</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_held_title">%1$s: нужно ваше решение</string>
+    <string name="sync_held_empty">Одна из сторон внезапно оказалась пустой. Ничего не удалено. Проверьте обе папки, прежде чем синхронизация продолжится.</string>
+    <string name="sync_held_review">Первая синхронизация удалила бы или заменила имеющиеся сейчас файлы. Проверьте список, прежде чем она продолжится.</string>
+    <string name="sync_conflicts_text">В паре «%1$s». Ни одна версия не потеряна. Откройте приложение, чтобы их увидеть.</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_done_title">%1$s: синхронизация завершена</string>
+
+    <!-- %1$s: name of a folder pair -->
+    <string name="sync_failed_title">%1$s: не удалось синхронизировать</string>
+    <string name="sync_stale_title">%1$s: давно не было синхронизации</string>
+
+    <string name="sync_error_no_network">Не было подключения к сети. Следующая синхронизация повторит попытку.</string>
+    <string name="sync_error_unreachable">Сервер не ответил. Проверьте, что он включен и доступен из этой сети.</string>
+    <string name="sync_error_sign_in">Срок входа истек. Подключите аккаунт заново, чтобы продолжить синхронизацию.</string>
+    <string name="sync_error_denied">Доступ отклонен. Проверьте права на папку и аккаунт.</string>
+    <string name="sync_error_quota">Хранилище аккаунта заполнено. Освободите там место или смените тариф и синхронизируйте снова.</string>
+    <string name="sync_error_device_full">Память устройства почти заполнена. Освободите место и синхронизируйте снова.</string>
+    <string name="sync_error_rate">Сервис попросил сделать паузу. Следующая синхронизация повторит попытку.</string>
+    <string name="sync_error_local_missing">Папка на устройстве не найдена. Если она на SD-карте или USB-накопителе, подключите его снова. Ничего не удалено.</string>
+    <string name="sync_error_remote_missing">Папка в хранилище не найдена. Создайте ее заново или выберите другую. Ничего не удалено.</string>
+    <string name="sync_error_not_writable">Нет доступа на запись в папку на устройстве.</string>
+    <string name="sync_error_permission">SyncPipit не может читать ваши файлы. Разрешите доступ ко всем файлам в настройках.</string>
+    <string name="sync_error_identity">Не удалось подтвердить идентификатор сервера, или он изменился. Подключите аккаунт заново, чтобы проверить.</string>
+    <string name="sync_error_server">Сервер сообщил об ошибке. Следующая синхронизация повторит попытку.</string>
+    <string name="sync_error_other">Откройте приложение, чтобы узнать, что произошло.</string>
+    <plurals name="sync_progress">
+        <item quantity="one">%1$d из %2$d файла</item>
+        <item quantity="few">%1$d из %2$d файлов</item>
+        <item quantity="many">%1$d из %2$d файлов</item>
+        <item quantity="other">%1$d из %2$d файла</item>
+    </plurals>
+    <plurals name="sync_progress_speed">
+        <item quantity="one">%1$d из %2$d файла, %3$s в секунду</item>
+        <item quantity="few">%1$d из %2$d файлов, %3$s в секунду</item>
+        <item quantity="many">%1$d из %2$d файлов, %3$s в секунду</item>
+        <item quantity="other">%1$d из %2$d файла, %3$s в секунду</item>
+    </plurals>
+    <plurals name="sync_waiting_pairs">
+        <item quantity="one">Еще %1$d в очереди</item>
+        <item quantity="few">Еще %1$d в очереди</item>
+        <item quantity="many">Еще %1$d в очереди</item>
+        <item quantity="other">Еще %1$d в очереди</item>
+    </plurals>
+    <plurals name="sync_watching_folders">
+        <item quantity="one">Наблюдение за %1$d папкой</item>
+        <item quantity="few">Наблюдение за %1$d папками</item>
+        <item quantity="many">Наблюдение за %1$d папками</item>
+        <item quantity="other">Наблюдение за %1$d папками</item>
+    </plurals>
+    <plurals name="sync_held_deletes">
+        <item quantity="one">Синхронизация удалила бы %1$d файл. Ничего не удалено. Проверьте список, прежде чем она продолжится.</item>
+        <item quantity="few">Синхронизация удалила бы %1$d файла. Ничего не удалено. Проверьте список, прежде чем она продолжится.</item>
+        <item quantity="many">Синхронизация удалила бы %1$d файлов. Ничего не удалено. Проверьте список, прежде чем она продолжится.</item>
+        <item quantity="other">Синхронизация удалила бы %1$d файла. Ничего не удалено. Проверьте список, прежде чем она продолжится.</item>
+    </plurals>
+    <plurals name="sync_conflicts_title">
+        <item quantity="one">%1$d файл изменен с обеих сторон</item>
+        <item quantity="few">%1$d файла изменены с обеих сторон</item>
+        <item quantity="many">%1$d файлов изменены с обеих сторон</item>
+        <item quantity="other">%1$d файла изменены с обеих сторон</item>
+    </plurals>
+    <plurals name="sync_uploaded">
+        <item quantity="one">Загружен %1$d файл</item>
+        <item quantity="few">Загружено %1$d файла</item>
+        <item quantity="many">Загружено %1$d файлов</item>
+        <item quantity="other">Загружено %1$d файла</item>
+    </plurals>
+    <plurals name="sync_downloaded">
+        <item quantity="one">Скачан %1$d файл</item>
+        <item quantity="few">Скачано %1$d файла</item>
+        <item quantity="many">Скачано %1$d файлов</item>
+        <item quantity="other">Скачано %1$d файла</item>
+    </plurals>
+    <plurals name="sync_deleted">
+        <item quantity="one">Удален %1$d файл</item>
+        <item quantity="few">Удалено %1$d файла</item>
+        <item quantity="many">Удалено %1$d файлов</item>
+        <item quantity="other">Удалено %1$d файла</item>
+    </plurals>
+    <plurals name="sync_partial_title">
+        <item quantity="one">%2$s: не синхронизирован %1$d файл</item>
+        <item quantity="few">%2$s: не синхронизированы %1$d файла</item>
+        <item quantity="many">%2$s: не синхронизированы %1$d файлов</item>
+        <item quantity="other">%2$s: не синхронизированы %1$d файла</item>
+    </plurals>
+    <plurals name="sync_stale_text">
+        <item quantity="one">Последняя полная синхронизация была %1$d день назад. Откройте приложение, чтобы узнать, что мешает.</item>
+        <item quantity="few">Последняя полная синхронизация была %1$d дня назад. Откройте приложение, чтобы узнать, что мешает.</item>
+        <item quantity="many">Последняя полная синхронизация была %1$d дней назад. Откройте приложение, чтобы узнать, что мешает.</item>
+        <item quantity="other">Последняя полная синхронизация была %1$d дня назад. Откройте приложение, чтобы узнать, что мешает.</item>
+    </plurals>
+</resources>

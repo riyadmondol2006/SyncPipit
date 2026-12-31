@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Texts of the connection steps and of the page the browser shows after a sign-in. -->
+<resources>
+    <string name="engine_code_needed">Введите код двухфакторной аутентификации вашего аккаунта.</string>
+    <string name="engine_code_apple">Введите код, показанный на ваших устройствах Apple, или напишите sms, чтобы получить код в сообщении.</string>
+    <string name="engine_code_sms">Введите код из SMS.</string>
+    <string name="engine_choose_library">Выберите библиотеку</string>
+    <string name="engine_choose_site">Выберите сайт</string>
+    <string name="engine_choose_shared_drive">Выберите общий диск</string>
+    <string name="engine_choose_team">Выберите команду</string>
+    <string name="engine_choose_workspace">Выберите рабочее пространство</string>
+    <string name="engine_choose_phone">Отправить код на</string>
+    <string name="engine_choose_other">Выберите вариант</string>
+    <string name="engine_no_browser_login">Этот сервер не поддерживает вход через браузер. Войдите по имени пользователя и паролю приложения.</string>
+    <string name="engine_page_done_title">Вход выполнен</string>
+    <string name="engine_page_done_text">Можно вернуться в SyncPipit. Эту вкладку можно закрыть.</string>
+    <string name="engine_page_done_button">Вернуться в SyncPipit</string>
+    <string name="engine_page_failed_title">Войти не удалось</string>
+    <string name="engine_page_failed_text">Вернитесь в SyncPipit и повторите попытку.</string>
+</resources>
