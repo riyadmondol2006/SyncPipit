@@ -92,7 +92,8 @@ fun PinScreen(
         val sideBySide = maxWidth > maxHeight && maxHeight < 600.dp
         val prompt: @Composable () -> Unit = {
             Column(Modifier.widthIn(max = 360.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                header()
+                // On a short screen the button matters more than the picture.
+                if (sideBySide || this@BoxWithConstraints.maxHeight >= 600.dp) header()
                 Text(title, style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center, modifier = Modifier.semantics { heading() })
                 Text(
                     message ?: text,

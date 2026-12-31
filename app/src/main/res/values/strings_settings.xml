@@ -74,7 +74,7 @@
     <string name="more_sync">Syncing</string>
     <string name="more_while_charging">While charging</string>
     <string name="more_battery_above">Battery above %1$d%%</string>
-    <string name="more_safety_trash">Trash for %1$s</string>
+    <string name="more_safety_trash">Keeps removed files for %1$s</string>
     <string name="more_safety_guard">Mass-delete guard on</string>
     <string name="more_safety_off">No protection</string>
     <string name="more_app">App</string>
@@ -163,7 +163,7 @@
     <string name="schedule_interval">At regular intervals</string>
     <string name="schedule_weekly">On certain days and times</string>
     <string name="schedule_manual">Only when I start it</string>
-    <string name="schedule_manual_summary">Instant upload still works where you switched it on</string>
+    <string name="schedule_manual_summary">Pairs that upload new files right away still do</string>
     <string name="schedule_how_often">How often</string>
     <string name="schedule_days">Days</string>
     <string name="schedule_times">Times</string>
@@ -178,7 +178,7 @@
     <string name="schedule_autosync_off">Automatic sync is switched off, so this schedule does nothing.</string>
     <string name="schedule_open_sync">Sync conditions</string>
     <string name="schedule_note">Android may move a sync by a few minutes to save power. If Wi-Fi or power is missing at that time, it runs as soon as they are back.</string>
-    <string name="schedule_note_short">Short intervals use more battery and need the \u201crun in the background\u201d permission. For photos, instant upload on the folder pair is faster and lighter.</string>
+    <string name="schedule_note_short">Short intervals use more battery and need the \u201crun in the background\u201d permission. For photos, uploading new files right away is faster and lighter. You find it in the folder pair.</string>
     <string name="schedule_exact">Android may start syncs some minutes late. For exact times, allow alarms and reminders.</string>
     <plurals name="schedule_own">
         <item quantity="one">%1$d folder pair has its own schedule and ignores this one.</item>
@@ -210,15 +210,15 @@
         <item quantity="other">A sync that would delete at least %1$d files and %2$d%% of a folder pair waits for your decision. Everything else still syncs.</item>
     </plurals>
     <string name="guard_note_off">Without the guard, a folder that was emptied by mistake is emptied on the other side, too.</string>
-    <string name="safety_trash_title">Trash</string>
-    <string name="trash_device">Keep files removed from this device</string>
+    <string name="safety_trash_title">Previous copies</string>
+    <string name="trash_device">Keep files removed on this device</string>
     <string name="trash_device_summary">Files that a sync deletes or replaces here</string>
-    <string name="trash_remote">Keep files removed from the storage</string>
+    <string name="trash_remote">Keep files removed on the remote</string>
     <string name="trash_remote_summary">Where the service has no recycle bin of its own</string>
     <string name="trash_days">Keep for</string>
-    <string name="trash_open">Open trash</string>
+    <string name="trash_open">Show previous copies</string>
     <string name="trash_open_summary">See and restore removed files</string>
-    <string name="trash_note">Removed files wait in a folder named .syncpipit-trash next to your files and use space there. It is never synced.</string>
+    <string name="trash_note">Previous copies wait in a folder named .syncpipit-trash next to your files and use space there. It is never synced.</string>
     <string name="history_title">Activity</string>
     <string name="history_days">Keep the history for</string>
 
@@ -496,19 +496,19 @@
     <string name="support_title">Help</string>
     <string name="guide_title">Guide</string>
     <string name="guide_pairs">Folder pairs</string>
-    <string name="guide_pairs_text">A folder pair connects one folder on this device with one folder in a storage. Everything inside is synced, including subfolders.\nYou can have as many pairs as you like, also with different storages. Two pairs should not contain the same folder.</string>
+    <string name="guide_pairs_text">A folder pair connects one folder on this device with one folder on a remote, the storage you connected. Everything inside is synced, including subfolders.\nYou can have as many pairs as you like, also with different remotes. Two pairs should not contain the same folder.</string>
     <string name="guide_methods">Sync methods</string>
-    <string name="guide_methods_text">Two-way: both sides become the same. New, changed and deleted files go across in both directions.\nUpload only: new and changed files go to the storage. Deleting on the device deletes nothing there.\nUpload, then delete: files are removed from the device after they have safely arrived, at once or after some days.\nUpload mirror: the storage becomes an exact copy of the device folder. Whatever is only in the storage is removed there.\nThe three download methods do the same in the other direction.</string>
+    <string name="guide_methods_text">Two-way: both sides become the same. New, changed and deleted files go across in both directions.\nUpload: new and changed files go to the remote. Nothing is deleted on either side.\nUpload, then delete here: files are removed from the device after they have safely arrived, at once or after some days.\nMirror to remote: the remote becomes an exact copy of the device folder. Whatever is only on the remote is deleted there.\nThe three download methods do the same in the other direction.</string>
     <string name="guide_first">The first sync</string>
     <string name="guide_first_text">The first automatic sync only adds files and deletes none. Identical files on both sides are recognised and not copied again.\nMethods that can delete start only after you have seen the preview and agreed.</string>
     <string name="guide_conflicts">Conflicts</string>
-    <string name="guide_conflicts_text">A conflict arises when a file was changed on both sides since the last sync. Normally both versions are kept: the one from this device gets a new name.\nIn a folder pair you can choose instead that the newer one, the device or the storage wins, or that you are asked every time.</string>
+    <string name="guide_conflicts_text">A conflict arises when a file was changed on both sides since the last sync. Normally both versions are kept: the one from this device gets a new name.\nIn a folder pair you can choose instead that the newer one, the device or the remote wins, or that you are asked every time.</string>
     <string name="guide_trash">Deleted and replaced files</string>
-    <string name="guide_trash_text">Files that a sync deletes or replaces go to the trash. You find it under More, Safety net, and can restore files from there.\nIf the storage has a recycle bin of its own, deleted files go there.</string>
+    <string name="guide_trash_text">Files that a sync deletes or replaces are kept as previous copies for a while. You find them under More, Safety net, and can bring them back from there.\nIf the service has a recycle bin of its own, files deleted on the remote go there.</string>
     <string name="guide_when">When syncs run</string>
-    <string name="guide_when_text">By schedule, right after a file changes if instant upload is on for the pair, and whenever you tap Sync now.\nAutomatic syncs wait for your conditions, such as Wi-Fi or enough battery. The folder pair says what it is waiting for.</string>
+    <string name="guide_when_text">By schedule, whenever you tap Sync now, and right after a file changes if the pair uploads new files right away.\nAutomatic syncs wait for your conditions, such as Wi-Fi or enough battery. The folder pair says what it is waiting for.</string>
     <string name="guide_encryption">Encrypted folders</string>
-    <string name="guide_encryption_text">A folder pair can encrypt files before they leave the device. The storage then only sees unreadable data, and unreadable names if you like.\nNobody can recover the files without the password. On a computer, rclone can open them with the same password.</string>
+    <string name="guide_encryption_text">A folder pair can encrypt files before they leave the device. The remote then only sees unreadable data, and unreadable names if you like.\nNobody can recover the files without the password. On a computer, rclone can open them with the same password.</string>
     <string name="guide_new_phone">Moving to a new phone</string>
     <string name="guide_new_phone_text">Create a backup with sign-ins on the old phone and restore it on the new one. Then check the preview of every folder pair before you switch automatic sync on.\nSwitch automatic sync off on the old phone, or both will work on the same folders.</string>
     <string name="faq_title">Frequent questions</string>
@@ -519,7 +519,7 @@
     <string name="faq_skipped">Why is a file missing on the other side?</string>
     <string name="faq_skipped_text">Look for it in Activity and show skipped files. The reason is next to it: too large, left out by a pattern, hidden, or a name that is not allowed there.</string>
     <string name="faq_battery">Does it use much battery?</string>
-    <string name="faq_battery_text">Between syncs, hardly any. Most power goes into transfers. Longer intervals, Wi-Fi only and syncing while charging help most. Instant upload is lighter than a short interval.</string>
+    <string name="faq_battery_text">Between syncs, hardly any. Most power goes into transfers. Longer intervals, Wi-Fi only and syncing while charging help most. Uploading new files right away is lighter than a short interval.</string>
     <string name="faq_slow">Why is a sync slow?</string>
     <string name="faq_slow_text">Many small files take longer than a few large ones, because the service handles each on its own. Some services also slow down apps that ask too often. Check the speed limits under Sync conditions.</string>
     <string name="faq_drive">Google Drive says there are too many requests</string>
@@ -529,7 +529,7 @@
     <string name="faq_android_data">Why can I not choose Android/data?</string>
     <string name="faq_android_data_text">Android keeps the folders of other apps closed to every app. Many apps can store or export their files somewhere else, for example in Documents.</string>
     <string name="faq_photos">Can I delete photos from the phone and keep them in the cloud?</string>
-    <string name="faq_photos_text">Yes, with Upload only or Upload, then delete. With Two-way or a mirror, a photo that is deleted on one side is deleted on the other, too.</string>
+    <string name="faq_photos_text">Yes, with Upload or Upload, then delete here. With Two-way or a mirror, a photo that is deleted on one side is deleted on the other, too.</string>
     <string name="faq_uninstall">What happens when I uninstall the app?</string>
     <string name="faq_uninstall_text">Your files stay on both sides. Accounts, folder pairs and settings are gone, so create a backup before.</string>
     <string name="problem_title">Something is not working</string>

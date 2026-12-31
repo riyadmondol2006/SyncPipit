@@ -36,8 +36,8 @@
         <item quantity="one">This folder pair is removed with it: %1$s</item>
         <item quantity="other">These folder pairs are removed with it: %1$s</item>
     </plurals>
-    <string name="account_remove_files">No files are deleted, neither on this device nor in the storage.</string>
-    <string name="account_remove_encrypted">At least one of these pairs is encrypted. Without its password the files in the storage cannot be read. Make sure you have it written down.</string>
+    <string name="account_remove_files">No files are deleted, neither on this device nor on the remote.</string>
+    <string name="account_remove_encrypted">At least one of these pairs is encrypted. Without its password the files on the remote cannot be read. Make sure you have it written down.</string>
     <string name="account_remove_action">Remove</string>
     <string name="account_remove_failed">The sign-in could not be deleted, so the account was kept. Try again.</string>
 
@@ -197,7 +197,7 @@
     <string name="onboarding_direct">Straight to your storage</string>
     <string name="onboarding_direct_text">Files travel only between this device and the storage you connect. There is no server of ours in between, and nothing is collected.</string>
     <string name="onboarding_safe">Careful with your files</string>
-    <string name="onboarding_safe_text">You see a preview before anything can be deleted. Replaced and deleted files wait in a trash for 30 days.</string>
+    <string name="onboarding_safe_text">You see a preview before anything can be deleted. Replaced and deleted files are kept for 30 days.</string>
     <string name="onboarding_open">Free and open source</string>
     <string name="onboarding_open_text">No ads, no subscription, no locked features.</string>
     <string name="onboarding_permissions">What the app needs</string>
@@ -212,7 +212,7 @@
     <string name="onboarding_no_account">Connect a storage in the step before to create folder pairs.</string>
     <string name="onboarding_no_files">Allow access to your files first. Without it no folder can be synced.</string>
     <string name="onboarding_test">Try it with a test folder</string>
-    <string name="onboarding_test_text">Creates \u201cSyncPipit test\u201d on this device and in your storage. Put a file into one, tap Sync now, and see it arrive in the other. Then delete it and find it in the trash.</string>
+    <string name="onboarding_test_text">Creates \u201cSyncPipit test\u201d on this device and in your storage. Put a file into one, tap Sync now, and see it arrive in the other. Then delete it and bring it back from Previous copies.</string>
     <string name="onboarding_test_where">Where should the test folder go?</string>
     <string name="onboarding_test_failed">The test folder could not be created. Check the connection and try again.</string>
     <string name="onboarding_own">Sync my own folder</string>
