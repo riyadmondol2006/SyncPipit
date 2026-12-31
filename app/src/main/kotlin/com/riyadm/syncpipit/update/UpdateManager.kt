@@ -24,6 +24,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import okhttp3.ConnectionSpec
 import okhttp3.OkHttpClient
 import java.io.File
 import java.io.IOException
@@ -46,8 +47,13 @@ enum class UpdateFailure { DOWNLOAD, STORAGE_FULL, NO_DIGEST, DIGEST, NOT_GENUIN
 
 /** One update at a time for the whole process; screens and the notification only watch [state]. */
 class UpdateManager private constructor(private val context: Context) {
+    /** Encrypted connections only. The app as a whole allows plain http, for home servers that the user chose. */
     private val client by lazy {
-        OkHttpClient.Builder().connectTimeout(20, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS).build()
+        OkHttpClient.Builder()
+            .connectionSpecs(listOf(ConnectionSpec.MODERN_TLS))
+            .connectTimeout(20, TimeUnit.SECONDS)
+            .readTimeout(30, TimeUnit.SECONDS)
+            .build()
     }
     private val checker by lazy {
         UpdateChecker(client, BuildConfig.UPDATE_REPO, BuildConfig.VERSION_NAME, Build.SUPPORTED_ABIS.toList(), File(context.noBackupFilesDir, "update-check.json"))

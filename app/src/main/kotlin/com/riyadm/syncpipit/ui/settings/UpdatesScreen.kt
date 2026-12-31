@@ -142,7 +142,13 @@ private fun ReleaseCard(update: CheckResult.Available, state: UpdateState, wifiO
                     is UpdateState.Verifying -> Text(stringResource(R.string.update_verifying))
                     is UpdateState.Installing -> Text(stringResource(R.string.update_installing))
                     else -> FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Button(start) { Text(stringResource(if (state is UpdateState.Failed) R.string.update_retry else R.string.update_install)) }
+                        val label = when (state) {
+                            is UpdateState.Failed -> R.string.update_retry
+                            is UpdateState.NeedsPermission -> R.string.update_install_ready
+                            else -> R.string.update_install
+                        }
+                        // What is downloaded already costs no mobile data.
+                        Button(if (state is UpdateState.NeedsPermission) manager::downloadAndInstall else start) { Text(stringResource(label)) }
                         if (!skipped) TextButton({ manager.skip(update.release.version) }) { Text(stringResource(R.string.update_skip), color = MaterialTheme.colorScheme.onTertiaryContainer) }
                     }
                 }

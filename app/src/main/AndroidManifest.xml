@@ -57,9 +57,6 @@
     <!--
         Backups are off: the baseline, the engine's credentials and the Keystore-encrypted secrets are only valid on this
         installation. The app has its own backup file.
-
-        Cleartext stays forbidden for Kotlin code, which only talks to GitHub. The rule does not reach the native engine,
-        so plain http servers that the user allowed on purpose still work.
     -->
     <application
         android:name=".SyncPipitApp"
@@ -70,8 +67,7 @@
         android:label="@string/app_name"
         android:requestLegacyExternalStorage="true"
         android:supportsRtl="true"
-        android:theme="@style/Theme.SyncPipit"
-        android:usesCleartextTraffic="false">
+        android:theme="@style/Theme.SyncPipit">
 
         <activity
             android:name=".MainActivity"

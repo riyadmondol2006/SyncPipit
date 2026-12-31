@@ -21,6 +21,7 @@
     <string name="update_offline">GitHub could not be reached. Check the internet connection.</string>
     <string name="update_unusable">The answer from GitHub contained no version for this device. Try again later.</string>
     <string name="update_install">Download and install</string>
+    <string name="update_install_ready">Install</string>
     <string name="update_retry">Try again</string>
     <string name="update_skip">Skip this version</string>
     <string name="update_skipped">You skipped this version, so there are no notifications about it.</string>
