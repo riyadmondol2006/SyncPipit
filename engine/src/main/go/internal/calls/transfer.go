@@ -137,6 +137,13 @@ func rcUpload(ctx context.Context, in rc.Params) (rc.Params, error) {
 		return nil, err
 	}
 
+	// Asked for before the next request: rclone hashes the file again once it has changed.
+	hashType, sent := hash.None, ""
+	if !lenient {
+		if hashType, sent, err = sentHash(ctx, src, f); err != nil {
+			return nil, err
+		}
+	}
 	stored, err := freshObject(ctx, f, remote)
 	if err != nil {
 		return nil, fmt.Errorf("%w: uploaded file can't be read back: %v", errVerify, err)
@@ -145,13 +152,17 @@ func rcUpload(ctx context.Context, in rc.Params) (rc.Params, error) {
 		if stored.Size() >= 0 && stored.Size() != size {
 			return nil, fmt.Errorf("%w: sent %d bytes but the remote has %d", errVerify, size, stored.Size())
 		}
-		if err = compareFreeHash(ctx, src, stored); err != nil {
-			return nil, err
+		if hashType != hash.None {
+			got, err := stored.Hash(ctx, hashType)
+			if err != nil {
+				return nil, err
+			}
+			if got != "" && !hash.Equals(sent, got) {
+				return nil, fmt.Errorf("%w: %v hashes differ", errVerify, hashType)
+			}
 		}
 	}
-	if changed() {
-		return nil, errChanged
-	}
+	// If the file has changed since it was read, the caller sees that by its time and sends it again.
 	return rc.Params{"item": toEntry(ctx, stored, path.Base(remote), freeHashes(f))}, nil
 }
 
@@ -171,28 +182,18 @@ func freshObject(ctx context.Context, f fs.Fs, remote string) (o fs.Object, err 
 	return nil, err
 }
 
-// compareFreeHash compares the hash rclone picked for this pair of services. The
-// local one was computed while the file was read for the upload.
-func compareFreeHash(ctx context.Context, src, stored fs.Object) error {
-	if stored.Fs().Features().SlowHash {
-		return nil
+// sentHash returns the hash rclone picks for this pair of services, computed while the
+// file was read for the upload. hash.None when f has none it can tell cheaply.
+func sentHash(ctx context.Context, src fs.Object, f fs.Fs) (hash.Type, string, error) {
+	if f.Features().SlowHash {
+		return hash.None, "", nil
 	}
-	t := src.Fs().Hashes().Overlap(stored.Fs().Hashes()).GetOne()
+	t := src.Fs().Hashes().Overlap(f.Hashes()).GetOne()
 	if t == hash.None {
-		return nil
+		return t, "", nil
 	}
-	got, err := stored.Hash(ctx, t)
-	if err != nil || got == "" {
-		return err
-	}
-	want, err := src.Hash(ctx, t)
-	if err != nil {
-		return err
-	}
-	if !hash.Equals(want, got) {
-		return fmt.Errorf("%w: %v hashes differ", errVerify, t)
-	}
-	return nil
+	sum, err := src.Hash(ctx, t)
+	return t, sum, err
 }
 
 // partialName is the temporary name rclone uploads to before renaming, see checkPartial in fs/operations/copy.go.
