@@ -3,10 +3,8 @@ package com.riyadm.syncpipit
 import android.app.UiModeManager
 import android.content.Context
 import android.content.Intent
-import android.graphics.Color
 import android.os.Build
 import android.os.Bundle
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -22,6 +20,7 @@ import com.riyadm.syncpipit.sync.service.SyncNotifications
 import com.riyadm.syncpipit.ui.lock.LockGate
 import com.riyadm.syncpipit.ui.theme.SyncPipitTheme
 import com.riyadm.syncpipit.ui.theme.isDark
+import com.riyadm.syncpipit.ui.theme.showBars
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.serialization.json.Json
 
@@ -46,9 +45,7 @@ class MainActivity : AppCompatActivity() {
             val settings = loaded ?: return@setContent
             val dark = isDark(settings.theme)
             LaunchedEffect(dark) {
-                val status = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-                // Lists scroll behind the buttons of the navigation bar; both stay readable only with a veil between them.
-                enableEdgeToEdge(status, SystemBarStyle.auto(LIGHT_VEIL, DARK_VEIL) { dark })
+                showBars(dark)
                 ready = true
             }
             LaunchedEffect(settings.theme) { applyNightMode(settings.theme) }
@@ -84,10 +81,6 @@ class MainActivity : AppCompatActivity() {
 
     companion object {
         private const val EXTRA_ROUTE = "com.riyadm.syncpipit.ROUTE"
-
-        // Used before Android 10; later versions draw their own, and only where there are buttons.
-        private val LIGHT_VEIL = Color.argb(0xe6, 0xff, 0xff, 0xff)
-        private val DARK_VEIL = Color.argb(0xcc, 0x1b, 0x1b, 0x1b)
 
         /** Opens the app on [route]. Routes only show screens; nothing is changed until the user confirms it there. */
         fun intent(context: Context, route: Route): Intent = Intent(context, MainActivity::class.java)
