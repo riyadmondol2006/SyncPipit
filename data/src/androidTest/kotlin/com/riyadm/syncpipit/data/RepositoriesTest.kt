@@ -122,6 +122,22 @@ class RepositoriesTest {
         assertTrue(baseline.load("p").isEmpty())
     }
 
+    @Test fun startingOverForgetsEverythingButTheFolders() = runBlocking {
+        pairs.update("p") { it.copy(hold = PairHold(HoldReason.MASS_DELETE)) }
+        baseline.put(pair, listOf(BaseEntry("x", false)))
+        baseline.setCursor(pair, "c")
+        pairs.startOver("p")
+        val after = pairs.get("p")!!
+        assertEquals(pair.copy(reviewed = false, generation = 1), after)
+        assertTrue(baseline.load("p").isEmpty())
+        assertNull(baseline.cursor("p"))
+        // A run that is still busy with the old server must not claim that anything is on the new one.
+        expectCancelled { baseline.put(pair, listOf(BaseEntry("x", false))) }
+        baseline.put(after, listOf(BaseEntry("x", false)))
+        pairs.startOver("p")
+        assertTrue(baseline.load("p").isEmpty())
+    }
+
     @Test fun deletingAnAccountRemovesItsPairsAndTheirSecrets() = runBlocking {
         secrets.put(SecretStore.pairPassword("p"), "pw")
         baseline.put(pair, listOf(BaseEntry("x", false)))
