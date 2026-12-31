@@ -59,9 +59,12 @@ import com.riyadm.syncpipit.ui.theme.DarkColors
 import com.riyadm.syncpipit.ui.theme.LightColors
 import kotlinx.coroutines.flow.first
 
+/** Narrower than this, the words between icon and button would shrink to an ellipsis. */
+private val WITH_TEXT = 180.dp
+
 /** Status and one button. */
 class StatusWidget : GlanceAppWidget() {
-    override val sizeMode = SizeMode.Responsive(setOf(DpSize(110.dp, 40.dp), DpSize(110.dp, 100.dp), DpSize(220.dp, 40.dp)))
+    override val sizeMode = SizeMode.Responsive(setOf(DpSize(110.dp, 40.dp), DpSize(110.dp, 100.dp), DpSize(WITH_TEXT, 40.dp)))
 
     override suspend fun provideGlance(context: Context, id: GlanceId) = provide(context) { StatusContent(it) }
 }
@@ -123,8 +126,12 @@ private fun StatusContent(overview: Overview) {
         }
     } else {
         Row(root.padding(horizontal = 12.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            StateIcon(overview.state, 24)
-            Column(GlanceModifier.defaultWeight().padding(horizontal = 10.dp)) { StatusText(overview, 1) }
+            if (LocalSize.current.width >= WITH_TEXT) {
+                StateIcon(overview.state, 24)
+                Column(GlanceModifier.defaultWeight().padding(horizontal = 10.dp)) { StatusText(overview, 1) }
+            } else {
+                Box(GlanceModifier.defaultWeight(), contentAlignment = Alignment.Center) { StateIcon(overview.state, 32, overview.headline(context)) }
+            }
             SyncButton(overview, null)
         }
     }
@@ -213,7 +220,7 @@ private fun SyncButton(overview: Overview, line: PairLine?) {
 }
 
 @Composable
-private fun StateIcon(state: OverviewState, size: Int) {
+private fun StateIcon(state: OverviewState, size: Int, description: String? = null) {
     val icon = when (state) {
         OverviewState.OK -> R.drawable.ic_check_circle
         OverviewState.SYNCING -> R.drawable.ic_sync
@@ -227,7 +234,7 @@ private fun StateIcon(state: OverviewState, size: Int) {
         OverviewState.OK, OverviewState.SYNCING -> GlanceTheme.colors.secondary
         else -> GlanceTheme.colors.onSurfaceVariant
     }
-    Image(ImageProvider(icon), null, GlanceModifier.size(size.dp), colorFilter = ColorFilter.tint(tint))
+    Image(ImageProvider(icon), description, GlanceModifier.size(size.dp), colorFilter = ColorFilter.tint(tint))
 }
 
 class SyncAction : ActionCallback {
