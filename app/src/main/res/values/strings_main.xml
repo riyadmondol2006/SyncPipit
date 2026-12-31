@@ -457,7 +457,7 @@
     <string name="find_no_account">Choose an account.</string>
     <string name="find_no_remote_folder">Choose a remote folder.</string>
     <string name="find_same_pair">%1$s already syncs these two folders. Change one of them.</string>
-    <string name="find_read_only">SyncPipit cannot write to this device folder. Choose another folder or a method that only uploads.</string>
+    <string name="find_read_only">SyncPipit cannot write to this device folder. If it is on a memory card, choose it again with \u201cUse the system picker\u201d. Otherwise take another folder, or a method that only uploads.</string>
     <string name="find_mirror_device">%1$s downloads into the same device folder. The mirror would delete those files again. Use separate folders.</string>
     <string name="find_mirror_remote">%1$s uploads into the same remote folder. The mirror would delete those files again. Use separate folders.</string>
     <string name="find_password_different">The two passwords are not the same.</string>
