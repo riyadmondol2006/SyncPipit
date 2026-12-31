@@ -320,6 +320,17 @@ class PairRunnerTest {
         assertEquals(onDevice(), remote.names())
     }
 
+    @Test fun `two phones that create the same file at once keep both`() {
+        write(device, "notes.txt", "this phone")
+        remote.before = { op, _ -> if (op == "upload") write(remote.dir, "notes.txt", "the other phone") }
+        assertTrue(sync().retry)
+        remote.before = { _, _ -> }
+        assertEquals("the other phone", remote.file("notes.txt").readText())
+        sync()
+        assertEquals(setOf("this phone", "the other phone"), remote.names().map { remote.file(it).readText() }.toSet())
+        assertEquals(onDevice(), remote.names())
+    }
+
     @Test fun `a device file edited while its new version downloads is not overwritten`() {
         write(device, "a.txt", "one")
         sync()

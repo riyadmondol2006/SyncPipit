@@ -57,9 +57,10 @@ class FakeRemote(val dir: File) : RemoteStorage {
         call("compare", path)
         return if (traits.hashes.isEmpty()) null else file(path).readBytes().contentEquals(local.readBytes())
     }
-    override suspend fun upload(root: RemoteRoot, local: File, path: String, onProgress: (TransferProgress) -> Unit): Entry {
+    override suspend fun upload(root: RemoteRoot, local: File, path: String, isNew: Boolean, onProgress: (TransferProgress) -> Unit): Entry {
         call("upload", path)
         val target = file(path)
+        if (isNew && target.exists()) throw SyncException(ErrorKind.FILE_CHANGED, path)
         target.parentFile!!.mkdirs()
         local.copyTo(target, overwrite = true)
         if (traits.timePrecisionMs != null) target.setLastModified(local.lastModified())

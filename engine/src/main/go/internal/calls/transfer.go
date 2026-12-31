@@ -24,12 +24,14 @@ import (
 var (
 	errChanged = errors.New("source file changed during the transfer")
 	errVerify  = errors.New("verification failed")
+	errExists  = errors.New("another file appeared under this name")
 )
 
 func init() {
 	add("upload", "Copy a local file to a remote and verify it.",
 		`Parameters: local (absolute path), fs, remote, lenient (bool: accept a different
-size and hash, for services that rewrite documents). Returns the stored item.`, rcUpload)
+size and hash, for services that rewrite documents), new (bool: fail when the remote
+has a file of this name). Returns the stored item.`, rcUpload)
 	add("download", "Copy a remote file to a local path and verify it.",
 		`Parameters: fs, remote, local (absolute path, overwritten). Does not set the
 modification time. Returns the remote item.`, rcDownload)
@@ -115,6 +117,9 @@ func rcUpload(ctx context.Context, in rc.Params) (rc.Params, error) {
 		dst = nil
 	} else if err != nil {
 		return nil, err
+	}
+	if isNew, _ := in.GetBool("new"); isNew && dst != nil {
+		return nil, errExists
 	}
 
 	ctx, ci := fs.AddConfig(ctx)

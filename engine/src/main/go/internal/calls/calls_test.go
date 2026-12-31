@@ -345,6 +345,25 @@ func TestUploadComparesHashOfWhatWasSent(t *testing.T) {
 	}
 }
 
+func TestUploadOfNewFileReplacesNothing(t *testing.T) {
+	server := davServer(t, false)
+	putRemote(t, "acc_n", map[string]string{"type": "webdav", "url": server.URL, "vendor": "other"})
+	file := write(t, filepath.Join(t.TempDir(), "f"), "from another phone")
+	in := rc.Params{"local": file, "fs": "acc_n:", "remote": "notes.txt", "new": true}
+	must(t, "syncpipit/upload", in)
+	write(t, file, "from this phone")
+	if _, err := call(t, "syncpipit/upload", in); !errors.Is(err, errExists) {
+		t.Fatal(err)
+	}
+	back := filepath.Join(t.TempDir(), "back")
+	must(t, "syncpipit/download", rc.Params{"local": back, "fs": "acc_n:", "remote": "notes.txt"})
+	if text, _ := os.ReadFile(back); string(text) != "from another phone" {
+		t.Fatalf("replaced by %q", text)
+	}
+	in["new"] = false
+	must(t, "syncpipit/upload", in)
+}
+
 func TestSame(t *testing.T) {
 	dir := t.TempDir()
 	a, b, c := write(t, filepath.Join(dir, "a"), "one"), write(t, filepath.Join(dir, "b"), "one"), write(t, filepath.Join(dir, "c"), "two")

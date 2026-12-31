@@ -680,7 +680,7 @@ private class PairRun(
                 val kept = current?.let { trash.keepRemote(a.remotePath, it, replaced = true) }
                 val sent = try {
                     // The engine verifies what arrived. A different size is not a failure in itself: SharePoint adds properties to Office files.
-                    fs.reading(a.path) { file -> remote.upload(root, file, a.remotePath) { progress.transferring(a.path, true, it) } }
+                    fs.reading(a.path) { file -> remote.upload(root, file, a.remotePath, isNew = current == null) { progress.transferring(a.path, true, it) } }
                 } catch (e: Exception) {
                     kept?.let { trash.putBack(it) }
                     throw e
@@ -749,7 +749,7 @@ private class PairRun(
         return current
     }
 
-    /** [requireTarget] for the service. Costs a request, so a new file is only checked when the listing is no longer fresh. */
+    /** [requireTarget] for the service. Costs a request, so for a new file it waits until the listing is no longer fresh; the upload checks once more. */
     private suspend fun requireRemote(path: String, expected: Entry?): Entry? {
         if (expected == null && deps.now() - scannedAt < FRESH_MS) return null
         val current = remote.stat(root, path) ?: return null

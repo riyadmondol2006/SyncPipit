@@ -42,7 +42,9 @@ interface RemoteStorage {
 
     /** Content comparison through a common hash, or null when none exists. */
     suspend fun sameContent(root: RemoteRoot, path: String, local: File): Boolean?
-    suspend fun upload(root: RemoteRoot, local: File, path: String, onProgress: (TransferProgress) -> Unit = {}): Entry
+
+    /** With [isNew], fails with FILE_CHANGED instead of replacing a file that is there after all. */
+    suspend fun upload(root: RemoteRoot, local: File, path: String, isNew: Boolean = false, onProgress: (TransferProgress) -> Unit = {}): Entry
 
     /** Downloads to a temporary name beside [target], verifies, sets the time, then renames over [target]. */
     suspend fun download(root: RemoteRoot, path: String, target: File, onProgress: (TransferProgress) -> Unit = {}): Entry

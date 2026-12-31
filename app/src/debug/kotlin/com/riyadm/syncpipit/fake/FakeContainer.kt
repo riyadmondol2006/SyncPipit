@@ -142,7 +142,7 @@ class FakeContainer(private val cache: File, empty: Boolean = false, scene: Stri
         override suspend fun folders(account: Account, path: String): List<String> { delay(600); return if (path.count { it == '/' } > 2) emptyList() else listOf("Backups", "Documents", "Music", "Photos", "Work") }
         override suspend fun stat(root: RemoteRoot, path: String): Entry? = Entry(path, false)
         override suspend fun sameContent(root: RemoteRoot, path: String, local: File): Boolean? = null
-        override suspend fun upload(root: RemoteRoot, local: File, path: String, onProgress: (TransferProgress) -> Unit) = Entry(path, false)
+        override suspend fun upload(root: RemoteRoot, local: File, path: String, isNew: Boolean, onProgress: (TransferProgress) -> Unit) = Entry(path, false)
         override suspend fun download(root: RemoteRoot, path: String, target: File, onProgress: (TransferProgress) -> Unit): Entry { delay(1500); target.writeText("Sample content of $path"); return Entry(path, false) }
         override suspend fun move(root: RemoteRoot, from: String, to: String) = Unit
         override suspend fun delete(root: RemoteRoot, path: String) = Unit

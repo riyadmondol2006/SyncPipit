@@ -76,6 +76,7 @@ class ErrorClassifierTest {
         FILE_TOO_LARGE to "api error EntityTooLarge: Your proposed upload exceeds the maximum allowed object size.",
 
         // Files and folders
+        FILE_CHANGED to "another file appeared under this name",
         REMOTE_FOLDER_MISSING to "directory not found",
         REMOTE_FOLDER_MISSING to "object not found",
         REMOTE_FOLDER_MISSING to "couldn't initialize SMB: response error: {Network Name Not Found} The specified share name cannot be found on the remote server.",
