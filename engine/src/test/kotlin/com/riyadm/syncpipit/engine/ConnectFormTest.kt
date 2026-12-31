@@ -129,4 +129,39 @@ class ConnectFormTest {
             assertEquals(ErrorKind.HOST_NOT_FOUND, e.error.kind)
         }
     }
+
+    /** A blank start folder on reconnect would silently point the account's folder pairs somewhere else. */
+    @Test
+    fun `describing a stored account leads back to the same connection`() {
+        val forms = listOf(
+            "smb" to mapOf("host" to "nas.local", UiKey.PATH to "media/photos", "user" to "me", "pass" to "x", "domain" to "HOME", UiKey.SMB_ENCRYPT to "true"),
+            "smb" to mapOf("host" to "fd00::1", UiKey.SMB_USER_TYPE to "guest"),
+            "sftp" to mapOf("host" to "10.0.0.2", "port" to "2222", "user" to "me", "pass" to "x", UiKey.PATH to "/srv/data"),
+            "sftp" to mapOf("host" to "h", "user" to "me", UiKey.SSH_AUTH to "key_text", UiKey.SSH_KEY_TEXT to key),
+            "ftp" to mapOf("host" to "h", UiKey.FTP_TLS to "implicit", UiKey.FTP_ROOT to "root"),
+            "ftp" to mapOf("host" to "h", "user" to "me", "pass" to "x", UiKey.FTP_TLS to "explicit", UiKey.FTP_ROOT to "other", UiKey.PATH to "/a/b"),
+            "ftp" to mapOf("host" to "h", "user" to "me", "pass" to "x", UiKey.FTP_TLS to "none", UiKey.FTP_ROOT to "home"),
+            "webdav" to mapOf("url" to "http://h:8080/dav/", UiKey.INSECURE to "true", "user" to "me", "pass" to "x"),
+            "s3" to mapOf("provider" to "Minio", "endpoint" to "http://h:9000", UiKey.INSECURE to "true", "access_key_id" to "id", "secret_access_key" to "x", UiKey.BUCKET to "b/c"),
+            "b2" to mapOf("account" to "id", "key" to "x", UiKey.BUCKET to "b"),
+        )
+        for ((id, values) in forms) {
+            val spec = ProviderCatalog.find(id)!!
+            val stored = parse(id, *values.toList().toTypedArray()).options
+            val described = ConnectForm.describe(spec, stored)
+            for (secret in listOf("pass", "secret_access_key", "key", UiKey.SSH_KEY_TEXT)) assertFalse("$id leaks $secret", secret in described)
+            val again = parse(id, *described.toList().toTypedArray(), previous = stored)
+            assertEquals(id, stored, again.options + again.keep.associateWith { stored.getValue(it) })
+        }
+    }
+
+    @Test
+    fun `describing a cloud account shows the address people know, not the file address`() {
+        val spec = ProviderCatalog.find("nextcloud")!!
+        val values = ConnectForm.describe(spec, mapOf("url" to "https://cloud.example.org/nc/remote.php/dav/files/me", "user" to "me", "pass" to "x"))
+        assertEquals("https://cloud.example.org/nc", values["url"])
+        assertEquals("me", values["user"])
+        assertFalse("pass" in values)
+        assertFalse("a used one-time code", UiKey.ONE_TIME_CODE in ConnectForm.describe(ProviderCatalog.find("mega")!!, mapOf("user" to "me", "2fa" to "123456")))
+    }
 }

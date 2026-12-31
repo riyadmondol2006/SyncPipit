@@ -142,6 +142,55 @@ internal class ConnectForm private constructor(
             return ConnectForm(options, obscured.intersect(options.keys), keep, url, ssh, ftps, user, server)
         }
 
+        /** The reverse of [parse]: the values that lead to the stored [section], leaving out secrets and one-time codes. */
+        fun describe(spec: ProviderSpec, section: Map<String, String>): Map<String, String> {
+            val values = LinkedHashMap<String, String>()
+            for (field in spec.fields) {
+                if (field.kind.isSecret || field.key.startsWith("ui.") || field.key == UiKey.ONE_TIME_CODE) continue
+                section[field.key]?.takeIf { it.isNotEmpty() }?.let { values[field.key] = it }
+            }
+            val root = section[SettingKey.ROOT].orEmpty()
+            fun isHttp(key: String) = section[key].orEmpty().startsWith("http://").toString()
+            when (spec.backend) {
+                "webdav" -> {
+                    values[UiKey.INSECURE] = isHttp("url")
+                    if (spec.auth == AuthKind.NEXTCLOUD_LOGIN) {
+                        section["url"]?.toHttpUrlOrNull()?.let { values["url"] = ServerUrl.cloudBase(it).toString() }
+                    }
+                }
+                "smb" -> {
+                    values[UiKey.SMB_USER_TYPE] = if (section["user"] == "guest") "guest" else "user"
+                    values[UiKey.PATH] = root
+                    values[UiKey.SMB_ENCRYPT] = (section[SettingKey.SMB_ENCRYPT] == "true").toString()
+                }
+                "sftp" -> {
+                    values[UiKey.SSH_AUTH] = if (section["key_pem"].isNullOrEmpty()) "password" else "key_text"
+                    values[UiKey.PATH] = root
+                }
+                "ftp" -> {
+                    values[UiKey.FTP_TLS] = when {
+                        section["tls"] == "true" -> "implicit"
+                        section["explicit_tls"] == "true" -> "explicit"
+                        else -> "none"
+                    }
+                    values[UiKey.FTP_ROOT] = when (root) {
+                        "" -> "home"
+                        "/" -> "root"
+                        else -> "other"
+                    }
+                    if (values[UiKey.FTP_ROOT] == "other") values[UiKey.PATH] = root
+                    if (section["user"] == "anonymous") values -= "user"
+                }
+                "s3" -> {
+                    values[UiKey.INSECURE] = isHttp("endpoint")
+                    values[UiKey.BUCKET] = root
+                }
+                "b2" -> values[UiKey.BUCKET] = root
+                "drive" -> values[UiKey.SHARED_DRIVE] = (!section["team_drive"].isNullOrEmpty()).toString()
+            }
+            return values
+        }
+
         private val FieldKind.isSecret get() = this == FieldKind.PASSWORD || this == FieldKind.MULTILINE_SECRET || this == FieldKind.FILE
 
         private fun isVisible(field: ProviderField, spec: ProviderSpec, values: Map<String, String>): Boolean {
