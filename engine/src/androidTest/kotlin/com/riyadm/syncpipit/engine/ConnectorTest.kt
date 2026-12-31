@@ -65,7 +65,7 @@ class ConnectorTest {
 
     @Test
     fun unreachableServers() = runBlocking {
-        assertEquals(ErrorKind.SERVER_ERROR, connect("sftp", *sftp, "port" to "1").failure)
+        assertEquals(ErrorKind.TIMEOUT, connect("sftp", *sftp, "port" to "1").failure)
         assertEquals(ErrorKind.HOST_NOT_FOUND, connect("sftp", *sftp, "host" to "no-such-host.invalid").failure)
     }
 

@@ -55,8 +55,9 @@ internal object ErrorClassifier {
 
         "no such host|unable to resolve host|unknownhost|no address associated|name or service not known|name resolution|server misbehaving|no route to host|host is unreachable|host is down" to ErrorKind.HOST_NOT_FOUND,
         "network is (unreachable|down)|connect: (operation not permitted|permission denied)|dial .*operation not permitted" to ErrorKind.NO_NETWORK,
-        "timeout|timed out|deadline exceeded|not respond" to ErrorKind.TIMEOUT,
-        "failed to connect to|connection (refused|reset|error|closed|lost)|broken pipe|\\beof\\b|temporarily|try again|bad gateway|service unavailable|internal (server )?error|bad response|${status("5\\d\\d")}" to ErrorKind.SERVER_ERROR,
+        // Nobody listens there: switched off, or the wrong port.
+        "timeout|timed out|deadline exceeded|not respond|connection refused|actively refused|failed to connect to" to ErrorKind.TIMEOUT,
+        "connection (reset|error|closed|lost)|broken pipe|\\beof\\b|temporarily|try again|bad gateway|service unavailable|internal (server )?error|bad response|${status("5\\d\\d")}" to ErrorKind.SERVER_ERROR,
     ).map { (pattern, kind) -> Regex(pattern) to kind }
 
     private val PLAIN = setOf("true", "false")
