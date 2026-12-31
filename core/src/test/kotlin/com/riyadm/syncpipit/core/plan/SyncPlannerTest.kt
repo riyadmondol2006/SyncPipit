@@ -379,6 +379,20 @@ class SyncPlannerTest {
         expect(plan(m, listOf(f("x/a.jpg")), listOf(f("2020/01/a.jpg")), sent))
     }
 
+    @Test fun `a file that already lies in its date folder keeps its place`() {
+        val here = listOf(b("2023/11/a.jpg"))
+        val sent = listOf(f("2023/11/a.jpg"))
+        val m = method(SyncMethod.UPLOAD_ONLY).copy(dateFolderTemplate = "{yyyy}/{MM}")
+        for (traits in listOf(full, dumb)) {
+            val quiet = plan(m, listOf(f("2023/11/a.jpg")), sent, here, traits)
+            expect(quiet)
+            assertTrue("nothing to compare", quiet.compare.isEmpty())
+            expect(plan(m, listOf(f("2023/11/a.jpg", 11, t0 + 9_000)), sent, here, traits), "up 2023/11/a.jpg")
+        }
+        val twice = plan(m.copy(method = SyncMethod.UPLOAD_THEN_DELETE), listOf(f("2023/11/a.jpg")), sent, here, dumb)
+        expect(twice, "del-local 2023/11/a.jpg")
+    }
+
     @Test fun `date folders keep clear of names the service has twice`() {
         val twice = listOf(f("2023/11/a.jpg", 1), f("2023/11/a.jpg", 2))
         val m = method(SyncMethod.UPLOAD_THEN_DELETE).copy(dateFolderTemplate = "{yyyy}/{MM}")

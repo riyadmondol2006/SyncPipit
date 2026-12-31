@@ -205,7 +205,7 @@ internal class PairScan(
         val zone = deps.zone()
         return buildMap {
             for (e in local) {
-                if (e.isDir || e.blocked != null || base[e.path]?.let { it.remotePath != null && !it.moved } == true || RelPath.name(e.path).substringAfterLast('.').lowercase() !in PHOTO_TYPES) continue
+                if (e.isDir || e.blocked != null || base[e.path]?.moved == false || RelPath.name(e.path).substringAfterLast('.').lowercase() !in PHOTO_TYPES) continue
                 val time = try {
                     fs.open(e.path).use { deps.captureTime(it, zone) }
                 } catch (_: SyncException) {

@@ -402,7 +402,7 @@ private class Planner(private val r: PlanRequest) {
 
     private fun planDated(base: Map<String, BaseEntry>) {
         // Lower case, because several services treat "IMG.jpg" and "img.JPG" as one file.
-        val taken = base.values.filterNot { it.moved }.mapNotNullTo(HashSet()) { it.remotePath?.lowercase(Locale.ROOT) }
+        val taken = base.values.filterNot { it.moved }.mapTo(HashSet()) { (it.remotePath ?: it.path).lowercase(Locale.ROOT) }
         // Two files under one name on the service: an upload to it would replace either of them.
         frozen.mapTo(taken) { it.lowercase(Locale.ROOT) }
         val onRemote = remote.values.associateBy { it.path.lowercase(Locale.ROOT) }
@@ -410,7 +410,7 @@ private class Planner(private val r: PlanRequest) {
             if (isFrozen(l.path)) continue
             // Once its file was moved away, a name on the device stands for a new file with a place of its own.
             val b = base[l.path]?.takeUnless { it.moved }
-            val target = b?.remotePath ?: run {
+            val target = b?.let { it.remotePath ?: it.path } ?: run {
                 val time = r.captureTimes[l.path] ?: l.time
                 val wanted = RelPath.join(DateFolders.format(dateTemplate!!, time, r.zone), RelPath.name(l.path))
                 // Another folder, or another phone, may have put a different photo with this name there already.
