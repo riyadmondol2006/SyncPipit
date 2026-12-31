@@ -87,7 +87,7 @@ internal class SyncEngine(
 ) : SyncController, AutomationTarget {
     private class Config(val settings: AppSettings, val pairs: List<FolderPair>, val accounts: Map<String, Account>)
     private class Task(val pairId: String, val run: Waiting, val mode: RunMode = RunMode.Normal, val paths: Set<String>? = null)
-    private enum class Stop { BY_USER, BY_CONDITIONS }
+    private enum class Stop { BY_USER, BY_CONDITIONS, BY_SYSTEM }
 
     private val _state = MutableStateFlow(SyncState())
     override val state: StateFlow<SyncState> = _state.asStateFlow()
@@ -376,9 +376,11 @@ internal class SyncEngine(
     private suspend fun finished(task: Task, pair: FolderPair, report: RunReport) {
         val settings = settings.current()
         val full = task.paths == null
-        val retry = if (stop == Stop.BY_CONDITIONS) {
+        val retry = if (stop == Stop.BY_CONDITIONS || stop == Stop.BY_SYSTEM) {
             planner.finished(pair.id, task.run, full = false, tryAgain = false, settings)
-            task.run.copy(notBefore = now()).also { planner.waitFor(pair.id, it) }
+            // When the system wants the process to rest, an alarm brings it back; going on at once would only be stopped again.
+            val pause = if (stop == Stop.BY_SYSTEM) SYSTEM_PAUSE_MS else 0
+            task.run.copy(notBefore = now() + pause).also { planner.waitFor(pair.id, it) }
         } else {
             planner.finished(pair.id, task.run, full, report.retry && stop == null, settings)
         }
@@ -450,10 +452,10 @@ internal class SyncEngine(
         runningJob?.cancel()
     }
 
-    /** Ends the current run because the system wants the process to stop; it goes on when conditions allow. */
+    /** Ends the current run because the system wants the process to stop; it goes on a little later. */
     fun suspendRun() {
         if (stop != null) return
-        stop = Stop.BY_CONDITIONS
+        stop = Stop.BY_SYSTEM
         runningJob?.cancel()
     }
 
@@ -574,6 +576,7 @@ internal class SyncEngine(
     private companion object {
         const val DAY_MS = 86_400_000L
         const val UPKEEP_EVERY_MS = 20 * 3_600_000L
+        const val SYSTEM_PAUSE_MS = 60_000L
         const val MAX_INSTANT_FILES = 300
         const val TEST_FOLDER = "SyncPipit test"
     }

@@ -73,7 +73,8 @@ class SyncEngineTest {
     private val conflicts = FakeConflicts()
     private val trash = FakeTrash()
     private val settings = FakeSettings(AppSettings(schedule = Schedule.Every(60), retryWaitMinutes = 5, retryMax = 2))
-    private var saved: String? = null
+    @Volatile private var saved: String? = null
+    @Volatile private var life = 0
     private var scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
 
     @Volatile private var now = 1_800_000_000_000L
@@ -90,7 +91,8 @@ class SyncEngineTest {
 
     private fun startEngine() {
         val runner = PairRunner(RunnerDeps(remote, pairs, baseline, activity, conflicts, trash, { PathFs(File(it.localRoot)) { now } }, now = { now }, zone = { ZoneOffset.UTC }))
-        val ledger = Ledger({ saved }, { saved = it })
+        val process = life
+        val ledger = Ledger({ saved }, { if (life == process) saved = it })
         engine = SyncEngine(
             accounts, pairs, activity, conflicts, trash, settings, remote, runner, ledger, RunPlanner(ledger, { now }, { ZoneOffset.UTC }), platform,
             LogExporter(temp.newFolder(), temp.newFolder(), { "test" }) { now }, scope, { now }, conditionSettleMs = 20, blockedGraceMs = 50,
@@ -98,8 +100,9 @@ class SyncEngineTest {
         engine.start()
     }
 
-    /** The process dies: everything in memory is gone. */
+    /** The process dies: everything in memory is gone, and nothing it was about to write reaches the disk. */
     private fun restart() {
+        life++
         scope.cancel()
         scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
         startEngine()
@@ -260,6 +263,22 @@ class SyncEngineTest {
         platform.conditions.update { it.copy(wifi = true) }
         runs(2)
         assertTrue(remote.file("a.txt").exists())
+    }
+
+    @Test fun `a run the system interrupts goes on a minute later`() {
+        settings.settings.update { it.copy(autosync = false) }
+        write("a.txt")
+        val reached = block("upload")
+        startEngine()
+        engine.syncNow(listOf("p"))
+        runBlocking { withTimeout(10_000) { reached.await() } }
+        engine.suspendRun()
+        until("alarm") { platform.alarm == now + MINUTE }
+        nothingHappens(1)
+        remote.before = { _, _ -> }
+        now += MINUTE
+        engine.reschedule()
+        until("uploaded") { remote.file("a.txt").exists() }
     }
 
     @Test fun `a manual run ignores the network rules`() {

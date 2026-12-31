@@ -10,6 +10,7 @@ import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.LifecycleService
 import androidx.lifecycle.lifecycleScope
+import com.riyadm.syncpipit.core.contract.SyncState
 import com.riyadm.syncpipit.sync.SyncEngine
 import com.riyadm.syncpipit.sync.schedule.SyncWorker
 import com.riyadm.syncpipit.sync.syncController
@@ -69,7 +70,11 @@ class SyncService : LifecycleService() {
     private fun show(engine: SyncEngine?): Boolean {
         val syncing = engine == null || engine.busy.value > 0 || !engine.watching.value
         val state = engine?.state?.value
-        val notification = if (syncing) notifications.syncing(state ?: com.riyadm.syncpipit.core.contract.SyncState(), state?.pairId?.let { engine.pairName(it) }) else notifications.watching(engine.watchedFolders)
+        val notification = if (syncing) {
+            notifications.syncing(state ?: SyncState(), state?.pairId?.let { engine.pairName(it) })
+        } else {
+            notifications.watching(engine.watchedFolders)
+        }
         val id = if (syncing) SyncNotifications.ID_SYNCING else SyncNotifications.ID_WATCHING
         return try {
             ServiceCompat.startForeground(this, id, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
@@ -133,13 +138,13 @@ class SyncService : LifecycleService() {
             private set
 
         /** Android 12 and later refuse this from the background, unless battery optimisation is off for the app or an exact alarm just fired. */
-        internal fun start(context: Context) {
+        internal fun start(context: Context, orInJob: Boolean) {
             if (alive) return
             try {
                 ContextCompat.startForegroundService(context, Intent(context, SyncService::class.java))
             } catch (e: IllegalStateException) {
-                Log.i(TAG, "Continuing in a job: ${e.message}")
-                SyncWorker.runSoon(context)
+                Log.i(TAG, "The service may not start now: ${e.message}")
+                if (orInJob) SyncWorker.runSoon(context)
             }
         }
     }

@@ -66,7 +66,8 @@ internal class AndroidPlatform(
         }
     }
 
-    override fun keepAlive() = SyncService.start(context)
+    /** Watching alone is not worth a job: the media trigger and the hourly check cover it until the service may start. */
+    override fun keepAlive() = SyncService.start(context, orInJob = engine.busy.value > 0)
 
     override fun armAlarm(at: Long?) {
         if (at == alarm && at != null && at > System.currentTimeMillis()) return

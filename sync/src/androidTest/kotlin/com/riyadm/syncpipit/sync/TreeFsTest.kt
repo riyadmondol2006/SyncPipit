@@ -4,6 +4,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Environment
 import android.view.accessibility.AccessibilityNodeInfo
+import androidx.exifinterface.media.ExifInterface
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.riyadm.syncpipit.core.contract.SyncState
@@ -25,6 +26,7 @@ import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -103,6 +105,15 @@ class TreeFsTest {
         assertFalse(File(folder, "Other/e.jpeg").exists())
         fs.cleanUp()
         assertFalse(File(app.cacheDir, "transfer/t").exists())
+    }
+
+    @Test fun photosKeepTheirLocation() = runBlocking {
+        val photo = File(folder, "own.jpg")
+        val bitmap = android.graphics.Bitmap.createBitmap(8, 8, android.graphics.Bitmap.Config.ARGB_8888)
+        photo.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, it) }
+        ExifInterface(photo).apply { setLatLong(52.5, 13.4); saveAttributes() }
+        Device.shell("cp '${photo.path}' '${folder.path}/foreign.jpg'")
+        assertNotNull(fs.reading("foreign.jpg") { ExifInterface(it).latLong })
     }
 
     @Test fun aMissingFolderOrPermissionIsAnError() {

@@ -55,8 +55,8 @@ class SyncNotifications(private val context: Context) : Notifier {
             SyncPhase.CANCELLING -> context.getString(R.string.sync_phase_stopping)
             SyncPhase.TRANSFERRING, SyncPhase.CLEANING_UP -> when {
                 total == 0 -> context.getString(R.string.sync_phase_looking)
-                state.bytesPerSecond > 0 -> context.getString(R.string.sync_progress_speed, state.filesDone, total, Formatter.formatShortFileSize(context, state.bytesPerSecond))
-                else -> context.getString(R.string.sync_progress, state.filesDone, total)
+                state.bytesPerSecond > 0 -> res.getQuantityString(R.plurals.sync_progress_speed, total, state.filesDone, total, Formatter.formatShortFileSize(context, state.bytesPerSecond))
+                else -> res.getQuantityString(R.plurals.sync_progress, total, state.filesDone, total)
             }
         }
         return builder(CHANNEL_SYNCING, state.pairId)

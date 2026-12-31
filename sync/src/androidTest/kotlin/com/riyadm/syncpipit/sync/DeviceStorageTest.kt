@@ -89,7 +89,7 @@ class DeviceStorageTest {
     /** Android hides where a photo was taken unless ACCESS_MEDIA_LOCATION is granted, and an upload would lose it for good. */
     @Test fun photosKeepTheirLocation() {
         assumeTrue(volume == Environment.getExternalStorageDirectory())
-        Device.shell("pm grant ${Device.app.packageName} android.permission.ACCESS_MEDIA_LOCATION")
+        if (InstrumentationRegistry.getArguments().getString("grantLocation") != "false") Device.shell("pm grant ${Device.app.packageName} android.permission.ACCESS_MEDIA_LOCATION")
         val photo = File(root, "photo.jpg")
         val bitmap = android.graphics.Bitmap.createBitmap(8, 8, android.graphics.Bitmap.Config.ARGB_8888)
         photo.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.JPEG, 90, it) }
