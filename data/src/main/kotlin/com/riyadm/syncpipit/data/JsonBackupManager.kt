@@ -14,6 +14,7 @@ import com.riyadm.syncpipit.core.model.SyncException
 import com.riyadm.syncpipit.data.db.SyncDatabase
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import java.io.File
 import java.io.InputStream
 import java.io.OutputStream
 
@@ -24,6 +25,7 @@ class JsonBackupManager internal constructor(
     private val settings: SettingsRepository,
     private val secrets: SecretStore,
     private val connector: AccountConnector,
+    private val appFolder: File,
     private val now: () -> Long = System::currentTimeMillis,
 ) : BackupManager {
 
@@ -82,6 +84,9 @@ class JsonBackupManager internal constructor(
         file.summary()
     }
 
-    private fun read(input: InputStream) = BackupFile.read(input, connector.providers.map { it.id })
+    private fun read(input: InputStream) = BackupFile.read(input, connector.providers.map { it.id }).also {
+        if (it.syncs(appFolder)) throw BackupException(BackupProblem.DAMAGED, "A folder pair of this backup leads into the app's own folder")
+    }
+
     private fun BackupFile.summary() = BackupSummary(accounts.size, pairs.size, createdAt, sealed != null)
 }

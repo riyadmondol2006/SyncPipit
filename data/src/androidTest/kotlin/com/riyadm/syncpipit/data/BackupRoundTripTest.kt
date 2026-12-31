@@ -41,7 +41,7 @@ class BackupRoundTripTest {
             override suspend fun current() = settings.value
             override suspend fun update(change: (AppSettings) -> AppSettings) { settings.value = change(settings.value) }
         }
-        val backup = JsonBackupManager(db, accounts, pairs, settings, secrets, connector) { 42 }
+        val backup = JsonBackupManager(db, accounts, pairs, settings, secrets, connector, context.dataDir) { 42 }
     }
 
     private val open = mutableListOf<SyncDatabase>()

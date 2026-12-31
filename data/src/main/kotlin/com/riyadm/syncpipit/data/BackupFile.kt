@@ -14,6 +14,7 @@ import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonObject
+import java.io.File
 import java.io.InputStream
 import java.security.GeneralSecurityException
 import java.security.MessageDigest
@@ -64,6 +65,12 @@ internal data class BackupFile(
         } catch (e: SerializationException) {
             throw damaged(e)
         }
+    }
+
+    /** Whether a pair would sync [folder], or something in it, however its path is written. The app's own folder holds its settings and sign-ins. */
+    fun syncs(folder: File): Boolean = pairs.filterNot { it.localRoot.startsWith("content://") }.any {
+        val root = File(it.localRoot).canonicalFile
+        root.startsWith(folder.canonicalFile) || folder.canonicalFile.startsWith(root)
     }
 
     /** The passwords and client secrets that belong to this file's pairs and services. Any other name, such as the engine's own password, is ignored. */

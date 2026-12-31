@@ -9,9 +9,16 @@ import com.riyadm.syncpipit.core.model.FolderPair
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
+import org.junit.Assert.assertTrue
+import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.TemporaryFolder
+import java.io.File
+import java.nio.file.Files
 
 class BackupFileTest {
+    @get:Rule val temp = TemporaryFolder()
+
     private val file = BackupFile(
         createdAt = 1_000,
         accounts = listOf(Account("a", "smb", "NAS")),
@@ -63,6 +70,14 @@ class BackupFileTest {
         val wanted = mapOf(SecretStore.pairPassword("p") to "a", SecretStore.oauthSecret("gdrive") to "b")
         val foreign = mapOf(SecretStore.ENGINE_CONFIG_PASSWORD to "known to the sender", SecretStore.pairPassword("other") to "c", SecretStore.oauthSecret("box") to "d")
         assertEquals(wanted, own.secretsToRestore(BackupSecrets(secrets = wanted + foreign)))
+    }
+
+    @Test fun `pairs that reach into the app's own folder are noticed`() {
+        val app = File(temp.newFolder("data"), "app").apply { mkdirs() }
+        val link = Files.createSymbolicLink(File(temp.root, "link").toPath(), app.toPath()).toFile()
+        fun syncs(root: String) = file.copy(pairs = file.pairs.map { it.copy(localRoot = root) }).syncs(app)
+        for (root in listOf(app.path, "$app/shared_prefs", "${temp.root}/x/../data/app", link.path, app.parent!!, "/")) assertTrue(root, syncs(root))
+        for (root in listOf("${temp.root}/storage", "${app.path}2", "content://com.android.externalstorage.documents/tree/primary%3ADocs")) assertFalse(root, syncs(root))
     }
 
     /** Ids become names of config sections and of a cache folder that is deleted with everything in it. */
