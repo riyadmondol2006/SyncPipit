@@ -140,11 +140,11 @@
     <string name="failed_folder">সাইন ইন হয়েছে, কিন্তু ফোল্ডার বা শেয়ারটি নেই। নামটি দেখে নিন।</string>
     <string name="failed_server">%1$s নিজের দিকের একটি ত্রুটি জানিয়েছে। পরে আবার চেষ্টা করুন।</string>
     <string name="failed_unknown">অপ্রত্যাশিত কিছু ঘটেছে। কারিগরি বিবরণে আরও তথ্য থাকতে পারে।</string>
-    <string name="failed_local_network">Android SyncPipit-কে আপনার নেটওয়ার্কের ডিভাইসে পৌঁছাতে দিচ্ছে না।</string>
+    <string name="failed_local_network">Android আপনার নেটওয়ার্কের ডিভাইসে SyncPipit-কে পৌঁছাতে দিচ্ছে না।</string>
 
     <!-- Own OAuth client -->
     <string name="own_client_title">নিজের client ID ব্যবহার করুন (ঐচ্ছিক)</string>
-    <string name="own_client_hint_google">বড় ফোল্ডারের জন্য, আর এপ্রিল 2027 থেকে সবার জন্য, এটি ভালো</string>
+    <string name="own_client_hint_google">বড় ফোল্ডারের জন্য, আর এপ্রিল 2027 থেকে সবার জন্য, এটি ব্যবহার করা ভালো</string>
     <string name="own_client_active">আপনার নিজের client ID</string>
     <string name="own_client_why">অ্যাপের ভেতরের client ID-র সব ব্যবহারকারী একই সীমা ভাগ করে নেয়। নিজের ID হলে শুধু আপনার অনুরোধ গোনা হয়। বেশিরভাগ মানুষের এটি লাগে না।</string>
     <string name="own_client_why_google">Google একই client ID ব্যবহারকারী সবার অনুরোধ একসাথে গোনে। এপ্রিল 2027 থেকে তারা ভাগ করা ID-টির গতি অনেক কমিয়ে দেবে, তাই সিঙ্ক অনেক বেশি সময় নিতে বা ঘণ্টার পর ঘণ্টা থেমে থাকতে পারে। নিজের client ID বিনামূল্যে, প্রায় দশ মিনিট লাগে, আর শুধু আপনার অনুরোধ গোনা হয়।</string>
@@ -154,9 +154,9 @@
     <string name="own_client_open">%1$s খুলুন</string>
     <string name="own_client_redirect">Redirect ঠিকানা</string>
     <string name="own_client_scopes">অনুমতি</string>
-    <string name="own_client_steps_google">Google Cloud console খুলে একটি project তৈরি করুন। যেকোনো নাম চলবে।\nAPIs &amp; Services, Library-তে Google Drive API খুঁজে Enable করুন।\nOAuth consent screen খুলুন। অ্যাপের নাম ও আপনার ই-মেইল ঠিকানা দিন, আর audience হিসেবে External বেছে নিন।\nData access-এ গিয়ে তালিকার তিনটি অনুমতি যোগ করুন।\nClients-এর নিচে Desktop app ধরনের একটি OAuth client তৈরি করুন। এর ID ও secret উপরের ঘরে কপি করুন।\nAudience-এর নিচে Publish app বেছে নিন। নইলে 7 দিন পর Google সাইন ইন বাতিল করে দেয়।\nএখান থেকে ব্রাউজারে চালিয়ে যান। Google সতর্ক করবে যে অ্যাপটি যাচাই করা নয়। এটি আপনার নিজের: Advanced বেছে নিয়ে এগিয়ে যান।</string>
+    <string name="own_client_steps_google">Google Cloud console খুলে একটি project তৈরি করুন। যেকোনো নাম চলবে।\nAPIs &amp; Services, Library-তে Google Drive API খুঁজে Enable করুন।\nOAuth consent screen খুলুন। অ্যাপের নাম ও আপনার ই-মেইল ঠিকানা দিন, আর audience হিসেবে External বেছে নিন।\nData access-এ গিয়ে নিচে দেওয়া তিনটি অনুমতি যোগ করুন।\nClients-এর নিচে Desktop app ধরনের একটি OAuth client তৈরি করুন। এর ID ও secret উপরের ঘরে কপি করুন।\nAudience-এর নিচে Publish app বেছে নিন। নইলে 7 দিন পর Google সাইন ইন বাতিল করে দেয়।\nএখান থেকে ব্রাউজারে চালিয়ে যান। Google সতর্ক করবে যে অ্যাপটি যাচাই করা নয়। এটি আপনার নিজের: Advanced বেছে নিয়ে এগিয়ে যান।</string>
     <string name="own_client_steps_microsoft">Azure portal-এ App registrations খুলে নতুন registration তৈরি করুন।\nঅ্যাকাউন্টের ধরনে যেকোনো প্রতিষ্ঠান ও ব্যক্তিগত Microsoft অ্যাকাউন্ট বেছে নিন।\nRedirect address হিসেবে Web বেছে নিয়ে নিচের ঠিকানাটি দিন।\nCertificates &amp; secrets-এর নিচে একটি client secret তৈরি করুন। এর ID নয়, Value কপি করুন। এটি সর্বোচ্চ দুই বছর বৈধ।\nAPI permissions, Microsoft Graph, Delegated-এর নিচে নিচের অনুমতিগুলো যোগ করুন।\nOverview পৃষ্ঠার Application ID-ই হলো client ID।</string>
-    <string name="own_client_steps_dropbox">Dropbox App Console-এ একটি অ্যাপ তৈরি করুন: Scoped access, Full Dropbox, যেকোনো খালি নাম।\nPermissions-এ গিয়ে নিচের অপশনগুলোতে টিক দিয়ে Submit করুন।\nSettings-এ গিয়ে নিচের redirect address যোগ করুন।\nApp key হলো client ID, App secret হলো client secret।</string>
+    <string name="own_client_steps_dropbox">Dropbox App Console-এ একটি অ্যাপ তৈরি করুন: Scoped access, Full Dropbox, যেকোনো অব্যবহৃত নাম।\nPermissions-এ গিয়ে নিচের অপশনগুলোতে টিক দিয়ে Submit করুন।\nSettings-এ গিয়ে নিচের redirect address যোগ করুন।\nApp key হলো client ID, App secret হলো client secret।</string>
     <string name="own_client_steps_other">সার্ভিসটির ডেভেলপার বা API পৃষ্ঠা খুঁজে সেখানে একটি অ্যাপ নিবন্ধন করুন।\nredirect address চাইলে নিচেরটি দিন।\nফাইল পড়া ও লেখার অনুমতি দিন।\nclient ID ও client secret উপরের ঘরে কপি করুন।</string>
 
     <!-- Permissions -->

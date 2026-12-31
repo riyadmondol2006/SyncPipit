@@ -277,7 +277,7 @@
 
     <!-- Notifications -->
     <string name="notifications_title">বিজ্ঞপ্তি</string>
-    <string name="notify_blocked">Android SyncPipit-এর বিজ্ঞপ্তি অনুমোদন করছে না।</string>
+    <string name="notify_blocked">Android-এ SyncPipit-এর বিজ্ঞপ্তি অনুমোদিত নেই।</string>
     <string name="notify_when">যা জানাবেন</string>
     <string name="notify_changes">সিঙ্ক হওয়া ফাইল</string>
     <string name="notify_changes_summary">কিছু কপি বা মোছা হয়েছে এমন স্বয়ংক্রিয় সিঙ্কের পর</string>

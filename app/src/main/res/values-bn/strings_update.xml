@@ -37,7 +37,7 @@
     <string name="update_mobile_title">ওয়াই-ফাই ছাড়া ডাউনলোড করবেন?</string>
     <string name="update_mobile_text">আপনি মোবাইল ডেটা বা সীমিত ডেটার ওয়াই-ফাইতে আছেন। ডাউনলোডের আকার %1$s।</string>
     <string name="update_mobile_confirm">ডাউনলোড</string>
-    <string name="update_permission">নতুন ভার্সন ডাউনলোড ও যাচাই হয়েছে। SyncPipit এটি ইনস্টল করার আগে Android-এর আপনার অনুমতি দরকার। শুধু এর নিজের আপডেটই ইনস্টল হয়।</string>
+    <string name="update_permission">নতুন ভার্সন ডাউনলোড ও যাচাই হয়েছে। SyncPipit এটি ইনস্টল করার আগে Android আপনার অনুমতি চায়। শুধু এর নিজের আপডেটই ইনস্টল হয়।</string>
     <string name="update_error_download">ডাউনলোড বাধাগ্রস্ত হয়েছে। আবার চেষ্টা করলে একই জায়গা থেকে চলবে।</string>
     <string name="update_error_storage">এই ডিভাইসে যথেষ্ট খালি জায়গা নেই।</string>
     <string name="update_error_no_digest">এই রিলিজে কোনো checksum নেই, তাই ডাউনলোড যাচাই করা যায় না। এটি ইনস্টল করা হয়নি।</string>

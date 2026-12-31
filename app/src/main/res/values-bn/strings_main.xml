@@ -61,7 +61,7 @@
     <string name="err_certificate">সার্ভারের সার্টিফিকেটটি বিশ্বস্ত নয়।</string>
     <string name="err_host_key">সার্ভারের পরিচয় বদলে গেছে।</string>
     <string name="err_verify_failed">কপিটি মূল ফাইলের সাথে মেলেনি।</string>
-    <string name="err_storage_permission">SyncPipit-এর আপনার ফাইল পড়ার অনুমতি নেই।</string>
+    <string name="err_storage_permission">আপনার ফাইল পড়ার অনুমতি SyncPipit-এর নেই।</string>
     <string name="err_server_error">সার্ভার একটি সমস্যার কথা জানিয়েছে।</string>
     <string name="err_cancelled">সিঙ্ক থামানো হয়েছে।</string>
     <string name="err_unknown">অপ্রত্যাশিত কোনো সমস্যা হয়েছে।</string>
@@ -194,7 +194,7 @@
     <string name="blocker_needs_review">দেখে নেওয়া দরকার</string>
     <string name="blocker_needs_review_text">পরের সিঙ্ক কী করবে তা আপনার দেখার অপেক্ষায় আছে।</string>
     <string name="blocker_storage_permission">ফাইল অ্যাক্সেস নেই</string>
-    <string name="blocker_storage_permission_text">SyncPipit-এর এখনো আপনার ফাইল পড়ার অনুমতি নেই।</string>
+    <string name="blocker_storage_permission_text">আপনার ফাইল পড়ার অনুমতি SyncPipit এখনো পায়নি।</string>
     <string name="blocker_sign_in">আবার সাইন ইন করুন</string>
     <string name="blocker_sign_in_text">অ্যাকাউন্টটিতে আপনাকে আবার সাইন ইন করতে হবে।</string>
     <string name="blocker_no_internet">ইন্টারনেট নেই</string>

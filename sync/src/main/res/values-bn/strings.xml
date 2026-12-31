@@ -94,7 +94,7 @@
     <string name="sync_error_local_missing">এই ডিভাইসের ফোল্ডারটি পাওয়া যাচ্ছে না। এটি SD কার্ড বা USB ড্রাইভে থাকলে আবার লাগান। কিছুই মোছা হয়নি।</string>
     <string name="sync_error_remote_missing">রিমোট ফোল্ডারটি পাওয়া যাচ্ছে না। আবার তৈরি করুন বা অন্যটি বেছে নিন। কিছুই মোছা হয়নি।</string>
     <string name="sync_error_not_writable">এই ডিভাইসের ফোল্ডারটিতে লেখা যাচ্ছে না।</string>
-    <string name="sync_error_permission">SyncPipit-এর আপনার ফাইল পড়ার অনুমতি নেই। সেটিংসে সব ফাইলে অ্যাক্সেস দিন।</string>
+    <string name="sync_error_permission">আপনার ফাইল পড়ার অনুমতি SyncPipit-এর নেই। সেটিংসে সব ফাইলে অ্যাক্সেস দিন।</string>
     <string name="sync_error_identity">সার্ভারের পরিচয় নিশ্চিত করা যায়নি বা বদলে গেছে। যাচাই করতে অ্যাকাউন্টটি আবার সংযোগ করুন।</string>
     <string name="sync_error_server">সার্ভার একটি ত্রুটি জানিয়েছে। পরের সিঙ্কে আবার চেষ্টা হবে।</string>
     <string name="sync_error_other">কী হয়েছে দেখতে অ্যাপ খুলুন।</string>
