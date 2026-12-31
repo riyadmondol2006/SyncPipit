@@ -59,6 +59,8 @@ data class FolderPair(
     val reviewed: Boolean = false,
     val hold: PairHold? = null,
     val createdAt: Long = 0,
+    /** Counts how often the pair started over. What was synced under an earlier number is void, even with the same folders. */
+    val generation: Int = 0,
 )
 
 /** Contents (and optionally names) are encrypted on the device in the rclone crypt format. The password is a secret, not stored here. */

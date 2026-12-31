@@ -32,20 +32,19 @@ interface PairRepository {
     suspend fun save(pair: FolderPair)
     suspend fun update(id: String, change: (FolderPair) -> FolderPair)
 
-    /** Forgets what was synced, as if the pair were new. For an account that now leads to another place. */
-    suspend fun startOver(id: String) {
-        // Any change of [baselineKey] clears the state; the folder itself ends up as it was.
-        var root = ""
-        update(id) { pair -> root = pair.remoteRoot; pair.copy(remoteRoot = "$root/.") }
-        update(id) { it.copy(remoteRoot = root) }
-    }
+    /**
+     * Forgets what was synced, as if the pair were new. For an account that now leads to another place. The new [baselineKey]
+     * clears the state, and it also keeps a run that is still busy with the old place from recording anything.
+     */
+    suspend fun startOver(id: String) = update(id) { it.copy(generation = it.generation + 1) }
     suspend fun delete(id: String)
     suspend fun reorder(ids: List<String>)
 }
 
 /** Identifies what a baseline describes. Rows recorded under another key say nothing about the pair as it is now. */
 val FolderPair.baselineKey: String
-    get() = listOf(localRoot, accountId, remoteRoot, encryption?.encryptNames, dateFolderTemplate, method.uploads, method.downloads).joinToString("\n")
+    get() = (listOf(localRoot, accountId, remoteRoot, encryption?.encryptNames, dateFolderTemplate, method.uploads, method.downloads) + listOfNotNull(generation.takeIf { it > 0 }))
+        .joinToString("\n")
 
 /**
  * Last known state per pair. Excluded from every backup: it is only true for this installation.
