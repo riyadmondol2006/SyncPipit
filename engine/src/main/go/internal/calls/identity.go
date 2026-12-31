@@ -336,7 +336,7 @@ func rcProbeSMB(ctx context.Context, in rc.Params) (rc.Params, error) {
 			return nil, err
 		}
 	}
-	addr := net.JoinHostPort(get("host", ""), get("port", "445"))
+	addr := get("host", "") + ":" + get("port", "445") // IPv6 hosts are stored with brackets
 	dialer := fshttp.NewDialer(ctx)
 	raw, err := dialer.DialContext(ctx, "tcp", addr)
 	if err != nil {

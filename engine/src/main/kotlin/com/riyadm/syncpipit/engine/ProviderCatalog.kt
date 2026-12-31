@@ -8,6 +8,8 @@ import com.riyadm.syncpipit.core.model.ProviderSpec
 
 /** Form keys that [ConnectForm] interprets; every other key is an option of the rclone backend. */
 internal object UiKey {
+    /** Good for one sign-in; never shown again. */
+    const val ONE_TIME_CODE = "2fa"
     const val INSECURE = "ui.insecure"
     const val PATH = "ui.path"
     const val BUCKET = "ui.bucket"
@@ -250,7 +252,7 @@ object ProviderCatalog {
 
 private val insecure = ProviderField(UiKey.INSECURE, FieldKind.TOGGLE, "field_insecure", "help_insecure", default = "false", advanced = true)
 
-private val oneTimeCode = ProviderField("2fa", FieldKind.TEXT, "field_one_time_code", "help_one_time_code")
+private val oneTimeCode = ProviderField(UiKey.ONE_TIME_CODE, FieldKind.TEXT, "field_one_time_code", "help_one_time_code")
 
 private val microsoftCloud = ProviderField(
     "region", FieldKind.CHOICE, "field_microsoft_cloud", default = "global", advanced = true,

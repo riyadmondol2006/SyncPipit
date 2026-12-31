@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"slices"
+	"strings"
 
 	"github.com/rclone/rclone/fs/cache"
 	"github.com/rclone/rclone/fs/config"
@@ -18,6 +19,7 @@ func init() {
 (keys to drop), replace (bool: drop everything else first).`, rcConfigPut)
 	add("config-rename", "Move the settings of one remote to another name, replacing it.",
 		"Parameters: from, to.", rcConfigRename)
+	add("reveal", "Undo rclone's obscuring of a stored password.", "Parameters: value.", rcReveal)
 	add("config-delete", "Delete remotes.", "Parameters: names.", rcConfigDelete)
 }
 
@@ -55,6 +57,9 @@ func rcConfigPut(_ context.Context, in rc.Params) (rc.Params, error) {
 		data.DeleteKey(name, key)
 	}
 	for key, value := range values {
+		if strings.ContainsAny(key+value, "\r\n") {
+			return nil, fmt.Errorf("%s: line breaks are not allowed", key)
+		}
 		if slices.Contains(secrets, key) {
 			if value, err = obscure.Obscure(value); err != nil {
 				return nil, err
@@ -63,6 +68,15 @@ func rcConfigPut(_ context.Context, in rc.Params) (rc.Params, error) {
 		data.SetValue(name, key, value)
 	}
 	return nil, save()
+}
+
+func rcReveal(_ context.Context, in rc.Params) (rc.Params, error) {
+	value, err := in.GetString("value")
+	if err != nil {
+		return nil, err
+	}
+	clear, err := obscure.Reveal(value)
+	return rc.Params{"value": clear}, err
 }
 
 func rcConfigRename(_ context.Context, in rc.Params) (rc.Params, error) {

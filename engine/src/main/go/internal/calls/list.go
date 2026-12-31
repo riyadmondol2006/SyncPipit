@@ -146,7 +146,7 @@ func rcList(ctx context.Context, in rc.Params) (rc.Params, error) {
 				return err
 			}
 			count++
-			e := toEntry(ctx, item, strings.TrimPrefix(item.Remote(), prefix), types)
+			e := toEntry(ctx, item, deviceName(strings.TrimPrefix(item.Remote(), prefix)), types)
 			if err := enc.Encode(&e); err != nil {
 				return err
 			}

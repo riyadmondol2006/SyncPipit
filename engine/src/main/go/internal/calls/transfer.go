@@ -54,6 +54,33 @@ func localName(file string) string {
 	return encoder.MultiEncoder(encoder.EncodeRaw).ToStandardPath(strings.TrimPrefix(file, "/"))
 }
 
+// deviceName undoes a difference between names as rclone lists them and as the app passes them in.
+// rclone doubles its quote character "‛" in listings, but accepts it single.
+func deviceName(name string) string {
+	if !strings.ContainsRune(name, encoder.QuoteRune) {
+		return name
+	}
+	parts := strings.Split(name, "/")
+	for i, part := range parts {
+		single := strings.ReplaceAll(part, "‛‛", "‛")
+		if encoder.Standard.Decode(single) == encoder.Standard.Decode(part) {
+			parts[i] = single
+		}
+	}
+	return strings.Join(parts, "/")
+}
+
+// checkName refuses the few names that would come back from the service as another
+// name, for example with a line break in it. The next sync would take the file for deleted.
+func checkName(remote string) error {
+	for _, part := range strings.Split(remote, "/") {
+		if deviceName(encoder.Standard.Encode(encoder.Standard.Decode(part))) != part {
+			return fmt.Errorf("invalid name: %q can't be stored unchanged", part)
+		}
+	}
+	return nil
+}
+
 func localObject(ctx context.Context, file string) (fs.Object, error) {
 	f, err := localFs()
 	if err != nil {
@@ -75,6 +102,9 @@ func rcUpload(ctx context.Context, in rc.Params) (rc.Params, error) {
 	if err != nil {
 		return nil, err
 	}
+	if err = checkName(remote); err != nil {
+		return nil, err
+	}
 	lenient, _ := in.GetBool("lenient")
 	src, err := localObject(ctx, file)
 	if err != nil {
@@ -92,12 +122,16 @@ func rcUpload(ctx context.Context, in rc.Params) (rc.Params, error) {
 
 	// Copy never skips "equal" files, unlike operations/copyfile, and checks size and hash itself.
 	size, modTime := src.Size(), src.ModTime(ctx)
+	changed := func() bool {
+		now, err := os.Stat(file)
+		return err != nil || now.Size() != size || !now.ModTime().Equal(modTime)
+	}
 	_, err = operations.Copy(ctx, f, dst, remote, src)
 	if err != nil {
 		if ctx.Err() != nil {
 			removePartial(f, remote, src)
-		}
-		if strings.Contains(err.Error(), "source file is being updated") {
+		} else if changed() {
+			// Backends report this in many ways, most often as a broken connection.
 			return nil, fmt.Errorf("%w: %v", errChanged, err)
 		}
 		return nil, err
@@ -115,8 +149,7 @@ func rcUpload(ctx context.Context, in rc.Params) (rc.Params, error) {
 			return nil, err
 		}
 	}
-	now, err := os.Stat(file)
-	if err != nil || now.Size() != size || !now.ModTime().Equal(modTime) {
+	if changed() {
 		return nil, errChanged
 	}
 	return rc.Params{"item": toEntry(ctx, stored, path.Base(remote), freeHashes(f))}, nil

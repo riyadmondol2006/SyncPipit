@@ -4,8 +4,12 @@ import (
 	"bufio"
 	"bytes"
 	"context"
+	"crypto/tls"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -110,11 +114,11 @@ func write(t *testing.T, path, text string) string {
 	return path
 }
 
-func davServer(t *testing.T, tls bool) *httptest.Server {
+func davServer(t *testing.T, secure bool) *httptest.Server {
 	t.Helper()
 	handler := &webdav.Handler{FileSystem: webdav.Dir(t.TempDir()), LockSystem: webdav.NewMemLS()}
 	server := httptest.NewUnstartedServer(handler)
-	if tls {
+	if secure {
 		server.StartTLS()
 	} else {
 		server.Start()
@@ -192,6 +196,54 @@ func TestUploadDownloadRoundTrip(t *testing.T) {
 	}
 }
 
+func TestNamesThatWouldChangeAreRefused(t *testing.T) {
+	for name, ok := range map[string]bool{
+		"plain": true, "‛x": true, "a‛b": true, "／": true, "a‛／b": true, "␊": true, "a：b": true, "..．": true,
+		"line\nbreak": false, "a‛‛b": false, "tab\t": false,
+	} {
+		if err := checkName("dir/" + name); (err == nil) != ok {
+			t.Errorf("%q: %v", name, err)
+		}
+	}
+}
+
+func TestExplicitFTPSProbe(t *testing.T) {
+	cert := httptest.NewUnstartedServer(nil)
+	cert.StartTLS()
+	defer cert.Close()
+	listener, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer func() { _ = listener.Close() }()
+	answer := make(chan string, 1)
+	go func() {
+		for {
+			conn, err := listener.Accept()
+			if err != nil {
+				return
+			}
+			_, _ = conn.Write([]byte("220-Hello\r\n220 ready\r\n"))
+			line, _ := bufio.NewReader(conn).ReadString('\n')
+			reply := <-answer
+			_, _ = conn.Write([]byte(reply + "\r\n"))
+			if line == "AUTH TLS\r\n" && strings.HasPrefix(reply, "234") {
+				_ = tls.Server(conn, cert.TLS).Handshake()
+			}
+			_ = conn.Close()
+		}
+	}()
+	probe := rc.Params{"address": listener.Addr().String(), "starttls": "ftp"}
+	answer <- "234 go ahead"
+	if out := must(t, "syncpipit/probe-tls", probe); out["sha256"] != fingerprint(cert.Certificate()) || out["trusted"] != false {
+		t.Fatal(out)
+	}
+	answer <- "502 not implemented"
+	if _, err = call(t, "syncpipit/probe-tls", probe); err == nil || !strings.Contains(err.Error(), "does not offer TLS") {
+		t.Fatal(err)
+	}
+}
+
 func TestUploadDetectsTruncatingServer(t *testing.T) {
 	size := 0
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -215,6 +267,40 @@ func TestUploadDetectsTruncatingServer(t *testing.T) {
 	file := write(t, filepath.Join(t.TempDir(), "f"), "0123456789")
 	if _, err := call(t, "syncpipit/upload", rc.Params{"local": file, "fs": "acc_v:", "remote": "f"}); err == nil || !strings.Contains(err.Error(), "sizes differ") {
 		t.Fatalf("got %v", err)
+	}
+}
+
+func TestUploadDetectsChangingFile(t *testing.T) {
+	file := filepath.Join(t.TempDir(), "log")
+	appendTo := func() {
+		f, err := os.OpenFile(file, os.O_APPEND|os.O_WRONLY, 0)
+		if err != nil {
+			t.Error(err)
+			return
+		}
+		_, _ = f.WriteString("more")
+		_ = f.Close()
+	}
+	store := &webdav.Handler{FileSystem: webdav.NewMemFS(), LockSystem: webdav.NewMemLS()}
+	early := true
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == "PUT" && early {
+			_, _ = io.CopyN(io.Discard, r.Body, 1000)
+			appendTo()
+		}
+		store.ServeHTTP(w, r)
+		if r.Method == "PUT" && !early {
+			appendTo()
+		}
+	}))
+	defer server.Close()
+	putRemote(t, "acc_g", map[string]string{"type": "webdav", "url": server.URL, "vendor": "other"})
+	for _, early = range []bool{true, false} {
+		write(t, file, strings.Repeat("x", 40<<20))
+		_, err := call(t, "syncpipit/upload", rc.Params{"local": file, "fs": "acc_g:", "remote": "log"})
+		if !errors.Is(err, errChanged) {
+			t.Fatalf("early %v: %v", early, err)
+		}
 	}
 }
 
