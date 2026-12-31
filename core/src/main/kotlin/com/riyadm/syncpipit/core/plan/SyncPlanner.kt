@@ -220,10 +220,7 @@ private class Planner(private val r: PlanRequest) {
         when (pair.conflictPolicy) {
             ConflictPolicy.DEVICE_WINS -> upload(path, path, l, e)
             ConflictPolicy.REMOTE_WINS -> download(path, e, l)
-            ConflictPolicy.ASK -> {
-                actions += Action.ReportConflict(path, l, e)
-                skipped[path] = Skipped(path, SkipReason.CONFLICT_PENDING, l.size)
-            }
+            ConflictPolicy.ASK -> report(path, l, e)
             ConflictPolicy.NEWEST_WINS -> when {
                 !timesKnown -> actions += Action.KeepBoth(path, conflictName(path), l, e)
                 l.time > e.time -> upload(path, path, l, e)
@@ -231,6 +228,12 @@ private class Planner(private val r: PlanRequest) {
             }
             ConflictPolicy.KEEP_BOTH -> actions += Action.KeepBoth(path, conflictName(path), l, e)
         }
+    }
+
+    /** Leaves both files alone until the user decides. */
+    private fun report(path: String, l: Entry, e: Entry) {
+        actions += Action.ReportConflict(path, l, e)
+        skipped[path] = Skipped(path, SkipReason.CONFLICT_PENDING, l.size)
     }
 
     private fun conflictName(path: String): String {
@@ -252,11 +255,16 @@ private class Planner(private val r: PlanRequest) {
         val alreadySent = b != null && !localChanged(l, b)
         if (alreadySent) {
             if (!moves) return
-            if (e == null || remoteChanged(e, b!!)) {
+            when {
                 // The only proven copy is on this device: send it again before thinking of deleting it.
-                sendAndMaybeDelete(path, remotePath, l, e, moves)
-            } else {
-                deleteSourceWhenDue(path, b!!.syncedAt) { Action.DeleteLocal(path, l, afterMove = true) }
+                e == null -> sendAndMaybeDelete(path, remotePath, l, null, moves)
+                // Somebody edited the remote copy. Neither that edit nor this original may be destroyed.
+                remoteChanged(e, b!!) -> when (match(path, l, e, strict = true)) {
+                    Match.SAME -> actions += Action.Adopt(path, l, e)
+                    Match.DIFFERENT -> report(path, l, e)
+                    Match.ASK -> Unit
+                }
+                else -> deleteSourceWhenDue(path, b.syncedAt) { Action.DeleteLocal(path, l, afterMove = true) }
             }
             return
         }
@@ -301,10 +309,14 @@ private class Planner(private val r: PlanRequest) {
                 if (b!!.remoteTime == null && l != null) actions += Action.Adopt(path, l, e)
                 return
             }
-            if (l == null || localChanged(l, b!!)) {
-                fetchAndMaybeDelete(path, e, l, moves)
-            } else {
-                deleteSourceWhenDue(path, b.syncedAt) { Action.DeleteRemote(path, e, afterMove = true) }
+            when {
+                l == null -> fetchAndMaybeDelete(path, e, null, moves)
+                localChanged(l, b!!) -> when (match(path, l, e, strict = true)) {
+                    Match.SAME -> actions += Action.Adopt(path, l, e)
+                    Match.DIFFERENT -> report(path, l, e)
+                    Match.ASK -> Unit
+                }
+                else -> deleteSourceWhenDue(path, b.syncedAt) { Action.DeleteRemote(path, e, afterMove = true) }
             }
             return
         }
@@ -373,17 +385,22 @@ private class Planner(private val r: PlanRequest) {
     // --- Date folders ---------------------------------------------------------------------------------------------
 
     private fun planDated(base: Map<String, BaseEntry>) {
-        val taken = base.values.mapNotNullTo(HashSet()) { it.remotePath }
+        // Lower case, because several services treat "IMG.jpg" and "img.JPG" as one file.
+        val taken = base.values.mapNotNullTo(HashSet()) { it.remotePath?.lowercase(Locale.ROOT) }
+        val onRemote = remote.values.associateBy { it.path.lowercase(Locale.ROOT) }
         for (l in local.values.filterNot { it.isDir }.sortedBy { it.path }) {
             if (isFrozen(l.path)) continue
             val b = base[l.path]
             val target = b?.remotePath ?: run {
                 val time = r.captureTimes[l.path] ?: l.time
                 val wanted = RelPath.join(DateFolders.format(dateTemplate!!, time, r.zone), RelPath.name(l.path))
-                // Two folders can hold different photos with the same name on the same day.
-                unique(wanted) { it in taken }
+                // Another folder, or another phone, may have put a different photo with this name there already.
+                unique(wanted) { name ->
+                    val key = name.lowercase(Locale.ROOT)
+                    key in taken || onRemote[key]?.let { it.isDir || match(l.path, l, it, strict = true) == Match.DIFFERENT } == true
+                }
             }
-            taken += target
+            taken += target.lowercase(Locale.ROOT)
             sendUp(l.path, target, l, remote[target]?.takeUnless { it.isDir }, b)
         }
         for (row in base.values) {
@@ -538,8 +555,12 @@ private class Planner(private val r: PlanRequest) {
         var hold: HoldReason? = null
         var withheld: List<Action> = emptyList()
         if (!r.attended) {
-            val unreviewed = method.needsReview && !pair.reviewed
-            val replacing = actions.filter { it is Action.Upload && it.replaces != null || it is Action.Download && it.replaces != null }
+            // Two-way pairs settle first-run differences through the conflict policy instead.
+            val unreviewed = method != SyncMethod.TWO_WAY && !pair.reviewed
+            val replacing = actions.filter {
+                (it is Action.Upload && it.replaces != null || it is Action.Download && it.replaces != null) &&
+                    (method.needsReview || it.path !in base)
+            }
             when {
                 unreviewed && (removals.isNotEmpty() || replacing.isNotEmpty() || folderRemovals.isNotEmpty()) -> {
                     hold = HoldReason.NOT_REVIEWED

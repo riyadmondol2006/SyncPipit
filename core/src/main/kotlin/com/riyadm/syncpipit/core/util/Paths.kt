@@ -11,7 +11,8 @@ object ReservedNames {
 
     fun isReserved(path: String): Boolean {
         val name = path.substringAfterLast('/')
-        return path == TRASH_DIR || path.startsWith("$TRASH_DIR/") || name.endsWith(PART_SUFFIX) || enginePartial.matches(name)
+        // At any depth: a pair's folder can lie inside another pair's folder, trash included.
+        return name.endsWith(PART_SUFFIX) || enginePartial.matches(name) || path.split('/').any { it == TRASH_DIR }
     }
 }
 
