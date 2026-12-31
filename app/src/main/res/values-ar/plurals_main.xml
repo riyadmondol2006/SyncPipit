@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="fmt_minutes_ago">
+        <item quantity="zero">قبل %1$d دقيقة</item>
+        <item quantity="one">قبل دقيقة واحدة</item>
+        <item quantity="two">قبل دقيقتين</item>
+        <item quantity="few">قبل %1$d دقائق</item>
+        <item quantity="many">قبل %1$d دقيقة</item>
+        <item quantity="other">قبل %1$d دقيقة</item>
+    </plurals>
+    <plurals name="fmt_hours_ago">
+        <item quantity="zero">قبل %1$d ساعة</item>
+        <item quantity="one">قبل ساعة واحدة</item>
+        <item quantity="two">قبل ساعتين</item>
+        <item quantity="few">قبل %1$d ساعات</item>
+        <item quantity="many">قبل %1$d ساعة</item>
+        <item quantity="other">قبل %1$d ساعة</item>
+    </plurals>
+    <plurals name="fmt_days_ago">
+        <item quantity="zero">قبل %1$d يوم</item>
+        <item quantity="one">قبل يوم واحد</item>
+        <item quantity="two">قبل يومين</item>
+        <item quantity="few">قبل %1$d أيام</item>
+        <item quantity="many">قبل %1$d يومًا</item>
+        <item quantity="other">قبل %1$d يوم</item>
+    </plurals>
+    <plurals name="fmt_in_minutes">
+        <item quantity="zero">بعد %1$d دقيقة</item>
+        <item quantity="one">بعد دقيقة واحدة</item>
+        <item quantity="two">بعد دقيقتين</item>
+        <item quantity="few">بعد %1$d دقائق</item>
+        <item quantity="many">بعد %1$d دقيقة</item>
+        <item quantity="other">بعد %1$d دقيقة</item>
+    </plurals>
+    <plurals name="fmt_in_hours">
+        <item quantity="zero">بعد %1$d ساعة</item>
+        <item quantity="one">بعد ساعة واحدة</item>
+        <item quantity="two">بعد ساعتين</item>
+        <item quantity="few">بعد %1$d ساعات</item>
+        <item quantity="many">بعد %1$d ساعة</item>
+        <item quantity="other">بعد %1$d ساعة</item>
+    </plurals>
+    <plurals name="fmt_in_days">
+        <item quantity="zero">بعد %1$d يوم</item>
+        <item quantity="one">بعد يوم واحد</item>
+        <item quantity="two">بعد يومين</item>
+        <item quantity="few">بعد %1$d أيام</item>
+        <item quantity="many">بعد %1$d يومًا</item>
+        <item quantity="other">بعد %1$d يوم</item>
+    </plurals>
+    <plurals name="home_attention_text">
+        <item quantity="zero">%1$d أمر يحتاج إلى ردك.</item>
+        <item quantity="one">أمر واحد يحتاج إلى ردك.</item>
+        <item quantity="two">أمران يحتاجان إلى ردك.</item>
+        <item quantity="few">%1$d أمور تحتاج إلى ردك.</item>
+        <item quantity="many">%1$d أمرًا يحتاج إلى ردك.</item>
+        <item quantity="other">%1$d أمر يحتاج إلى ردك.</item>
+    </plurals>
+    <plurals name="home_partly_waiting">
+        <item quantity="zero">أزواج المجلدات المتوقفة مؤقتًا %1$d: %2$s</item>
+        <item quantity="one">زوج مجلدات واحد متوقف مؤقتًا: %2$s</item>
+        <item quantity="two">زوجا مجلدات متوقفان مؤقتًا: %2$s</item>
+        <item quantity="few">%1$d أزواج مجلدات متوقفة مؤقتًا: %2$s</item>
+        <item quantity="many">%1$d زوج مجلدات متوقف مؤقتًا: %2$s</item>
+        <item quantity="other">%1$d زوج مجلدات متوقف مؤقتًا: %2$s</item>
+    </plurals>
+    <plurals name="home_show_more">
+        <item quantity="zero">عرض %1$d إضافية</item>
+        <item quantity="one">عرض عنصر إضافي</item>
+        <item quantity="two">عرض عنصرين إضافيين</item>
+        <item quantity="few">عرض %1$d عناصر إضافية</item>
+        <item quantity="many">عرض %1$d عنصرًا إضافيًا</item>
+        <item quantity="other">عرض %1$d عنصر إضافي</item>
+    </plurals>
+    <plurals name="home_then_more">
+        <item quantity="zero">ثم: \u2068%1$s\u2069 و%2$d غيره</item>
+        <item quantity="one">ثم: \u2068%1$s\u2069 وزوج آخر</item>
+        <item quantity="two">ثم: \u2068%1$s\u2069 وزوجان آخران</item>
+        <item quantity="few">ثم: \u2068%1$s\u2069 و%2$d أزواج أخرى</item>
+        <item quantity="many">ثم: \u2068%1$s\u2069 و%2$d زوجًا آخر</item>
+        <item quantity="other">ثم: \u2068%1$s\u2069 و%2$d زوج آخر</item>
+    </plurals>
+    <plurals name="card_conflicts_title">
+        <item quantity="zero">%1$d ملف له نسختان</item>
+        <item quantity="one">ملف واحد له نسختان</item>
+        <item quantity="two">ملفان لكل منهما نسختان</item>
+        <item quantity="few">%1$d ملفات لها نسختان</item>
+        <item quantity="many">%1$d ملفًا له نسختان</item>
+        <item quantity="other">%1$d ملف له نسختان</item>
+    </plurals>
+    <plurals name="card_failed_files">
+        <item quantity="zero">تعذّرت مزامنة %1$d ملف.</item>
+        <item quantity="one">تعذّرت مزامنة ملف واحد.</item>
+        <item quantity="two">تعذّرت مزامنة ملفين.</item>
+        <item quantity="few">تعذّرت مزامنة %1$d ملفات.</item>
+        <item quantity="many">تعذّرت مزامنة %1$d ملفًا.</item>
+        <item quantity="other">تعذّرت مزامنة %1$d ملف.</item>
+    </plurals>
+    <plurals name="held_mass_delete">
+        <item quantity="zero">ستحذف المزامنة التالية %1$d ملف، وهذا أكثر من المعتاد. لن يُحذف شيء حتى تقرر.</item>
+        <item quantity="one">ستحذف المزامنة التالية ملفًا واحدًا، وهذا أكثر من المعتاد. لن يُحذف شيء حتى تقرر.</item>
+        <item quantity="two">ستحذف المزامنة التالية ملفين، وهذا أكثر من المعتاد. لن يُحذف شيء حتى تقرر.</item>
+        <item quantity="few">ستحذف المزامنة التالية %1$d ملفات، وهذا أكثر من المعتاد. لن يُحذف شيء حتى تقرر.</item>
+        <item quantity="many">ستحذف المزامنة التالية %1$d ملفًا، وهذا أكثر من المعتاد. لن يُحذف شيء حتى تقرر.</item>
+        <item quantity="other">ستحذف المزامنة التالية %1$d ملف، وهذا أكثر من المعتاد. لن يُحذف شيء حتى تقرر.</item>
+    </plurals>
+    <plurals name="held_source_empty">
+        <item quantity="zero">يبدو أحد الجانبين فارغًا فجأة. ستحذف المزامنة %1$d ملف من الجانب الآخر. لن يُحذف شيء حتى تقرر.</item>
+        <item quantity="one">يبدو أحد الجانبين فارغًا فجأة. ستحذف المزامنة ملفًا واحدًا من الجانب الآخر. لن يُحذف شيء حتى تقرر.</item>
+        <item quantity="two">يبدو أحد الجانبين فارغًا فجأة. ستحذف المزامنة ملفين من الجانب الآخر. لن يُحذف شيء حتى تقرر.</item>
+        <item quantity="few">يبدو أحد الجانبين فارغًا فجأة. ستحذف المزامنة %1$d ملفات من الجانب الآخر. لن يُحذف شيء حتى تقرر.</item>
+        <item quantity="many">يبدو أحد الجانبين فارغًا فجأة. ستحذف المزامنة %1$d ملفًا من الجانب الآخر. لن يُحذف شيء حتى تقرر.</item>
+        <item quantity="other">يبدو أحد الجانبين فارغًا فجأة. ستحذف المزامنة %1$d ملف من الجانب الآخر. لن يُحذف شيء حتى تقرر.</item>
+    </plurals>
+    <plurals name="status_conflicts">
+        <item quantity="zero">%1$d تعارض</item>
+        <item quantity="one">تعارض واحد</item>
+        <item quantity="two">تعارضان</item>
+        <item quantity="few">%1$d تعارضات</item>
+        <item quantity="many">%1$d تعارضًا</item>
+        <item quantity="other">%1$d تعارض</item>
+    </plurals>
+    <plurals name="status_files_failed">
+        <item quantity="zero">فشل %1$d ملف</item>
+        <item quantity="one">فشل ملف واحد</item>
+        <item quantity="two">فشل ملفان</item>
+        <item quantity="few">فشلت %1$d ملفات</item>
+        <item quantity="many">فشل %1$d ملفًا</item>
+        <item quantity="other">فشل %1$d ملف</item>
+    </plurals>
+    <plurals name="sum_uploaded">
+        <item quantity="zero">المرفوعة: %1$d</item>
+        <item quantity="one">المرفوعة: %1$d</item>
+        <item quantity="two">المرفوعة: %1$d</item>
+        <item quantity="few">المرفوعة: %1$d</item>
+        <item quantity="many">المرفوعة: %1$d</item>
+        <item quantity="other">المرفوعة: %1$d</item>
+    </plurals>
+    <plurals name="sum_downloaded">
+        <item quantity="zero">المنزَّلة: %1$d</item>
+        <item quantity="one">المنزَّلة: %1$d</item>
+        <item quantity="two">المنزَّلة: %1$d</item>
+        <item quantity="few">المنزَّلة: %1$d</item>
+        <item quantity="many">المنزَّلة: %1$d</item>
+        <item quantity="other">المنزَّلة: %1$d</item>
+    </plurals>
+    <plurals name="sum_deleted">
+        <item quantity="zero">المحذوفة: %1$d</item>
+        <item quantity="one">المحذوفة: %1$d</item>
+        <item quantity="two">المحذوفة: %1$d</item>
+        <item quantity="few">المحذوفة: %1$d</item>
+        <item quantity="many">المحذوفة: %1$d</item>
+        <item quantity="other">المحذوفة: %1$d</item>
+    </plurals>
+    <plurals name="editor_delay_days">
+        <item quantity="zero">الانتظار %1$d يوم</item>
+        <item quantity="one">الانتظار يومًا واحدًا</item>
+        <item quantity="two">الانتظار يومين</item>
+        <item quantity="few">الانتظار %1$d أيام</item>
+        <item quantity="many">الانتظار %1$d يومًا</item>
+        <item quantity="other">الانتظار %1$d يوم</item>
+    </plurals>
+    <plurals name="files_patterns">
+        <item quantity="zero">%1$d نمط</item>
+        <item quantity="one">نمط واحد</item>
+        <item quantity="two">نمطان</item>
+        <item quantity="few">%1$d أنماط</item>
+        <item quantity="many">%1$d نمطًا</item>
+        <item quantity="other">%1$d نمط</item>
+    </plurals>
+    <plurals name="find_password_short">
+        <item quantity="zero">استخدم %1$d حرف على الأقل في كلمة المرور.</item>
+        <item quantity="one">استخدم حرفًا واحدًا على الأقل في كلمة المرور.</item>
+        <item quantity="two">استخدم حرفين على الأقل في كلمة المرور.</item>
+        <item quantity="few">استخدم %1$d أحرف على الأقل في كلمة المرور.</item>
+        <item quantity="many">استخدم %1$d حرفًا على الأقل في كلمة المرور.</item>
+        <item quantity="other">استخدم %1$d حرف على الأقل في كلمة المرور.</item>
+    </plurals>
+    <plurals name="sched_every_minutes">
+        <item quantity="zero">كل %1$d دقيقة</item>
+        <item quantity="one">كل دقيقة</item>
+        <item quantity="two">كل دقيقتين</item>
+        <item quantity="few">كل %1$d دقائق</item>
+        <item quantity="many">كل %1$d دقيقة</item>
+        <item quantity="other">كل %1$d دقيقة</item>
+    </plurals>
+    <plurals name="sched_every_hours">
+        <item quantity="zero">كل %1$d ساعة</item>
+        <item quantity="one">كل ساعة</item>
+        <item quantity="two">كل ساعتين</item>
+        <item quantity="few">كل %1$d ساعات</item>
+        <item quantity="many">كل %1$d ساعة</item>
+        <item quantity="other">كل %1$d ساعة</item>
+    </plurals>
+    <plurals name="sched_every_days">
+        <item quantity="zero">كل %1$d يوم</item>
+        <item quantity="one">كل يوم</item>
+        <item quantity="two">كل يومين</item>
+        <item quantity="few">كل %1$d أيام</item>
+        <item quantity="many">كل %1$d يومًا</item>
+        <item quantity="other">كل %1$d يوم</item>
+    </plurals>
+    <plurals name="preview_same">
+        <item quantity="zero">%1$d ملف متطابق بالفعل</item>
+        <item quantity="one">ملف واحد متطابق بالفعل</item>
+        <item quantity="two">ملفان متطابقان بالفعل</item>
+        <item quantity="few">%1$d ملفات متطابقة بالفعل</item>
+        <item quantity="many">%1$d ملفًا متطابقًا بالفعل</item>
+        <item quantity="other">%1$d ملف متطابق بالفعل</item>
+    </plurals>
+    <plurals name="preview_delete_device">
+        <item quantity="zero">سيُحذف %1$d ملف من هذا الجهاز.</item>
+        <item quantity="one">سيُحذف ملف واحد من هذا الجهاز.</item>
+        <item quantity="two">سيُحذف ملفان من هذا الجهاز.</item>
+        <item quantity="few">ستُحذف %1$d ملفات من هذا الجهاز.</item>
+        <item quantity="many">سيُحذف %1$d ملفًا من هذا الجهاز.</item>
+        <item quantity="other">سيُحذف %1$d ملف من هذا الجهاز.</item>
+    </plurals>
+    <plurals name="preview_delete_remote">
+        <item quantity="zero">سيُحذف %1$d ملف من التخزين البعيد.</item>
+        <item quantity="one">سيُحذف ملف واحد من التخزين البعيد.</item>
+        <item quantity="two">سيُحذف ملفان من التخزين البعيد.</item>
+        <item quantity="few">ستُحذف %1$d ملفات من التخزين البعيد.</item>
+        <item quantity="many">سيُحذف %1$d ملفًا من التخزين البعيد.</item>
+        <item quantity="other">سيُحذف %1$d ملف من التخزين البعيد.</item>
+    </plurals>
+    <plurals name="conflicts_bulk_title">
+        <item quantity="zero">حسم %1$d تعارض؟</item>
+        <item quantity="one">حسم تعارض واحد؟</item>
+        <item quantity="two">حسم تعارضين؟</item>
+        <item quantity="few">حسم %1$d تعارضات؟</item>
+        <item quantity="many">حسم %1$d تعارضًا؟</item>
+        <item quantity="other">حسم %1$d تعارض؟</item>
+    </plurals>
+    <plurals name="trash_count">
+        <item quantity="zero">%1$d ملف</item>
+        <item quantity="one">ملف واحد</item>
+        <item quantity="two">ملفان</item>
+        <item quantity="few">%1$d ملفات</item>
+        <item quantity="many">%1$d ملفًا</item>
+        <item quantity="other">%1$d ملف</item>
+    </plurals>
+    <plurals name="trash_text">
+        <item quantity="zero">الملفات التي حذفتها المزامنة أو استبدلتها. تُحفظ %1$d يوم.</item>
+        <item quantity="one">الملفات التي حذفتها المزامنة أو استبدلتها. تُحفظ يومًا واحدًا.</item>
+        <item quantity="two">الملفات التي حذفتها المزامنة أو استبدلتها. تُحفظ يومين.</item>
+        <item quantity="few">الملفات التي حذفتها المزامنة أو استبدلتها. تُحفظ %1$d أيام.</item>
+        <item quantity="many">الملفات التي حذفتها المزامنة أو استبدلتها. تُحفظ %1$d يومًا.</item>
+        <item quantity="other">الملفات التي حذفتها المزامنة أو استبدلتها. تُحفظ %1$d يوم.</item>
+    </plurals>
+    <plurals name="trash_delete_title">
+        <item quantity="zero">حذف %1$d نسخة؟</item>
+        <item quantity="one">حذف نسخة واحدة؟</item>
+        <item quantity="two">حذف نسختين؟</item>
+        <item quantity="few">حذف %1$d نسخ؟</item>
+        <item quantity="many">حذف %1$d نسخة؟</item>
+        <item quantity="other">حذف %1$d نسخة؟</item>
+    </plurals>
+</resources>

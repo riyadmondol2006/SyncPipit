@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Labels of the connection forms in ProviderCatalog.kt. They are looked up by name at run time. -->
+<resources>
+    <!-- Fields -->
+    <string name="field_access_key">معرّف مفتاح الوصول</string>
+    <string name="field_app_password">كلمة مرور التطبيق</string>
+    <string name="field_apple_id">البريد الإلكتروني لحساب Apple</string>
+    <string name="field_application_key">مفتاح التطبيق</string>
+    <string name="field_bucket">الحاوية (Bucket)</string>
+    <string name="field_data_region">منطقة البيانات</string>
+    <string name="field_domain">النطاق أو مجموعة العمل</string>
+    <string name="field_drive_id">معرّف Drive</string>
+    <string name="field_email">البريد الإلكتروني</string>
+    <string name="field_endpoint">نقطة النهاية</string>
+    <string name="field_folder_path">مسار المجلد</string>
+    <string name="field_ftp_security">التشفير</string>
+    <string name="field_insecure">السماح باتصال http غير مشفّر</string>
+    <string name="field_key_id">معرّف المفتاح</string>
+    <string name="field_key_passphrase">عبارة مرور المفتاح</string>
+    <string name="field_login_token">رمز تسجيل الدخول الشخصي</string>
+    <string name="field_mailbox_password">كلمة مرور صندوق البريد</string>
+    <string name="field_microsoft_cloud">سحابة Microsoft</string>
+    <string name="field_one_time_code">رمز المصادقة الثنائية</string>
+    <string name="field_password">كلمة المرور</string>
+    <string name="field_port">المنفذ</string>
+    <string name="field_private_key">المفتاح الخاص</string>
+    <string name="field_private_key_file">ملف المفتاح الخاص</string>
+    <string name="field_region">المنطقة</string>
+    <string name="field_secret_key">مفتاح الوصول السري</string>
+    <string name="field_server">اسم الخادم أو عنوان IP</string>
+    <string name="field_server_url">عنوان الخادم</string>
+    <string name="field_service">الخدمة</string>
+    <string name="field_share">المشاركة والمجلد</string>
+    <string name="field_shared_drive">استخدام مساحة تخزين مشتركة</string>
+    <string name="field_sign_in_as">تسجيل الدخول بصفة</string>
+    <string name="field_sign_in_with">تسجيل الدخول باستخدام</string>
+    <string name="field_site">عنوان الموقع أو اسمه</string>
+    <string name="field_smb_encrypt">اشتراط التشفير</string>
+    <string name="field_start_folder">مجلد البدء</string>
+    <string name="field_user">اسم المستخدم</string>
+
+    <!-- Help below a field -->
+    <string name="help_app_password">أنشئها من إعدادات الأمان في حسابك. قد لا تعمل كلمة مرورك العادية هنا.</string>
+    <string name="help_app_password_mailru">تحتاج Mail.ru إلى كلمة مرور تطبيق لها وصول إلى البريد والسحابة والتقويم. أنشئها من إعدادات الأمان في حسابك.</string>
+    <string name="help_browser_login">يُنشئ تسجيل الدخول عبر المتصفح كلمة مرور خاصة بتطبيق SyncPipit، فلا تصل كلمة مرورك إلى التطبيق أبدًا.</string>
+    <string name="help_bucket">اتركه فارغًا لعرض كل الحاويات. المفاتيح المقصورة على حاوية واحدة تحتاج إلى اسمها.</string>
+    <string name="help_cloud_server_url">مثل \u2066cloud.example.org\u2069</string>
+    <string name="help_domain">اتركه فارغًا ما لم يكن خادمك ضمن نطاق Windows.</string>
+    <string name="help_drive_id_kdrive">الرقم الذي يلي \u2066/drive/\u2069 في شريط العنوان عند فتح kDrive في المتصفح.</string>
+    <string name="help_endpoint">مثل \u2066s3.example.com\u2069، دون اسم الحاوية.</string>
+    <string name="help_ftp_port">اتركه فارغًا للمنفذ المعتاد: 21، أو 990 مع TLS الضمني.</string>
+    <string name="help_ftp_security">من دون TLS تعبر كلمة مرورك وملفاتك الشبكة دون تشفير، ويستطيع أي أحد في الطريق قراءتها. لا تستخدم FTP العادي إلا على شبكة تثق بها.</string>
+    <string name="help_ftp_user">اتركه فارغًا لتسجيل الدخول دون هوية.</string>
+    <string name="help_insecure">تعبر كلمة مرورك وملفاتك الشبكة دون تشفير. استخدم هذا فقط مع خادم على شبكة تثق بها.</string>
+    <string name="help_key_id_b2">استخدم معرّف مفتاح تطبيق. يصلح المفتاح الرئيسي أيضًا، لكنه يمنح الوصول إلى كل شيء.</string>
+    <string name="help_key_passphrase">اتركها فارغة إن لم يكن للمفتاح عبارة مرور.</string>
+    <string name="help_login_token_jottacloud">أنشئ رمزًا على \u2066jottacloud.com\u2069 من \u2066Settings\u2069 ثم \u2066Security\u2069. يعمل مرة واحدة فقط.</string>
+    <string name="help_mailbox_password">فقط للحسابات في وضع كلمتي المرور.</string>
+    <string name="help_one_time_code">فقط إذا كانت المصادقة الثنائية مفعَّلة. أدخل رمزًا جديدًا.</string>
+    <string name="help_password_icloud">كلمة مرور Apple العادية، لا كلمة مرور خاصة بالتطبيقات. ترسل Apple بعدها رمزًا إلى أجهزتك. ستحتاج إلى تسجيل الدخول مجددًا مرة في الشهر تقريبًا.</string>
+    <string name="help_pcloud_region">تُكتشف عند تسجيل الدخول. لا تغيّرها إلا إذا فشل تسجيل الدخول.</string>
+    <string name="help_private_key">بتنسيق OpenSSH أو PEM. يُحفظ المفتاح مشفّرًا على هذا الجهاز.</string>
+    <string name="help_region">مثل \u2066eu-central-1\u2069. اتركها فارغة إن لم يكن للخدمة مناطق.</string>
+    <string name="help_share">مثل \u2066photos\u2069 أو \u2066media/photos\u2069. اتركه فارغًا لعرض كل المشاركات.</string>
+    <string name="help_shared_drive">يربط مساحة تخزين مشتركة واحدة لمؤسستك بدلًا من «ملفاتي» (My Drive).</string>
+    <string name="help_site">مثل \u2066https://example.sharepoint.com/sites/team\u2069، أو جزء من اسم الموقع. اتركه فارغًا للموقع الرئيسي.</string>
+    <string name="help_smb_encrypt">يرفض المزامنة إذا لم يشفّر الخادم الاتصال. يتطلب SMB 3 مع تفعيل التشفير على الخادم.</string>
+    <string name="help_smb_server">مثل \u2066192.168.1.20\u2069 أو \u2066nas.local\u2069. يلزم SMB 2 أو أحدث.</string>
+    <string name="help_start_folder">اتركه فارغًا للمجلد الرئيسي. ابدأ بالرمز \u2066/\u2069 لمسار من الجذر.</string>
+    <string name="help_webdav_url">عنوان WebDAV الكامل، مثل \u2066https://example.org/dav\u2069</string>
+    <string name="help_zoho_region">نهاية العنوان الذي تستخدمه لفتح Zoho في المتصفح.</string>
+
+    <!-- Choices -->
+    <string name="choice_automatic">تلقائي</string>
+    <string name="choice_browser">المتصفح</string>
+    <string name="choice_ftp_plain">بلا (FTP عادي)</string>
+    <string name="choice_ftps_explicit">TLS صريح</string>
+    <string name="choice_ftps_implicit">TLS ضمني</string>
+    <string name="choice_guest">ضيف</string>
+    <string name="choice_home_folder">المجلد الرئيسي</string>
+    <string name="choice_key_file">ملف المفتاح الخاص</string>
+    <string name="choice_key_text">نص المفتاح الخاص</string>
+    <string name="choice_microsoft_us_government">حكومة الولايات المتحدة</string>
+    <string name="choice_other">غير ذلك</string>
+    <string name="choice_password">كلمة المرور</string>
+    <string name="choice_region_australia">أستراليا</string>
+    <string name="choice_region_china">الصين</string>
+    <string name="choice_region_eu">أوروبا</string>
+    <string name="choice_region_global">عالمي</string>
+    <string name="choice_region_india">الهند</string>
+    <string name="choice_region_japan">اليابان</string>
+    <string name="choice_region_us">الولايات المتحدة</string>
+    <string name="choice_registered_user">مستخدم مسجَّل</string>
+    <string name="choice_root_folder">جذر الخادم</string>
+    <string name="choice_user_and_app_password">اسم المستخدم وكلمة مرور التطبيق</string>
+</resources>

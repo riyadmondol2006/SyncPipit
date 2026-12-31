@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Accounts -->
+    <string name="accounts_title">الحسابات</string>
+    <string name="accounts_add">إضافة حساب</string>
+    <string name="accounts_empty">لا يوجد تخزين مرتبط</string>
+    <string name="accounts_empty_text">اربط خدمة سحابية أو خادمك الخاص أو جهاز NAS ليكون لديك مكان تزامن معه.</string>
+    <string name="account_connected">مرتبط</string>
+    <string name="account_sign_in">يلزم تسجيل الدخول</string>
+    <string name="account_unreachable">تعذّر الوصول إليه</string>
+    <string name="account_reconnect">إعادة الربط</string>
+    <string name="quota_used">المستخدم %1$s</string>
+    <string name="quota_used_of">المستخدم %1$s من %2$s</string>
+    <string name="quota_nearly_full">ممتلئ تقريبًا: بقي %1$s من %2$s</string>
+    <string name="drag_to_sort">اسحب لتغيير الترتيب</string>
+    <string name="move_up">نقل لأعلى</string>
+    <string name="move_down">نقل لأسفل</string>
+
+    <!-- One account -->
+    <string name="account_title">الحساب</string>
+    <string name="account_sign_in_text">انتهت صلاحية تسجيل الدخول أو سُحب. أعد الربط لمواصلة المزامنة. تبقى أزواج مجلداتك كما هي.</string>
+    <string name="account_name">الاسم</string>
+    <string name="account_change_sign_in">تسجيل الدخول مجددًا</string>
+    <string name="account_change_sign_in_summary">كلمة مرور جديدة أو مستخدم آخر أو عنوان خادم آخر</string>
+    <string name="account_connection">الاتصال</string>
+    <string name="account_wifi">الاتصال على شبكات Wi-Fi هذه فقط</string>
+    <string name="account_wifi_any">من أي مكان</string>
+    <string name="smart_changes">الفحص السريع للتغييرات</string>
+    <string name="smart_changes_summary">يسأل الخدمة عمّا تغيّر بدل سرد كل المجلدات. أوقفه إذا فاتت بعض التغييرات.</string>
+    <string name="account_pairs">أزواج المجلدات</string>
+    <string name="account_whole">كل ما في الحساب</string>
+    <string name="account_new_pair">زوج مجلدات جديد</string>
+    <string name="account_remove">إزالة الحساب</string>
+    <string name="account_remove_title">إزالة \u2068%1$s\u2069؟</string>
+    <string name="account_remove_files">لا تُحذف أي ملفات، لا من هذا الجهاز ولا من التخزين البعيد.</string>
+    <string name="account_remove_encrypted">أحد هذه الأزواج على الأقل مشفّر. ومن دون كلمة مروره لا يمكن قراءة الملفات في التخزين البعيد. تأكد من أنك دوّنتها.</string>
+    <string name="account_remove_action">إزالة</string>
+    <string name="account_remove_failed">تعذّر حذف بيانات تسجيل الدخول، لذا تم الإبقاء على الحساب. أعد المحاولة.</string>
+
+    <!-- Wake-on-LAN -->
+    <string name="wake_title">Wake-on-LAN</string>
+    <string name="wake_switch">إيقاظ الخادم قبل المزامنة</string>
+    <string name="wake_summary">لجهاز NAS أو كمبيوتر يدخل في السكون</string>
+    <string name="wake_mac">عنوان الجهاز (MAC)</string>
+    <string name="wake_mac_help">12 من الأرقام والحروف، مثل \u206600:1A:2B:3C:4D:5E\u2069</string>
+    <string name="wake_broadcast">عنوان البث</string>
+    <string name="wake_broadcast_help">يعمل \u2066255.255.255.255\u2069 في معظم المنازل. ولشبكة فرعية أخرى استخدم عنوانها، مثل \u2066192.168.2.255\u2069.</string>
+    <string name="wake_wait">الانتظار بعد الإيقاظ</string>
+    <string name="wake_test">إرسال تجربة</string>
+    <string name="wake_sent">تم إرسال حزمة الإيقاظ</string>
+    <string name="wake_failed">تعذّر الإرسال. هل أنت متصل بشبكة Wi-Fi؟</string>
+    <string name="wake_note">يجب تفعيل Wake-on-LAN أيضًا في إعدادات الخادم نفسه.</string>
+
+    <!-- Choosing a service -->
+    <string name="choose_title">اختيار خدمة</string>
+    <string name="choose_search">البحث في الخدمات</string>
+    <string name="choose_clear">مسح البحث</string>
+    <string name="choose_none">لا نتائج عن «\u2068%1$s\u2069»</string>
+    <string name="choose_none_text">تدعم خدمات كثيرة أيضًا بروتوكولًا شائعًا. جرّب WebDAV أو SFTP أو S3.</string>
+    <string name="group_cloud">الخدمات السحابية</string>
+    <string name="group_self_hosted">سحابتك الخاصة</string>
+    <string name="group_network">الخوادم وأجهزة NAS</string>
+    <string name="group_object">تخزين الكائنات</string>
+    <string name="beta">تجريبي</string>
+
+    <!-- Connecting -->
+    <string name="connect_title">ربط تخزين</string>
+    <string name="reconnect_title">تسجيل الدخول مجددًا</string>
+    <string name="connect_beta">لا توفر %1$s واجهة رسمية للتطبيقات الأخرى. يعمل هذا الاتصال، لكنه قد يتوقف إذا غيّرت الخدمة شيئًا. احتفظ بنسخة أخرى من ملفاتك المهمة.</string>
+    <string name="connect_oauth_text">تسجّل الدخول في موقع الخدمة نفسه. لا يطّلع SyncPipit على كلمة مرورك أبدًا.</string>
+    <string name="connect_advanced">خيارات متقدمة</string>
+    <string name="connect_action">ربط</string>
+    <string name="connect_continue_browser">المتابعة في المتصفح</string>
+    <string name="connect_check_fields">راجع الحقول المحددة.</string>
+    <string name="connect_keep_secret">اتركه فارغًا للإبقاء على المحفوظ.</string>
+    <string name="connect_working">جارٍ الاتصال\u2026</string>
+    <string name="connect_channel">تسجيل الدخول</string>
+    <string name="connect_channel_description">يظهر أثناء تسجيلك الدخول إلى خدمة في المتصفح</string>
+    <string name="connect_notification_title">جارٍ تسجيل الدخول إلى %1$s</string>
+    <string name="connect_notification_text">أكمل في المتصفح ثم عُد.</string>
+    <string name="connect_finished_title">وصل رد من %1$s</string>
+    <string name="connect_finished_text">انقر للمتابعة في SyncPipit.</string>
+    <string name="problem_required">هذا الحقل مطلوب.</string>
+    <string name="problem_port">المنفذ رقم من 1 إلى 65535.</string>
+    <string name="problem_host">الاسم أو عنوان IP فقط، دون شرطات مائلة أو مسافات.</string>
+    <string name="problem_url">هذا ليس عنوان ويب.</string>
+    <string name="problem_unencrypted">هذا العنوان غير مشفّر. استخدم https، أو اسمح باتصال http غير المشفّر من «خيارات متقدمة».</string>
+    <string name="key_file_choose">اختيار ملف</string>
+    <string name="key_file_change">تغيير الملف</string>
+
+    <!-- Sign-in steps -->
+    <string name="browser_title">تابع في المتصفح</string>
+    <string name="browser_text">سجّل الدخول إلى %1$s واسمح بالوصول. ستنتقل هذه الشاشة تلقائيًا بعد ذلك.</string>
+    <string name="browser_again">فتح مجددًا</string>
+    <string name="browser_other">هل تعثّر تسجيل الدخول؟ انسخ هذا العنوان إلى متصفح آخر على هذا الجهاز:</string>
+    <string name="browser_copy">نسخ العنوان</string>
+    <string name="identity_ssh_title">هل تعرف هذا الخادم؟</string>
+    <string name="identity_ssh_text">تتصل بالخادم \u2068%1$s\u2069 للمرة الأولى. قارن هذه البصمة بالتي يعرضها خادمك. إن تطابقتا فلا أحد يتنصّت.</string>
+    <string name="identity_cert_title">شهادة غير معروفة</string>
+    <string name="identity_cert_text">يستخدم \u2068%1$s\u2069 شهادة لا تضمنها أي جهة إصدار عامة. هذا طبيعي في الخوادم المنزلية. قارن البصمة بالتي في إعدادات الخادم.</string>
+    <string name="identity_changed_title">تغيّرت هوية الخادم</string>
+    <string name="identity_changed_text">يعرض \u2068%1$s\u2069 بصمة مختلفة عن المرة السابقة.</string>
+    <string name="identity_changed_warning">قد يكون هناك من ينتحل شخصية خادمك لقراءة كلمة مرورك وملفاتك. لا تتابع إلا إذا كنت تعرف السبب، مثل إعادة تثبيت الخادم أو تجديد الشهادة.</string>
+    <string name="identity_changed_confirm">أعرف سبب تغيّرها</string>
+    <string name="identity_fingerprint">البصمة</string>
+    <string name="identity_trust">الوثوق والمتابعة</string>
+    <string name="identity_trust_new">الوثوق بالهوية الجديدة</string>
+    <string name="identity_reject">عدم الاتصال</string>
+    <string name="code_title">خطوة أخرى</string>
+    <string name="code_text">أدخل الرمز من تطبيق المصادقة أو من الرسالة التي وصلتك.</string>
+    <string name="code_field">الرمز</string>
+    <string name="choose_drive">اختر ما تريد ربطه</string>
+    <string name="done_title">تم ربط %1$s</string>
+    <string name="done_reconnected">تمت إعادة ربط %1$s</string>
+    <string name="done_moved">صار هذا الحساب يؤدي إلى مكان غير السابق. ستُقارَن أزواج مجلداته من جديد. اطّلع على معايناتها قبل استمرار المزامنة التلقائية.</string>
+    <string name="done_text">بعد ذلك، اختر المجلد الذي تريد مزامنته معه.</string>
+    <string name="done_create_pair">إنشاء زوج مجلدات</string>
+    <string name="done_continue_setup">متابعة الإعداد</string>
+
+    <!-- Why connecting failed -->
+    <string name="failed_title">تعذّر الاتصال</string>
+    <string name="failed_cancelled">أُلغي تسجيل الدخول</string>
+    <string name="failed_cancelled_text">لم يتغيّر شيء. يمكنك البدء من جديد في أي وقت.</string>
+    <string name="failed_edit">تغيير البيانات</string>
+    <string name="failed_details">التفاصيل التقنية</string>
+    <string name="failed_offline">هذا الجهاز غير متصل. اتصل بالإنترنت ثم أعد المحاولة.</string>
+    <string name="failed_host">تعذّر العثور على هذا العنوان. تحقّق من كتابته.</string>
+    <string name="failed_host_lan">تعذّر العثور على هذا الخادم. تحقّق من الاسم ومن أن هذا الجهاز على الشبكة نفسها. وإن لم يعمل الاسم فجرّب عنوان IP.</string>
+    <string name="failed_timeout">الخدمة لا ترد. ربما تكون متوقفة مؤقتًا. أعد المحاولة لاحقًا.</string>
+    <string name="failed_timeout_lan">الخادم لا يرد. تحقّق من أنه يعمل، ومن أن هذا الجهاز على الشبكة نفسها، ومن صحة المنفذ.</string>
+    <string name="failed_denied">رفض الخادم تسجيل الدخول. تحقّق من اسم المستخدم وكلمة المرور. تحتاج بعض الخدمات إلى كلمة مرور خاصة بالتطبيقات عند تفعيل المصادقة الثنائية.</string>
+    <string name="failed_denied_oauth">لم يُسمح بالوصول. سجّل الدخول مجددًا ووافق على كل إذن تطلبه الصفحة.</string>
+    <string name="failed_certificate">لم تُقبل شهادة الخادم، لذا لم يُرسل أي شيء.</string>
+    <string name="failed_host_key">لم تُقبل هوية الخادم، لذا لم يُرسل أي شيء.</string>
+    <string name="failed_rate_limited">ترفض %1$s الطلبات لكثرتها. انتظر بضع دقائق. استخدام معرّف عميل خاص بك يجنّبك ذلك.</string>
+    <string name="failed_folder">نجح تسجيل الدخول، لكن المجلد أو المشاركة غير موجود. تحقّق من اسمه.</string>
+    <string name="failed_server">أبلغت %1$s عن خطأ من جانبها. أعد المحاولة لاحقًا.</string>
+    <string name="failed_unknown">حدث أمر غير متوقع. قد تفيد التفاصيل التقنية بالمزيد.</string>
+    <string name="failed_local_network">لا يسمح Android لتطبيق SyncPipit بالوصول إلى الأجهزة على شبكتك.</string>
+
+    <!-- Own OAuth client -->
+    <string name="own_client_title">استخدام معرّف عميل خاص بك (اختياري)</string>
+    <string name="own_client_hint_google">يُنصح به للمجلدات الكبيرة، وللجميع بدءًا من أبريل 2027</string>
+    <string name="own_client_active">معرّف العميل الخاص بك</string>
+    <string name="own_client_why">يتشارك كل مستخدمي معرّف العميل المضمَّن حدودَه. أما بمعرّفك الخاص فلا تُحتسب إلا طلباتك. ومعظم الناس لا يحتاجون إليه.</string>
+    <string name="own_client_why_google">تحتسب Google طلبات كل من يستخدم معرّف العميل نفسه. وبدءًا من أبريل 2027 ستُبطئ المعرّف المشترك بشدة، فقد تستغرق المزامنة وقتًا أطول بكثير أو تتوقف لساعات. معرّف العميل الخاص بك مجاني، ويستغرق إعداده نحو عشر دقائق، ولا تُحتسب فيه إلا طلباتك.</string>
+    <string name="own_client_id">معرّف العميل</string>
+    <string name="own_client_secret">سر العميل</string>
+    <string name="own_client_how">طريقة الحصول عليه</string>
+    <string name="own_client_open">فتح %1$s</string>
+    <string name="own_client_redirect">عنوان إعادة التوجيه</string>
+    <string name="own_client_scopes">الأذونات</string>
+    <string name="own_client_steps_google">افتح وحدة تحكم Google Cloud وأنشئ مشروعًا. أي اسم يصلح.\nفي \u2066APIs &amp; Services\u2069 ثم \u2066Library\u2069 ابحث عن \u2066Google Drive API\u2069 وفعّلها.\nافتح \u2066OAuth consent screen\u2069. أدخل اسمًا للتطبيق وعنوان بريدك الإلكتروني، واختر \u2066External\u2069 للجمهور.\nفي \u2066Data access\u2069 أضف الأذونات الثلاثة المذكورة أدناه.\nفي \u2066Clients\u2069 أنشئ عميل OAuth من النوع \u2066Desktop app\u2069. انسخ معرّفه وسرّه إلى الحقلين أعلاه.\nفي \u2066Audience\u2069 اختر \u2066Publish app\u2069. وإلا ستُنهي Google تسجيل الدخول بعد 7 أيام.\nتابع في المتصفح من هنا. ستحذّرك Google من أن التطبيق غير موثَّق. إنه تطبيقك أنت: اختر \u2066Advanced\u2069 ثم تابع.</string>
+    <string name="own_client_steps_microsoft">افتح \u2066App registrations\u2069 في بوابة Azure وأنشئ تسجيلًا جديدًا.\nفي أنواع الحسابات اختر أي مؤسسة مع حسابات Microsoft الشخصية.\nفي عنوان إعادة التوجيه اختر \u2066Web\u2069 وأدخل العنوان أدناه.\nفي \u2066Certificates &amp; secrets\u2069 أنشئ سر عميل. انسخ قيمته (\u2066Value\u2069) لا معرّفه. تبلغ صلاحيته سنتين على الأكثر.\nفي \u2066API permissions\u2069 ثم \u2066Microsoft Graph\u2069 ثم \u2066Delegated\u2069 أضف الأذونات أدناه.\nمعرّف العميل هو \u2066Application ID\u2069 في صفحة النظرة العامة.</string>
+    <string name="own_client_steps_dropbox">أنشئ تطبيقًا في \u2066Dropbox App Console\u2069: اختر \u2066Scoped access\u2069 و\u2066Full Dropbox\u2069 وأي اسم متاح.\nفي \u2066Permissions\u2069 حدّد البنود أدناه وأرسلها.\nفي \u2066Settings\u2069 أضف عنوان إعادة التوجيه أدناه.\nقيمة \u2066App key\u2069 هي معرّف العميل، و\u2066App secret\u2069 هي سر العميل.</string>
+    <string name="own_client_steps_other">ابحث عن صفحة المطوّرين أو API في الخدمة وسجّل تطبيقًا هناك.\nإذا طلبت عنوان إعادة توجيه فأدخل العنوان أدناه.\nاسمح بقراءة الملفات وكتابتها.\nانسخ معرّف العميل وسر العميل إلى الحقلين أعلاه.</string>
+
+    <!-- Permissions -->
+    <string name="perm_title">الأذونات</string>
+    <string name="perm_allowed">مسموح</string>
+    <string name="perm_files">الملفات على هذا الجهاز</string>
+    <string name="perm_files_why">لقراءة المجلدات التي تختارها، ولحفظ ما يأتي من تخزينك. لا يلمس SyncPipit أي ملفات أخرى.</string>
+    <string name="perm_files_without">من دونه لا يمكن مزامنة أي شيء.</string>
+    <string name="perm_notify">الإشعارات</string>
+    <string name="perm_notify_why">لإعلامك عندما يلزم تدخلك، مثل انتهاء تسجيل الدخول أو حدوث تعارض.</string>
+    <string name="perm_notify_without">من دونه لا تظهر المشاكل إلا عند فتح التطبيق.</string>
+    <string name="perm_battery">العمل في الخلفية</string>
+    <string name="perm_battery_why">يضع Android التطبيقات في السكون لتوفير الطاقة. يتيح هذا الاستثناء لتطبيق SyncPipit المزامنة في وقتها والشاشة مطفأة.</string>
+    <string name="perm_battery_without">من دونه قد تتأخر المزامنات المجدولة ساعات أو لا تحدث أصلًا.</string>
+    <string name="perm_lan">الأجهزة على شبكتك</string>
+    <string name="perm_lan_why">للوصول إلى جهاز NAS أو خادم منزلي أو كمبيوتر على شبكة Wi-Fi نفسها.</string>
+    <string name="perm_lan_without">من دونه لا يعمل إلا التخزين على الإنترنت.</string>
+    <string name="perm_more">من المفيد معرفته أيضًا</string>
+    <string name="perm_location">أسماء شبكات Wi-Fi</string>
+    <string name="perm_location_text">لا يُطلب الوصول إلى الموقع الجغرافي إلا إذا قصرت المزامنة على شبكات Wi-Fi معينة.</string>
+    <string name="perm_maker_text">توقف بعض الشركات المصنّعة التطبيقات في الخلفية زيادةً على ما يفعله Android.</string>
+    <string name="perm_note">يمكنك سحب أي إذن من إعدادات Android.</string>
+
+    <!-- Introduction -->
+    <string name="onboarding_step">الخطوة %1$d من %2$d</string>
+    <string name="onboarding_skip">تخطّي</string>
+    <string name="onboarding_start">ابدأ</string>
+    <string name="onboarding_later">لاحقًا</string>
+    <string name="onboarding_welcome">أبقِ مجلداتك متزامنة مع تخزينك الخاص</string>
+    <string name="onboarding_welcome_text">ينسخ SyncPipit المجلدات بين هذا الجهاز والسحابة أو الخادم أو جهاز NAS الذي تختاره. في اتجاه واحد أو في الاتجاهين، من تلقاء نفسه.</string>
+    <string name="onboarding_direct">مباشرةً إلى تخزينك</string>
+    <string name="onboarding_direct_text">لا تنتقل الملفات إلا بين هذا الجهاز والتخزين الذي تربطه. لا يوجد خادم لنا بينهما، ولا يُجمع أي شيء.</string>
+    <string name="onboarding_safe">حريص على ملفاتك</string>
+    <string name="onboarding_safe_text">ترى معاينة قبل أن يمكن حذف أي شيء. وتُحفظ الملفات المستبدَلة والمحذوفة 30 يومًا.</string>
+    <string name="onboarding_open">مجاني، ولا شيء مقفل فيه</string>
+    <string name="onboarding_open_text">لا إعلانات ولا اشتراك ولا ميزات مقفلة.</string>
+    <string name="onboarding_permissions">ما يحتاج إليه التطبيق</string>
+    <string name="onboarding_permissions_text">يطلب منك Android تأكيد كل واحد من هذه. يمكنك تغييرها في أي وقت.</string>
+    <string name="onboarding_storage">اربط تخزينك</string>
+    <string name="onboarding_storage_text">أين تذهب ملفاتك؟ يمكنك إضافة المزيد لاحقًا.</string>
+    <string name="onboarding_all_services">كل الخدمات</string>
+    <string name="onboarding_all_services_text">سحابات أخرى وSFTP وFTP وS3 وغيرها</string>
+    <string name="onboarding_another">ربط تخزين آخر</string>
+    <string name="onboarding_what">ماذا تريد أن تزامن؟</string>
+    <string name="onboarding_what_text">اختر طريقة للبدء. تبقى الطرق الأخرى متاحة لاحقًا.</string>
+    <string name="onboarding_no_account">اربط تخزينًا في الخطوة السابقة لإنشاء أزواج مجلدات.</string>
+    <string name="onboarding_no_files">اسمح بالوصول إلى ملفاتك أولًا. من دونه لا يمكن مزامنة أي مجلد.</string>
+    <string name="onboarding_test">جرّبه بمجلد اختبار</string>
+    <string name="onboarding_test_text">يُنشئ «\u2068SyncPipit test\u2069» على هذا الجهاز وفي تخزينك. ضع ملفًا في أحدهما، وانقر «مزامنة الآن»، وشاهده يصل إلى الآخر. ثم احذفه واسترجعه من «النسخ السابقة».</string>
+    <string name="onboarding_test_where">أين يُنشأ مجلد الاختبار؟</string>
+    <string name="onboarding_test_failed">تعذّر إنشاء مجلد الاختبار. تحقّق من الاتصال وأعد المحاولة.</string>
+    <string name="onboarding_own">مزامنة مجلدي الخاص</string>
+    <string name="onboarding_own_text">اختر مجلدًا هنا ومجلدًا هناك والاتجاه.</string>
+    <string name="onboarding_restore">استعادة نسخة احتياطية</string>
+    <string name="onboarding_restore_text">ينقل الحسابات وأزواج المجلدات والإعدادات من تثبيت آخر.</string>
+    <string name="onboarding_look">إلقاء نظرة فقط</string>
+    <string name="onboarding_look_text">إعداد كل شيء لاحقًا.</string>
+    <plurals name="account_remove_pairs">
+        <item quantity="zero">تُزال معه أزواج المجلدات هذه: \u2068%1$s\u2069</item>
+        <item quantity="one">يُزال معه زوج المجلدات هذا: \u2068%1$s\u2069</item>
+        <item quantity="two">يُزال معه زوجا المجلدات هذان: \u2068%1$s\u2069</item>
+        <item quantity="few">تُزال معه أزواج المجلدات هذه: \u2068%1$s\u2069</item>
+        <item quantity="many">تُزال معه أزواج المجلدات هذه: \u2068%1$s\u2069</item>
+        <item quantity="other">تُزال معه أزواج المجلدات هذه: \u2068%1$s\u2069</item>
+    </plurals>
+    <plurals name="perm_missing">
+        <item quantity="zero">الناقص: %1$d</item>
+        <item quantity="one">الناقص: %1$d</item>
+        <item quantity="two">الناقص: %1$d</item>
+        <item quantity="few">الناقص: %1$d</item>
+        <item quantity="many">الناقص: %1$d</item>
+        <item quantity="other">الناقص: %1$d</item>
+    </plurals>
+</resources>
