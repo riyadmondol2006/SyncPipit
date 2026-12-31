@@ -55,4 +55,13 @@ class BackupFileTest {
         assertEquals(BackupProblem.DAMAGED, problem { read("""{"format":"syncpipit-backup","version":1}""") })
         assertEquals("pair without its account", BackupProblem.DAMAGED, problem { read(text.replace("\"accountId\":\"a\"", "\"accountId\":\"b\"")) })
     }
+
+    /** Ids become names of config sections and of a cache folder that is deleted with everything in it. */
+    @Test fun `ids that could lead somewhere else are refused`() {
+        for (id in listOf("", "../../files", "../../../../../../storage/emulated/0", "a/b", "x,ssh=\"sh\"", "a:b", "a b")) {
+            assertEquals(id, BackupProblem.DAMAGED, problem { read(file.copy(pairs = file.pairs.map { it.copy(id = id) }).encode()) })
+            val account = file.copy(accounts = file.accounts.map { it.copy(id = id) }, pairs = file.pairs.map { it.copy(accountId = id) })
+            assertEquals(id, BackupProblem.DAMAGED, problem { read(account.encode()) })
+        }
+    }
 }

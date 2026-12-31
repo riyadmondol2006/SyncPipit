@@ -80,6 +80,7 @@ internal data class BackupFile(
         const val ITERATIONS = 600_000
         private const val MAX_ITERATIONS = 10_000_000
         private const val MAX_BYTES = 32 * 1024 * 1024
+        private val validId = Regex("[A-Za-z0-9_-]+")
 
         fun read(input: InputStream): BackupFile {
             val bytes = input.readAtMost(MAX_BYTES) ?: throw notABackup()
@@ -100,7 +101,8 @@ internal data class BackupFile(
             }
             val ids = file.accounts.mapTo(HashSet()) { it.id }
             file.openPart = openPart(root)
-            if (file.pairs.any { it.accountId !in ids || it.id.isBlank() } || file.accounts.any { it.id.isBlank() }) throw damaged()
+            // Ids become names of config sections and of cache folders, so nothing but our own form gets in.
+            if (file.pairs.any { it.accountId !in ids || !validId.matches(it.id) } || !ids.all(validId::matches)) throw damaged()
             return file
         }
 
