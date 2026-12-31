@@ -26,7 +26,12 @@ class FakeRemote(val dir: File) : RemoteStorage {
     /** Files the service changes on arrival, as SharePoint does. */
     var rewrites: (String) -> Boolean = { false }
 
-    fun file(path: String) = File(dir, path)
+    /** "a.txt" and "A.txt" are one file, which keeps the spelling it was created with. */
+    var ignoresCase = false
+
+    fun file(path: String): File = if (!ignoresCase) File(dir, path) else path.split('/').fold(dir) { parent, name ->
+        if (name.isEmpty()) parent else File(parent, parent.list()?.find { it.equals(name, ignoreCase = true) } ?: name)
+    }
     fun names() = dir.walkTopDown().filter { it.isFile }.map { it.relativeTo(dir).path }.filterNot { it.startsWith(".syncpipit-trash") }.toSortedSet()
     fun trash() = File(dir, ".syncpipit-trash").walkTopDown().filter { it.isFile }.map { it.name }.toSortedSet()
 
@@ -78,7 +83,7 @@ class FakeRemote(val dir: File) : RemoteStorage {
     }
     override suspend fun move(root: RemoteRoot, from: String, to: String) {
         call("move", from)
-        val target = file(to)
+        val target = file(to).let { if (from.equals(to, ignoreCase = true)) File(it.parentFile, to.substringAfterLast('/')) else it }
         target.parentFile!!.mkdirs()
         check(file(from).renameTo(target)) { "$from -> $to" }
     }

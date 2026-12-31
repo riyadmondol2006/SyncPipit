@@ -138,6 +138,49 @@ class PairRunnerTest {
         assertEquals("content", remote.file("b.txt").readText())
     }
 
+    private fun ignoringCase(canMove: Boolean = true) {
+        remote.ignoresCase = true
+        remote.traits = remote.traits.copy(caseInsensitive = true, canServerSideMove = canMove)
+    }
+
+    @Test fun `a folder that only changes its case loses nothing on a service that ignores case`() {
+        for (canMove in listOf(true, false)) {
+            ignoringCase(canMove)
+            // Alike in size and time, so a move cannot tell which is which.
+            repeat(3) { write(device, "Photos/$it.jpg", "content $it", time = 1_700_000_000_000L) }
+            sync()
+            File(device, "Photos").renameTo(File(device, "photos"))
+            repeat(4) { sync() }
+            assertEquals(sortedSetOf("photos/0.jpg", "photos/1.jpg", "photos/2.jpg"), onDevice())
+            assertEquals(listOf("content 0", "content 1", "content 2"), remote.names().map { remote.file(it).readText() })
+            assertTrue("nothing went to the trash", trash.items.value.isEmpty())
+            remote.calls.clear()
+            sync()
+            assertEquals("and it stays quiet", listOf("list "), remote.calls)
+            device.listFiles()!!.forEach { it.deleteRecursively() }
+            remote.dir.listFiles()!!.forEach { it.deleteRecursively() }
+            baseline.rows.clear()
+        }
+    }
+
+    @Test fun `an edited file with another case replaces its old version on a service that ignores case`() {
+        for (method in listOf(SyncMethod.TWO_WAY, SyncMethod.UPLOAD_ONLY, SyncMethod.UPLOAD_MIRROR)) {
+            method(method)
+            ignoringCase()
+            write(device, "a.txt", "one")
+            sync()
+            File(device, "a.txt").delete()
+            write(device, "A.txt", "two!")
+            repeat(3) { sync() }
+            assertEquals(method.name, "two!", remote.file("a.txt").readText())
+            assertEquals(method.name, "two!", device.listFiles()!!.single { it.isFile }.readText())
+            assertEquals(method.name, listOf("one"), trash.items.value.map { remote.file(it.trashPath).readText() })
+            device.listFiles()!!.forEach { it.deleteRecursively() }
+            remote.dir.listFiles()!!.forEach { it.deleteRecursively() }
+            trash.items.value = emptyList()
+        }
+    }
+
     // --- Losing a listing must not lose files ---------------------------------------------------------------------
 
     @Test fun `a missing device folder is an error and deletes nothing`() {

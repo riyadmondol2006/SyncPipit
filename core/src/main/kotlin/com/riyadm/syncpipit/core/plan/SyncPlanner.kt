@@ -72,7 +72,7 @@ private class Planner(private val r: PlanRequest) {
             // Without the row the file counts as new if the exclusion is lifted, instead of as deleted.
             if (excluded) actions += Action.Forget(row.path)
             !excluded
-        }
+        }.let { if (r.traits.caseInsensitive && dateTemplate == null) joinSpellings(it) else it }
         freezeTypeClashes()
 
         if (dateTemplate != null) planDated(base) else planFiles(base)
@@ -124,6 +124,25 @@ private class Planner(private val r: PlanRequest) {
             local.remove(path)
             frozen += path
             skipped[path] = Skipped(path, SkipReason.DUPLICATE_ON_REMOTE)
+        }
+    }
+
+    /**
+     * To a service that ignores case, "a.jpg" and "A.jpg" are one file. Planned apart, one would be sent and the other deleted,
+     * and neither would be left. Both go by the device's spelling here; an [Entry] keeps the service's own.
+     */
+    private fun joinSpellings(base: Map<String, BaseEntry>): Map<String, BaseEntry> {
+        val names = HashMap<String, String>()
+        for (path in local.keys + frozen + remote.keys) names.putIfAbsent(path.lowercase(Locale.ROOT), path)
+        fun name(path: String) = if (path in local) path else names[path.lowercase(Locale.ROOT)] ?: path
+        for (path in remote.keys.toList()) {
+            val name = name(path)
+            if (name != path && name !in remote) remote[name] = remote.remove(path)!!
+        }
+        return base.values.groupBy { name(it.path) }.mapValues { (name, rows) ->
+            val latest = rows.maxBy { it.syncedAt }
+            rows.forEach { if (it !== latest) actions += Action.Forget(it.path) }
+            latest.copy(path = name)
         }
     }
 
@@ -183,6 +202,7 @@ private class Planner(private val r: PlanRequest) {
                 if (b != null) actions += Action.Forget(path)
                 continue
             }
+            if (l != null && e != null && b != null && e.path != path && respell(path, l, e, b)) continue
             when (method) {
                 SyncMethod.TWO_WAY -> twoWay(path, l, e, b)
                 SyncMethod.UPLOAD_ONLY, SyncMethod.UPLOAD_THEN_DELETE -> if (l != null) sendUp(path, path, l, e, b)
@@ -191,6 +211,19 @@ private class Planner(private val r: PlanRequest) {
                 SyncMethod.DOWNLOAD_MIRROR -> mirrorDown(path, l, e, b)
             }
         }
+    }
+
+    /** When nothing changed but the case of the name, the other side follows if it can. Folders keep their spelling, see [joinSpellings]. */
+    private fun respell(path: String, l: Entry, e: Entry, b: BaseEntry): Boolean {
+        if (b.moved || localChanged(l, b) || remoteChanged(e, b)) return false
+        val sameFolder = RelPath.parent(path) == RelPath.parent(e.path)
+        val follows = method == SyncMethod.TWO_WAY || method.isMirror
+        when {
+            path in r.base -> if (sameFolder && follows && method.downloads) actions += Action.MoveLocal(e.path, path, e) else return false
+            sameFolder && follows && method.uploads && r.traits.canServerSideMove && e.path in r.base -> actions += Action.MoveRemote(path, e.path, l)
+            else -> actions += Action.Adopt(path, l, e)
+        }
+        return true
     }
 
     private fun twoWay(path: String, l: Entry?, e: Entry?, b: BaseEntry?) {

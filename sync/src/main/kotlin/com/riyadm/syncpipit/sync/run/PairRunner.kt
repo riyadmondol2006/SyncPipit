@@ -243,6 +243,7 @@ private class PairRun(
 
     private lateinit var known: ConcurrentHashMap<String, BaseEntry>
     private var tolerance = SyncPlanner.LOCAL_TIME_TOLERANCE_MS
+    private var ignoresCase = false
     private var scannedAt = 0L
 
     private val retry = AtomicBoolean()
@@ -269,6 +270,7 @@ private class PairRun(
         val base = deps.baseline.load(pair.id)
         known = ConcurrentHashMap(base)
         val traits = remote.traits(root)
+        ignoresCase = traits.caseInsensitive
         tolerance = maxOf(tolerance, traits.timePrecisionMs ?: UNKNOWN_PRECISION_MS)
         scannedAt = deps.now()
         if (request.paths != null) {
@@ -506,7 +508,8 @@ private class PairRun(
                 remote.makeDir(root, action.path)
                 recorder.done(EventType.MKDIR_REMOTE, action.path, row = remember(BaseEntry(action.path, true, syncedAt = deps.now())))
             }.also { progress.step() }
-            is Action.MoveRemote -> if (!moveRemote(action)) transfers += Action.Upload(action.path, action.path, action.local) else progress.step()
+            // Under another case the file is there already, so an upload would gain nothing.
+            is Action.MoveRemote -> if (!moveRemote(action) && !(ignoresCase && action.onlyCase)) transfers += Action.Upload(action.path, action.path, action.local) else progress.step()
             is Action.MoveLocal -> if (!moveLocal(action)) transfers += Action.Download(action.path, action.remote) else progress.step()
             is Action.KeepBoth -> transfers += keepBoth(action)
             is Action.ReportConflict -> reportConflict(action)
@@ -576,12 +579,14 @@ private class PairRun(
         copied += a.path
     }
 
+    private val Action.MoveRemote.onlyCase get() = path.equals(from, ignoreCase = true)
+
     private suspend fun moveRemote(a: Action.MoveRemote): Boolean {
         val old = known[a.from] ?: return false
         var moved = false
         attemptMove {
             requireSource(a.path, a.local)
-            requireRemote(a.path, null)
+            if (!(ignoresCase && a.onlyCase)) requireRemote(a.path, null)
             remote.move(root, a.from, a.path)
             moved = true
         }

@@ -275,6 +275,24 @@ class SyncPlannerTest {
         assertEquals("two remote twins", 1, plan(remote = listOf(f("A"), f("a"))).skipped.count { it.reason == SkipReason.CASE_COLLISION }.coerceAtMost(1))
     }
 
+    @Test fun `one file under two spellings on a service that ignores case`() {
+        val nocase = full.copy(caseInsensitive = true)
+        // Sent apart from the delete, the file would be gone on both sides after the next run.
+        expect(plan(local = listOf(f("A")), remote = listOf(f("a")), base = listOf(b("a")), traits = nocase), "move-remote a -> A")
+        expect(plan(local = listOf(f("A", 0)), remote = listOf(f("a", 0)), base = listOf(b("a", 0)), traits = nocase.copy(canServerSideMove = false)), "adopt A")
+        expect(plan(local = listOf(f("a")), remote = listOf(f("A")), base = listOf(b("a")), traits = nocase), "move-local a -> A")
+        expect(plan(local = listOf(f("d/a")), remote = listOf(f("D/a")), base = listOf(b("D/a")), traits = nocase), "adopt d/a")
+        expect(plan(local = listOf(f("d/a")), remote = listOf(f("D/a")), base = listOf(b("d/a")), traits = nocase))
+        expect(plan(remote = listOf(f("D/a")), base = listOf(b("d/a")), traits = nocase), "del-remote D/a")
+        // The newer of two rows counts; the other is left over from the old name.
+        expect(plan(local = listOf(f("A", 12)), remote = listOf(f("a", 12)), base = listOf(b("a"), b("A", 12, synced = now)), traits = nocase), "forget a", "move-local A -> a")
+        val edited = plan(local = listOf(f("A", 12)), remote = listOf(f("a")), base = listOf(b("a")), traits = nocase)
+        expect(edited, "up A")
+        assertEquals("the old version is known to be replaced", "a", edited.uploads.single().replaces!!.path)
+        // Elsewhere they are two files.
+        expect(plan(method(SyncMethod.UPLOAD_ONLY), listOf(f("A", 12)), listOf(f("a"))), "up A")
+    }
+
     @Test fun `names Android cannot store are reported`() =
         assertEquals(SkipReason.INVALID_NAME, plan(remote = listOf(f("what?.txt"))).skipped.single().reason)
 
@@ -442,6 +460,74 @@ class SyncPlannerTest {
                 base = l.mapValues { (k, v) -> BaseEntry(k, false, v.first, v.second, v.first, v.second) }
                 plan = SyncPlanner.plan(request())
                 assertTrue("seed $seed: second run is not quiet: ${plan.text()}", plan.actions.isEmpty())
+            }
+        }
+    }
+
+    /** Names that ignore case, as on the device and on many services. A file keeps the spelling it was created with. */
+    private class Folder(private val respells: Boolean) {
+        val files = java.util.TreeMap<String, Pair<String, Pair<Long, Long>>>()
+        operator fun get(path: String) = files[path.lowercase()]?.second
+        fun put(path: String, content: Pair<Long, Long>) { files[path.lowercase()] = (files[path.lowercase()]?.first?.takeUnless { respells } ?: path) to content }
+        fun remove(path: String) = files.remove(path.lowercase())?.second
+        fun rename(from: String, to: String) { files.remove(from.lowercase())?.let { files[to.lowercase()] = to to it.second } }
+        fun entries() = files.values.map { (path, content) -> Entry(path, false, content.first, content.second) }
+        fun contents() = files.mapValues { it.value.second }
+    }
+
+    @Test fun `random histories on a service that ignores case lose nothing and settle`() {
+        repeat(6_000) { seed ->
+            val random = java.util.Random(seed.toLong())
+            val pair = method(if (seed % 3 == 0) SyncMethod.UPLOAD_MIRROR else SyncMethod.TWO_WAY)
+            val traits = full.copy(caseInsensitive = true, canServerSideMove = random.nextBoolean())
+            val local = Folder(respells = true)
+            val remote = Folder(respells = random.nextBoolean())
+            val base = java.util.TreeMap<String, BaseEntry>()
+            val names = listOf("a", "A", "b", "B", "x/c", "X/c", "X/C", "x/d", "X/D")
+            repeat(4) { round ->
+                var newest = emptySet<Pair<Long, Long>>()
+                // Few sizes and times, so that files are often alike and a move cannot be recognised.
+                fun change(side: Folder) = repeat(random.nextInt(4)) {
+                    val name = names[random.nextInt(names.size)]
+                    when (random.nextInt(4)) {
+                        0 -> side.remove(name)
+                        1 -> side.rename(name, names[random.nextInt(names.size)].takeIf { it.equals(name, true) } ?: name)
+                        else -> (1L + random.nextInt(3) to t0 + (round * 4 + random.nextInt(2)) * 10_000).let { side.put(name, it); newest += it }
+                    }
+                }
+                change(local)
+                if (pair.method == SyncMethod.TWO_WAY) change(remote)
+                newest = newest.filterTo(HashSet()) { it in local.contents().values || it in remote.contents().values }
+                fun run(): SyncPlan {
+                    val request = { compared: Map<String, Boolean> ->
+                        SyncPlanner.plan(PlanRequest(pair, local.entries(), remote.entries(), base.toMap(), traits, AppSettings(), false, now, compared, true, "Pixel 6", emptyMap(), ZoneOffset.UTC))
+                    }
+                    val first = request(emptyMap())
+                    val plan = if (first.compare.isEmpty()) first else request(first.compare.associate { it.path to (it.local.size == it.remote.size && it.local.time == it.remote.time) })
+                    fun row(path: String, content: Pair<Long, Long>) { base[path] = BaseEntry(path, false, content.first, content.second, content.first, content.second, syncedAt = now + round) }
+                    for (a in plan.actions) when (a) {
+                        is Action.Upload -> { remote.put(a.remotePath, local[a.path]!!); row(a.path, local[a.path]!!) }
+                        is Action.Download -> { assertEquals("replaces only what it names", a.replaces?.size, local[a.path]?.first); local.put(a.path, remote[a.source.path]!!); row(a.path, local[a.path]!!) }
+                        is Action.DeleteLocal -> { local.remove(a.path); base.remove(a.path) }
+                        is Action.DeleteRemote -> { if (remote[a.entry.path] == a.entry.size to a.entry.time) remote.remove(a.entry.path); base.remove(a.path) }
+                        is Action.MoveRemote -> { remote.rename(a.from, a.path); base[a.path] = base.remove(a.from)!!.copy(path = a.path) }
+                        is Action.MoveLocal -> { local.rename(a.from, a.path); base[a.path] = base.remove(a.from)!!.copy(path = a.path) }
+                        is Action.KeepBoth -> {
+                            val mine = local[a.path]!!
+                            local.rename(a.path, a.renamedTo); remote.put(a.renamedTo, mine); row(a.renamedTo, mine)
+                            local.put(a.path, remote[a.remote.path]!!); row(a.path, local[a.path]!!)
+                        }
+                        is Action.Adopt -> row(a.path, a.local.size to a.local.time)
+                        is Action.Forget -> base.remove(a.path)
+                        else -> Unit
+                    }
+                    return plan
+                }
+                repeat(3) { run() }
+                assertEquals("seed $seed: sides differ", local.contents(), remote.contents())
+                assertTrue("seed $seed: an edit was lost", local.contents().values.containsAll(newest))
+                val last = run()
+                assertTrue("seed $seed: does not settle: ${last.text()}", last.actions.isEmpty())
             }
         }
     }
