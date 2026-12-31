@@ -71,7 +71,9 @@ jobs:
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
 
       - name: Test
-        run: ./gradlew :core:test testDebugUnitTest :app:lintRelease --continue
+        run: |
+          scripts/check-translations.py
+          ./gradlew :core:test testDebugUnitTest :app:lintRelease --continue
 
       - name: Prepare signing
         if: github.event_name != 'pull_request'
