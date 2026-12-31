@@ -169,9 +169,6 @@
     <string name="perm_files">Files on this device</string>
     <string name="perm_files_why">To read the folders you choose, and to save what comes from your storage. SyncPipit touches no other files.</string>
     <string name="perm_files_without">Without it, nothing can be synced.</string>
-    <string name="perm_photo">Places in photos</string>
-    <string name="perm_photo_why">Photos remember where they were taken. Android removes that from the copies apps read, unless you allow it here.</string>
-    <string name="perm_photo_without">Without it, uploaded photos lose their location for good.</string>
     <string name="perm_notify">Notifications</string>
     <string name="perm_notify_why">To tell you when something needs you, such as an expired sign-in or a conflict.</string>
     <string name="perm_notify_without">Without it, problems show only when you open the app.</string>

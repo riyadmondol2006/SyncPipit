@@ -28,15 +28,13 @@ import com.riyadm.syncpipit.ui.settings.openOrElse
 /** What Android currently allows the app to do. */
 data class AccessState(
     val files: Boolean,
-    /** Where a photo was taken. Null below Android 10, which hides nothing. */
-    val photoLocation: Boolean?,
     val notifications: Boolean,
     val battery: Boolean,
     /** Null where Android does not guard the local network. */
     val localNetwork: Boolean?,
 ) {
     /** The ones the app asks everybody for; the local network only matters for a NAS or a home server. */
-    val missingCount get() = listOf(files, photoLocation ?: true, notifications, battery).count { !it }
+    val missingCount get() = listOf(files, notifications, battery).count { !it }
 }
 
 /** Permission to reach devices on the same Wi-Fi, new in Android 17. */
@@ -46,7 +44,6 @@ fun Context.isGranted(permission: String) = ContextCompat.checkSelfPermission(th
 
 fun readAccess(context: Context) = AccessState(
     files = if (Build.VERSION.SDK_INT >= 30) Environment.isExternalStorageManager() else context.isGranted(Manifest.permission.WRITE_EXTERNAL_STORAGE),
-    photoLocation = if (Build.VERSION.SDK_INT >= 29) context.isGranted(Manifest.permission.ACCESS_MEDIA_LOCATION) else null,
     notifications = NotificationManagerCompat.from(context).areNotificationsEnabled(),
     battery = context.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(context.packageName),
     localNetwork = localNetworkPermission?.let(context::isGranted),
@@ -65,7 +62,7 @@ fun rememberAccessState(): AccessState {
 }
 
 /** Asks for one permission; opens the matching settings page when Android no longer shows its question. */
-class AccessRequests(val files: () -> Unit, val photoLocation: () -> Unit, val notifications: () -> Unit, val battery: () -> Unit, val localNetwork: () -> Unit)
+class AccessRequests(val files: () -> Unit, val notifications: () -> Unit, val battery: () -> Unit, val localNetwork: () -> Unit)
 
 @SuppressLint("BatteryLife")
 @Composable
@@ -99,7 +96,6 @@ fun rememberAccessRequests(): AccessRequests {
                     ask(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE, otherwise = appDetails)
                 }
             },
-            photoLocation = { if (Build.VERSION.SDK_INT >= 29) ask(Manifest.permission.ACCESS_MEDIA_LOCATION, otherwise = appDetails) },
             notifications = {
                 val page = {
                     start.openOrElse(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName), appDetails)

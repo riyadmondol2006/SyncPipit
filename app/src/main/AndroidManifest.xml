@@ -20,9 +20,6 @@
         android:maxSdkVersion="29"
         tools:ignore="ScopedStorage" />
 
-    <!-- Without it Android blanks out where a photo was taken, and the uploaded copy would lose that for good. -->
-    <uses-permission android:name="android.permission.ACCESS_MEDIA_LOCATION" />
-
     <!-- Only for "sync on these Wi-Fi networks": Android treats the name of a network as a location. -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />

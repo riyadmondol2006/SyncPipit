@@ -48,9 +48,6 @@ fun PermissionCards(modifier: Modifier = Modifier) {
     val ask = rememberAccessRequests()
     Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
         PermissionCard(R.drawable.ic_folder_open, stringResource(R.string.perm_files), stringResource(R.string.perm_files_why), stringResource(R.string.perm_files_without), access.files, ask.files)
-        access.photoLocation?.let { granted ->
-            PermissionCard(R.drawable.ic_image, stringResource(R.string.perm_photo), stringResource(R.string.perm_photo_why), stringResource(R.string.perm_photo_without), granted, ask.photoLocation)
-        }
         PermissionCard(R.drawable.ic_notifications, stringResource(R.string.perm_notify), stringResource(R.string.perm_notify_why), stringResource(R.string.perm_notify_without), access.notifications, ask.notifications)
         PermissionCard(R.drawable.ic_battery, stringResource(R.string.perm_battery), stringResource(R.string.perm_battery_why), stringResource(R.string.perm_battery_without), access.battery, ask.battery)
         access.localNetwork?.let { granted ->
