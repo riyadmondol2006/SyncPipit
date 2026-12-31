@@ -44,7 +44,7 @@ android {
     }
 
     buildTypes {
-        debug { applicationIdSuffix = ".debug" }
+        debug { applicationIdSuffix = ".debug" + providers.gradleProperty("idSuffix").orNull.orEmpty() }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
